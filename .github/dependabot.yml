@@ -1,0 +1,19 @@
+version: 2
+
+updates:
+  # The actions are pinned to a commit hash. Dependabot updates the hash and the version comment.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # wait until a version has been available for 7 days
+    cooldown:
+      default-days: 7
+    # one pull request for all actions
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    # the trailing space prevents that Dependabot adds a colon
+    commit-message:
+      prefix: "[Update] "
