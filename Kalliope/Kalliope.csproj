@@ -5,33 +5,12 @@
     <VersionPrefix>0.18.0</VersionPrefix>
     <Description>The Kalliope POCO class library</Description>
     <PackageId>Kalliope</PackageId>
-    <Company>Starion Group S.A.</Company>
-    <Copyright>Copyright 2022-2026 Starion Group S.A.</Copyright>
-    <PackageProjectUrl>https://kalliope-orm.org/</PackageProjectUrl>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/STARIONGROUP/Kalliope.git</RepositoryUrl>
-    <RepositoryType>Git</RepositoryType>
-    <PackageTags>ORM</PackageTags>
-    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <Authors>Sam Gerene, Alexander van Delft</Authors>
-    <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
-    <PackageIcon>Kalliope-icon.png</PackageIcon>
-      <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
 	    [Update] copyright statements
 	    [Update] Microsoft.Extensions.Logging.Abstractions to 10.0.3
     </PackageReleaseNotes>
   </PropertyGroup>
     
-  <ItemGroup>
-      <None Include="..\Kalliope-icon.png" Pack="true" PackagePath="" />
-      <None Include="..\README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
-
   <ItemGroup>
     <None Remove="Resources\Framework.dsl" />
     <None Remove="Resources\ORMCore.dsl" />
@@ -47,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
   </ItemGroup>
 
   <ItemGroup>

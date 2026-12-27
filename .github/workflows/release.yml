@@ -121,7 +121,7 @@ jobs:
           cat RELEASE_NOTES.md
 
       - name: Pack
-        run: dotnet pack -c Release -o ReleaseBuilds -p:ContinuousIntegrationBuild=true Kalliope.sln
+        run: dotnet pack -c Release -o ReleaseBuilds -p:ContinuousIntegrationBuild=true Kalliope.slnx
 
       - name: NuGet login (trusted publishing, returns an API key that is valid for 1 hour)
         id: nuget-login

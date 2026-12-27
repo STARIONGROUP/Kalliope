@@ -25,14 +25,14 @@ IF EXIST "%~dp0\ReleaseBuilds" (
 mkdir "%~dp0\ReleaseBuilds"
 
 rem Cleaning Builds...
-dotnet clean -c Release Kalliope.sln
+dotnet clean -c Release Kalliope.slnx
 
 ECHO.
 ECHO Packing nugets...
 ECHO.
 
 rem Packing New Versions...
-dotnet pack --version-suffix "" -c Release -o ReleaseBuilds Kalliope.sln
+dotnet pack --version-suffix "" -c Release -o ReleaseBuilds Kalliope.slnx
 
 ECHO.
 ECHO Pushing to nuget.org ...

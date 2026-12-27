@@ -3,18 +3,12 @@
   <PropertyGroup>
       <TargetFramework>net10.0</TargetFramework>
       <Description>A library that supports code generation for the Kalliope ecosystem</Description>
-      <Company>Starion Group S.A.</Company>
-      <Copyright>Copyright 2022-2026 Starion Group S.A.</Copyright>
-      <RepositoryUrl>https://github.com/STARIONGROUP/Kalliope.git</RepositoryUrl>
-      <RepositoryType>Git</RepositoryType>
-      <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-      <Authors>Sam Gerene, Alexander van Delft</Authors>
       <IsPackable>false</IsPackable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DotLiquid" Version="2.3.197" />
-    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.0.0" />
+    <PackageReference Include="DotLiquid" />
+    <PackageReference Include="Microsoft.CodeAnalysis" />
   </ItemGroup>
 
   <ItemGroup>

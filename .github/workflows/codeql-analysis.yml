@@ -31,9 +31,9 @@ jobs:
       with:
         dotnet-version: 10.0.x
     - name: Install dependencies
-      run: dotnet restore Kalliope.sln
+      run: dotnet restore Kalliope.slnx
     - name: Build
-      run: dotnet build --configuration Release --no-restore
+      run: dotnet build Kalliope.slnx --configuration Release --no-restore
 
     - name: Perform CodeQL Analysis
       uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7

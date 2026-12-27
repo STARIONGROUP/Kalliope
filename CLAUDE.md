@@ -12,11 +12,11 @@ Only synchronous reading works today: `OrmFileReader.Write`, `OrmFileReader.Clos
 
 ```bash
 # Restore and build
-dotnet restore Kalliope.sln
-dotnet build Kalliope.sln --no-restore
+dotnet restore Kalliope.slnx
+dotnet build Kalliope.slnx --no-restore
 
 # Run all tests
-dotnet test Kalliope.sln --no-build --verbosity normal
+dotnet test Kalliope.slnx --no-build --verbosity normal
 
 # Run a single test by fully qualified name
 dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build --filter "FullyQualifiedName~DtoGeneratorTestFixture.Verify_that_DTOs_are_generated"
@@ -27,11 +27,14 @@ dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build 
 # Run a specific test project
 dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build
 
-# Test with coverage (as CI does; needs the dotnet-coverage global tool)
-dotnet-coverage collect "dotnet test Kalliope.sln --no-restore --no-build" -f xml -o "coverage.xml"
+# Test with coverage (as CI does; the tools and their versions are in .config/dotnet-tools.json)
+dotnet tool restore
+dotnet coverage collect "dotnet test Kalliope.slnx --no-restore --no-build" -f xml -o "coverage.xml"
 ```
 
 Target frameworks: `netstandard2.0` for libraries, `net10.0` for the generator and tests.
+
+Properties that all projects share (company, license, package icon and readme, SourceLink) are in `Directory.Build.props`. Package versions are in `Directory.Packages.props`: a `PackageReference` in a project file has no `Version`.
 
 ## Architecture
 

@@ -28,14 +28,14 @@ IF EXIST "%~dp0\PreReleaseBuilds" (
 mkdir "%~dp0\PreReleaseBuilds"
 
 rem Cleaning Builds...
-dotnet clean -c Debug Kalliope.sln
+dotnet clean -c Debug Kalliope.slnx
 
 ECHO.
 ECHO Packing nugets...
 ECHO.
 
 rem Packing New Versions...
-dotnet pack -c Debug --version-suffix "%versionSuffix%" -o PreReleaseBuilds Kalliope.sln
+dotnet pack -c Debug --version-suffix "%versionSuffix%" -o PreReleaseBuilds Kalliope.slnx
 
 ECHO.
 ECHO Pushing to github.com ...
