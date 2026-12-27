@@ -101,19 +101,19 @@ NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTe
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTest1.Load.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Compare.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Load.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Compare.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Load.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Compare.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Load.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Compare.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Load.orm | Ok
-NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMDatabaseImport.orm | Reader: XmlException: Data at the root level is invalid. Line 1, position 1.
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Compare.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Load.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Compare.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Load.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Compare.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Load.orm | Reader: UnsupportedOrmFormatException: The ORM format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMRoot' is not supported, only 'http://schemas.neumont.edu/ORM/2006-04/ORMRoot' is.
+NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMDatabaseImport.orm | Reader: UnsupportedOrmFormatException: The file is not an ORM file, it cannot be read as XML: Data at the root level is invalid. Line 1, position 1.
 NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMModel.orm | Ok
-NORMA/XML/GenerationSamples/BlogDemo.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/BlogDemo.CoRef.orm | Reader: UnsupportedOrmFormatException: The file has an ORMModel as root element, with namespace 'http://schemas.neumont.edu/ORM/2006-04/ORMCore'. Only files with an ORM2 root element are supported.
 NORMA/XML/GenerationSamples/BlogDemo.orm | Ok
-NORMA/XML/GenerationSamples/PersonCountryDemo.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/PersonCountryDemo.CoRef.orm | Reader: UnsupportedOrmFormatException: The file has an ORMModel as root element, with namespace 'http://schemas.neumont.edu/ORM/2006-04/ORMCore'. Only files with an ORM2 root element are supported.
 NORMA/XML/GenerationSamples/PersonCountryDemo.orm | Ok
-NORMA/XML/GenerationSamples/SampleModel.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/SampleModel.CoRef.orm | Reader: UnsupportedOrmFormatException: The file has an ORMModel as root element, with namespace 'http://schemas.neumont.edu/ORM/2006-04/ORMCore'. Only files with an ORM2 root element are supported.
 NORMA/XML/GenerationSamples/SampleModel.orm | Ok
 ORM_Lab1.orm | Ok
 ORM_Lab2.orm | Ok

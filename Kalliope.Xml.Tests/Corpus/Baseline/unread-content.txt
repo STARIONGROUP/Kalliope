@@ -1,15 +1,3 @@
-2006-01/ORMCore | ExternalConstraints/FrequencyConstraint | unread 6 of 6
-2006-01/ORMCore | Facts/Fact @IsExternal | unread 18 of 18
-2006-01/ORMCore | Facts/Fact @Name | unread 18 of 18
-2006-01/ORMCore | FrequencyConstraintMinMaxError/FrequencyConstraint | unread 4 of 4
-2006-01/ORMCore | InternalConstraints/InternalUniquenessConstraint | unread 30 of 30
-2006-01/ORMCore | InternalConstraints/SimpleMandatoryConstraint | unread 18 of 18
-2006-01/ORMCore | InternalUniquenessConstraint/PreferredIdentifierFor | unread 12 of 12
-2006-01/ORMCore | ModelErrors/FrequencyConstraintMinMaxError | unread 4 of 4
-2006-01/ORMCore | Objects/EntityType @IsExternal | unread 12 of 12
-2006-01/ORMCore | Objects/ValueType @IsExternal | unread 12 of 12
-2006-01/ORMCore | Readings/Reading @IsPrimary | unread 30 of 30
-2006-01/ORMCore | RoleSequence/Role | unread 60 of 120
 2006-04/ORMCore | Constraints/EqualityConstraint | unread 2 of 9
 2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithEquality | unread 2 of 2
 2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithSubset | unread 2 of 2
