@@ -26,13 +26,15 @@ namespace Kalliope.OO.Generation
     using Kalliope;
     using Kalliope.Xml;
 
+    using Microsoft.Extensions.Logging;
+
     /// <summary>
     /// The purpose of the <see cref="OrmModelLoader"/> is to load an ORM model from an XML file
     /// </summary>
     public static class OrmModelLoader
     {
         /// <summary>
-        /// Creates a new instance of <see cref="ClassGenerator"/>
+        /// Loads the ORM model from the provided file. Content that is not supported is skipped without a report
         /// </summary>
         /// <param name="modelLocation">
         /// The path to the subject ORM Model
@@ -42,12 +44,35 @@ namespace Kalliope.OO.Generation
         /// </returns>
         public static OrmRoot Load(string modelLocation)
         {
+            return Load(modelLocation, null, false);
+        }
+
+        /// <summary>
+        /// Loads the ORM model from the provided file
+        /// </summary>
+        /// <param name="modelLocation">
+        /// The path to the subject ORM Model
+        /// </param>
+        /// <param name="loggerFactory">
+        /// The <see cref="ILoggerFactory"/> used to log the content that is skipped because it is not supported, may be null
+        /// </param>
+        /// <param name="strict">
+        /// a value indicating whether an exception is thrown for content that is not supported, instead of skipping it
+        /// </param>
+        /// <returns>
+        /// the root <see cref="OrmRoot"/>
+        /// </returns>
+        public static OrmRoot Load(string modelLocation, ILoggerFactory loggerFactory, bool strict)
+        {
             if (!File.Exists(modelLocation))
             {
                 throw new FileNotFoundException($"File {modelLocation} not found.");
             }
 
-            var ormXmlReader = new OrmXmlReader();
+            var ormXmlReader = new OrmXmlReader(loggerFactory)
+            {
+                Strict = strict
+            };
 
             var fileReader = new OrmFileReader
             {

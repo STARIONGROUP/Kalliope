@@ -33,6 +33,17 @@ namespace Kalliope.Xml.Readers
     public class HierarchyColorSchemeXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchyColorSchemeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public HierarchyColorSchemeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="HierarchyColorScheme"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="hierarchyColorScheme">
@@ -73,7 +84,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -174,7 +186,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -212,7 +225,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 diagramDynamicColorSubtree.MoveToContent();
                                 var diagramDynamicColor = new DiagramDynamicColor();
-                                var diagramDynamicColorXmlReader = new DiagramDynamicColorXmlReader();
+                                var diagramDynamicColorXmlReader = new DiagramDynamicColorXmlReader(this.UnknownContentHandler);
                                 diagramDynamicColorXmlReader.ReadXml(diagramDynamicColor, diagramDynamicColorSubtree, modelThings);
                                 diagramDynamicColor.Id = $"{hierarchyColorScheme.Id}:{colorAspect}:{diagramDynamicColor.ColorRole}"; 
                                 diagramDynamicColor.Container = hierarchyColorScheme.Id;
@@ -221,7 +234,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -262,10 +276,13 @@ namespace Kalliope.Xml.Readers
                                 {
                                     hierarchyColorScheme.DisplayedHierarchies.Add(referencedHierarchy);
                                 }
+
+                                this.UnknownContentHandler.HandleChildElements(displayedHierarchySubtree);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ReadingShapeXmlReader : FloatingTextShapeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ReadingShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ReadingShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ReadingShape"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="readingShape">
@@ -59,7 +70,8 @@ namespace Kalliope.Xml.Readers
                             readingShape.Subject = reader.GetAttribute("ref");
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

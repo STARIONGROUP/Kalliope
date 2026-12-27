@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class CalculatedPathValueInputXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="CalculatedPathValueInputXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CalculatedPathValueInputXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="CalculatedPathValueInput"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="calculatedPathValueInput">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(CalculatedPathValueInput calculatedPathValueInput, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(calculatedPathValueInput, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

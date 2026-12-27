@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class NameAliasXmlReader : OrmNamedElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="NameAliasXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public NameAliasXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="NameAlias"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="nameAlias">
@@ -60,7 +71,8 @@ namespace Kalliope.Xml.Readers
 				            nameAlias.RefinedInstance = reader.GetAttribute("ref");
                             break;
                         default:
-                            throw new System.NotSupportedException($"{reader.LocalName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
 		            }
 	            }
             }

@@ -20,6 +20,7 @@
 
 namespace Kalliope.Xml.Readers
 {
+    using System;
     using System.Collections.Generic;
     using System.Xml;
     
@@ -31,6 +32,22 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class ModelThingXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModelThingXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected ModelThingXmlReader(UnknownContentHandler unknownContentHandler)
+        {
+            this.UnknownContentHandler = unknownContentHandler ?? throw new ArgumentNullException(nameof(unknownContentHandler));
+        }
+
+        /// <summary>
+        /// Gets the <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </summary>
+        protected UnknownContentHandler UnknownContentHandler { get; }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="ModelThing"/> from the <see cref="XmlReader"/>
         /// </summary>

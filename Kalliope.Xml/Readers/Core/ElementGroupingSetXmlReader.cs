@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ElementGroupingSetXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ElementGroupingSetXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ElementGroupingSetXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ElementGroupingSet"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="elementGroupingSet">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ElementGroupingSet elementGroupingSet, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(elementGroupingSet, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

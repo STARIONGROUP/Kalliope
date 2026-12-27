@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class RowIdOtherDataTypeXmlReader : OtherDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RowIdOtherDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RowIdOtherDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class RingConstraintXmlReader : SetConstraintXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="RingConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RingConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="RingConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="ringConstraint">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(RingConstraint ringConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(ringConstraint, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

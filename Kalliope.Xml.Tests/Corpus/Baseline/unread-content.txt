@@ -1,9 +1,21 @@
+2006-01/ORMCore | ExternalConstraints/FrequencyConstraint | unread 6 of 6
+2006-01/ORMCore | Facts/Fact @IsExternal | unread 18 of 18
+2006-01/ORMCore | Facts/Fact @Name | unread 18 of 18
+2006-01/ORMCore | FrequencyConstraintMinMaxError/FrequencyConstraint | unread 4 of 4
+2006-01/ORMCore | InternalConstraints/InternalUniquenessConstraint | unread 30 of 30
+2006-01/ORMCore | InternalConstraints/SimpleMandatoryConstraint | unread 18 of 18
+2006-01/ORMCore | InternalUniquenessConstraint/PreferredIdentifierFor | unread 12 of 12
+2006-01/ORMCore | ModelErrors/FrequencyConstraintMinMaxError | unread 4 of 4
+2006-01/ORMCore | Objects/EntityType @IsExternal | unread 12 of 12
+2006-01/ORMCore | Objects/ValueType @IsExternal | unread 12 of 12
+2006-01/ORMCore | Readings/Reading @IsPrimary | unread 30 of 30
+2006-01/ORMCore | RoleSequence/Role | unread 60 of 120
 2006-04/ORMCore | Constraints/EqualityConstraint | unread 2 of 9
 2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithEquality | unread 2 of 2
 2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithSubset | unread 2 of 2
 2006-04/ORMCore | Constraints/FrequencyConstraint @MaxFrequency | unread 12 of 12
 2006-04/ORMCore | Constraints/FrequencyConstraint @MinFrequency | unread 12 of 12
-2006-04/ORMCore | Constraints/RingConstraint @Type | unread 10 of 10
+2006-04/ORMCore | Constraints/RingConstraint @Type | unread 11 of 11
 2006-04/ORMCore | Constraints/SubsetConstraint | unread 2 of 34
 2006-04/ORMCore | Constraints/ValueComparisonConstraint @Operator | unread 3 of 3
 2006-04/ORMCore | DataTypeNotSpecifiedError/ConceptualDataType | unread 3 of 3
@@ -16,6 +28,7 @@
 2006-04/ORMCore | EntityTypeRequiresReferenceSchemeError/EntityType | unread 9 of 9
 2006-04/ORMCore | ExclusionConstraint/ExclusiveOrMandatoryConstraint | unread 33 of 33
 2006-04/ORMCore | ExternalConstraintRoleSequenceArityMismatchError/Constraint | unread 1 of 1
+2006-04/ORMCore | FactRoles/ObjectifiedUnaryRole | unread 6 of 6
 2006-04/ORMCore | FactTypeRequiresInternalUniquenessConstraintError/Fact | unread 5 of 5
 2006-04/ORMCore | FactTypeRequiresReadingError/Fact | unread 5 of 5
 2006-04/ORMCore | FrequencyConstraintContradictsInternalUniquenessConstraintError/Fact | unread 1 of 1
@@ -24,11 +37,14 @@
 2006-04/ORMCore | ImplicationError/SetConstraint | unread 3 of 3
 2006-04/ORMCore | ImpliedInternalUniquenessConstraintError/Fact | unread 3 of 3
 2006-04/ORMCore | InformalRule/DerivationNote | unread 6 of 21
-2006-04/ORMCore | JoinPathProjection/ConstraintRoleProjection | unread 50 of 50
-2006-04/ORMCore | JoinPathProjections/JoinPathProjection | unread 25 of 25
+2006-04/ORMCore | Instances/EntityTypeInstance | unread 4 of 4
+2006-04/ORMCore | Instances/FactTypeInstance | unread 6 of 6
+2006-04/ORMCore | Instances/ValueTypeInstance | unread 10 of 10
+2006-04/ORMCore | JoinPathProjection/ConstraintRoleProjection | unread 56 of 56
+2006-04/ORMCore | JoinPathProjections/JoinPathProjection | unread 28 of 28
 2006-04/ORMCore | JoinPathRequiredError/ConstraintRoleSequence | unread 2 of 2
-2006-04/ORMCore | JoinRule/JoinPath @IsAutomatic | unread 20 of 20
-2006-04/ORMCore | JoinRule/JoinPath | unread 5 of 25
+2006-04/ORMCore | JoinRule/JoinPath @IsAutomatic | unread 23 of 23
+2006-04/ORMCore | JoinRule/JoinPath | unread 5 of 28
 2006-04/ORMCore | ModelErrors/DataTypeNotSpecifiedError | unread 3 of 3
 2006-04/ORMCore | ModelErrors/EntityTypeRequiresReferenceSchemeError | unread 9 of 9
 2006-04/ORMCore | ModelErrors/ExclusionContradictsEqualityError | unread 2 of 2
@@ -45,19 +61,23 @@
 2006-04/ORMCore | ModelErrors/RolePlayerRequiredError | unread 2 of 2
 2006-04/ORMCore | ModelErrors/ValueTypeDetachedError | unread 3 of 3
 2006-04/ORMCore | NMinusOneError/UniquenessConstraint | unread 3 of 3
-2006-04/ORMCore | PathComponents/RolePath | unread 28 of 28
-2006-04/ORMCore | PathedRoles/PathedRole | unread 106 of 106
+2006-04/ORMCore | ObjectifiedUnaryRole/RolePlayer | unread 6 of 6
+2006-04/ORMCore | ObjectifiedUnaryRole/UnaryRole | unread 6 of 6
+2006-04/ORMCore | PathComponents/RolePath | unread 31 of 31
+2006-04/ORMCore | PathedRoles/PathedRole | unread 118 of 118
 2006-04/ORMCore | ProjectedFrom/PathRoot | unread 2 of 2
-2006-04/ORMCore | ProjectedFrom/PathedRole | unread 48 of 48
+2006-04/ORMCore | ProjectedFrom/PathedRole | unread 54 of 54
 2006-04/ORMCore | ReferencedBy/FactType | unread 10 of 10
 2006-04/ORMCore | ReferencedBy/ObjectType | unread 74 of 74
-2006-04/ORMCore | RolePath/RootObjectType | unread 28 of 28
+2006-04/ORMCore | RoleInstances/EntityTypeRoleInstance | unread 8 of 8
+2006-04/ORMCore | RoleInstances/FactTypeRoleInstance | unread 24 of 24
+2006-04/ORMCore | RolePath/RootObjectType | unread 31 of 31
 2006-04/ORMCore | RolePlayerRequiredError/Role | unread 2 of 2
-2006-04/ORMCore | RoleSequence/Role | unread 323 of 12768
-2006-04/ORMCore | RoleSequences/RoleSequence | unread 239 of 239
-2006-04/ORMCore | SubPaths/SubPath | unread 46 of 46
-2006-04/ORMCore | ValueRanges/ValueRange @InvariantMaxValue | unread 17 of 17
-2006-04/ORMCore | ValueRanges/ValueRange @InvariantMinValue | unread 18 of 18
+2006-04/ORMCore | RoleSequence/Role | unread 327 of 13625
+2006-04/ORMCore | RoleSequences/RoleSequence | unread 241 of 241
+2006-04/ORMCore | SubPaths/SubPath | unread 52 of 52
+2006-04/ORMCore | ValueRanges/ValueRange @InvariantMaxValue | unread 29 of 29
+2006-04/ORMCore | ValueRanges/ValueRange @InvariantMinValue | unread 32 of 32
 2006-04/ORMCore | ValueTypeDetachedError/ValueConstraint | unread 3 of 3
 2006-04/ORMDiagram | CardinalityConstraintShape/Subject | unread 1 of 1
 2006-04/ORMDiagram | ModelNoteShape/Subject | unread 130 of 130
@@ -69,42 +89,42 @@
 2007-11/RelationalView | RelationalDiagram/TableShape | unread 119 of 119
 2008-11/DiagramDisplay | (root)/DiagramDisplay | unread 5 of 5
 2008-11/DiagramDisplay | DiagramDisplay/Diagram | unread 19 of 19
-Abstraction/2007-06/Core | (root)/model | unread 23 of 23
-Abstraction/2007-06/Core | association/associationChild | unread 159 of 159
-Abstraction/2007-06/Core | children/assimilatedConceptType | unread 66 of 66
-Abstraction/2007-06/Core | children/informationType | unread 399 of 399
-Abstraction/2007-06/Core | children/relatedConceptType | unread 224 of 224
-Abstraction/2007-06/Core | conceptTypes/conceptType | unread 240 of 240
-Abstraction/2007-06/Core | uniquenessConstraint/uniquenessChild | unread 307 of 307
-Abstraction/2007-06/Core | uniquenessConstraints/uniquenessConstraint | unread 212 of 212
-Abstraction/2007-06/DataTypes/Core | informationTypeFormats/dataType | unread 311 of 311
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/MappingCustomization | unread 5 of 5
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | AssimilationMapping/FactType | unread 13 of 13
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | AssimilationMappings/AssimilationMapping | unread 13 of 13
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/ColumnHasConceptTypeChild | unread 1188 of 1188
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/SchemaIsForAbstractionModel | unread 23 of 23
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/TableIsAlsoForConceptType | unread 37 of 37
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/TableIsPrimarilyForConceptType | unread 203 of 203
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/UniquenessConstraintIsForUniqueness | unread 212 of 212
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | GenerationSettings/SchemaGenerationSetting | unread 23 of 23
+Abstraction/2007-06/Core | (root)/model | unread 28 of 28
+Abstraction/2007-06/Core | association/associationChild | unread 194 of 194
+Abstraction/2007-06/Core | children/assimilatedConceptType | unread 94 of 94
+Abstraction/2007-06/Core | children/informationType | unread 458 of 458
+Abstraction/2007-06/Core | children/relatedConceptType | unread 238 of 238
+Abstraction/2007-06/Core | conceptTypes/conceptType | unread 279 of 279
+Abstraction/2007-06/Core | uniquenessConstraint/uniquenessChild | unread 344 of 344
+Abstraction/2007-06/Core | uniquenessConstraints/uniquenessConstraint | unread 236 of 236
+Abstraction/2007-06/DataTypes/Core | informationTypeFormats/dataType | unread 361 of 361
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/MappingCustomization | unread 8 of 8
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | AssimilationMapping/FactType | unread 17 of 17
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | AssimilationMappings/AssimilationMapping | unread 17 of 17
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/ColumnHasConceptTypeChild | unread 1353 of 1353
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/SchemaIsForAbstractionModel | unread 28 of 28
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/TableIsAlsoForConceptType | unread 57 of 57
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/TableIsPrimarilyForConceptType | unread 222 of 222
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Bridge/UniquenessConstraintIsForUniqueness | unread 236 of 236
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | GenerationSettings/SchemaGenerationSetting | unread 28 of 28
 Bridge/2007-06/ORMAbstractionToConceptualDatabase | ReferenceModeNaming/ObjectType | unread 2 of 2
 Bridge/2007-06/ORMAbstractionToConceptualDatabase | ReferenceModeNamings/ReferenceModeNaming | unread 2 of 2
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | Refinements/RelationalNameGenerator | unread 93 of 93
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | SchemaGenerationSetting/Schema | unread 23 of 23
-Bridge/2007-06/ORMToORMAbstraction | AbstractionModelGenerationSetting/AbstractionModel | unread 23 of 23
-Bridge/2007-06/ORMToORMAbstraction | Bridge/AbstractionModelIsForORMModel | unread 23 of 23
-Bridge/2007-06/ORMToORMAbstraction | Bridge/ConceptTypeChildHasPathFactType | unread 779 of 779
-Bridge/2007-06/ORMToORMAbstraction | Bridge/ConceptTypeIsForObjectType | unread 240 of 240
-Bridge/2007-06/ORMToORMAbstraction | Bridge/FactTypeMapsTowardsRole | unread 741 of 741
-Bridge/2007-06/ORMToORMAbstraction | Bridge/InformationTypeFormatIsForValueType | unread 311 of 311
-Bridge/2007-06/ORMToORMAbstraction | Bridge/UniquenessIsForUniquenessConstraint | unread 204 of 204
-Bridge/2007-06/ORMToORMAbstraction | GenerationSettings/AbstractionModelGenerationSetting | unread 23 of 23
-Relational/2007-06/ConceptualDatabase | (root)/Catalog | unread 23 of 23
-Relational/2007-06/ConceptualDatabase | ColumnReferences/ColumnReference | unread 284 of 284
-Relational/2007-06/ConceptualDatabase | Columns/Column | unread 1043 of 1043
-Relational/2007-06/ConceptualDatabase | Constraints/ReferenceConstraint | unread 253 of 253
-Relational/2007-06/ConceptualDatabase | Constraints/UniquenessConstraint | unread 241 of 241
-Relational/2007-06/ConceptualDatabase | ReferenceConstraint/TargetTable | unread 253 of 253
-Relational/2007-06/ConceptualDatabase | ReferenceConstraint/TargetUniquenessConstraint | unread 253 of 253
-Relational/2007-06/ConceptualDatabase | Schemas/Schema | unread 23 of 23
-Relational/2007-06/ConceptualDatabase | Tables/Table | unread 203 of 203
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Refinements/RelationalNameGenerator | unread 111 of 111
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | SchemaGenerationSetting/Schema | unread 28 of 28
+Bridge/2007-06/ORMToORMAbstraction | AbstractionModelGenerationSetting/AbstractionModel | unread 28 of 28
+Bridge/2007-06/ORMToORMAbstraction | Bridge/AbstractionModelIsForORMModel | unread 28 of 28
+Bridge/2007-06/ORMToORMAbstraction | Bridge/ConceptTypeChildHasPathFactType | unread 907 of 907
+Bridge/2007-06/ORMToORMAbstraction | Bridge/ConceptTypeIsForObjectType | unread 279 of 279
+Bridge/2007-06/ORMToORMAbstraction | Bridge/FactTypeMapsTowardsRole | unread 859 of 859
+Bridge/2007-06/ORMToORMAbstraction | Bridge/InformationTypeFormatIsForValueType | unread 361 of 361
+Bridge/2007-06/ORMToORMAbstraction | Bridge/UniquenessIsForUniquenessConstraint | unread 227 of 227
+Bridge/2007-06/ORMToORMAbstraction | GenerationSettings/AbstractionModelGenerationSetting | unread 28 of 28
+Relational/2007-06/ConceptualDatabase | (root)/Catalog | unread 28 of 28
+Relational/2007-06/ConceptualDatabase | ColumnReferences/ColumnReference | unread 306 of 306
+Relational/2007-06/ConceptualDatabase | Columns/Column | unread 1169 of 1169
+Relational/2007-06/ConceptualDatabase | Constraints/ReferenceConstraint | unread 275 of 275
+Relational/2007-06/ConceptualDatabase | Constraints/UniquenessConstraint | unread 273 of 273
+Relational/2007-06/ConceptualDatabase | ReferenceConstraint/TargetTable | unread 275 of 275
+Relational/2007-06/ConceptualDatabase | ReferenceConstraint/TargetUniquenessConstraint | unread 275 of 275
+Relational/2007-06/ConceptualDatabase | Schemas/Schema | unread 28 of 28
+Relational/2007-06/ConceptualDatabase | Tables/Table | unread 222 of 222

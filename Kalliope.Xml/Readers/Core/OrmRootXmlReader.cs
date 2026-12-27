@@ -25,7 +25,6 @@ namespace Kalliope.Xml.Readers
     using System.Xml;
 
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="OrmRootXmlReader"/> is to read the contents of the
@@ -33,6 +32,22 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class OrmRootXmlReader
     {
+        /// <summary>
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </summary>
+        private readonly UnknownContentHandler unknownContentHandler;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrmRootXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public OrmRootXmlReader(UnknownContentHandler unknownContentHandler)
+        {
+            this.unknownContentHandler = unknownContentHandler ?? throw new ArgumentNullException(nameof(unknownContentHandler));
+        }
+
         /// <summary>
         /// Generates a <see cref="OrmRoot"/> object from its XML representation.
         /// </summary>
@@ -65,7 +80,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 ormModelSubtree.MoveToContent();
                                 var ormModel = new OrmModel();
-                                var ormModelReader = new OrmModelXmlReader();
+                                var ormModelReader = new OrmModelXmlReader(this.unknownContentHandler);
                                 ormModelReader.ReadXml(ormModel, ormModelSubtree, modelThings);
                                 ormRoot.Model = ormModel.Id;
                             }
@@ -75,7 +90,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 nameGeneratorSubtree.MoveToContent();
                                 var nameGenerator = new NameGenerator();
-                                var nameGeneratorXmlReader = new NameGeneratorXmlReader();
+                                var nameGeneratorXmlReader = new NameGeneratorXmlReader(this.unknownContentHandler);
                                 nameGeneratorXmlReader.ReadXml(nameGenerator, nameGeneratorSubtree, modelThings);
                                 ormRoot.NameGenerator = nameGenerator.Id;
                             }
@@ -85,7 +100,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 generationStateSubTree.MoveToContent();
                                 var generationState = new GenerationState();
-                                var generationStateXmlReader = new GenerationStateXmlReader();
+                                var generationStateXmlReader = new GenerationStateXmlReader(this.unknownContentHandler);
                                 generationStateXmlReader.ReadXml(generationState, generationStateSubTree, modelThings);
                                 ormRoot.GenerationState = generationState.Id;
                             }
@@ -95,7 +110,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 displayStateSubTree.MoveToContent();
                                 var displayState = new DisplayState();
-                                var displayStateXmlReader = new DisplayStateXmlReader();
+                                var displayStateXmlReader = new DisplayStateXmlReader(this.unknownContentHandler);
                                 displayStateXmlReader.ReadXml(displayState, displayStateSubTree, modelThings);
                                 ormRoot.DisplayState = displayState.Id;
                             }
@@ -105,7 +120,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 diagramSubtree.MoveToContent();
                                 var ormDiagram = new OrmDiagram();
-                                var ormDiagramXmlReader = new OrmDiagramXmlReader();
+                                var ormDiagramXmlReader = new OrmDiagramXmlReader(this.unknownContentHandler);
                                 ormDiagramXmlReader.ReadXml(ormDiagram, diagramSubtree, modelThings);
                                 ormRoot.Diagrams.Add(ormDiagram.Id);
                             }
@@ -115,20 +130,9 @@ namespace Kalliope.Xml.Readers
                             {
                                 customPropertyGroupSubtree.MoveToContent();
                                 var customPropertyGroup = new CustomPropertyGroup();
-                                var customPropertyGroupXmlReader = new CustomPropertyGroupXmlReader();
+                                var customPropertyGroupXmlReader = new CustomPropertyGroupXmlReader(this.unknownContentHandler);
                                 customPropertyGroupXmlReader.ReadXml(customPropertyGroup, customPropertyGroupSubtree, modelThings);
                                 ormRoot.CustomPropertyGroups.Add(customPropertyGroup.Id);
-                            }
-                            break;
-                        case "Grouping":
-                            using (var groupingSubtree = reader.ReadSubtree())
-                            {
-                                groupingSubtree.MoveToContent();
-                                // TODO: parse grouping subtree
-                                //var customPropertyGroup = new CustomPropertyGroup();
-                                //var customPropertyGroupXmlReader = new CustomPropertyGroupXmlReader();
-                                //customPropertyGroupXmlReader.ReadXml(customPropertyGroup, customPropertyGroupSubtree, modelThings);
-                                //ormRoot.CustomPropertyGroups.Add(customPropertyGroup.Id);
                             }
                             break;
                         case "ElementOrganizations":
@@ -136,14 +140,13 @@ namespace Kalliope.Xml.Readers
                             {
                                 elementOrganizationsSubtree.MoveToContent();
                                 var elementOrganizations = new ElementOrganizations();
-                                var elementOrganizationsXmlReader = new ElementOrganizationsXmlReader();
+                                var elementOrganizationsXmlReader = new ElementOrganizationsXmlReader(this.unknownContentHandler);
                                 elementOrganizationsXmlReader.ReadXml(elementOrganizations, elementOrganizationsSubtree, modelThings);
                                 ormRoot.ElementOrganizations = elementOrganizations.Id;
                             }
                             break;
                         default:
-                            Console.Write($"{reader.Name} not yet supported\n");
-                            reader.RunToEndOfSubtree();
+                            this.unknownContentHandler.Handle(reader);
                             break;
                     }
                 }

@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class CustomPropertyXmlReader : ExtensionXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomPropertyXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CustomPropertyXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="OrmDiagram"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -62,15 +72,20 @@ namespace Kalliope.Xml.Readers
                         case "Definition":
                             using (var definitionSubtree = reader.ReadSubtree())
                             {
-                                var definitionReference = reader.GetAttribute("ref");
+                                definitionSubtree.MoveToContent();
+
+                                var definitionReference = definitionSubtree.GetAttribute("ref");
                                 if (!string.IsNullOrEmpty(definitionReference))
                                 {
                                     customProperty.CustomPropertyDefinition = definitionReference;
                                 }
+
+                                this.UnknownContentHandler.HandleChildElements(definitionSubtree);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

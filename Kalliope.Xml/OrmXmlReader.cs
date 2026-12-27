@@ -59,6 +59,15 @@ namespace Kalliope.Xml
         }
 
         /// <summary>
+        /// Gets or sets a value indicating how XML elements that are not supported are handled: when true a
+        /// <see cref="NotSupportedException"/> is thrown, when false the element is skipped and logged as a warning
+        /// </summary>
+        /// <remarks>
+        /// The default value is false
+        /// </remarks>
+        public bool Strict { get; set; }
+
+        /// <summary>
         /// Reads a <see cref="ORMModel"/> from an .orm file
         /// </summary>
         /// <param name="xmlFilePath">
@@ -242,7 +251,7 @@ namespace Kalliope.Xml
                     if ((xmlReader.NodeType == XmlNodeType.Element) && (xmlReader.Name == "ormRoot:ORM2"))
                     {
                         ormRoot = new OrmRoot();
-                        var ormRootXmlReader = new OrmRootXmlReader();
+                        var ormRootXmlReader = new OrmRootXmlReader(new UnknownContentHandler(this.logger, this.Strict));
                         ormRootXmlReader.ReadXml(ormRoot, xmlReader, result);
                         result.Add(ormRoot);
                     }

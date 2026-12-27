@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class CustomPropertyDefinitionXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="CustomPropertyDefinitionXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CustomPropertyDefinitionXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="CustomPropertyDefinition"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="customPropertyDefinition">
@@ -69,6 +80,8 @@ namespace Kalliope.Xml.Readers
                     customPropertyDefinition.ORMTypes.Add(ormTypeInstance);
                 }
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

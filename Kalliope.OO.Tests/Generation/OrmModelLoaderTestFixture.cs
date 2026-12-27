@@ -22,9 +22,14 @@ namespace Kalliope.OO.Tests
 {
     using System;
     using System.IO;
+    using System.Linq;
     using System.Reflection;
 
     using Kalliope.OO.Generation;
+
+    using Microsoft.Extensions.Logging;
+
+    using Moq;
 
     using NUnit.Framework;
 
@@ -57,6 +62,34 @@ namespace Kalliope.OO.Tests
             if (!throws)
             {
                 Assert.That(ormRoot, Is.Not.Null);
+            }
+        }
+
+        /// <summary>
+        /// Verifies that content that is not supported is logged, or rejected when strict, and that it is skipped by default
+        /// </summary>
+        [Test]
+        public void Verify_that_unsupported_content_is_logged_or_rejected()
+        {
+            var path = Path.Combine(TestContext.CurrentContext.WorkDirectory, $"{Guid.NewGuid()}.orm");
+
+            File.WriteAllText(path, "<ormRoot:ORM2 xmlns:orm=\"http://schemas.neumont.edu/ORM/2006-04/ORMCore\" xmlns:ormRoot=\"http://schemas.neumont.edu/ORM/2006-04/ORMRoot\"><orm:ORMModel id=\"_M\" Name=\"Model\"><orm:Unknown/></orm:ORMModel></ormRoot:ORM2>");
+
+            try
+            {
+                var logger = new Mock<ILogger>();
+
+                var loggerFactory = new Mock<ILoggerFactory>();
+                loggerFactory.Setup(x => x.CreateLogger(It.IsAny<string>())).Returns(logger.Object);
+
+                Assert.That(OrmModelLoader.Load(path), Is.Not.Null);
+                Assert.That(OrmModelLoader.Load(path, loggerFactory.Object, false), Is.Not.Null);
+                Assert.That(logger.Invocations.Count(x => x.Method.Name == nameof(ILogger.Log) && x.Arguments[0].Equals(LogLevel.Warning)), Is.EqualTo(1));
+                Assert.That(() => OrmModelLoader.Load(path, null, true), Throws.InstanceOf<NotSupportedException>());
+            }
+            finally
+            {
+                File.Delete(path);
             }
         }
     }

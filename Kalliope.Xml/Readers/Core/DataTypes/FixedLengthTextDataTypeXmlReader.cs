@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class FixedLengthTextDataTypeXmlReader : TextDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FixedLengthTextDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FixedLengthTextDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

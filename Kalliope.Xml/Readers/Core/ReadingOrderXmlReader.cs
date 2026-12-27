@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ReadingOrderXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReadingOrderXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ReadingOrderXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="ReadingOrder"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -71,7 +81,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -104,14 +115,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 readingSubtree.MoveToContent();
                                 var reading = new Reading();
-                                var readingXmlReader = new ReadingXmlReader();
+                                var readingXmlReader = new ReadingXmlReader(this.UnknownContentHandler);
                                 readingXmlReader.ReadXml(reading, readingSubtree, modelThings);
                                 reading.Container = readingOrder.Id;
                                 readingOrder.Readings.Add(reading.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
 
                 }
@@ -142,7 +154,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
 
                 }

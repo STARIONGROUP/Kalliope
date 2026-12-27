@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SignedIntegerNumericDataTypeXmlReader : NumericDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SignedIntegerNumericDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SignedIntegerNumericDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

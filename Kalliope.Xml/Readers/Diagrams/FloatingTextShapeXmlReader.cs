@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class FloatingTextShapeXmlReader : OrmBaseShapeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FloatingTextShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected FloatingTextShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

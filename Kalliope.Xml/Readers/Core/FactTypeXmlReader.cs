@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class FactTypeXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="FactType"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -111,14 +121,16 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
         }
 
         /// <summary>
-        /// Reads the referenced <see cref="Objectification"/>s from the .orm file
+        /// Reads the referenced <see cref="Objectification"/>, which is only supported by an <see cref="ImpliedFactType"/>
+        /// and handled as an unknown element for other <see cref="FactType"/>s
         /// </summary>
         /// <param name="impliedFactType">
         /// The subject <see cref="ImpliedFactType"/> that is to be deserialized
@@ -128,7 +140,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public virtual void ReadImpliedByObjectification(FactType impliedFactType, XmlReader reader)
         {
-            throw new InvalidOperationException("shall only be implemented by ImpliedFact");
+            this.UnknownContentHandler.Handle(reader);
         }
 
         /// <summary>
@@ -158,14 +170,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 definitionSubtree.MoveToContent();
                                 var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader();
+                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
                                 definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
                                 definition.Container = factType.Id;
                                 factType.Definition = definition.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -199,14 +212,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 noteSubtree.MoveToContent();
                                 var note = new Note();
-                                var noteXmlReader = new NoteXmlReader();
+                                var noteXmlReader = new NoteXmlReader(this.UnknownContentHandler);
                                 noteXmlReader.ReadXml(note, noteSubtree, modelThings);
                                 note.Container = factType.Id;
                                 factType.Note = note.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -239,7 +253,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 roleSubtree.MoveToContent();
                                 var role = new Role();
-                                var roleXmlReader = new RoleXmlReader();
+                                var roleXmlReader = new RoleXmlReader(this.UnknownContentHandler);
                                 roleXmlReader.ReadXml(role, roleSubtree, modelThings);
                                 role.Container = factType.Id;
                                 factType.Roles.Add(role.Id);
@@ -250,14 +264,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 roleProxySubtree.MoveToContent();
                                 var roleProxy = new RoleProxy();
-                                var roleProxyXmlReader = new RoleProxyXmlReader();
+                                var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
                                 roleProxyXmlReader.ReadXml(roleProxy, roleProxySubtree, modelThings);
                                 roleProxy.Container = factType.Id;
                                 factType.Roles.Add(roleProxy.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -290,14 +305,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 readingOrderSubtree.MoveToContent();
                                 var readingOrder = new ReadingOrder();
-                                var readingOrderXmlReader = new ReadingOrderXmlReader();
+                                var readingOrderXmlReader = new ReadingOrderXmlReader(this.UnknownContentHandler);
                                 readingOrderXmlReader.ReadXml(readingOrder, readingOrderSubtree, modelThings);
                                 readingOrder.Container = factType.Id;
                                 factType.ReadingOrders.Add(readingOrder.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -337,7 +353,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -361,7 +378,7 @@ namespace Kalliope.Xml.Readers
             {
                 factTypeDerivationRuleSubtree.MoveToContent();
                 var factTypeDerivationRule = new FactTypeDerivationRule();
-                var factTypeDerivationRuleXmlReader = new FactTypeDerivationRuleXmlReader();
+                var factTypeDerivationRuleXmlReader = new FactTypeDerivationRuleXmlReader(this.UnknownContentHandler);
                 factTypeDerivationRuleXmlReader.ReadXml(factTypeDerivationRule, factTypeDerivationRuleSubtree, modelThings);
                 factTypeDerivationRule.Id = $"{factType.Id}:DerivationRuleHavingPath:{factTypeDerivationRule.FactTypeDerivationPath}"; 
                 factType.DerivationRule = factTypeDerivationRule.Id;
@@ -397,14 +414,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 customPropertySubtree.MoveToContent();
                                 var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader();
+                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
                                 customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
                                 customProperty.Container = factType.Id;
                                 factType.Extensions.Add(customProperty.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

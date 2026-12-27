@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class RecognizedPhraseXmlReader : OrmNamedElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="RecognizedPhraseXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RecognizedPhraseXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="RecognizedPhrase"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="recognizedPhrase">
@@ -63,7 +74,8 @@ namespace Kalliope.Xml.Readers
 							}
 							break;
 						default:
-							throw new NotSupportedException($"{localName} not yet supported");
+							this.UnknownContentHandler.Handle(reader);
+							break;
 					}
 				}
 			}
@@ -96,14 +108,15 @@ namespace Kalliope.Xml.Readers
 					        {
 						        nameAliasSubtree.MoveToContent();
 						        var nameAlias = new NameAlias();
-						        var nameAliasXmlReader = new NameAliasXmlReader();
+						        var nameAliasXmlReader = new NameAliasXmlReader(this.UnknownContentHandler);
 						        nameAliasXmlReader.ReadXml(nameAlias, nameAliasSubtree, modelThings);
 						        nameAlias.Container = recognizedPhrase.Id;
 						        recognizedPhrase.Abbreviations.Add(nameAlias.Id);
 					        }
 					        break;
 				        default:
-					        throw new NotSupportedException($"{localName} not yet supported");
+					        this.UnknownContentHandler.Handle(reader);
+					        break;
 			        }
 		        }
 	        }

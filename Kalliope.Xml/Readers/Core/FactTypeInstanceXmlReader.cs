@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class FactTypeInstanceXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeInstanceXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeInstanceXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="FactTypeInstance"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="factTypeInstance">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(FactTypeInstance factTypeInstance, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(factTypeInstance, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

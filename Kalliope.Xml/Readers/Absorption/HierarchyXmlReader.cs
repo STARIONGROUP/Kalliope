@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class HierarchyXmlReader : OrmNamedElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchyXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public HierarchyXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="Hierarchy"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="hierarchy">
@@ -82,7 +93,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -115,14 +127,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 objectTypeSubtree.MoveToContent();
                                 var absorbedObjectType = new AbsorbedObjectType();
-                                var absorbedObjectTypeXmlReader = new AbsorbedObjectTypeXmlReader();
+                                var absorbedObjectTypeXmlReader = new AbsorbedObjectTypeXmlReader(this.UnknownContentHandler);
                                 absorbedObjectTypeXmlReader.ReadXml(absorbedObjectType, objectTypeSubtree, modelThings);
                                 absorbedObjectType.Container = hierarchy.Id;
                                 hierarchy.AbsorbedObjectTypes.Add(absorbedObjectType.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -155,14 +168,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 factTypeSubtree.MoveToContent();
                                 var absorbedFactType = new AbsorbedFactType();
-                                var absorbedFactTypeXmlReader = new AbsorbedFactTypeXmlReader();
+                                var absorbedFactTypeXmlReader = new AbsorbedFactTypeXmlReader(this.UnknownContentHandler);
                                 absorbedFactTypeXmlReader.ReadXml(absorbedFactType, factTypeSubtree, modelThings);
                                 absorbedFactType.Container = hierarchy.Id;
                                 hierarchy.AbsorbedFactTypes.Add(absorbedFactType.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

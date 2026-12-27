@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ObjectTypeShapeXmlReader : OrmBaseShapeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectTypeShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectTypeShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ObjectTypeShape"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="objectTypeShape">
@@ -72,7 +83,8 @@ namespace Kalliope.Xml.Readers
                             objectTypeShape.Subject = reader.GetAttribute("ref");
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -105,7 +117,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 valueConstraintShapeSubtree.MoveToContent();
                                 var valueConstraintShape = new ValueConstraintShape();
-                                var valueConstraintShapeXmlReader = new ValueConstraintShapeXmlReader();
+                                var valueConstraintShapeXmlReader = new ValueConstraintShapeXmlReader(this.UnknownContentHandler);
                                 valueConstraintShapeXmlReader.ReadXml(valueConstraintShape, valueConstraintShapeSubtree, modelThings);
                                 valueConstraintShape.Container = objectTypeShape.Id;
                                 objectTypeShape.ValueConstraintShapes.Add(valueConstraintShape.Id);
@@ -116,14 +128,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 cardinalityConstraintShapeSubtree.MoveToContent();
                                 var cardinalityConstraintShape = new CardinalityConstraintShape();
-                                var cardinalityConstraintShapeXmlReader = new CardinalityConstraintShapeXmlReader();
+                                var cardinalityConstraintShapeXmlReader = new CardinalityConstraintShapeXmlReader(this.UnknownContentHandler);
                                 cardinalityConstraintShapeXmlReader.ReadXml(cardinalityConstraintShape, cardinalityConstraintShapeSubtree, modelThings);
                                 cardinalityConstraintShape.Container = objectTypeShape.Id;
                                 objectTypeShape.CardinalityConstraintShapes.Add(cardinalityConstraintShape.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

@@ -20,12 +20,10 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="DisplayStateXmlReader"/> is to deserialize a <see cref="DisplayState"/>
@@ -33,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class DisplayStateXmlReader : ModelThingXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DisplayStateXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public DisplayStateXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="DisplayState"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -62,13 +71,9 @@ namespace Kalliope.Xml.Readers
                         case "ORMModel":
                             displayState.Model = reader.GetAttribute("ref");
                             break;
-                        case "GlobalDisplayOptions":
-                            //TODO: GH42
-                            Console.WriteLine($"{localName} not yet supported");
-                            reader.RunToEndOfSubtree();
-                            break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

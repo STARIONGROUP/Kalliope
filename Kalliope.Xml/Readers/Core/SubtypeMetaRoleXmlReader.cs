@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SubtypeMetaRoleXmlReader  :RoleXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SubtypeMetaRoleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SubtypeMetaRoleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

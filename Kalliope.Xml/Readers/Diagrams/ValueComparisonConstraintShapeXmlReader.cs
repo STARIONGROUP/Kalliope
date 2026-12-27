@@ -31,5 +31,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ValueComparisonConstraintShapeXmlReader : ExternalConstraintShapeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ValueComparisonConstraintShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ValueComparisonConstraintShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

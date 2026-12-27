@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class AbsorbedFactTypeXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="AbsorbedFactTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public AbsorbedFactTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="AbsorbedObjectType"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="absorbedFactType">
@@ -104,7 +115,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -137,14 +149,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 childRoleSubtree.MoveToContent();
                                 var childRole = new ChildRole();
-                                var childRoleXmlReader = new ChildRoleXmlReader();
+                                var childRoleXmlReader = new ChildRoleXmlReader(this.UnknownContentHandler);
                                 childRoleXmlReader.ReadXml(childRole, childRoleSubtree, modelThings);
                                 childRole.Container = absorbedFactType.Id;
                                 absorbedFactType.PossibleChildRoles.Add(childRole.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -177,14 +190,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 absorbedRoleSubtree.MoveToContent();
                                 var absorbedRole = new AbsorbedRole();
-                                var absorbedRoleXmlReader = new AbsorbedRoleXmlReader();
+                                var absorbedRoleXmlReader = new AbsorbedRoleXmlReader(this.UnknownContentHandler);
                                 absorbedRoleXmlReader.ReadXml(absorbedRole, absorbedRoleSubtree, modelThings);
                                 absorbedRole.Container = absorbedFactType.Id;
                                 absorbedFactType.AbsorbedRoles.Add(absorbedRole.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

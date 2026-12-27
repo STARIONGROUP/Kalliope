@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class FactTypeDerivationPathXmlReader : RolePathOwnerXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeDerivationPathXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeDerivationPathXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="FactType"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="factTypeDerivationPath">
@@ -74,6 +85,8 @@ namespace Kalliope.Xml.Readers
             {
                 factTypeDerivationPath.DerivationStorage = derivationStorage;
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

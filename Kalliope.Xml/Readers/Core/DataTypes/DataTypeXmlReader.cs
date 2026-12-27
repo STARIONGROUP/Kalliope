@@ -20,6 +20,9 @@
 
 namespace Kalliope.Xml.Readers
 {
+    using System.Collections.Generic;
+    using System.Xml;
+
     using Kalliope.DTO;
 
     /// <summary>
@@ -28,5 +31,34 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class DataTypeXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected DataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
+        /// Reads the properties of the provided <see cref="DataType"/> from the <see cref="XmlReader"/>
+        /// </summary>
+        /// <param name="dataType">
+        /// The subject <see cref="DataType"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        public void ReadXml(DataType dataType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            base.ReadXml(dataType, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
+        }
     }
 }

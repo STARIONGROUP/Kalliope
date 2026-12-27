@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SubtypeFactXmlReader : FactTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SubtypeFactXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SubtypeFactXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="SubtypeFact"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -88,7 +98,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 subtypeMetaRoleSubtree.MoveToContent();
                                 var subtypeMetaRole = new SubtypeMetaRole();
-                                var subtypeMetaRoleXmlReader = new SubtypeMetaRoleXmlReader();
+                                var subtypeMetaRoleXmlReader = new SubtypeMetaRoleXmlReader(this.UnknownContentHandler);
                                 subtypeMetaRoleXmlReader.ReadXml(subtypeMetaRole, subtypeMetaRoleSubtree, modelThings);
                                 subtypeMetaRole.Container = factType.Id;
                                 factType.Roles.Add(subtypeMetaRole.Id);
@@ -99,14 +109,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 supertypeMetaRoleSubtree.MoveToContent();
                                 var supertypeMetaRole = new SupertypeMetaRole();
-                                var supertypeMetaRoleXmlReader = new SupertypeMetaRoleXmlReader();
+                                var supertypeMetaRoleXmlReader = new SupertypeMetaRoleXmlReader(this.UnknownContentHandler);
                                 supertypeMetaRoleXmlReader.ReadXml(supertypeMetaRole, supertypeMetaRoleSubtree, modelThings);
                                 supertypeMetaRole.Container = factType.Id;
                                 factType.Roles.Add(supertypeMetaRole.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

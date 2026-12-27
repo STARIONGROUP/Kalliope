@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class CustomPropertyGroupXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="CustomPropertyGroupXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CustomPropertyGroupXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="CustomPropertyGroup"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="customPropertyGroup">
@@ -73,7 +84,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -107,14 +119,15 @@ namespace Kalliope.Xml.Readers
                                 customPropertyDefinitionSubtree.MoveToContent();
 
                                 var customPropertyDefinition = new CustomPropertyDefinition();
-                                var customPropertyDefinitionXmlReader = new CustomPropertyDefinitionXmlReader();
+                                var customPropertyDefinitionXmlReader = new CustomPropertyDefinitionXmlReader(this.UnknownContentHandler);
                                 customPropertyDefinitionXmlReader.ReadXml(customPropertyDefinition, customPropertyDefinitionSubtree, modelThings);
                                 customPropertyDefinition.Container = customPropertyGroup.Id;
                                 customPropertyGroup.PropertyDefinitions.Add(customPropertyDefinition.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

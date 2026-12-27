@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ChildRoleXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ChildRoleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ChildRoleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ChildRole"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="childRole">
@@ -88,6 +99,8 @@ namespace Kalliope.Xml.Readers
             childRole.XmlReferenceSimpleValueForm = reader.GetAttribute("XmlReferenceSimpleValueForm");
 
             childRole.XmlSimpleValueForm = reader.GetAttribute("XmlSimpleValueForm");
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

@@ -31,5 +31,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class FrequencyConstraintShapeXmlReader : ExternalConstraintShapeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FrequencyConstraintShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FrequencyConstraintShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

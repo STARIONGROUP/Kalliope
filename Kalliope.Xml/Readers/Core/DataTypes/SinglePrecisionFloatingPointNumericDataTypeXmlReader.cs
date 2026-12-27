@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SinglePrecisionFloatingPointNumericDataTypeXmlReader : NumericDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SinglePrecisionFloatingPointNumericDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SinglePrecisionFloatingPointNumericDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

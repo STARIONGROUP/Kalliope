@@ -31,5 +31,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class ExtensionXmlReader : ModelThingXmlReader
     {   
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExtensionXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected ExtensionXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

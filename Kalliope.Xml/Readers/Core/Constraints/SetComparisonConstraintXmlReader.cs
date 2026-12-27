@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public abstract class SetComparisonConstraintXmlReader : OrmNamedElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="SetComparisonConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected SetComparisonConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="SetComparisonConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="setComparisonConstraint">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(SetComparisonConstraint setComparisonConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(setComparisonConstraint, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

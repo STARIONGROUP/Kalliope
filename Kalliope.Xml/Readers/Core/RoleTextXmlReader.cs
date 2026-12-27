@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class RoleTextXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="RoleTextXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RoleTextXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="RoleText"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="roleText">
@@ -59,6 +70,7 @@ namespace Kalliope.Xml.Readers
 
             roleText.FollowingText = reader.GetAttribute("FollowingText");
 
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public abstract class GenerationSettingXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="GenerationSettingXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected GenerationSettingXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="GenerationSetting"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="generationSetting">

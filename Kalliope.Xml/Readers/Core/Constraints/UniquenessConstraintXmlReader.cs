@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class UniquenessConstraintXmlReader : SetConstraintXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UniquenessConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public UniquenessConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="UniquenessConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -87,7 +97,8 @@ namespace Kalliope.Xml.Readers
                                 }
                                 break;
                             default:
-                                throw new NotSupportedException($"{localName} not yet supported");
+                                this.UnknownContentHandler.Handle(reader);
+                                break;
                         }
                     }
                 }

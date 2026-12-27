@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ObjectificationXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectificationXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectificationXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="Objectification"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -59,6 +69,8 @@ namespace Kalliope.Xml.Readers
             {
                 objectification.NestedFactType = nestedFactTypeReferenceAttribute;
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

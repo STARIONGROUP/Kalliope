@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class SubsetConstraintXmlReader : SetComparisonConstraintXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="SubsetConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SubsetConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="SubsetConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="subsetConstraint">

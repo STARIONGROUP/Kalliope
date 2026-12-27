@@ -31,6 +31,17 @@ namespace Kalliope.Xml.Readers
     public class EntityTypeXmlReader : ObjectTypeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="EntityTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public EntityTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the preferred identifier
         /// </summary>
         /// <param name="reader">
@@ -52,6 +63,8 @@ namespace Kalliope.Xml.Readers
                         {
                             ((EntityType)objectType).PreferredIdentifier = reference;
                         }
+
+                        this.UnknownContentHandler.HandleChildElements(preferredIdentifierSubtree);
                     }
                 }
             }

@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class AbsorbedRoleXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="AbsorbedRoleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public AbsorbedRoleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="AbsorbedRole"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="absorbedRole">
@@ -79,6 +90,8 @@ namespace Kalliope.Xml.Readers
                                 absorbedFactTypeSubtree.MoveToContent();
 
                                 absorbedRole.AbsorbedFactType = absorbedFactTypeSubtree.GetAttribute("ref");
+
+                                this.UnknownContentHandler.HandleChildElements(absorbedFactTypeSubtree);
                             }
                             break;
                         case "AbsorbedObjectType":
@@ -87,10 +100,13 @@ namespace Kalliope.Xml.Readers
                                 absorbedObjectTypeSubtree.MoveToContent();
 
                                 absorbedRole.AbsorbedObjectType = absorbedObjectTypeSubtree.GetAttribute("ref");
+
+                                this.UnknownContentHandler.HandleChildElements(absorbedObjectTypeSubtree);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

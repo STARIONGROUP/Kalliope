@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class HierarchyChildXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="HierarchyChildXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public HierarchyChildXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="HierarchyChild"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="hierarchyChild">
@@ -58,6 +69,8 @@ namespace Kalliope.Xml.Readers
             hierarchyChild.XmlReferenceSimpleValueForm = reader.GetAttribute("XmlReferenceSimpleValueForm");
 
             hierarchyChild.XmlSimpleValueForm = reader.GetAttribute("XmlSimpleValueForm");
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

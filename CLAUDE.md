@@ -91,13 +91,15 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 
 1. Add or change the POCO in `Kalliope`, with its attributes.
 2. Regenerate the DTO and Dal code as described above.
-3. Update the matching reader in `Kalliope.Xml/Readers/` by hand. Readers that handle child elements throw `NotSupportedException` on one they do not know, so a new contained class also needs a `case` in its parent reader.
+3. Update the matching reader in `Kalliope.Xml/Readers/` by hand. A new contained class also needs a `case` in its parent reader; without it the element is skipped.
+
+Every element that a reader does not support goes through `UnknownContentHandler`, which each reader gets in its constructor: it skips the element and logs a warning, or throws `NotSupportedException` when `OrmXmlReader.Strict` is set. Call `Handle` in the `default` branch of a `switch` on child elements, and `HandleChildElements` after reading the attributes of an element of which only the attributes are read. Read the text of an element with the `ReadElementText` extension; `ReadElementContentAsString` moves past the end of the element, so the reading loop would miss the next element. Do not write to the console or skip an element silently.
 
 ## Testing
 
 - NUnit 4.x with `[TestFixture]` classes named `*TestFixture`. Mocking with Moq. Use `Assert.That` syntax.
 - The XML and OO tests read `.orm` models from their project's `Data/` directory. A new model file needs a `CopyToOutputDirectory` entry in the `.csproj`.
-- `CorpusTestFixture` (Kalliope.Xml.Tests) reads every `.orm` file under `Data/`, including the NORMA sample models in `Data/NORMA`, and compares two results with `Corpus/Baseline/`: the outcome per file (`outcomes.txt`) and the XML elements and attributes that no reader asks for (`unread-content.txt`). When reader work changes the result, the test fails and writes the actual result to `bin/Debug/net10.0/corpus-actual/`; check the difference and copy the file over the baseline. It cannot see unread elements that have no attributes, or unread element text.
+- `CorpusTestFixture` (Kalliope.Xml.Tests) reads every `.orm` file under `Data/`, including the NORMA sample models in `Data/NORMA`, and compares three results with `Corpus/Baseline/`: the outcome per file (`outcomes.txt`), the XML elements and attributes that no reader asks for (`unread-content.txt`) and the elements that are reported as skipped (`skipped-content.txt`). When reader work changes the result, the test fails and writes the actual result to `bin/Debug/net10.0/corpus-actual/`; check the difference and copy the file over the baseline. `unread-content.txt` does not list unread elements that have no attributes, or unread element text. The fixture also adds an unknown element to every element of every file and fails when one is not reported or changes the result.
 - A new file in `Expected/` needs both a `Compile Remove` and a `None Include` entry in `Kalliope.Generator.Tests.csproj`.
 
 ## Code Style
