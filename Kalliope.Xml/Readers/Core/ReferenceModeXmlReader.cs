@@ -76,6 +76,9 @@ namespace Kalliope.Xml.Readers
                                 referenceMode.Kind = kindReference;
                             }
                             break;
+                        case "DefaultDataType":
+                            this.ReadDefaultDataType(referenceMode, reader);
+                            break;
                         default:
                             this.UnknownContentHandler.Handle(reader);
                             break;
@@ -95,6 +98,21 @@ namespace Kalliope.Xml.Readers
         /// an instance of <see cref="XmlReader"/> used to read the .orm file
         /// </param>
         public virtual void ReadCustomFormatString(ReferenceMode referenceMode, XmlReader reader)
+        {
+            this.UnknownContentHandler.Handle(reader);
+        }
+
+        /// <summary>
+        /// Reads the DefaultDataType, which is only supported by a <see cref="CustomReferenceMode"/> and handled as an
+        /// unknown element for other <see cref="ReferenceMode"/>s
+        /// </summary>
+        /// <param name="referenceMode">
+        /// The subject <see cref="ReferenceMode"/>
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        public virtual void ReadDefaultDataType(ReferenceMode referenceMode, XmlReader reader)
         {
             this.UnknownContentHandler.Handle(reader);
         }
