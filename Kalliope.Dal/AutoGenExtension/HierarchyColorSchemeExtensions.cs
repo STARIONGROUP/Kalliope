@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var absorbedToDelete = poco.Absorbed.Select(x => x.Id).Except(dto.Absorbed);
+            var absorbedToDelete = poco.Absorbed.Select(x => x.Id).Except(dto.Absorbed).ToList();
             identifiersOfObjectsToDelete.AddRange(absorbedToDelete);
             foreach (var identifier in absorbedToDelete)
             {
@@ -79,7 +79,7 @@ namespace Kalliope.Dal
                 poco.Absorbed.Remove(diagramDynamicColor);
             }
 
-            var absorptionAttachPointToDelete = poco.AbsorptionAttachPoint.Select(x => x.Id).Except(dto.AbsorptionAttachPoint);
+            var absorptionAttachPointToDelete = poco.AbsorptionAttachPoint.Select(x => x.Id).Except(dto.AbsorptionAttachPoint).ToList();
             identifiersOfObjectsToDelete.AddRange(absorptionAttachPointToDelete);
             foreach (var identifier in absorptionAttachPointToDelete)
             {
@@ -87,7 +87,7 @@ namespace Kalliope.Dal
                 poco.AbsorptionAttachPoint.Remove(diagramDynamicColor);
             }
 
-            var displayedHierarchiesToDelete = poco.DisplayedHierarchies.Select(x => x.Id).Except(dto.DisplayedHierarchies);
+            var displayedHierarchiesToDelete = poco.DisplayedHierarchies.Select(x => x.Id).Except(dto.DisplayedHierarchies).ToList();
             identifiersOfObjectsToDelete.AddRange(displayedHierarchiesToDelete);
             foreach (var identifier in displayedHierarchiesToDelete)
             {
@@ -95,7 +95,7 @@ namespace Kalliope.Dal
                 poco.DisplayedHierarchies.Remove(hierarchy);
             }
 
-            var notIncludedToDelete = poco.NotIncluded.Select(x => x.Id).Except(dto.NotIncluded);
+            var notIncludedToDelete = poco.NotIncluded.Select(x => x.Id).Except(dto.NotIncluded).ToList();
             identifiersOfObjectsToDelete.AddRange(notIncludedToDelete);
             foreach (var identifier in notIncludedToDelete)
             {
@@ -103,7 +103,7 @@ namespace Kalliope.Dal
                 poco.NotIncluded.Remove(diagramDynamicColor);
             }
 
-            var primaryLocationToDelete = poco.PrimaryLocation.Select(x => x.Id).Except(dto.PrimaryLocation);
+            var primaryLocationToDelete = poco.PrimaryLocation.Select(x => x.Id).Except(dto.PrimaryLocation).ToList();
             identifiersOfObjectsToDelete.AddRange(primaryLocationToDelete);
             foreach (var identifier in primaryLocationToDelete)
             {
@@ -111,7 +111,7 @@ namespace Kalliope.Dal
                 poco.PrimaryLocation.Remove(diagramDynamicColor);
             }
 
-            var referenceLocationToDelete = poco.ReferenceLocation.Select(x => x.Id).Except(dto.ReferenceLocation);
+            var referenceLocationToDelete = poco.ReferenceLocation.Select(x => x.Id).Except(dto.ReferenceLocation).ToList();
             identifiersOfObjectsToDelete.AddRange(referenceLocationToDelete);
             foreach (var identifier in referenceLocationToDelete)
             {
@@ -119,7 +119,7 @@ namespace Kalliope.Dal
                 poco.ReferenceLocation.Remove(diagramDynamicColor);
             }
 
-            var topLevelToDelete = poco.TopLevel.Select(x => x.Id).Except(dto.TopLevel);
+            var topLevelToDelete = poco.TopLevel.Select(x => x.Id).Except(dto.TopLevel).ToList();
             identifiersOfObjectsToDelete.AddRange(topLevelToDelete);
             foreach (var identifier in topLevelToDelete)
             {

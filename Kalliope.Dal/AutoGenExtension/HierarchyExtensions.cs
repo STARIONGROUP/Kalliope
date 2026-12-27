@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var absorbedFactTypesToDelete = poco.AbsorbedFactTypes.Select(x => x.Id).Except(dto.AbsorbedFactTypes);
+            var absorbedFactTypesToDelete = poco.AbsorbedFactTypes.Select(x => x.Id).Except(dto.AbsorbedFactTypes).ToList();
             identifiersOfObjectsToDelete.AddRange(absorbedFactTypesToDelete);
             foreach (var identifier in absorbedFactTypesToDelete)
             {
@@ -79,7 +79,7 @@ namespace Kalliope.Dal
                 poco.AbsorbedFactTypes.Remove(absorbedFactType);
             }
 
-            var absorbedObjectTypesToDelete = poco.AbsorbedObjectTypes.Select(x => x.Id).Except(dto.AbsorbedObjectTypes);
+            var absorbedObjectTypesToDelete = poco.AbsorbedObjectTypes.Select(x => x.Id).Except(dto.AbsorbedObjectTypes).ToList();
             identifiersOfObjectsToDelete.AddRange(absorbedObjectTypesToDelete);
             foreach (var identifier in absorbedObjectTypesToDelete)
             {
@@ -87,7 +87,7 @@ namespace Kalliope.Dal
                 poco.AbsorbedObjectTypes.Remove(absorbedObjectType);
             }
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
@@ -96,14 +96,14 @@ namespace Kalliope.Dal
 
             poco.DataValueName = dto.DataValueName;
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {

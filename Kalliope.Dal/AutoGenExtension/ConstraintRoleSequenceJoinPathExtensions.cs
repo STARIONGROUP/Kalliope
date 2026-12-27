@@ -71,28 +71,28 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var calculatedConditionsToDelete = poco.CalculatedConditions.Select(x => x.Id).Except(dto.CalculatedConditions);
+            var calculatedConditionsToDelete = poco.CalculatedConditions.Select(x => x.Id).Except(dto.CalculatedConditions).ToList();
             foreach (var identifier in calculatedConditionsToDelete)
             {
                 var calculatedPathValue = poco.CalculatedConditions.Single(x => x.Id == identifier);
                 poco.CalculatedConditions.Remove(calculatedPathValue);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -102,7 +102,7 @@ namespace Kalliope.Dal
 
             poco.IsAutomatic = dto.IsAutomatic;
 
-            var leadRolePathsToDelete = poco.LeadRolePaths.Select(x => x.Id).Except(dto.LeadRolePaths);
+            var leadRolePathsToDelete = poco.LeadRolePaths.Select(x => x.Id).Except(dto.LeadRolePaths).ToList();
             identifiersOfObjectsToDelete.AddRange(leadRolePathsToDelete);
             foreach (var identifier in leadRolePathsToDelete)
             {
@@ -110,14 +110,14 @@ namespace Kalliope.Dal
                 poco.LeadRolePaths.Remove(leadRolePath);
             }
 
-            var ownedLeadRolePathsToDelete = poco.OwnedLeadRolePaths.Select(x => x.Id).Except(dto.OwnedLeadRolePaths);
+            var ownedLeadRolePathsToDelete = poco.OwnedLeadRolePaths.Select(x => x.Id).Except(dto.OwnedLeadRolePaths).ToList();
             foreach (var identifier in ownedLeadRolePathsToDelete)
             {
                 var leadRolePath = poco.OwnedLeadRolePaths.Single(x => x.Id == identifier);
                 poco.OwnedLeadRolePaths.Remove(leadRolePath);
             }
 
-            var ownedSubqueriesToDelete = poco.OwnedSubqueries.Select(x => x.Id).Except(dto.OwnedSubqueries);
+            var ownedSubqueriesToDelete = poco.OwnedSubqueries.Select(x => x.Id).Except(dto.OwnedSubqueries).ToList();
             foreach (var identifier in ownedSubqueriesToDelete)
             {
                 var subquery = poco.OwnedSubqueries.Single(x => x.Id == identifier);
@@ -129,7 +129,7 @@ namespace Kalliope.Dal
                 poco.PathComponent = null;
             }
 
-            var projectedPathComponentsToDelete = poco.ProjectedPathComponents.Select(x => x.Id).Except(dto.ProjectedPathComponents);
+            var projectedPathComponentsToDelete = poco.ProjectedPathComponents.Select(x => x.Id).Except(dto.ProjectedPathComponents).ToList();
             identifiersOfObjectsToDelete.AddRange(projectedPathComponentsToDelete);
             foreach (var identifier in projectedPathComponentsToDelete)
             {
@@ -143,14 +143,14 @@ namespace Kalliope.Dal
                 poco.ProjectionRequiredError = null;
             }
 
-            var sharedLeadRolePathsToDelete = poco.SharedLeadRolePaths.Select(x => x.Id).Except(dto.SharedLeadRolePaths);
+            var sharedLeadRolePathsToDelete = poco.SharedLeadRolePaths.Select(x => x.Id).Except(dto.SharedLeadRolePaths).ToList();
             foreach (var identifier in sharedLeadRolePathsToDelete)
             {
                 var leadRolePath = poco.SharedLeadRolePaths.Single(x => x.Id == identifier);
                 poco.SharedLeadRolePaths.Remove(leadRolePath);
             }
 
-            var sharedSubqueriesToDelete = poco.SharedSubqueries.Select(x => x.Id).Except(dto.SharedSubqueries);
+            var sharedSubqueriesToDelete = poco.SharedSubqueries.Select(x => x.Id).Except(dto.SharedSubqueries).ToList();
             foreach (var identifier in sharedSubqueriesToDelete)
             {
                 var subquery = poco.SharedSubqueries.Single(x => x.Id == identifier);
@@ -167,7 +167,7 @@ namespace Kalliope.Dal
                 poco.SingleOwnedLeadRolePath = null;
             }
 
-            var subqueriesToDelete = poco.Subqueries.Select(x => x.Id).Except(dto.Subqueries);
+            var subqueriesToDelete = poco.Subqueries.Select(x => x.Id).Except(dto.Subqueries).ToList();
             identifiersOfObjectsToDelete.AddRange(subqueriesToDelete);
             foreach (var identifier in subqueriesToDelete)
             {

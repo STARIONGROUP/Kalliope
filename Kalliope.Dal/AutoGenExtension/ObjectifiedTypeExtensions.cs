@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var abbreviationsToDelete = poco.Abbreviations.Select(x => x.Id).Except(dto.Abbreviations);
+            var abbreviationsToDelete = poco.Abbreviations.Select(x => x.Id).Except(dto.Abbreviations).ToList();
             identifiersOfObjectsToDelete.AddRange(abbreviationsToDelete);
             foreach (var identifier in abbreviationsToDelete)
             {
@@ -79,7 +79,7 @@ namespace Kalliope.Dal
                 poco.Abbreviations.Remove(nameAlias);
             }
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
@@ -142,7 +142,7 @@ namespace Kalliope.Dal
                 poco.DuplicateNameError = null;
             }
 
-            var entityTypeInstancesToDelete = poco.EntityTypeInstances.Select(x => x.Id).Except(dto.EntityTypeInstances);
+            var entityTypeInstancesToDelete = poco.EntityTypeInstances.Select(x => x.Id).Except(dto.EntityTypeInstances).ToList();
             identifiersOfObjectsToDelete.AddRange(entityTypeInstancesToDelete);
             foreach (var identifier in entityTypeInstancesToDelete)
             {
@@ -150,7 +150,7 @@ namespace Kalliope.Dal
                 poco.EntityTypeInstances.Remove(entityTypeInstance);
             }
 
-            var entityTypeSubtypeInstancesToDelete = poco.EntityTypeSubtypeInstances.Select(x => x.Id).Except(dto.EntityTypeSubtypeInstances);
+            var entityTypeSubtypeInstancesToDelete = poco.EntityTypeSubtypeInstances.Select(x => x.Id).Except(dto.EntityTypeSubtypeInstances).ToList();
             identifiersOfObjectsToDelete.AddRange(entityTypeSubtypeInstancesToDelete);
             foreach (var identifier in entityTypeSubtypeInstancesToDelete)
             {
@@ -158,14 +158,14 @@ namespace Kalliope.Dal
                 poco.EntityTypeSubtypeInstances.Remove(entityTypeSubtypeInstance);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -213,7 +213,7 @@ namespace Kalliope.Dal
                 poco.Note = null;
             }
 
-            var objectTypeInstancesToDelete = poco.ObjectTypeInstances.Select(x => x.Id).Except(dto.ObjectTypeInstances);
+            var objectTypeInstancesToDelete = poco.ObjectTypeInstances.Select(x => x.Id).Except(dto.ObjectTypeInstances).ToList();
             identifiersOfObjectsToDelete.AddRange(objectTypeInstancesToDelete);
             foreach (var identifier in objectTypeInstancesToDelete)
             {
@@ -221,7 +221,7 @@ namespace Kalliope.Dal
                 poco.ObjectTypeInstances.Remove(objectTypeInstance);
             }
 
-            var playedRolesToDelete = poco.PlayedRoles.Select(x => x.Id).Except(dto.PlayedRoles);
+            var playedRolesToDelete = poco.PlayedRoles.Select(x => x.Id).Except(dto.PlayedRoles).ToList();
             foreach (var identifier in playedRolesToDelete)
             {
                 var role = poco.PlayedRoles.Single(x => x.Id == identifier);
@@ -259,7 +259,7 @@ namespace Kalliope.Dal
 
             poco.ValueRangeText = dto.ValueRangeText;
 
-            var valueTypeInstancesToDelete = poco.ValueTypeInstances.Select(x => x.Id).Except(dto.ValueTypeInstances);
+            var valueTypeInstancesToDelete = poco.ValueTypeInstances.Select(x => x.Id).Except(dto.ValueTypeInstances).ToList();
             identifiersOfObjectsToDelete.AddRange(valueTypeInstancesToDelete);
             foreach (var identifier in valueTypeInstancesToDelete)
             {

@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
@@ -85,7 +85,7 @@ namespace Kalliope.Dal
                 poco.DuplicateSignatureError = null;
             }
 
-            var expandedDataToDelete = poco.ExpandedData.Select(x => x.Id).Except(dto.ExpandedData);
+            var expandedDataToDelete = poco.ExpandedData.Select(x => x.Id).Except(dto.ExpandedData).ToList();
             identifiersOfObjectsToDelete.AddRange(expandedDataToDelete);
             foreach (var identifier in expandedDataToDelete)
             {
@@ -93,14 +93,14 @@ namespace Kalliope.Dal
                 poco.ExpandedData.Remove(roleText);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {

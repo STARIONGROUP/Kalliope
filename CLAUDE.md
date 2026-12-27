@@ -51,7 +51,7 @@ ORM2 files (.orm)
 `OrmFileReader` runs the first two steps; `OrmModelLoader.Load` (Kalliope.OO) wraps it and returns the `OrmRoot`.
 
 - DTOs never reference each other as objects: a reference property holds the `Id` string(s) of its target, and a contained DTO holds the `Id` of its parent in `Container`.
-- `Assembler.Synchronize` can be called repeatedly on the same cache. It updates value properties and drops deleted references, creates POCOs for new ids, resolves reference properties through the cache, and finally runs the calculation modules.
+- `Assembler.Synchronize` can be called repeatedly on the same cache. It updates value properties and drops deleted references, deletes the POCOs that are no longer in a container together with everything they contain (unless their DTO is still provided, as after a move), creates POCOs for new ids, resolves reference properties through the cache, and finally runs the calculation modules.
 - Calculated POCO properties (marked `[Calculated]`) are filled by `ICalculationModule` implementations in `Kalliope.Dal/CalculatedProperties/`. These are discovered by reflection, so a new module needs no registration.
 
 ### Projects

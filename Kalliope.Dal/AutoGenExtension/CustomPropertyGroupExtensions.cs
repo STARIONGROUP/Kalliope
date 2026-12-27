@@ -77,7 +77,7 @@ namespace Kalliope.Dal
 
             poco.Name = dto.Name;
 
-            var propertyDefinitionsToDelete = poco.PropertyDefinitions.Select(x => x.Id).Except(dto.PropertyDefinitions);
+            var propertyDefinitionsToDelete = poco.PropertyDefinitions.Select(x => x.Id).Except(dto.PropertyDefinitions).ToList();
             identifiersOfObjectsToDelete.AddRange(propertyDefinitionsToDelete);
             foreach (var identifier in propertyDefinitionsToDelete)
             {

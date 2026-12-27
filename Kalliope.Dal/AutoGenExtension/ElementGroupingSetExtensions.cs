@@ -71,14 +71,14 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var elementsToDelete = poco.Elements.Select(x => x.Id).Except(dto.Elements);
+            var elementsToDelete = poco.Elements.Select(x => x.Id).Except(dto.Elements).ToList();
             foreach (var identifier in elementsToDelete)
             {
                 var ormModelElement = poco.Elements.Single(x => x.Id == identifier);
                 poco.Elements.Remove(ormModelElement);
             }
 
-            var groupingsToDelete = poco.Groupings.Select(x => x.Id).Except(dto.Groupings);
+            var groupingsToDelete = poco.Groupings.Select(x => x.Id).Except(dto.Groupings).ToList();
             identifiersOfObjectsToDelete.AddRange(groupingsToDelete);
             foreach (var identifier in groupingsToDelete)
             {

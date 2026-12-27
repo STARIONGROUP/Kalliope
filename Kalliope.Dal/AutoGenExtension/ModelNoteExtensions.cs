@@ -71,28 +71,28 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var elementsToDelete = poco.Elements.Select(x => x.Id).Except(dto.Elements);
+            var elementsToDelete = poco.Elements.Select(x => x.Id).Except(dto.Elements).ToList();
             foreach (var identifier in elementsToDelete)
             {
                 var ormModelElement = poco.Elements.Single(x => x.Id == identifier);
                 poco.Elements.Remove(ormModelElement);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -100,28 +100,28 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var factTypesToDelete = poco.FactTypes.Select(x => x.Id).Except(dto.FactTypes);
+            var factTypesToDelete = poco.FactTypes.Select(x => x.Id).Except(dto.FactTypes).ToList();
             foreach (var identifier in factTypesToDelete)
             {
                 var factType = poco.FactTypes.Single(x => x.Id == identifier);
                 poco.FactTypes.Remove(factType);
             }
 
-            var objectTypesToDelete = poco.ObjectTypes.Select(x => x.Id).Except(dto.ObjectTypes);
+            var objectTypesToDelete = poco.ObjectTypes.Select(x => x.Id).Except(dto.ObjectTypes).ToList();
             foreach (var identifier in objectTypesToDelete)
             {
                 var objectType = poco.ObjectTypes.Single(x => x.Id == identifier);
                 poco.ObjectTypes.Remove(objectType);
             }
 
-            var setComparisonConstraintsToDelete = poco.SetComparisonConstraints.Select(x => x.Id).Except(dto.SetComparisonConstraints);
+            var setComparisonConstraintsToDelete = poco.SetComparisonConstraints.Select(x => x.Id).Except(dto.SetComparisonConstraints).ToList();
             foreach (var identifier in setComparisonConstraintsToDelete)
             {
                 var setComparisonConstraint = poco.SetComparisonConstraints.Single(x => x.Id == identifier);
                 poco.SetComparisonConstraints.Remove(setComparisonConstraint);
             }
 
-            var setConstraintsToDelete = poco.SetConstraints.Select(x => x.Id).Except(dto.SetConstraints);
+            var setConstraintsToDelete = poco.SetConstraints.Select(x => x.Id).Except(dto.SetConstraints).ToList();
             foreach (var identifier in setConstraintsToDelete)
             {
                 var setConstraint = poco.SetConstraints.Single(x => x.Id == identifier);

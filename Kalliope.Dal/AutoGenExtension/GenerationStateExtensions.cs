@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var generationSettingsToDelete = poco.GenerationSettings.Select(x => x.Id).Except(dto.GenerationSettings);
+            var generationSettingsToDelete = poco.GenerationSettings.Select(x => x.Id).Except(dto.GenerationSettings).ToList();
             identifiersOfObjectsToDelete.AddRange(generationSettingsToDelete);
             foreach (var identifier in generationSettingsToDelete)
             {

@@ -73,7 +73,7 @@ namespace Kalliope.Dal
 
             poco.AbsoluteBounds = dto.AbsoluteBounds;
 
-            var cardinalityConstraintShapesToDelete = poco.CardinalityConstraintShapes.Select(x => x.Id).Except(dto.CardinalityConstraintShapes);
+            var cardinalityConstraintShapesToDelete = poco.CardinalityConstraintShapes.Select(x => x.Id).Except(dto.CardinalityConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(cardinalityConstraintShapesToDelete);
             foreach (var identifier in cardinalityConstraintShapesToDelete)
             {
@@ -92,7 +92,7 @@ namespace Kalliope.Dal
                 poco.Subject = null;
             }
 
-            var valueConstraintShapesToDelete = poco.ValueConstraintShapes.Select(x => x.Id).Except(dto.ValueConstraintShapes);
+            var valueConstraintShapesToDelete = poco.ValueConstraintShapes.Select(x => x.Id).Except(dto.ValueConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(valueConstraintShapesToDelete);
             foreach (var identifier in valueConstraintShapesToDelete)
             {

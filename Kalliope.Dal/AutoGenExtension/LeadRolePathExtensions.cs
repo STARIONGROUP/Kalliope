@@ -71,14 +71,14 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var calculatedValuesToDelete = poco.CalculatedValues.Select(x => x.Id).Except(dto.CalculatedValues);
+            var calculatedValuesToDelete = poco.CalculatedValues.Select(x => x.Id).Except(dto.CalculatedValues).ToList();
             identifiersOfObjectsToDelete.AddRange(calculatedValuesToDelete);
             foreach (var identifier in calculatedValuesToDelete)
             {
@@ -86,14 +86,14 @@ namespace Kalliope.Dal
                 poco.CalculatedValues.Remove(calculatedPathValue);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -107,7 +107,7 @@ namespace Kalliope.Dal
                 poco.Note = null;
             }
 
-            var objectUnifiersToDelete = poco.ObjectUnifiers.Select(x => x.Id).Except(dto.ObjectUnifiers);
+            var objectUnifiersToDelete = poco.ObjectUnifiers.Select(x => x.Id).Except(dto.ObjectUnifiers).ToList();
             identifiersOfObjectsToDelete.AddRange(objectUnifiersToDelete);
             foreach (var identifier in objectUnifiersToDelete)
             {
@@ -115,14 +115,14 @@ namespace Kalliope.Dal
                 poco.ObjectUnifiers.Remove(pathObjectUnifier);
             }
 
-            var projectedPathComponentsToDelete = poco.ProjectedPathComponents.Select(x => x.Id).Except(dto.ProjectedPathComponents);
+            var projectedPathComponentsToDelete = poco.ProjectedPathComponents.Select(x => x.Id).Except(dto.ProjectedPathComponents).ToList();
             foreach (var identifier in projectedPathComponentsToDelete)
             {
                 var leadRolePath = poco.ProjectedPathComponents.Single(x => x.Id == identifier);
                 poco.ProjectedPathComponents.Remove(leadRolePath);
             }
 
-            var rolesToDelete = poco.Roles.Select(x => x.Id).Except(dto.Roles);
+            var rolesToDelete = poco.Roles.Select(x => x.Id).Except(dto.Roles).ToList();
             foreach (var identifier in rolesToDelete)
             {
                 var role = poco.Roles.Single(x => x.Id == identifier);
@@ -144,7 +144,7 @@ namespace Kalliope.Dal
 
             poco.SplitIsNegated = dto.SplitIsNegated;
 
-            var subPathsToDelete = poco.SubPaths.Select(x => x.Id).Except(dto.SubPaths);
+            var subPathsToDelete = poco.SubPaths.Select(x => x.Id).Except(dto.SubPaths).ToList();
             identifiersOfObjectsToDelete.AddRange(subPathsToDelete);
             foreach (var identifier in subPathsToDelete)
             {

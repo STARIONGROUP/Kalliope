@@ -25,6 +25,7 @@ namespace Kalliope.Xml.Tests
     using System.Linq;
     using System.Text;
 
+    using Kalliope.Dal;
     using Kalliope.DTO;
 
     using NUnit.Framework;
@@ -71,6 +72,31 @@ namespace Kalliope.Xml.Tests
             Assert.That(modelThings.Select(x => x.Id), Is.Unique);
             Assert.That(modelThings.OfType<UniquenessConstraint>().Single().Roles, Is.EqualTo(ids));
             Assert.That(Read(roles).OfType<RoleProxy>().Select(x => x.Id), Is.EqualTo(ids));
+        }
+
+        /// <summary>
+        /// Verifies that the constraint refers to the new roles, in the new order, when roles without an id are changed and the
+        /// model is synchronized again
+        /// </summary>
+        /// <param name="roles">
+        /// The XML of the changed roles of the constraint, which are _R1 and _R2 at first
+        /// </param>
+        [TestCase("<orm:Role ref='_R1'/><orm:Role ref='_R2'/><orm:Role ref='_R3'/>")]
+        [TestCase("<orm:Role ref='_R3'/><orm:Role ref='_R1'/><orm:Role ref='_R2'/>")]
+        [TestCase("<orm:Role ref='_R2'/><orm:Role ref='_R1'/>")]
+        [TestCase("<orm:Role ref='_R2'/>")]
+        public void Verify_that_changed_roles_without_an_id_can_be_synchronized_again(string roles)
+        {
+            var assembler = new Assembler();
+            assembler.Synchronize(Read("<orm:Role ref='_R1'/><orm:Role ref='_R2'/>"));
+
+            var modelThings = Read(roles);
+            assembler.Synchronize(modelThings);
+
+            var expected = modelThings.OfType<UniquenessConstraint>().Single().Roles;
+
+            Assert.That(((Core.UniquenessConstraint)assembler.Cache["_U"].Value).Roles.Select(x => x.Id), Is.EqualTo(expected));
+            Assert.That(assembler.Cache.Values.Select(x => x.Value).OfType<Core.RoleProxy>().Select(x => x.Id), Is.EquivalentTo(expected));
         }
 
         /// <summary>
