@@ -62,6 +62,8 @@ namespace Kalliope.Core
         /// <summary>
         /// Text that occurs before the lead role, including prebound text associated with that role
         /// </summary>
+        [Description("Text that occurs before the lead role, including prebound text associated with that role")]
+        [Property(name: "FrontText", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.String, defaultValue: "", typeName: "")]
         public string FrontText { get; set; }
 
         /// <summary>

@@ -163,8 +163,28 @@ namespace Kalliope.Xml.Tests
             var reading = modelThings.OfType<Reading>().Single();
 
             Assert.That(reading.Data, Is.EqualTo("{0} has {1}"));
-            Assert.That(reading.ExpandedData.Count, Is.EqualTo(1));
+            Assert.That(reading.ExpandedData, Is.EqualTo(new[] { "_R:0" }));
+            Assert.That(reading.FrontText, Is.Null);
             Assert.That(this.logger.SkippedElements, Is.Empty);
+        }
+
+        /// <summary>
+        /// Verifies that the text before the first role of a reading is read, and that it is available in the object graph
+        /// </summary>
+        /// <param name="roleText">
+        /// The XML of the text of a role that follows the front text, which is empty when only the front text is present
+        /// </param>
+        [TestCase("")]
+        [TestCase("<orm:RoleText RoleIndex=\"0\" FollowingText=\" has \"/>")]
+        public void Verify_that_the_front_text_of_a_reading_is_read(string roleText)
+        {
+            var modelThings = this.ReadModel($"<orm:Facts><orm:Fact id=\"_F\"><orm:ReadingOrders><orm:ReadingOrder id=\"_RO\"><orm:Readings><orm:Reading id=\"_R\"><orm:Data>the {{0}} has {{1}}</orm:Data><orm:ExpandedData FrontText=\"the \">{roleText}</orm:ExpandedData></orm:Reading></orm:Readings></orm:ReadingOrder></orm:ReadingOrders></orm:Fact></orm:Facts>").ToList();
+
+            var assembler = new Kalliope.Dal.Assembler();
+            assembler.Synchronize(modelThings);
+
+            Assert.That(modelThings.OfType<Reading>().Single().FrontText, Is.EqualTo("the "));
+            Assert.That(((Kalliope.Core.Reading)assembler.Cache["_R"].Value).FrontText, Is.EqualTo("the "));
         }
 
         /// <summary>
