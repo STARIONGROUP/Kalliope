@@ -140,7 +140,7 @@ namespace Kalliope.Xml.Tests
             var reading = modelThings.OfType<Reading>().Single(x => x.Id == "_76B4CE17-8622-4C32-9F33-A07942FDFB61");
             Assert.That(reading.Container, Is.EqualTo("_29B91487-B5AE-427F-B69E-5EDFC3725AD7"));
             Assert.That(reading.Data, Is.EqualTo("{0} has {1}"));
-            Assert.That(reading.ExpandedData, Is.EqualTo(new List<string> { "0" }));
+            Assert.That(reading.ExpandedData, Is.EqualTo(new List<string> { "_76B4CE17-8622-4C32-9F33-A07942FDFB61:0" }));
             var roleText = modelThings.OfType<RoleText>().Single(x => x.Id == "_76B4CE17-8622-4C32-9F33-A07942FDFB61:0");
             Assert.That(roleText.FollowingText, Is.EqualTo(" has "));
             

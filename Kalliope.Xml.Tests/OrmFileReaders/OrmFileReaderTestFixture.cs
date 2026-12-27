@@ -96,6 +96,7 @@ namespace Kalliope.Xml.Tests.OrmFileReaders
 
             Assert.That(reading.Id, Is.EqualTo(readingDto.Id));
             Assert.That(reading.Data, Is.EqualTo(readingDto.Data));
+            Assert.That(reading.ExpandedData, Is.EqualTo(new[] { roleText }));
         }
 
         [Test]

@@ -58,6 +58,7 @@ namespace Kalliope.Dal
             var reading = new Kalliope.Core.Reading()
             {
                 Data = dto.Data,
+                FrontText = dto.FrontText,
                 Id = dto.Id,
                 IsPrimaryForFactType = dto.IsPrimaryForFactType,
                 IsPrimaryForReadingOrder = dto.IsPrimaryForReadingOrder,

@@ -86,7 +86,7 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
-        /// Reads <see cref="RoleText"/>s from the .orm file
+        /// Reads the front text and the <see cref="RoleText"/>s of a <see cref="Reading"/> from the .orm file
         /// </summary>
         /// <param name="reading">
         /// The subject <see cref="Reading"/> that is to be deserialized
@@ -99,6 +99,8 @@ namespace Kalliope.Xml.Readers
         /// </param>
         private void ReadExpandedData(Reading reading, XmlReader reader, List<ModelThing> modelThings)
         {
+            reading.FrontText = reader.GetAttribute("FrontText");
+
             while (reader.Read())
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)
@@ -112,7 +114,7 @@ namespace Kalliope.Xml.Readers
                             var roleTextXmlReader = new RoleTextXmlReader(this.UnknownContentHandler);
                             roleTextXmlReader.ReadXml(roleText, reader, modelThings);
                             roleText.Container = reading.Id;
-                            reading.ExpandedData.Add(roleText.RoleIndex.ToString());
+                            reading.ExpandedData.Add(roleText.Id);
                             break;
                         default:
                             this.UnknownContentHandler.Handle(reader);

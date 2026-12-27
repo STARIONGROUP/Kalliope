@@ -189,12 +189,27 @@ namespace Kalliope.Xml.Tests
             {
                 modelAssembler.Synchronize(version);
 
-                // the RoleText objects are left out, because the Reading in the object graph does not refer to them
-                var identifiers = modelAssembler.Cache.Where(x => !(x.Value.Value is Core.RoleText)).Select(x => x.Key);
-
-                Assert.That(identifiers, Is.EquivalentTo(version.Where(x => !(x is DTO.RoleText)).Select(x => x.Id)));
+                Assert.That(modelAssembler.Cache.Keys, Is.EquivalentTo(version.Select(x => x.Id)));
                 Assert.That(QueryReferencesThatAreNotInTheCache(modelAssembler), Is.Empty);
             }
+        }
+
+        /// <summary>
+        /// Verifies that the readings in the object graph refer to the texts of their roles
+        /// </summary>
+        [Test]
+        public void Verify_that_a_reading_refers_to_the_texts_of_its_roles()
+        {
+            var reading = (Core.Reading)this.assembler.Cache["_76B4CE17-8622-4C32-9F33-A07942FDFB61"].Value;
+
+            Assert.That(reading.ExpandedData.Single().RoleIndex, Is.EqualTo(0));
+            Assert.That(reading.ExpandedData.Single().FollowingText, Is.EqualTo(" has "));
+
+            var roleTexts = this.assembler.Cache.Values.Select(x => x.Value).OfType<Core.RoleText>().ToList();
+            var readings = this.assembler.Cache.Values.Select(x => x.Value).OfType<Core.Reading>();
+
+            Assert.That(roleTexts, Is.Not.Empty);
+            Assert.That(readings.SelectMany(x => x.ExpandedData), Is.EquivalentTo(roleTexts));
         }
 
         /// <summary>

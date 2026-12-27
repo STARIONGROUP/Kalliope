@@ -108,6 +108,8 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            poco.FrontText = dto.FrontText;
+
             poco.IsPrimaryForFactType = dto.IsPrimaryForFactType;
 
             poco.IsPrimaryForReadingOrder = dto.IsPrimaryForReadingOrder;
