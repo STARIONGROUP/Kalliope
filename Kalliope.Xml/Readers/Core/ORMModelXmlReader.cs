@@ -139,7 +139,7 @@ namespace Kalliope.Xml.Readers
                             using (var modelErrorsSubtree = reader.ReadSubtree())
                             {
                                 modelErrorsSubtree.MoveToContent();
-                                this.ReadModelErrors(ormModel, modelErrorsSubtree, modelThings);
+                                this.UnknownContentHandler.HandleChildElements(modelErrorsSubtree);
                             }
                             break;
                         case "RecognizedPhrases":
@@ -1022,36 +1022,6 @@ namespace Kalliope.Xml.Readers
                                 ormModel.Functions.Add(function.Id);
                             }
                             break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Reads the <see cref="ModelError"/>s
-        /// </summary>
-        /// <param name="ormModel">
-        /// The subject <see cref="OrmModel"/> that is to be deserialized and is the container of the <see cref="ModelError"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadModelErrors(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
                         default:
                             this.UnknownContentHandler.Handle(reader);
                             break;

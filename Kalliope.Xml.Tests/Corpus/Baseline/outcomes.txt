@@ -1,4 +1,5 @@
 Bird Identification.orm | Ok
+HandMade.orm | Ok
 IT Management data model.orm | Ok
 NORMA/Documentation/ORMCoreMetaModel.orm | Ok
 NORMA/Documentation/OrmMetaModel.orm | Ok

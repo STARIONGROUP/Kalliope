@@ -56,6 +56,8 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(DynamicColor dynamicColor, XmlReader reader, List<ModelThing> modelThings)
         {
+            base.ReadXml(dynamicColor, reader, modelThings);
+
             dynamicColor.ColorRole = reader.GetAttribute("ColorRole");
             dynamicColor.ColorValue = reader.GetAttribute("ColorValue");
         }

@@ -44,6 +44,9 @@
       <None Update="Data\Bird Identification.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Data\HandMade.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Data\IT Management data model.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
