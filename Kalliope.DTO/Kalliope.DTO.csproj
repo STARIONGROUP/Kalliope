@@ -5,31 +5,10 @@
     <VersionPrefix>0.18.0</VersionPrefix>
     <Description>A library that provides the Data Transfer Object (DTO) Kalliope classes</Description>
     <PackageId>Kalliope.DTO</PackageId>
-    <Company>Starion Group S.A.</Company>
-    <Copyright>Copyright 2022-2026 Starion Group S.A.</Copyright>
-    <PackageProjectUrl>https://kalliope-orm.org/</PackageProjectUrl>
-    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <RepositoryUrl>https://github.com/STARIONGROUP/Kalliope.git</RepositoryUrl>
-    <RepositoryType>Git</RepositoryType>
-    <PackageTags>ORM</PackageTags>
-    <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-    <PublishRepositoryUrl>true</PublishRepositoryUrl>
-    <EmbedUntrackedSources>true</EmbedUntrackedSources>
-    <IncludeSymbols>true</IncludeSymbols>
-    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-    <Authors>Sam Gerene, Alexander van Delft</Authors>
-    <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
-    <PackageIcon>Kalliope-icon.png</PackageIcon>
-      <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes>
         [Update] copyright statements
     </PackageReleaseNotes>
   </PropertyGroup>
-
-  <ItemGroup>
-      <None Include="..\Kalliope-icon.png" Pack="true" PackagePath="" />
-      <None Include="..\README.md" Pack="true" PackagePath="\" />
-  </ItemGroup>
 
   <ItemGroup>
     <Folder Include="AutoGenDto\" />
