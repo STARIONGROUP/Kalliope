@@ -13,8 +13,10 @@
       <RepositoryType>Git</RepositoryType>
       <PackageTags>ORM</PackageTags>
       <GeneratePackageOnBuild>False</GeneratePackageOnBuild>
-      <IncludeSource>true</IncludeSource>
+      <PublishRepositoryUrl>true</PublishRepositoryUrl>
+      <EmbedUntrackedSources>true</EmbedUntrackedSources>
       <IncludeSymbols>true</IncludeSymbols>
+      <SymbolPackageFormat>snupkg</SymbolPackageFormat>
       <Authors>Sam Gerene, Alexander van Delft</Authors>
       <RequireLicenseAcceptance>false</RequireLicenseAcceptance>
       <PackageIcon>Kalliope-icon.png</PackageIcon>
