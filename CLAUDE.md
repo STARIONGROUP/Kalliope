@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Kalliope is a set of C# libraries for reading and writing ORM2 (Object-Role Modeling) files. It is used by Starion Group to perform code generation from ORM models. Licensed under Apache 2.0.
+Kalliope is a set of C# libraries for ORM2 (Object-Role Modeling) files, as produced by NORMA and NORMA Pro. It is used by Starion Group to perform code generation from ORM models. Licensed under Apache 2.0.
+
+Only synchronous reading works today: `OrmFileReader.Write`, `OrmFileReader.Close` and the `OrmXmlReader.ReadAsync` overloads throw `NotImplementedException`.
 
 ## Build & Test Commands
 
@@ -17,19 +19,19 @@ dotnet build Kalliope.sln --no-restore
 dotnet test Kalliope.sln --no-build --verbosity normal
 
 # Run a single test by fully qualified name
-dotnet test Kalliope.sln --no-build --filter "FullyQualifiedName~Kalliope.Generator.Tests.Generators.DtoGeneratorTestFixture.Verify_that_DTOs_are_generated"
+dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build --filter "FullyQualifiedName~DtoGeneratorTestFixture.Verify_that_DTOs_are_generated"
 
 # Run all tests in a specific test class
-dotnet test Kalliope.sln --no-build --filter "FullyQualifiedName~DtoGeneratorTestFixture"
+dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build --filter "FullyQualifiedName~DtoGeneratorTestFixture"
 
 # Run a specific test project
 dotnet test Kalliope.Generator.Tests/Kalliope.Generator.Tests.csproj --no-build
 
-# Test with coverage (as CI does)
+# Test with coverage (as CI does; needs the dotnet-coverage global tool)
 dotnet-coverage collect "dotnet test Kalliope.sln --no-restore --no-build" -f xml -o "coverage.xml"
 ```
 
-Target frameworks: `netstandard2.0` for libraries, `net10.0` for generators and tests.
+Target frameworks: `netstandard2.0` for libraries, `net10.0` for the generator and tests.
 
 ## Architecture
 
@@ -37,36 +39,66 @@ Target frameworks: `netstandard2.0` for libraries, `net10.0` for generators and 
 
 ```
 ORM2 files (.orm)
-    → [Kalliope.Xml] OrmXmlReader deserializes into DTOs
+    → [Kalliope.Xml] OrmXmlReader deserializes into a flat list of DTOs
     → [Kalliope.Dal] Assembler converts DTOs → POCOs (with ConcurrentDictionary cache)
     → [Kalliope] POCO object graph (domain model)
     → [Kalliope.OO] ClassGenerator maps to OO classes
 ```
 
-### Code Generation Flow
+`OrmFileReader` runs the first two steps; `OrmModelLoader.Load` (Kalliope.OO) wraps it and returns the `OrmRoot`.
 
-```
-[Kalliope] POCO classes decorated with [Domain], [Property], [Container] attributes
-    → [Kalliope.Generator] DropGenerator reflects on POCOs → TypeDrop/PropertyDrop
-    → DotLiquid templates (in Kalliope.Generator/Templates/)
-    → Generated output: Kalliope.DTO/AutoGenDto/, Kalliope.Dal/AutoGenModelThing/
-```
+- DTOs never reference each other as objects: a reference property holds the `Id` string(s) of its target, and a contained DTO holds the `Id` of its parent in `Container`.
+- `Assembler.Synchronize` can be called repeatedly on the same cache. It updates value properties and drops deleted references, creates POCOs for new ids, resolves reference properties through the cache, and finally runs the calculation modules.
+- Calculated POCO properties (marked `[Calculated]`) are filled by `ICalculationModule` implementations in `Kalliope.Dal/CalculatedProperties/`. These are discovered by reflection, so a new module needs no registration.
 
 ### Projects
 
-- **Kalliope** — Core POCO domain model (~239 classes). Root entity is `OrmRoot`; base class is `ModelThing`. Key types: `ObjectType`, `EntityType`, `ValueType`, `FactType`, `Role`, constraints. Organized into namespaces: Core, Absorption, Diagrams, CustomProperties, ShapeGrouping.
-- **Kalliope.Common** — Custom attributes (`PropertyAttribute`, `ContainerAttribute`, `DomainAttribute`) and enums (`TypeKind`, `AggregationKind`, `Multiplicity`) that drive code generation via reflection.
-- **Kalliope.DTO** — Auto-generated Data Transfer Objects. `AutoGenDto/` is generated; partial classes in `Dto/` are hand-coded. Do not hand-edit files in `AutoGenDto/`.
-- **Kalliope.Dal** — Auto-generated assembler extensions and factories in `AutoGenModelThing/`. Converts DTOs to POCOs using `Assembler` with `Lazy<ModelThing>` and `ConcurrentDictionary`.
-- **Kalliope.Generator** — Code generator using DotLiquid templates and Roslyn for formatting. Templates: `dto-class-template.liquid`, `poco-extensions-class-template.liquid`, `poco-factory-class-template.liquid`, etc.
-- **Kalliope.Xml** — Reads/writes ORM2 `.orm` files (NORMA/NORMA Pro format).
-- **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`).
+Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kalliope` + `Kalliope.DTO` → `Kalliope.Common`. `Kalliope.Generator` depends only on `Kalliope` and is not published.
 
-### Testing
+- **Kalliope** — Hand-written POCO domain model (~275 classes) and the single source for all generated code. Root entity is `OrmRoot`; base class is `ModelThing`. The NORMA `.dsl` metamodel files it is based on are in `Resources/`.
+- **Kalliope.Common** — Attributes (`Domain`, `Property`, `Container`, `Description`, `Calculated`, `Ignore`) and enums that drive code generation via reflection.
+- **Kalliope.DTO** — `AutoGenDto/` is generated; the partial classes in `Dto/` are hand-coded.
+- **Kalliope.Dal** — `Assembler` is hand-coded; all `AutoGen*` folders are generated.
+- **Kalliope.Generator** — DotLiquid templates plus Roslyn for formatting.
+- **Kalliope.Xml** — Hand-written XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. Not every model class has one (the `ModelErrors` classes do not). The ORM2 `.xsd` files used for optional validation are in `Resources/`.
+- **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`). `Documentation/html` is Doxygen output.
 
-- NUnit 4.x with `[TestFixture]` classes named `*TestFixture`. Mocking with Moq. Use Assert.That syntax.
-- Generator tests compare output against `Expected/` reference files. Line endings are normalized for cross-platform comparison.
-- XML tests use ORM model files from `Data/` directories (Bird Identification, IT Management, ORM_Lab1-8, Talent, etc.).
+## Code Generation
+
+Never hand-edit files in an `AutoGen*` folder. Change the POCO attributes or the template, then regenerate.
+
+`DropGenerator` reflects over the `Kalliope` assembly and turns every class with a `[Domain]` attribute (and without `[Ignore]`) into a `TypeDrop`, which the templates in `Kalliope.Generator/Templates/` render:
+
+| Generator | Template | Output folder |
+|---|---|---|
+| `DtoGenerator` | `dto-class-template` | `Kalliope.DTO/AutoGenDto` |
+| `PocoExtensionsGenerator` | `poco-extensions-class-template` | `Kalliope.Dal/AutoGenExtension` |
+| `PocoFactoryGenerator` | `poco-factory-class-template` | `Kalliope.Dal/AutoGenModelThingFactories` |
+| `ModelThingExtensionsGenerator` | `modelthing-extensions-template` | `Kalliope.Dal/AutoGenModelThing` |
+| `ModelThingFactoryGenerator` | `modelthingfactory-template` | `Kalliope.Dal/AutoGenModelThingFactory` |
+
+There is no command that regenerates in place. Running the `Kalliope.Generator.Tests` project writes the output to folders with the same names under `Kalliope.Generator.Tests/bin/Debug/net10.0/`; copy the changed files from there to the output folders by hand. When doing so:
+
+- Generated files differ from the committed ones in BOM and whitespace even when nothing changed, so compare with whitespace ignored and copy only files with real changes.
+- Some committed files are named `ORM*.cs` (for example `ORMModel.cs`) while the generator writes `Orm*.cs`. Keep the committed name, otherwise a case-sensitive file system ends up with both.
+- Passing tests do not prove the committed files are up to date: the tests compare only a few classes, and against `Kalliope.Generator.Tests/Expected/`, not against the `AutoGen*` folders. Update `Expected/` as well when the output of those classes changes.
+
+In the templates, a rendered line that starts with a tab is removed from the output. Indent Liquid control tags with tabs and lines that must be emitted with spaces.
+
+A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Name>()`, so it needs a hand-coded partial class in `Kalliope.DTO/Dto/`. This is how elements that have no id in the XML, such as `RoleText`, get their `Id`.
+
+### Adding a model class or property
+
+1. Add or change the POCO in `Kalliope`, with its attributes.
+2. Regenerate the DTO and Dal code as described above.
+3. Update the matching reader in `Kalliope.Xml/Readers/` by hand. Readers that handle child elements throw `NotSupportedException` on one they do not know, so a new contained class also needs a `case` in its parent reader.
+
+## Testing
+
+- NUnit 4.x with `[TestFixture]` classes named `*TestFixture`. Mocking with Moq. Use `Assert.That` syntax.
+- The XML and OO tests read `.orm` models from their project's `Data/` directory. A new model file needs a `CopyToOutputDirectory` entry in the `.csproj`.
+- `CorpusTestFixture` (Kalliope.Xml.Tests) reads every `.orm` file under `Data/`, including the NORMA sample models in `Data/NORMA`, and compares two results with `Corpus/Baseline/`: the outcome per file (`outcomes.txt`) and the XML elements and attributes that no reader asks for (`unread-content.txt`). When reader work changes the result, the test fails and writes the actual result to `bin/Debug/net10.0/corpus-actual/`; check the difference and copy the file over the baseline. It cannot see unread elements that have no attributes, or unread element text.
+- A new file in `Expected/` needs both a `Compile Remove` and a `None Include` entry in `Kalliope.Generator.Tests.csproj`.
 
 ## Code Style
 
@@ -79,8 +111,9 @@ ORM2 files (.orm)
 - All files must have the Apache 2.0 copyright header with "Starion Group S.A."
 - ReSharper `.DotSettings` file is available for style enforcement
 
-## Branch Strategy
+## Branch Strategy and Releases
 
 - `master` — stable releases
 - `development` — integration branch
-- Feature branches off `development`; PRs go to `development`, never from/to `master` directly
+- Feature branches off `development`, kept up to date by rebasing; PRs go to `development`, never from/to `master` directly
+- Each library's `.csproj` holds its own `VersionPrefix` and `PackageReleaseNotes`; the release workflow builds the GitHub release notes from the latter. The workflow is started by hand, runs on the default branch, updates `CITATION.cff` and publishes to NuGet.
