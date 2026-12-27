@@ -71,21 +71,21 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -93,7 +93,7 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var groupTypesToDelete = poco.GroupTypes.Select(x => x.Id).Except(dto.GroupTypes);
+            var groupTypesToDelete = poco.GroupTypes.Select(x => x.Id).Except(dto.GroupTypes).ToList();
             identifiersOfObjectsToDelete.AddRange(groupTypesToDelete);
             foreach (var identifier in groupTypesToDelete)
             {
@@ -101,7 +101,7 @@ namespace Kalliope.Dal
                 poco.GroupTypes.Remove(elementGroupingType);
             }
 
-            var modelThingsToDelete = poco.ModelThings.Select(x => x.Id).Except(dto.ModelThings);
+            var modelThingsToDelete = poco.ModelThings.Select(x => x.Id).Except(dto.ModelThings).ToList();
             foreach (var identifier in modelThingsToDelete)
             {
                 var modelThing = poco.ModelThings.Single(x => x.Id == identifier);

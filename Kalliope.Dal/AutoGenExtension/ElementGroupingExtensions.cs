@@ -71,14 +71,14 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var childGroupingsToDelete = poco.ChildGroupings.Select(x => x.Id).Except(dto.ChildGroupings);
+            var childGroupingsToDelete = poco.ChildGroupings.Select(x => x.Id).Except(dto.ChildGroupings).ToList();
             foreach (var identifier in childGroupingsToDelete)
             {
                 var elementGrouping = poco.ChildGroupings.Single(x => x.Id == identifier);
@@ -96,28 +96,28 @@ namespace Kalliope.Dal
                 poco.DuplicateNameError = null;
             }
 
-            var excludedChildGroupingsToDelete = poco.ExcludedChildGroupings.Select(x => x.Id).Except(dto.ExcludedChildGroupings);
+            var excludedChildGroupingsToDelete = poco.ExcludedChildGroupings.Select(x => x.Id).Except(dto.ExcludedChildGroupings).ToList();
             foreach (var identifier in excludedChildGroupingsToDelete)
             {
                 var elementGrouping = poco.ExcludedChildGroupings.Single(x => x.Id == identifier);
                 poco.ExcludedChildGroupings.Remove(elementGrouping);
             }
 
-            var excludedElementsToDelete = poco.ExcludedElements.Select(x => x.Id).Except(dto.ExcludedElements);
+            var excludedElementsToDelete = poco.ExcludedElements.Select(x => x.Id).Except(dto.ExcludedElements).ToList();
             foreach (var identifier in excludedElementsToDelete)
             {
                 var ormModelElement = poco.ExcludedElements.Single(x => x.Id == identifier);
                 poco.ExcludedElements.Remove(ormModelElement);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -125,21 +125,21 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var includedChildGroupingsToDelete = poco.IncludedChildGroupings.Select(x => x.Id).Except(dto.IncludedChildGroupings);
+            var includedChildGroupingsToDelete = poco.IncludedChildGroupings.Select(x => x.Id).Except(dto.IncludedChildGroupings).ToList();
             foreach (var identifier in includedChildGroupingsToDelete)
             {
                 var elementGrouping = poco.IncludedChildGroupings.Single(x => x.Id == identifier);
                 poco.IncludedChildGroupings.Remove(elementGrouping);
             }
 
-            var includedElementsToDelete = poco.IncludedElements.Select(x => x.Id).Except(dto.IncludedElements);
+            var includedElementsToDelete = poco.IncludedElements.Select(x => x.Id).Except(dto.IncludedElements).ToList();
             foreach (var identifier in includedElementsToDelete)
             {
                 var ormModelElement = poco.IncludedElements.Single(x => x.Id == identifier);
                 poco.IncludedElements.Remove(ormModelElement);
             }
 
-            var membershipContradictionErrorsToDelete = poco.MembershipContradictionErrors.Select(x => x.Id).Except(dto.MembershipContradictionErrors);
+            var membershipContradictionErrorsToDelete = poco.MembershipContradictionErrors.Select(x => x.Id).Except(dto.MembershipContradictionErrors).ToList();
             identifiersOfObjectsToDelete.AddRange(membershipContradictionErrorsToDelete);
             foreach (var identifier in membershipContradictionErrorsToDelete)
             {

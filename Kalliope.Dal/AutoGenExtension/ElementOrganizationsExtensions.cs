@@ -76,7 +76,7 @@ namespace Kalliope.Dal
                 poco.ActiveOrganization = null;
             }
 
-            var hierarchiesToDelete = poco.Hierarchies.Select(x => x.Id).Except(dto.Hierarchies);
+            var hierarchiesToDelete = poco.Hierarchies.Select(x => x.Id).Except(dto.Hierarchies).ToList();
             identifiersOfObjectsToDelete.AddRange(hierarchiesToDelete);
             foreach (var identifier in hierarchiesToDelete)
             {
@@ -84,7 +84,7 @@ namespace Kalliope.Dal
                 poco.Hierarchies.Remove(hierarchy);
             }
 
-            var hierarchyColorSchemesToDelete = poco.HierarchyColorSchemes.Select(x => x.Id).Except(dto.HierarchyColorSchemes);
+            var hierarchyColorSchemesToDelete = poco.HierarchyColorSchemes.Select(x => x.Id).Except(dto.HierarchyColorSchemes).ToList();
             identifiersOfObjectsToDelete.AddRange(hierarchyColorSchemesToDelete);
             foreach (var identifier in hierarchyColorSchemesToDelete)
             {

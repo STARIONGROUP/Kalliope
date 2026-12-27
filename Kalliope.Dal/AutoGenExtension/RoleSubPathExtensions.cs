@@ -71,21 +71,21 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -93,7 +93,7 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var rolesToDelete = poco.Roles.Select(x => x.Id).Except(dto.Roles);
+            var rolesToDelete = poco.Roles.Select(x => x.Id).Except(dto.Roles).ToList();
             foreach (var identifier in rolesToDelete)
             {
                 var role = poco.Roles.Single(x => x.Id == identifier);
@@ -115,7 +115,7 @@ namespace Kalliope.Dal
 
             poco.SplitIsNegated = dto.SplitIsNegated;
 
-            var subPathsToDelete = poco.SubPaths.Select(x => x.Id).Except(dto.SubPaths);
+            var subPathsToDelete = poco.SubPaths.Select(x => x.Id).Except(dto.SubPaths).ToList();
             identifiersOfObjectsToDelete.AddRange(subPathsToDelete);
             foreach (var identifier in subPathsToDelete)
             {

@@ -77,14 +77,14 @@ namespace Kalliope.Dal
                 poco.ArityMismatchError = null;
             }
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var compatibleRolePlayerTypeErrorsToDelete = poco.CompatibleRolePlayerTypeErrors.Select(x => x.Id).Except(dto.CompatibleRolePlayerTypeErrors);
+            var compatibleRolePlayerTypeErrorsToDelete = poco.CompatibleRolePlayerTypeErrors.Select(x => x.Id).Except(dto.CompatibleRolePlayerTypeErrors).ToList();
             identifiersOfObjectsToDelete.AddRange(compatibleRolePlayerTypeErrorsToDelete);
             foreach (var identifier in compatibleRolePlayerTypeErrorsToDelete)
             {
@@ -92,7 +92,7 @@ namespace Kalliope.Dal
                 poco.CompatibleRolePlayerTypeErrors.Remove(compatibleRolePlayerTypeError);
             }
 
-            var contradictionErrorToDelete = poco.ContradictionError.Select(x => x.Id).Except(dto.ContradictionError);
+            var contradictionErrorToDelete = poco.ContradictionError.Select(x => x.Id).Except(dto.ContradictionError).ToList();
             foreach (var identifier in contradictionErrorToDelete)
             {
                 var contradictionError = poco.ContradictionError.Single(x => x.Id == identifier);
@@ -131,14 +131,14 @@ namespace Kalliope.Dal
                 poco.ExclusionContradictsSubsetError = null;
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -146,7 +146,7 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var factTypesToDelete = poco.FactTypes.Select(x => x.Id).Except(dto.FactTypes);
+            var factTypesToDelete = poco.FactTypes.Select(x => x.Id).Except(dto.FactTypes).ToList();
             foreach (var identifier in factTypesToDelete)
             {
                 var factType = poco.FactTypes.Single(x => x.Id == identifier);
@@ -168,7 +168,7 @@ namespace Kalliope.Dal
                 poco.Note = null;
             }
 
-            var roleSequencesToDelete = poco.RoleSequences.Select(x => x.Id).Except(dto.RoleSequences);
+            var roleSequencesToDelete = poco.RoleSequences.Select(x => x.Id).Except(dto.RoleSequences).ToList();
             identifiersOfObjectsToDelete.AddRange(roleSequencesToDelete);
             foreach (var identifier in roleSequencesToDelete)
             {

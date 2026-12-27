@@ -77,7 +77,7 @@ namespace Kalliope.Dal
 
             poco.BaseFontSize = dto.BaseFontSize;
 
-            var externalConstraintShapesToDelete = poco.ExternalConstraintShapes.Select(x => x.Id).Except(dto.ExternalConstraintShapes);
+            var externalConstraintShapesToDelete = poco.ExternalConstraintShapes.Select(x => x.Id).Except(dto.ExternalConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(externalConstraintShapesToDelete);
             foreach (var identifier in externalConstraintShapesToDelete)
             {
@@ -85,7 +85,7 @@ namespace Kalliope.Dal
                 poco.ExternalConstraintShapes.Remove(externalConstraintShape);
             }
 
-            var factTypeShapesToDelete = poco.FactTypeShapes.Select(x => x.Id).Except(dto.FactTypeShapes);
+            var factTypeShapesToDelete = poco.FactTypeShapes.Select(x => x.Id).Except(dto.FactTypeShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(factTypeShapesToDelete);
             foreach (var identifier in factTypeShapesToDelete)
             {
@@ -93,7 +93,7 @@ namespace Kalliope.Dal
                 poco.FactTypeShapes.Remove(factTypeShape);
             }
 
-            var frequencyConstraintShapesToDelete = poco.FrequencyConstraintShapes.Select(x => x.Id).Except(dto.FrequencyConstraintShapes);
+            var frequencyConstraintShapesToDelete = poco.FrequencyConstraintShapes.Select(x => x.Id).Except(dto.FrequencyConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(frequencyConstraintShapesToDelete);
             foreach (var identifier in frequencyConstraintShapesToDelete)
             {
@@ -103,7 +103,7 @@ namespace Kalliope.Dal
 
             poco.IsCompleteView = dto.IsCompleteView;
 
-            var modelNoteShapesToDelete = poco.ModelNoteShapes.Select(x => x.Id).Except(dto.ModelNoteShapes);
+            var modelNoteShapesToDelete = poco.ModelNoteShapes.Select(x => x.Id).Except(dto.ModelNoteShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(modelNoteShapesToDelete);
             foreach (var identifier in modelNoteShapesToDelete)
             {
@@ -113,7 +113,7 @@ namespace Kalliope.Dal
 
             poco.Name = dto.Name;
 
-            var objectTypeShapesToDelete = poco.ObjectTypeShapes.Select(x => x.Id).Except(dto.ObjectTypeShapes);
+            var objectTypeShapesToDelete = poco.ObjectTypeShapes.Select(x => x.Id).Except(dto.ObjectTypeShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(objectTypeShapesToDelete);
             foreach (var identifier in objectTypeShapesToDelete)
             {
@@ -121,7 +121,7 @@ namespace Kalliope.Dal
                 poco.ObjectTypeShapes.Remove(objectTypeShape);
             }
 
-            var ringConstraintShapesToDelete = poco.RingConstraintShapes.Select(x => x.Id).Except(dto.RingConstraintShapes);
+            var ringConstraintShapesToDelete = poco.RingConstraintShapes.Select(x => x.Id).Except(dto.RingConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(ringConstraintShapesToDelete);
             foreach (var identifier in ringConstraintShapesToDelete)
             {
@@ -134,7 +134,7 @@ namespace Kalliope.Dal
                 poco.Subject = null;
             }
 
-            var valueComparisonConstraintShapesToDelete = poco.ValueComparisonConstraintShapes.Select(x => x.Id).Except(dto.ValueComparisonConstraintShapes);
+            var valueComparisonConstraintShapesToDelete = poco.ValueComparisonConstraintShapes.Select(x => x.Id).Except(dto.ValueComparisonConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(valueComparisonConstraintShapesToDelete);
             foreach (var identifier in valueComparisonConstraintShapesToDelete)
             {

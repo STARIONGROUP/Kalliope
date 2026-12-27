@@ -25,7 +25,9 @@ namespace Kalliope.Dal
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Linq;
+    using System.Reflection;
 
+    using Kalliope.Common;
     using Kalliope.Core;
     using Kalliope.Dal.CalculatedProperties;
 
@@ -90,20 +92,8 @@ namespace Kalliope.Dal
             }
             this.logger.LogDebug("A total of {0} identifiers have been processed in {1} [ms] and ready to be deleted", deletedIdentifiers, sw.ElapsedMilliseconds);
             
-            // removed POCOs that are up for deletion
-            foreach (var identifier in deletedIdentifiers)
-            {
-                Lazy<Kalliope.Core.ModelThing> lazyPoco;
-                if (this.Cache.TryRemove(identifier, out lazyPoco))
-                {
-                    this.logger.LogTrace("{0} with identifier {1} was deleted", lazyPoco.Value.GetType().Name, identifier);
-                }
-                else
-                {
-                    this.logger.LogWarning("{0} with identifier {1} was not deleted as it could not be found in the cache", lazyPoco.Value.GetType().Name, identifier);
-                }
-            }
-            
+            this.DeletePocos(deletedIdentifiers, new HashSet<string>(dtos.Select(x => x.Id)));
+
             sw.Restart();
             this.logger.LogDebug("Add new POCOs to dictionary based on DTOs");
             var modelThingFactory = new ModelThingFactory();
@@ -138,7 +128,78 @@ namespace Kalliope.Dal
             var calculatedPocoPropertyHandler = new CalculatedPocoPropertyHandler(this.Cache);
             calculatedPocoPropertyHandler.CalculateProperties();
             this.logger.LogDebug("Calculated POCO properties handled in {0} [ms]", sw.ElapsedMilliseconds);
+        }
 
+        /// <summary>
+        /// Deletes POCOs from the <see cref="Cache"/>, including the POCOs that they contain
+        /// </summary>
+        /// <param name="deletedIdentifiers">
+        /// The unique identifiers of the POCOs that have been removed from their container
+        /// </param>
+        /// <param name="dtoIdentifiers">
+        /// The unique identifiers of the DTOs. The POCOs with these identifiers are not deleted, as they have only been moved to
+        /// another container
+        /// </param>
+        private void DeletePocos(IEnumerable<string> deletedIdentifiers, HashSet<string> dtoIdentifiers)
+        {
+            var handledIdentifiers = new HashSet<string>();
+            var identifiersToDelete = new Queue<string>(deletedIdentifiers);
+
+            while (identifiersToDelete.Count > 0)
+            {
+                var identifier = identifiersToDelete.Dequeue();
+
+                if (dtoIdentifiers.Contains(identifier) || !handledIdentifiers.Add(identifier))
+                {
+                    continue;
+                }
+
+                if (this.Cache.TryRemove(identifier, out var lazyPoco))
+                {
+                    foreach (var containedPoco in QueryContainedPocos(lazyPoco.Value))
+                    {
+                        identifiersToDelete.Enqueue(containedPoco.Id);
+                    }
+
+                    this.logger.LogTrace("{0} with identifier {1} was deleted", lazyPoco.Value.GetType().Name, identifier);
+                }
+                else
+                {
+                    this.logger.LogWarning("The object with identifier {0} was not deleted as it could not be found in the cache", identifier);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Queries the POCOs that are contained by a POCO, which are the values of its <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="Core.ModelThing"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained <see cref="Core.ModelThing"/>s
+        /// </returns>
+        private static IEnumerable<Kalliope.Core.ModelThing> QueryContainedPocos(Kalliope.Core.ModelThing poco)
+        {
+            var compositeProperties = poco.GetType().GetProperties()
+                .Where(x => x.GetCustomAttribute<PropertyAttribute>()?.Aggregation == AggregationKind.Composite);
+
+            foreach (var property in compositeProperties)
+            {
+                var value = property.GetValue(poco);
+
+                if (value is Kalliope.Core.ModelThing containedPoco)
+                {
+                    yield return containedPoco;
+                }
+                else if (value is IEnumerable<Kalliope.Core.ModelThing> containedPocos)
+                {
+                    foreach (var item in containedPocos)
+                    {
+                        yield return item;
+                    }
+                }
+            }
         }
     }
 }

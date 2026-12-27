@@ -73,7 +73,7 @@ namespace Kalliope.Dal
 
             poco.AbsoluteBounds = dto.AbsoluteBounds;
 
-            var cardinalityConstraintShapesToDelete = poco.CardinalityConstraintShapes.Select(x => x.Id).Except(dto.CardinalityConstraintShapes);
+            var cardinalityConstraintShapesToDelete = poco.CardinalityConstraintShapes.Select(x => x.Id).Except(dto.CardinalityConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(cardinalityConstraintShapesToDelete);
             foreach (var identifier in cardinalityConstraintShapesToDelete)
             {
@@ -95,7 +95,7 @@ namespace Kalliope.Dal
 
             poco.IsExpanded = dto.IsExpanded;
 
-            var objectifiedFactTypeNameShapesToDelete = poco.ObjectifiedFactTypeNameShapes.Select(x => x.Id).Except(dto.ObjectifiedFactTypeNameShapes);
+            var objectifiedFactTypeNameShapesToDelete = poco.ObjectifiedFactTypeNameShapes.Select(x => x.Id).Except(dto.ObjectifiedFactTypeNameShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(objectifiedFactTypeNameShapesToDelete);
             foreach (var identifier in objectifiedFactTypeNameShapesToDelete)
             {
@@ -103,7 +103,7 @@ namespace Kalliope.Dal
                 poco.ObjectifiedFactTypeNameShapes.Remove(objectTypeShape);
             }
 
-            var readingShapesToDelete = poco.ReadingShapes.Select(x => x.Id).Except(dto.ReadingShapes);
+            var readingShapesToDelete = poco.ReadingShapes.Select(x => x.Id).Except(dto.ReadingShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(readingShapesToDelete);
             foreach (var identifier in readingShapesToDelete)
             {
@@ -111,14 +111,14 @@ namespace Kalliope.Dal
                 poco.ReadingShapes.Remove(readingShape);
             }
 
-            var roleDisplayOrderToDelete = poco.RoleDisplayOrder.Select(x => x.Id).Except(dto.RoleDisplayOrder);
+            var roleDisplayOrderToDelete = poco.RoleDisplayOrder.Select(x => x.Id).Except(dto.RoleDisplayOrder).ToList();
             foreach (var identifier in roleDisplayOrderToDelete)
             {
                 var roleBase = poco.RoleDisplayOrder.Single(x => x.Id == identifier);
                 poco.RoleDisplayOrder.Remove(roleBase);
             }
 
-            var roleNameShapesToDelete = poco.RoleNameShapes.Select(x => x.Id).Except(dto.RoleNameShapes);
+            var roleNameShapesToDelete = poco.RoleNameShapes.Select(x => x.Id).Except(dto.RoleNameShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(roleNameShapesToDelete);
             foreach (var identifier in roleNameShapesToDelete)
             {
@@ -131,7 +131,7 @@ namespace Kalliope.Dal
                 poco.Subject = null;
             }
 
-            var valueConstraintShapesToDelete = poco.ValueConstraintShapes.Select(x => x.Id).Except(dto.ValueConstraintShapes);
+            var valueConstraintShapesToDelete = poco.ValueConstraintShapes.Select(x => x.Id).Except(dto.ValueConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(valueConstraintShapesToDelete);
             foreach (var identifier in valueConstraintShapesToDelete)
             {

@@ -77,7 +77,7 @@ namespace Kalliope.Dal
                 poco.AggregationContextRequiredError = null;
             }
 
-            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors);
+            var associatedModelErrorsToDelete = poco.AssociatedModelErrors.Select(x => x.Id).Except(dto.AssociatedModelErrors).ToList();
             foreach (var identifier in associatedModelErrorsToDelete)
             {
                 var modelError = poco.AssociatedModelErrors.Single(x => x.Id == identifier);
@@ -90,14 +90,14 @@ namespace Kalliope.Dal
                 poco.ConsumptionRequiredError = null;
             }
 
-            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors);
+            var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
                 var modelError = poco.ExtensionModelErrors.Single(x => x.Id == identifier);
                 poco.ExtensionModelErrors.Remove(modelError);
             }
 
-            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions);
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
             identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
             foreach (var identifier in extensionsToDelete)
             {
@@ -116,7 +116,7 @@ namespace Kalliope.Dal
                 poco.FunctionRequiredError = null;
             }
 
-            var inputsToDelete = poco.Inputs.Select(x => x.Id).Except(dto.Inputs);
+            var inputsToDelete = poco.Inputs.Select(x => x.Id).Except(dto.Inputs).ToList();
             identifiersOfObjectsToDelete.AddRange(inputsToDelete);
             foreach (var identifier in inputsToDelete)
             {
@@ -124,7 +124,7 @@ namespace Kalliope.Dal
                 poco.Inputs.Remove(calculatedPathValueInput);
             }
 
-            var parameterBindingErrorsToDelete = poco.ParameterBindingErrors.Select(x => x.Id).Except(dto.ParameterBindingErrors);
+            var parameterBindingErrorsToDelete = poco.ParameterBindingErrors.Select(x => x.Id).Except(dto.ParameterBindingErrors).ToList();
             identifiersOfObjectsToDelete.AddRange(parameterBindingErrorsToDelete);
             foreach (var identifier in parameterBindingErrorsToDelete)
             {

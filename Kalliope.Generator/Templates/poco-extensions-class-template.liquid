@@ -78,7 +78,7 @@ namespace Kalliope.Dal
             poco.{{ property.Name }} = dto.{{ property.Name }};
 
 			{% elseif property.IsReferenceType and property.IsEnumerable == true %}
-            var {{ property.Name | LowerCaseFirstLetter}}ToDelete = poco.{{ property.Name }}.Select(x => x.Id).Except(dto.{{ property.Name }});
+            var {{ property.Name | LowerCaseFirstLetter}}ToDelete = poco.{{ property.Name }}.Select(x => x.Id).Except(dto.{{ property.Name }}).ToList();
 			{% if property.IsComposite %}
             identifiersOfObjectsToDelete.AddRange({{ property.Name | LowerCaseFirstLetter}}ToDelete);
 			{% endif %}

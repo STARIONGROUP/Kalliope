@@ -73,7 +73,7 @@ namespace Kalliope.Dal
 
             poco.Absorbed = dto.Absorbed;
 
-            var absorbedRolesToDelete = poco.AbsorbedRoles.Select(x => x.Id).Except(dto.AbsorbedRoles);
+            var absorbedRolesToDelete = poco.AbsorbedRoles.Select(x => x.Id).Except(dto.AbsorbedRoles).ToList();
             identifiersOfObjectsToDelete.AddRange(absorbedRolesToDelete);
             foreach (var identifier in absorbedRolesToDelete)
             {
@@ -87,7 +87,7 @@ namespace Kalliope.Dal
 
             poco.Nested = dto.Nested;
 
-            var possibleChildRolesToDelete = poco.PossibleChildRoles.Select(x => x.Id).Except(dto.PossibleChildRoles);
+            var possibleChildRolesToDelete = poco.PossibleChildRoles.Select(x => x.Id).Except(dto.PossibleChildRoles).ToList();
             identifiersOfObjectsToDelete.AddRange(possibleChildRolesToDelete);
             foreach (var identifier in possibleChildRolesToDelete)
             {

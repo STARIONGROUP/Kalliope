@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var absorbedRolesToDelete = poco.AbsorbedRoles.Select(x => x.Id).Except(dto.AbsorbedRoles);
+            var absorbedRolesToDelete = poco.AbsorbedRoles.Select(x => x.Id).Except(dto.AbsorbedRoles).ToList();
             identifiersOfObjectsToDelete.AddRange(absorbedRolesToDelete);
             foreach (var identifier in absorbedRolesToDelete)
             {
@@ -83,7 +83,7 @@ namespace Kalliope.Dal
 
             poco.ForceTopLevel = dto.ForceTopLevel;
 
-            var hierarchyChildrenToDelete = poco.HierarchyChildren.Select(x => x.Id).Except(dto.HierarchyChildren);
+            var hierarchyChildrenToDelete = poco.HierarchyChildren.Select(x => x.Id).Except(dto.HierarchyChildren).ToList();
             identifiersOfObjectsToDelete.AddRange(hierarchyChildrenToDelete);
             foreach (var identifier in hierarchyChildrenToDelete)
             {
@@ -98,7 +98,7 @@ namespace Kalliope.Dal
                 poco.ObjectType = null;
             }
 
-            var possibleChildRolesToDelete = poco.PossibleChildRoles.Select(x => x.Id).Except(dto.PossibleChildRoles);
+            var possibleChildRolesToDelete = poco.PossibleChildRoles.Select(x => x.Id).Except(dto.PossibleChildRoles).ToList();
             identifiersOfObjectsToDelete.AddRange(possibleChildRolesToDelete);
             foreach (var identifier in possibleChildRolesToDelete)
             {

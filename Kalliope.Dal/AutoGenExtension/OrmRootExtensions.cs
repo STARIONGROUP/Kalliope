@@ -71,7 +71,7 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            var customPropertyGroupsToDelete = poco.CustomPropertyGroups.Select(x => x.Id).Except(dto.CustomPropertyGroups);
+            var customPropertyGroupsToDelete = poco.CustomPropertyGroups.Select(x => x.Id).Except(dto.CustomPropertyGroups).ToList();
             identifiersOfObjectsToDelete.AddRange(customPropertyGroupsToDelete);
             foreach (var identifier in customPropertyGroupsToDelete)
             {
@@ -79,7 +79,7 @@ namespace Kalliope.Dal
                 poco.CustomPropertyGroups.Remove(customPropertyGroup);
             }
 
-            var diagramsToDelete = poco.Diagrams.Select(x => x.Id).Except(dto.Diagrams);
+            var diagramsToDelete = poco.Diagrams.Select(x => x.Id).Except(dto.Diagrams).ToList();
             identifiersOfObjectsToDelete.AddRange(diagramsToDelete);
             foreach (var identifier in diagramsToDelete)
             {
