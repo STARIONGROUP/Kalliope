@@ -54,43 +54,43 @@ NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.Man
 NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.UniqueUniqueImplied_1a.Compare.orm | Ok
 NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.UniqueUniqueImplied_1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1b.Load.orm | Ok
 NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1c.Compare.orm | Ok
-NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1c.Load.orm | Ok
 NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2a.Load.orm | Ok
 NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2b.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest1a.Compare.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest_1b.Compare.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest_1b.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1b.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1c.Compare.orm | Ok
-NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1c.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2a.Load.orm | Ok
 NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2b.Load.orm | Ok
 NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1b.Load.orm | Ok
 NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1c.Compare.orm | Ok
-NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1c.Load.orm | Ok
 NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2a.Compare.orm | Ok
-NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2a.Load.orm | Ok
 NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2b.Compare.orm | Ok
-NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2b.Load.orm | Ok
 NORMA/TestSuites/TestSample/NotWellModeledTests/NotWellModeledTests.SubsetMandatory_1a.Compare.orm | Ok
 NORMA/TestSuites/TestSample/NotWellModeledTests/NotWellModeledTests.SubsetMandatory_1a.Load.orm | Ok
 NORMA/TestSuites/TestSample/Sample/Tests.Test1.Compare.orm | Ok
-NORMA/TestSuites/TestSample/Sample/Tests.Test1.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/Sample/Tests.Test1.Load.orm | Ok
 NORMA/TestSuites/TestSample/Sample/Tests.Test2.Compare.orm | Ok
 NORMA/TestSuites/TestSample/Sample/Tests.Test2.Load.orm | Ok
 NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Compare.orm | Ok
