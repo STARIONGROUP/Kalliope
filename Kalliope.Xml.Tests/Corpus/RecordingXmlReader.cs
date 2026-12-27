@@ -63,46 +63,80 @@ namespace Kalliope.Xml.Tests.Corpus
             this.readElements = readElements;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the number of attributes on the current node
+        /// </summary>
         public override int AttributeCount => this.inner.AttributeCount;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the base URI of the current node
+        /// </summary>
         public override string BaseURI => this.inner.BaseURI;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the depth of the current node in the XML document
+        /// </summary>
         public override int Depth => this.inner.Depth;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets a value indicating whether the reader is positioned at the end of the stream
+        /// </summary>
         public override bool EOF => this.inner.EOF;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets a value indicating whether the current node is an empty element
+        /// </summary>
         public override bool IsEmptyElement => this.inner.IsEmptyElement;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the local name of the current node
+        /// </summary>
         public override string LocalName => this.inner.LocalName;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the qualified name of the current node
+        /// </summary>
         public override string Name => this.inner.Name;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the namespace URI of the current node
+        /// </summary>
         public override string NamespaceURI => this.inner.NamespaceURI;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the <see cref="XmlNameTable"/> that is associated with the inner <see cref="XmlReader"/>
+        /// </summary>
         public override XmlNameTable NameTable => this.inner.NameTable;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the type of the current node
+        /// </summary>
         public override XmlNodeType NodeType => this.inner.NodeType;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the namespace prefix of the current node
+        /// </summary>
         public override string Prefix => this.inner.Prefix;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the state of the inner <see cref="XmlReader"/>
+        /// </summary>
         public override ReadState ReadState => this.inner.ReadState;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the text value of the current node
+        /// </summary>
         public override string Value => this.inner.Value;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the value of the attribute with the provided name, and records that it was requested
+        /// </summary>
+        /// <param name="name">
+        /// The qualified name of the attribute
+        /// </param>
+        /// <returns>
+        /// The value of the attribute, or null when the attribute is not found
+        /// </returns>
         public override string GetAttribute(string name)
         {
             var separatorIndex = name.IndexOf(':');
@@ -111,7 +145,18 @@ namespace Kalliope.Xml.Tests.Corpus
             return this.inner.GetAttribute(name);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the value of the attribute with the provided local name and namespace URI, and records that it was requested
+        /// </summary>
+        /// <param name="name">
+        /// The local name of the attribute
+        /// </param>
+        /// <param name="namespaceURI">
+        /// The namespace URI of the attribute
+        /// </param>
+        /// <returns>
+        /// The value of the attribute, or null when the attribute is not found
+        /// </returns>
         public override string GetAttribute(string name, string namespaceURI)
         {
             this.Record(name);
@@ -119,13 +164,29 @@ namespace Kalliope.Xml.Tests.Corpus
             return this.inner.GetAttribute(name, namespaceURI);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the value of the attribute with the provided index, which is not recorded
+        /// </summary>
+        /// <param name="i">
+        /// The zero-based index of the attribute
+        /// </param>
+        /// <returns>
+        /// The value of the attribute
+        /// </returns>
         public override string GetAttribute(int i)
         {
             return this.inner.GetAttribute(i);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Moves to the attribute with the provided name, and records that it was requested
+        /// </summary>
+        /// <param name="name">
+        /// The qualified name of the attribute
+        /// </param>
+        /// <returns>
+        /// true when the attribute is found, false otherwise
+        /// </returns>
         public override bool MoveToAttribute(string name)
         {
             this.Record(name);
@@ -133,7 +194,18 @@ namespace Kalliope.Xml.Tests.Corpus
             return this.inner.MoveToAttribute(name);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Moves to the attribute with the provided local name and namespace URI, and records that it was requested
+        /// </summary>
+        /// <param name="name">
+        /// The local name of the attribute
+        /// </param>
+        /// <param name="ns">
+        /// The namespace URI of the attribute
+        /// </param>
+        /// <returns>
+        /// true when the attribute is found, false otherwise
+        /// </returns>
         public override bool MoveToAttribute(string name, string ns)
         {
             this.Record(name);
@@ -141,55 +213,97 @@ namespace Kalliope.Xml.Tests.Corpus
             return this.inner.MoveToAttribute(name, ns);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Creates a reader for the current node and all its descendants, which records to the same sets
+        /// </summary>
+        /// <returns>
+        /// A <see cref="RecordingXmlReader"/> for the subtree
+        /// </returns>
         public override XmlReader ReadSubtree()
         {
             return new RecordingXmlReader(this.inner.ReadSubtree(), this.readAttributes, this.readElements);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Closes the inner <see cref="XmlReader"/>
+        /// </summary>
         public override void Close()
         {
             this.inner.Close();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Resolves a namespace prefix in the scope of the current element
+        /// </summary>
+        /// <param name="prefix">
+        /// The prefix of which the namespace URI is requested
+        /// </param>
+        /// <returns>
+        /// The namespace URI, or null when no matching prefix is found
+        /// </returns>
         public override string LookupNamespace(string prefix)
         {
             return this.inner.LookupNamespace(prefix);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Moves to the element that contains the current attribute node
+        /// </summary>
+        /// <returns>
+        /// true when the reader was positioned on an attribute, false otherwise
+        /// </returns>
         public override bool MoveToElement()
         {
             return this.inner.MoveToElement();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Moves to the first attribute of the current node
+        /// </summary>
+        /// <returns>
+        /// true when an attribute exists, false otherwise
+        /// </returns>
         public override bool MoveToFirstAttribute()
         {
             return this.inner.MoveToFirstAttribute();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Moves to the next attribute of the current node
+        /// </summary>
+        /// <returns>
+        /// true when there is a next attribute, false otherwise
+        /// </returns>
         public override bool MoveToNextAttribute()
         {
             return this.inner.MoveToNextAttribute();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Reads the next node from the stream
+        /// </summary>
+        /// <returns>
+        /// true when a node was read, false when there are no more nodes
+        /// </returns>
         public override bool Read()
         {
             return this.inner.Read();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Parses the attribute value into one or more nodes
+        /// </summary>
+        /// <returns>
+        /// true when there are nodes to return, false otherwise
+        /// </returns>
         public override bool ReadAttributeValue()
         {
             return this.inner.ReadAttributeValue();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Resolves the entity reference of the current entity reference node
+        /// </summary>
         public override void ResolveEntity()
         {
             this.inner.ResolveEntity();
