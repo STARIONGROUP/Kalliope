@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class FactTypeShapeXmlReader : OrmBaseShapeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="FactTypeShape"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="factTypeShape">
@@ -99,7 +110,8 @@ namespace Kalliope.Xml.Readers
                             factTypeShape.Subject = reader.GetAttribute("ref");
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -132,7 +144,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 objectTypeShapeSubtree.MoveToContent();
                                 var objectTypeShape = new ObjectTypeShape();
-                                var objectTypeShapeXmlReader = new ObjectTypeShapeXmlReader();
+                                var objectTypeShapeXmlReader = new ObjectTypeShapeXmlReader(this.UnknownContentHandler);
                                 objectTypeShapeXmlReader.ReadXml(objectTypeShape, objectTypeShapeSubtree, modelThings);
                                 objectTypeShape.Container = factTypeShape.Id;
                                 factTypeShape.ObjectifiedFactTypeNameShapes.Add(objectTypeShape.Id);
@@ -143,7 +155,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 readingShapeSubtree.MoveToContent();
                                 var readingShape = new ReadingShape();
-                                var readingShapeXmlReader = new ReadingShapeXmlReader();
+                                var readingShapeXmlReader = new ReadingShapeXmlReader(this.UnknownContentHandler);
                                 readingShapeXmlReader.ReadXml(readingShape, readingShapeSubtree, modelThings);
                                 readingShape.Container = factTypeShape.Id;
                                 factTypeShape.ReadingShapes.Add(readingShape.Id);
@@ -154,7 +166,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 valueConstraintShapeSubtree.MoveToContent();
                                 var valueConstraintShape = new ValueConstraintShape();
-                                var valueConstraintShapecXmlReader = new ValueConstraintShapeXmlReader();
+                                var valueConstraintShapecXmlReader = new ValueConstraintShapeXmlReader(this.UnknownContentHandler);
                                 valueConstraintShapecXmlReader.ReadXml(valueConstraintShape, valueConstraintShapeSubtree, modelThings);
                                 valueConstraintShape.Container = factTypeShape.Id;
                                 factTypeShape.ValueConstraintShapes.Add(valueConstraintShape.Id);
@@ -166,7 +178,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 roleNameShapeSubtree.MoveToContent();
                                 var roleNameShape = new RoleNameShape();
-                                var roleNameShapeXmlReader = new RoleNameShapeXmlReader();
+                                var roleNameShapeXmlReader = new RoleNameShapeXmlReader(this.UnknownContentHandler);
                                 roleNameShapeXmlReader.ReadXml(roleNameShape, roleNameShapeSubtree, modelThings);
                                 roleNameShape.Container = factTypeShape.Id;
                                 factTypeShape.RoleNameShapes.Add(roleNameShape.Id);
@@ -177,14 +189,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 cardinalityConstraintShapeSubtree.MoveToContent();
                                 var cardinalityConstraintShape = new CardinalityConstraintShape();
-                                var cardinalityConstraintShapeXmlReader = new CardinalityConstraintShapeXmlReader();
+                                var cardinalityConstraintShapeXmlReader = new CardinalityConstraintShapeXmlReader(this.UnknownContentHandler);
                                 cardinalityConstraintShapeXmlReader.ReadXml(cardinalityConstraintShape, cardinalityConstraintShapeSubtree, modelThings);
                                 cardinalityConstraintShape.Container = factTypeShape.Id;
                                 factTypeShape.CardinalityConstraintShapes.Add(cardinalityConstraintShape.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -217,7 +230,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class ValueRangeXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ValueRangeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ValueRangeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ValueRange"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="valueRange">
@@ -63,6 +74,8 @@ namespace Kalliope.Xml.Readers
             {
                 valueRange.MaxInclusion = maxInclusion;
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

@@ -1,0 +1,124 @@
+// -------------------------------------------------------------------------------------------------
+// <copyright file="UnknownContentHandler.cs" company="Starion Group S.A.">
+//
+//   Copyright 2022-2026 Starion Group S.A.
+//
+//   Licensed under the Apache License, Version 2.0 (the "License");
+//   you may not use this file except in compliance with the License.
+//   You may obtain a copy of the License at
+//
+//       http://www.apache.org/licenses/LICENSE-2.0
+//
+//   Unless required by applicable law or agreed to in writing, software
+//   distributed under the License is distributed on an "AS IS" BASIS,
+//   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//   See the License for the specific language governing permissions and
+//   limitations under the License.
+//
+// </copyright>
+// ------------------------------------------------------------------------------------------------
+
+namespace Kalliope.Xml.Readers
+{
+    using System;
+    using System.Xml;
+
+    using Kalliope.Xml.Extensions;
+
+    using Microsoft.Extensions.Logging;
+
+    /// <summary>
+    /// The purpose of the <see cref="UnknownContentHandler"/> is to handle the XML elements that are not supported
+    /// by the readers in one way: the element is skipped and logged, or, when strict, an exception is thrown
+    /// </summary>
+    public class UnknownContentHandler
+    {
+        /// <summary>
+        /// The <see cref="ILogger"/> used to log the elements that are skipped
+        /// </summary>
+        private readonly ILogger logger;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UnknownContentHandler"/> class
+        /// </summary>
+        /// <param name="logger">
+        /// The <see cref="ILogger"/> used to log the elements that are skipped
+        /// </param>
+        /// <param name="strict">
+        /// a value indicating whether an exception is thrown for an element that is not supported
+        /// </param>
+        public UnknownContentHandler(ILogger logger, bool strict)
+        {
+            this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+            this.Strict = strict;
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether an exception is thrown for an element that is not supported
+        /// </summary>
+        public bool Strict { get; }
+
+        /// <summary>
+        /// Handles the element on which the <see cref="XmlReader"/> is positioned, which is not supported
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element. When the element is skipped, the
+        /// reader is positioned on the end of the element, so that the next read moves to the content that follows it
+        /// </param>
+        /// <exception cref="NotSupportedException">
+        /// thrown when <see cref="Strict"/> is true
+        /// </exception>
+        public void Handle(XmlReader reader)
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException(nameof(reader));
+            }
+
+            var lineInfo = reader as IXmlLineInfo;
+            var lineNumber = lineInfo?.LineNumber ?? 0;
+            var linePosition = lineInfo?.LinePosition ?? 0;
+
+            if (this.Strict)
+            {
+                throw new NotSupportedException($"The {reader.Name} element at line {lineNumber}, position {linePosition} is not supported");
+            }
+
+            this.logger.LogWarning("The {ElementName} element at line {LineNumber}, position {LinePosition} is not supported and is skipped", reader.Name, lineNumber, linePosition);
+
+            reader.RunToEndOfSubtree();
+        }
+
+        /// <summary>
+        /// Handles all the child elements of the element on which the <see cref="XmlReader"/> is positioned. This is
+        /// used for elements of which only the attributes are supported
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element. The reader is positioned on the
+        /// end of the element afterwards, so the attributes of the element must be read first
+        /// </param>
+        /// <exception cref="NotSupportedException">
+        /// thrown when <see cref="Strict"/> is true and the element has a child element
+        /// </exception>
+        public void HandleChildElements(XmlReader reader)
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException(nameof(reader));
+            }
+
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.NodeType == XmlNodeType.Element)
+                    {
+                        this.Handle(subtree);
+                    }
+                }
+            }
+        }
+    }
+}

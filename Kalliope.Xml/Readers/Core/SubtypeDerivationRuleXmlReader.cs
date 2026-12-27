@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SubtypeDerivationRuleXmlReader : RolePathOwnerXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SubtypeDerivationRuleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SubtypeDerivationRuleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="SubtypeDerivationRule"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -61,13 +71,14 @@ namespace Kalliope.Xml.Readers
                             {
                                 subtypeDerivationPathSubtree.MoveToContent();
                                 var subtypeDerivationPath = new SubtypeDerivationPath();
-                                var subtypeDerivationPathXmlReader = new SubtypeDerivationPathXmlReader();
+                                var subtypeDerivationPathXmlReader = new SubtypeDerivationPathXmlReader(this.UnknownContentHandler);
                                 subtypeDerivationPathXmlReader.ReadXml(subtypeDerivationPath, subtypeDerivationPathSubtree, modelThings);
                                 subtypeDerivationRule.Container = subtypeDerivationPath.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

@@ -31,6 +31,17 @@ namespace Kalliope.Xml.Readers
 	/// </summary>
     public class ObjectTypeCardinalityConstraintXmlReader : CardinalityConstraintXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectTypeCardinalityConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectTypeCardinalityConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
 		/// <summary>
 		/// Reads the properties of the provided <see cref="ObjectTypeCardinalityConstraint"/> from the <see cref="XmlReader"/>
 		/// </summary>
@@ -63,7 +74,8 @@ namespace Kalliope.Xml.Readers
 							}
 							break;
 						default:
-							throw new NotSupportedException($"{localName} not yet supported");
+							this.UnknownContentHandler.Handle(reader);
+							break;
 					}
 				}
 			}
@@ -93,14 +105,15 @@ namespace Kalliope.Xml.Readers
 							{
 								cardinalityRangehSubTree.MoveToContent();
 								var cardinalityRange = new CardinalityRange();
-								var cardinalityRangeXmlReader = new CardinalityRangeXmlReader();
+								var cardinalityRangeXmlReader = new CardinalityRangeXmlReader(this.UnknownContentHandler);
 								cardinalityRangeXmlReader.ReadXml(cardinalityRange, cardinalityRangehSubTree, modelThings);
 								cardinalityRange.Container = objectTypeCardinalityConstraint.Id;
 								objectTypeCardinalityConstraint.Ranges.Add(cardinalityRange.Id);
 							}
 							break;
 						default:
-							throw new NotSupportedException($"{localName} not yet supported");
+							this.UnknownContentHandler.Handle(reader);
+							break;
 					}
 				}
 			}

@@ -20,11 +20,11 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="ExpressionXmlReader"/> is to deserialize a <see cref="Expression"/>
@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ExpressionXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ExpressionXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ExpressionXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="Expression"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -61,10 +72,11 @@ namespace Kalliope.Xml.Readers
                         switch (localName)
                         {
                             case "Body":
-                                expression.Body = bodySubtree.ReadElementContentAsString();
+                                expression.Body = bodySubtree.ReadElementText();
                                 break;
                             default:
-                                throw new NotSupportedException($"{localName} not yet supported");
+                                this.UnknownContentHandler.Handle(bodySubtree);
+                                break;
                         }
                     }
                 }

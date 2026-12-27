@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ImpliedFactTypeXmlReader : FactTypeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ImpliedFactTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ImpliedFactTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ImpliedFactType"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="impliedFactType">

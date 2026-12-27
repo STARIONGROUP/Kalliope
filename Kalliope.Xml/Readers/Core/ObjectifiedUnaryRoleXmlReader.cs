@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ObjectifiedUnaryRoleXmlReader : RoleXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectifiedUnaryRoleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectifiedUnaryRoleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ObjectifiedUnaryRole"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="objectifiedUnaryRole">

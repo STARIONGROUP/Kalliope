@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class PathConditionRootValueConstraintXmlReader : ValueConstraintXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PathConditionRootValueConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public PathConditionRootValueConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

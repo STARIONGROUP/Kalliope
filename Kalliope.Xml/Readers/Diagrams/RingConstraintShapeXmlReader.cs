@@ -31,5 +31,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class RingConstraintShapeXmlReader : ExternalConstraintShapeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RingConstraintShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RingConstraintShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

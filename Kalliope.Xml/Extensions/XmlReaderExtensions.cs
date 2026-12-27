@@ -28,6 +28,27 @@ namespace Kalliope.Xml.Extensions
     internal static class XmlReaderExtensions
     {
         /// <summary>
+        /// Reads the text of the element on which the <see cref="XmlReader"/> is positioned
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element. The reader is positioned on the
+        /// end of the element afterwards, and not on the node that follows it as is the case with
+        /// <see cref="XmlReader.ReadElementContentAsString()"/>, so that the next read does not skip that node
+        /// </param>
+        /// <returns>
+        /// The text of the element
+        /// </returns>
+        internal static string ReadElementText(this XmlReader reader)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                return subtree.ReadElementContentAsString();
+            }
+        }
+
+        /// <summary>
         /// Proceeds an <see cref="XmlReader"/> to the next xml element based on the same hierarchical level of the currently selected xml element
         /// </summary>
         /// <param name="reader">The <see cref="XmlReader"/></param>

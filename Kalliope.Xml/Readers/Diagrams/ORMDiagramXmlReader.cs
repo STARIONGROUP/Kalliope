@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class OrmDiagramXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="OrmDiagramXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public OrmDiagramXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="OrmDiagram"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="ormDiagram">
@@ -82,7 +93,8 @@ namespace Kalliope.Xml.Readers
                             ormDiagram.Subject = reader.GetAttribute("ref");
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -115,7 +127,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 objectTypeShapeSubtree.MoveToContent();
                                 var objectTypeShape = new ObjectTypeShape();
-                                var objectTypeShapeXmlReader = new ObjectTypeShapeXmlReader();
+                                var objectTypeShapeXmlReader = new ObjectTypeShapeXmlReader(this.UnknownContentHandler);
                                 objectTypeShapeXmlReader.ReadXml(objectTypeShape, objectTypeShapeSubtree, modelThings);
                                 objectTypeShape.Container = ormDiagram.Id;
                                 ormDiagram.ObjectTypeShapes.Add(objectTypeShape.Id);
@@ -127,7 +139,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 factTypeShapeSubtree.MoveToContent();
                                 var factTypeShape = new FactTypeShape();
-                                var factTypeShapeXmlReader = new FactTypeShapeXmlReader();
+                                var factTypeShapeXmlReader = new FactTypeShapeXmlReader(this.UnknownContentHandler);
                                 factTypeShapeXmlReader.ReadXml(factTypeShape, factTypeShapeSubtree, modelThings);
                                 factTypeShape.Container = ormDiagram.Id;
                                 ormDiagram.FactTypeShapes.Add(factTypeShape.Id);
@@ -139,7 +151,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 externalConstraintShapeSubtree.MoveToContent();
                                 var externalConstraintShape = new ExternalConstraintShape();
-                                var externalConstraintShapeXmlReader = new ExternalConstraintShapeXmlReader();
+                                var externalConstraintShapeXmlReader = new ExternalConstraintShapeXmlReader(this.UnknownContentHandler);
                                 externalConstraintShapeXmlReader.ReadXml(externalConstraintShape, externalConstraintShapeSubtree, modelThings);
                                 externalConstraintShape.Container = ormDiagram.Id;
                                 ormDiagram.ExternalConstraintShapes.Add(externalConstraintShape.Id);
@@ -150,7 +162,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 frequencyConstraintShapeSubtree.MoveToContent();
                                 var frequencyConstraintShape = new FrequencyConstraintShape();
-                                var frequencyConstraintShapeXmlReader = new FrequencyConstraintShapeXmlReader();
+                                var frequencyConstraintShapeXmlReader = new FrequencyConstraintShapeXmlReader(this.UnknownContentHandler);
                                 frequencyConstraintShapeXmlReader.ReadXml(frequencyConstraintShape, frequencyConstraintShapeSubtree, modelThings);
                                 frequencyConstraintShape.Container = ormDiagram.Id;
                                 ormDiagram.FrequencyConstraintShapes.Add(frequencyConstraintShape.Id);
@@ -161,7 +173,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 ringConstraintShapeSubtree.MoveToContent();
                                 var ringConstraintShape = new RingConstraintShape();
-                                var ringConstraintShapeXmlReader = new RingConstraintShapeXmlReader();
+                                var ringConstraintShapeXmlReader = new RingConstraintShapeXmlReader(this.UnknownContentHandler);
                                 ringConstraintShapeXmlReader.ReadXml(ringConstraintShape, ringConstraintShapeSubtree, modelThings);
                                 ringConstraintShape.Container = ormDiagram.Id;
                                 ormDiagram.RingConstraintShapes.Add(ringConstraintShape.Id);
@@ -172,7 +184,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 valueComparisonConstraintShapeSubtree.MoveToContent();
                                 var valueComparisonConstraintShape = new ValueComparisonConstraintShape();
-                                var valueComparisonConstraintShapeXmlReader = new ValueComparisonConstraintShapeXmlReader();
+                                var valueComparisonConstraintShapeXmlReader = new ValueComparisonConstraintShapeXmlReader(this.UnknownContentHandler);
                                 valueComparisonConstraintShapeXmlReader.ReadXml(valueComparisonConstraintShape, valueComparisonConstraintShapeSubtree, modelThings);
                                 valueComparisonConstraintShape.Container = ormDiagram.Id;
                                 ormDiagram.ValueComparisonConstraintShapes.Add(valueComparisonConstraintShape.Id);
@@ -183,14 +195,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 modelNoteShapeSubtree.MoveToContent();
                                 var modelNoteShape = new ModelNoteShape();
-                                var modelNoteShapeXmlReader = new ModelNoteShapeXmlReader();
+                                var modelNoteShapeXmlReader = new ModelNoteShapeXmlReader(this.UnknownContentHandler);
                                 modelNoteShapeXmlReader.ReadXml(modelNoteShape, modelNoteShapeSubtree, modelThings);
                                 modelNoteShape.Container = ormDiagram.Id;
                                 ormDiagram.ModelNoteShapes.Add(modelNoteShape.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

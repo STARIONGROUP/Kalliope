@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
     using Kalliope.DTO;
@@ -31,6 +30,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class OrmModelXmlReader : OrmNamedElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OrmModelXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public OrmModelXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Generates a <see cref="OrmModel"/> object from its XML representation.
         /// </summary>
@@ -129,7 +139,7 @@ namespace Kalliope.Xml.Readers
                             using (var modelErrorsSubtree = reader.ReadSubtree())
                             {
                                 modelErrorsSubtree.MoveToContent();
-                                this.ReadModelErrors(ormModel, modelErrorsSubtree, modelThings);
+                                this.UnknownContentHandler.HandleChildElements(modelErrorsSubtree);
                             }
                             break;
                         case "RecognizedPhrases":
@@ -147,7 +157,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -180,14 +191,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 definitionSubtree.MoveToContent();
                                 var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader();
+                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
                                 definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
                                 definition.Container = ormModel.Id;
                                 ormModel.Definition = definition.Id;
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -221,14 +233,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 noteSubtree.MoveToContent();
                                 var note = new Note();
-                                var noteXmlReader = new NoteXmlReader();
+                                var noteXmlReader = new NoteXmlReader(this.UnknownContentHandler);
                                 noteXmlReader.ReadXml(note, noteSubtree, modelThings);
                                 note.Container = ormModel.Id;
                                 ormModel.Note = note.Id;
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -262,7 +275,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 entityTypeSubtree.MoveToContent();
                                 var entityType = new EntityType();
-                                var entityTypeXmlReader = new EntityTypeXmlReader();
+                                var entityTypeXmlReader = new EntityTypeXmlReader(this.UnknownContentHandler);
                                 entityTypeXmlReader.ReadXml(entityType, entityTypeSubtree, modelThings);
                                 entityType.Container = ormModel.Id;
                                 ormModel.ObjectTypes.Add(entityType.Id);
@@ -273,7 +286,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 valueTypeSubtree.MoveToContent();
                                 var valueType = new DTO.ValueType();
-                                var valueTypeXmlReader = new ValueTypeXmlReader();
+                                var valueTypeXmlReader = new ValueTypeXmlReader(this.UnknownContentHandler);
                                 valueTypeXmlReader.ReadXml(valueType, valueTypeSubtree, modelThings);
                                 valueType.Container = ormModel.Id;
                                 ormModel.ObjectTypes.Add(valueType.Id);
@@ -284,14 +297,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 objectifiedTypeSubtree.MoveToContent();
                                 var objectifiedType = new ObjectifiedType();
-                                var objectifiedTypeXmlReader = new ObjectifiedTypeXmlReader();
+                                var objectifiedTypeXmlReader = new ObjectifiedTypeXmlReader(this.UnknownContentHandler);
                                 objectifiedTypeXmlReader.ReadXml(objectifiedType, objectifiedTypeSubtree, modelThings);
                                 objectifiedType.Container = ormModel.Id;
                                 ormModel.ObjectTypes.Add(objectifiedType.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -324,7 +338,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 factSubtree.MoveToContent();
                                 var factType = new FactType();
-                                var factTypeXmlReader = new FactTypeXmlReader();
+                                var factTypeXmlReader = new FactTypeXmlReader(this.UnknownContentHandler);
                                 factTypeXmlReader.ReadXml(factType, factSubtree, modelThings);
                                 factType.Container = ormModel.Id;
                                 ormModel.FactTypes.Add(factType.Id);
@@ -335,7 +349,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 impliedFactSubtree.MoveToContent();
                                 var impliedFact = new ImpliedFactType();
-                                var impliedFactXmlReader = new ImpliedFactTypeXmlReader();
+                                var impliedFactXmlReader = new ImpliedFactTypeXmlReader(this.UnknownContentHandler);
                                 impliedFactXmlReader.ReadXml(impliedFact, impliedFactSubtree, modelThings);
                                 impliedFact.Container = ormModel.Id;
                                 ormModel.FactTypes.Add(impliedFact.Id);
@@ -346,14 +360,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 subtypeFactSubtree.MoveToContent();
                                 var subtypeFact = new SubtypeFact();
-                                var subtypeFactXmlReader = new SubtypeFactXmlReader();
+                                var subtypeFactXmlReader = new SubtypeFactXmlReader(this.UnknownContentHandler);
                                 subtypeFactXmlReader.ReadXml(subtypeFact, subtypeFactSubtree, modelThings);
                                 subtypeFact.Container = ormModel.Id;
                                 ormModel.FactTypes.Add(subtypeFact.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -387,7 +402,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var equalityConstraint = new EqualityConstraint();
-                                var equalityConstraintXmlReader = new EqualityConstraintXmlReader();
+                                var equalityConstraintXmlReader = new EqualityConstraintXmlReader(this.UnknownContentHandler);
                                 equalityConstraintXmlReader.ReadXml(equalityConstraint, constraintSubtree, modelThings);
                                 equalityConstraint.Container = ormModel.Id;
                                 ormModel.SetComparisonConstraints.Add(equalityConstraint.Id);
@@ -398,7 +413,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var exclusionConstraint = new ExclusionConstraint();
-                                var exclusionConstraintXmlReader = new ExclusionConstraintXmlReader();
+                                var exclusionConstraintXmlReader = new ExclusionConstraintXmlReader(this.UnknownContentHandler);
                                 exclusionConstraintXmlReader.ReadXml(exclusionConstraint, constraintSubtree, modelThings);
                                 exclusionConstraint.Container = ormModel.Id;
                                 ormModel.SetComparisonConstraints.Add(exclusionConstraint.Id);
@@ -409,7 +424,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var frequencyConstraint = new FrequencyConstraint();
-                                var frequencyConstraintXmlReader = new FrequencyConstraintXmlReader();
+                                var frequencyConstraintXmlReader = new FrequencyConstraintXmlReader(this.UnknownContentHandler);
                                 frequencyConstraintXmlReader.ReadXml(frequencyConstraint, constraintSubtree, modelThings);
                                 frequencyConstraint.Container = ormModel.Id;
                                 ormModel.SetConstraints.Add(frequencyConstraint.Id);
@@ -420,7 +435,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var mandatoryConstraint = new MandatoryConstraint();
-                                var mandatoryConstraintXmlReader = new MandatoryConstraintXmlReader();
+                                var mandatoryConstraintXmlReader = new MandatoryConstraintXmlReader(this.UnknownContentHandler);
                                 mandatoryConstraintXmlReader.ReadXml(mandatoryConstraint, constraintSubtree, modelThings);
                                 mandatoryConstraint.Container = ormModel.Id;
                                 ormModel.SetConstraints.Add(mandatoryConstraint.Id);
@@ -431,7 +446,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var ringConstraint = new RingConstraint();
-                                var ringConstraintXmlReader = new RingConstraintXmlReader();
+                                var ringConstraintXmlReader = new RingConstraintXmlReader(this.UnknownContentHandler);
                                 ringConstraintXmlReader.ReadXml(ringConstraint, constraintSubtree, modelThings);
                                 ringConstraint.Container = ormModel.Id;
                                 ormModel.SetConstraints.Add(ringConstraint.Id);
@@ -442,7 +457,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var subsetConstraint = new SubsetConstraint();
-                                var subsetConstraintXmlReader = new SubsetConstraintXmlReader();
+                                var subsetConstraintXmlReader = new SubsetConstraintXmlReader(this.UnknownContentHandler);
                                 subsetConstraintXmlReader.ReadXml(subsetConstraint, constraintSubtree, modelThings);
                                 subsetConstraint.Container = ormModel.Id;
                                 ormModel.SetComparisonConstraints.Add(subsetConstraint.Id);
@@ -453,7 +468,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var uniquenessConstraint = new UniquenessConstraint();
-                                var uniquenessConstraintXmlReader = new UniquenessConstraintXmlReader();
+                                var uniquenessConstraintXmlReader = new UniquenessConstraintXmlReader(this.UnknownContentHandler);
                                 uniquenessConstraintXmlReader.ReadXml(uniquenessConstraint, constraintSubtree, modelThings);
                                 uniquenessConstraint.Container = ormModel.Id;
                                 ormModel.SetConstraints.Add(uniquenessConstraint.Id);
@@ -464,14 +479,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 constraintSubtree.MoveToContent();
                                 var valueComparisonConstraint = new ValueComparisonConstraint();
-                                var valueComparisonConstraintXmlReader = new ValueComparisonConstraintXmlReader();
+                                var valueComparisonConstraintXmlReader = new ValueComparisonConstraintXmlReader(this.UnknownContentHandler);
                                 valueComparisonConstraintXmlReader.ReadXml(valueComparisonConstraint, constraintSubtree, modelThings);
                                 valueComparisonConstraint.Container = ormModel.Id;
                                 ormModel.SetConstraints.Add(valueComparisonConstraint.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -504,7 +520,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var autoCounterNumericDataType = new AutoCounterNumericDataType();
-                                var autoCounterNumericDataTypeXmlReader = new AutoCounterNumericDataTypeXmlReader();
+                                var autoCounterNumericDataTypeXmlReader = new AutoCounterNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 autoCounterNumericDataTypeXmlReader.ReadXml(autoCounterNumericDataType, dataTypeSubtree, modelThings );
                                 autoCounterNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(autoCounterNumericDataType.Id);
@@ -515,7 +531,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var autoTimestampTemporalDataType = new AutoTimestampTemporalDataType();
-                                var autoTimestampTemporalDataTypeXmlReader = new AutoTimestampTemporalDataTypeXmlReader();
+                                var autoTimestampTemporalDataTypeXmlReader = new AutoTimestampTemporalDataTypeXmlReader(this.UnknownContentHandler);
                                 autoTimestampTemporalDataTypeXmlReader.ReadXml(autoTimestampTemporalDataType, dataTypeSubtree, modelThings);
                                 autoTimestampTemporalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(autoTimestampTemporalDataType.Id);
@@ -526,7 +542,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var dateAndTimeTemporalDataType = new DateAndTimeTemporalDataType();
-                                var dateAndTimeTemporalDataTypeXmlReader = new DateAndTimeTemporalDataTypeXmlReader();
+                                var dateAndTimeTemporalDataTypeXmlReader = new DateAndTimeTemporalDataTypeXmlReader(this.UnknownContentHandler);
                                 dateAndTimeTemporalDataTypeXmlReader.ReadXml(dateAndTimeTemporalDataType, dataTypeSubtree, modelThings);
                                 dateAndTimeTemporalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(dateAndTimeTemporalDataType.Id);
@@ -537,7 +553,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var dateTemporalDataType = new DateTemporalDataType();
-                                var dateTemporalDataTypeXmlReader = new DateTemporalDataTypeXmlReader();
+                                var dateTemporalDataTypeXmlReader = new DateTemporalDataTypeXmlReader(this.UnknownContentHandler);
                                 dateTemporalDataTypeXmlReader.ReadXml(dateTemporalDataType, dataTypeSubtree, modelThings );
                                 dateTemporalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(dateTemporalDataType.Id);
@@ -548,7 +564,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var decimalNumericDataType = new DecimalNumericDataType();
-                                var decimalNumericDataTypeXmlReader = new DecimalNumericDataTypeXmlReader();
+                                var decimalNumericDataTypeXmlReader = new DecimalNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 decimalNumericDataTypeXmlReader.ReadXml(decimalNumericDataType, dataTypeSubtree, modelThings);
                                 decimalNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(decimalNumericDataType.Id);
@@ -559,7 +575,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var doublePrecisionFloatingPointNumericDataType = new DoublePrecisionFloatingPointNumericDataType();
-                                var doublePrecisionFloatingPointNumericDataTypeXmlReader = new DoublePrecisionFloatingPointNumericDataTypeXmlReader();
+                                var doublePrecisionFloatingPointNumericDataTypeXmlReader = new DoublePrecisionFloatingPointNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 doublePrecisionFloatingPointNumericDataTypeXmlReader.ReadXml(doublePrecisionFloatingPointNumericDataType, dataTypeSubtree, modelThings);
                                 doublePrecisionFloatingPointNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(doublePrecisionFloatingPointNumericDataType.Id);
@@ -570,7 +586,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var fixedLengthRawDataDataType = new FixedLengthRawDataDataType();
-                                var fixedLengthRawDataDataTypeXmlReader = new FixedLengthRawDataDataTypeXmlReader();
+                                var fixedLengthRawDataDataTypeXmlReader = new FixedLengthRawDataDataTypeXmlReader(this.UnknownContentHandler);
                                 fixedLengthRawDataDataTypeXmlReader.ReadXml(fixedLengthRawDataDataType, dataTypeSubtree, modelThings);
                                 fixedLengthRawDataDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(fixedLengthRawDataDataType.Id);
@@ -581,7 +597,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var fixedLengthTextDataType = new FixedLengthTextDataType();
-                                var fixedLengthTextDataTypeXmlReader = new FixedLengthTextDataTypeXmlReader();
+                                var fixedLengthTextDataTypeXmlReader = new FixedLengthTextDataTypeXmlReader(this.UnknownContentHandler);
                                 fixedLengthTextDataTypeXmlReader.ReadXml(fixedLengthTextDataType, dataTypeSubtree, modelThings);
                                 fixedLengthTextDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(fixedLengthTextDataType.Id);
@@ -592,7 +608,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var floatingPointNumericDataType = new FloatingPointNumericDataType();
-                                var floatingPointNumericDataTypeXmlReader = new FloatingPointNumericDataTypeXmlReader();
+                                var floatingPointNumericDataTypeXmlReader = new FloatingPointNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 floatingPointNumericDataTypeXmlReader.ReadXml(floatingPointNumericDataType, dataTypeSubtree, modelThings);
                                 floatingPointNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(floatingPointNumericDataType.Id);
@@ -603,7 +619,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var largeLengthRawDataDataType = new LargeLengthRawDataDataType();
-                                var largeLengthRawDataDataTypeXmlReader = new LargeLengthRawDataDataTypeXmlReader();
+                                var largeLengthRawDataDataTypeXmlReader = new LargeLengthRawDataDataTypeXmlReader(this.UnknownContentHandler);
                                 largeLengthRawDataDataTypeXmlReader.ReadXml(largeLengthRawDataDataType, dataTypeSubtree, modelThings);
                                 largeLengthRawDataDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(largeLengthRawDataDataType.Id);
@@ -614,7 +630,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var largeLengthTextDataType = new LargeLengthTextDataType();
-                                var largeLengthTextDataTypeXmlReader = new LargeLengthTextDataTypeXmlReader();
+                                var largeLengthTextDataTypeXmlReader = new LargeLengthTextDataTypeXmlReader(this.UnknownContentHandler);
                                 largeLengthTextDataTypeXmlReader.ReadXml(largeLengthTextDataType, dataTypeSubtree, modelThings);
                                 largeLengthTextDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(largeLengthTextDataType.Id);
@@ -625,7 +641,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var moneyNumericDataType = new MoneyNumericDataType();
-                                var moneyNumericDataTypeXmlReader = new MoneyNumericDataTypeXmlReader();
+                                var moneyNumericDataTypeXmlReader = new MoneyNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 moneyNumericDataTypeXmlReader.ReadXml(moneyNumericDataType, dataTypeSubtree, modelThings);
                                 moneyNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(moneyNumericDataType.Id);
@@ -636,7 +652,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var objectIdOtherDataType = new ObjectIdOtherDataType();
-                                var objectIdOtherDataTypeXmlReader = new ObjectIdOtherDataTypeXmlReader();
+                                var objectIdOtherDataTypeXmlReader = new ObjectIdOtherDataTypeXmlReader(this.UnknownContentHandler);
                                 objectIdOtherDataTypeXmlReader.ReadXml(objectIdOtherDataType, dataTypeSubtree, modelThings);
                                 objectIdOtherDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(objectIdOtherDataType.Id);
@@ -647,7 +663,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var oleObjectRawDataDataType = new OleObjectRawDataDataType();
-                                var oleObjectRawDataDataTypeXmlReader = new OleObjectRawDataDataTypeXmlReader();
+                                var oleObjectRawDataDataTypeXmlReader = new OleObjectRawDataDataTypeXmlReader(this.UnknownContentHandler);
                                 oleObjectRawDataDataTypeXmlReader.ReadXml(oleObjectRawDataDataType, dataTypeSubtree, modelThings);
                                 oleObjectRawDataDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(oleObjectRawDataDataType.Id);
@@ -658,7 +674,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var pictureRawDataDataType = new PictureRawDataDataType();
-                                var pictureRawDataDataTypeXmlReader = new PictureRawDataDataTypeXmlReader();
+                                var pictureRawDataDataTypeXmlReader = new PictureRawDataDataTypeXmlReader(this.UnknownContentHandler);
                                 pictureRawDataDataTypeXmlReader.ReadXml(pictureRawDataDataType, dataTypeSubtree, modelThings);
                                 pictureRawDataDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(pictureRawDataDataType.Id);
@@ -669,7 +685,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var rowIdOtherDataType = new RowIdOtherDataType();
-                                var rowIdOtherDataTypeXmlReader = new RowIdOtherDataTypeXmlReader();
+                                var rowIdOtherDataTypeXmlReader = new RowIdOtherDataTypeXmlReader(this.UnknownContentHandler);
                                 rowIdOtherDataTypeXmlReader.ReadXml(rowIdOtherDataType, dataTypeSubtree, modelThings);
                                 rowIdOtherDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(rowIdOtherDataType.Id);
@@ -680,7 +696,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var signedIntegerNumericDataType = new SignedIntegerNumericDataType();
-                                var signedIntegerNumericDataTypeXmlReader = new SignedIntegerNumericDataTypeXmlReader();
+                                var signedIntegerNumericDataTypeXmlReader = new SignedIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 signedIntegerNumericDataTypeXmlReader.ReadXml(signedIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 signedIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(signedIntegerNumericDataType.Id);
@@ -691,7 +707,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var signedLargeIntegerNumericDataType = new SignedLargeIntegerNumericDataType();
-                                var signedLargeIntegerNumericDataTypeXmlReader = new SignedLargeIntegerNumericDataTypeXmlReader();
+                                var signedLargeIntegerNumericDataTypeXmlReader = new SignedLargeIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 signedLargeIntegerNumericDataTypeXmlReader.ReadXml(signedLargeIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 signedLargeIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(signedLargeIntegerNumericDataType.Id);
@@ -702,7 +718,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var smallIntegerNumericDataType = new SignedSmallIntegerNumericDataType();
-                                var smallIntegerNumericDataTypeXmlReader = new SignedSmallIntegerNumericDataTypeXmlReader();
+                                var smallIntegerNumericDataTypeXmlReader = new SignedSmallIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 smallIntegerNumericDataTypeXmlReader.ReadXml(smallIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 smallIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(smallIntegerNumericDataType.Id);
@@ -713,7 +729,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var singlePrecisionFloatingPointNumericDataType = new SinglePrecisionFloatingPointNumericDataType();
-                                var singlePrecisionFloatingPointNumericDataTypeXmlReader = new SinglePrecisionFloatingPointNumericDataTypeXmlReader();
+                                var singlePrecisionFloatingPointNumericDataTypeXmlReader = new SinglePrecisionFloatingPointNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 singlePrecisionFloatingPointNumericDataTypeXmlReader.ReadXml(singlePrecisionFloatingPointNumericDataType, dataTypeSubtree, modelThings);
                                 singlePrecisionFloatingPointNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(singlePrecisionFloatingPointNumericDataType.Id);
@@ -724,7 +740,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var timeTemporalDataType = new TimeTemporalDataType();
-                                var timeTemporalDataTypeXmlReader = new TimeTemporalDataTypeXmlReader();
+                                var timeTemporalDataTypeXmlReader = new TimeTemporalDataTypeXmlReader(this.UnknownContentHandler);
                                 timeTemporalDataTypeXmlReader.ReadXml(timeTemporalDataType, dataTypeSubtree, modelThings);
                                 timeTemporalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(timeTemporalDataType.Id);
@@ -735,7 +751,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var trueOrFalseLogicalDataType = new TrueOrFalseLogicalDataType();
-                                var trueOrFalseLogicalDataTypeXmlReader = new TrueOrFalseLogicalDataTypeXmlReader();
+                                var trueOrFalseLogicalDataTypeXmlReader = new TrueOrFalseLogicalDataTypeXmlReader(this.UnknownContentHandler);
                                 trueOrFalseLogicalDataTypeXmlReader.ReadXml(trueOrFalseLogicalDataType, dataTypeSubtree, modelThings);
                                 trueOrFalseLogicalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(trueOrFalseLogicalDataType.Id);
@@ -746,7 +762,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var unsignedIntegerNumericDataType = new UnsignedIntegerNumericDataType();
-                                var unsignedIntegerNumericDataTypeXmlReader = new UnsignedIntegerNumericDataTypeXmlReader();
+                                var unsignedIntegerNumericDataTypeXmlReader = new UnsignedIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 unsignedIntegerNumericDataTypeXmlReader.ReadXml(unsignedIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 unsignedIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(unsignedIntegerNumericDataType.Id);
@@ -757,7 +773,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var unsignedLargeIntegerNumericDataType = new UnsignedLargeIntegerNumericDataType();
-                                var unsignedLargeIntegerNumericDataTypeXmlReader = new UnsignedLargeIntegerNumericDataTypeXmlReader();
+                                var unsignedLargeIntegerNumericDataTypeXmlReader = new UnsignedLargeIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 unsignedLargeIntegerNumericDataTypeXmlReader.ReadXml(unsignedLargeIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 unsignedLargeIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(unsignedLargeIntegerNumericDataType.Id);
@@ -768,7 +784,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var unsignedSmallIntegerNumericDataType = new UnsignedSmallIntegerNumericDataType();
-                                var unsignedSmallIntegerNumericDataTypeXmlReader = new UnsignedSmallIntegerNumericDataTypeXmlReader();
+                                var unsignedSmallIntegerNumericDataTypeXmlReader = new UnsignedSmallIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 unsignedSmallIntegerNumericDataTypeXmlReader.ReadXml(unsignedSmallIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 unsignedSmallIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(unsignedSmallIntegerNumericDataType.Id);
@@ -779,7 +795,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var unsignedTinyIntegerNumericDataType = new UnsignedTinyIntegerNumericDataType();
-                                var unsignedTinyIntegerNumericDataTypeXmlReader = new UnsignedTinyIntegerNumericDataTypeXmlReader();
+                                var unsignedTinyIntegerNumericDataTypeXmlReader = new UnsignedTinyIntegerNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 unsignedTinyIntegerNumericDataTypeXmlReader.ReadXml(unsignedTinyIntegerNumericDataType, dataTypeSubtree, modelThings);
                                 unsignedTinyIntegerNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(unsignedTinyIntegerNumericDataType.Id);
@@ -790,7 +806,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var unspecifiedDataType = new UnspecifiedDataType();
-                                var unspecifiedDataTypeXmlReader = new UnspecifiedDataTypeXmlReader();
+                                var unspecifiedDataTypeXmlReader = new UnspecifiedDataTypeXmlReader(this.UnknownContentHandler);
                                 unspecifiedDataTypeXmlReader.ReadXml(unspecifiedDataType, dataTypeSubtree, modelThings);
                                 unspecifiedDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(unspecifiedDataType.Id);
@@ -801,7 +817,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var uUIDNumericDataType = new UUIDNumericDataType();
-                                var uUIDNumericDataTypeXmlReader = new UUIDNumericDataTypeXmlReader();
+                                var uUIDNumericDataTypeXmlReader = new UUIDNumericDataTypeXmlReader(this.UnknownContentHandler);
                                 uUIDNumericDataTypeXmlReader.ReadXml(uUIDNumericDataType, dataTypeSubtree, modelThings);
                                 uUIDNumericDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(uUIDNumericDataType.Id);
@@ -812,7 +828,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var variableLengthRawDataDataType = new VariableLengthRawDataDataType();
-                                var variableLengthRawDataDataTypeXmlReader = new VariableLengthRawDataDataTypeXmlReader();
+                                var variableLengthRawDataDataTypeXmlReader = new VariableLengthRawDataDataTypeXmlReader(this.UnknownContentHandler);
                                 variableLengthRawDataDataTypeXmlReader.ReadXml(variableLengthRawDataDataType, dataTypeSubtree, modelThings);
                                 variableLengthRawDataDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(variableLengthRawDataDataType.Id);
@@ -824,7 +840,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var variableLengthTextDataType = new VariableLengthTextDataType();
-                                var variableLengthTextDataTypeXmlReader = new VariableLengthTextDataTypeXmlReader();
+                                var variableLengthTextDataTypeXmlReader = new VariableLengthTextDataTypeXmlReader(this.UnknownContentHandler);
                                 variableLengthTextDataTypeXmlReader.ReadXml(variableLengthTextDataType, dataTypeSubtree, modelThings);
                                 variableLengthTextDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(variableLengthTextDataType.Id);
@@ -836,14 +852,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 dataTypeSubtree.MoveToContent();
                                 var yesOrNoLogicalDataType = new YesOrNoLogicalDataType();
-                                var yesOrNoLogicalDataTypeXmlReader = new YesOrNoLogicalDataTypeXmlReader();
+                                var yesOrNoLogicalDataTypeXmlReader = new YesOrNoLogicalDataTypeXmlReader(this.UnknownContentHandler);
                                 yesOrNoLogicalDataTypeXmlReader.ReadXml(yesOrNoLogicalDataType, dataTypeSubtree, modelThings);
                                 yesOrNoLogicalDataType.Container = ormModel.Id;
                                 ormModel.DataTypes.Add(yesOrNoLogicalDataType.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -876,14 +893,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 modelNoteSubtree.MoveToContent();
                                 var modelNote = new ModelNote();
-                                var modelNoteXmlReader = new ModelNoteXmlReader();
+                                var modelNoteXmlReader = new ModelNoteXmlReader(this.UnknownContentHandler);
                                 modelNoteXmlReader.ReadXml(modelNote, modelNoteSubtree, modelThings);
                                 modelNote.Container = ormModel.Id;
                                 ormModel.Notes.Add(modelNote.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -916,14 +934,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 customReferenceModeSubtree.MoveToContent();
                                 var customReferenceMode = new CustomReferenceMode();
-                                var customReferenceModeXmlReader = new CustomReferenceModeXmlReader();
+                                var customReferenceModeXmlReader = new CustomReferenceModeXmlReader(this.UnknownContentHandler);
                                 customReferenceModeXmlReader.ReadXml(customReferenceMode, customReferenceModeSubtree, modelThings);
                                 customReferenceMode.Container = ormModel.Id;
                                 ormModel.ReferenceModes.Add(customReferenceMode.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -956,14 +975,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 referenceModeKindsSubtree.MoveToContent();
                                 var referenceModeKind = new ReferenceModeKind();
-                                var referenceModeKindXmlReader = new ReferenceModeKindXmlReader();
+                                var referenceModeKindXmlReader = new ReferenceModeKindXmlReader(this.UnknownContentHandler);
                                 referenceModeKindXmlReader.ReadXml(referenceModeKind, referenceModeKindsSubtree, modelThings);
                                 referenceModeKind.Container = ormModel.Id;
                                 ormModel.ReferenceModeKinds.Add(referenceModeKind.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -996,50 +1016,14 @@ namespace Kalliope.Xml.Readers
                             {
                                 functionSubtree.MoveToContent();
                                 var function = new Function();
-                                var functionXmlReader = new FunctionXmlReader();
+                                var functionXmlReader = new FunctionXmlReader(this.UnknownContentHandler);
                                 functionXmlReader.ReadXml(function, functionSubtree, modelThings);
                                 function.Container = ormModel.Id;
                                 ormModel.Functions.Add(function.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Reads the <see cref="ModelError"/>s
-        /// </summary>
-        /// <param name="ormModel">
-        /// The subject <see cref="OrmModel"/> that is to be deserialized and is the container of the <see cref="ModelError"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadModelErrors(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "ORMElementsNotOnDiagramError":
-                            Console.WriteLine("ElementsNotOnDiagramError not yet supported");
-                            break;
-                        case "RelationalElementsNotOnDiagramError":
-                            Console.WriteLine("RelationalElementsNotOnDiagramError not yet supported");
-                            break;
-                        default:
-                            //TODO: implement model error parsing throw new System.NotSupportedException($"{localName} not yet supported");
-                            Console.WriteLine($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
                             break;
                     }
                 }
@@ -1074,14 +1058,15 @@ namespace Kalliope.Xml.Readers
 							{
 								recognizedPhraseSubtree.MoveToContent();
 								var recognizedPhrase = new RecognizedPhrase();
-								var recognizedPhraseReader = new RecognizedPhraseXmlReader();
+								var recognizedPhraseReader = new RecognizedPhraseXmlReader(this.UnknownContentHandler);
 								recognizedPhraseReader.ReadXml(recognizedPhrase, recognizedPhraseSubtree, modelThings);
 								recognizedPhrase.Container = ormModel.Id;
 								ormModel.RecognizedPhrases.Add(recognizedPhrase.Id);
 							}
 							break;
 				        default:
-							throw new System.NotSupportedException($"{localName} not yet supported");
+							this.UnknownContentHandler.Handle(reader);
+							break;
 			        }
                 }
 	        }
@@ -1115,7 +1100,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 customPropertySubtree.MoveToContent();
                                 var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader();
+                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
                                 customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
                                 customProperty.Container = ormModel.Id;
                                 ormModel.Extensions.Add(customProperty.Id);
@@ -1124,7 +1109,8 @@ namespace Kalliope.Xml.Readers
                             break;
 
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class MandatoryConstraintXmlReader : SetConstraintXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="MandatoryConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public MandatoryConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="MandatoryConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="mandatoryConstraint">
@@ -111,7 +122,8 @@ namespace Kalliope.Xml.Readers
                                 }
                                 break;
                             default:
-                                throw new NotSupportedException($"{localName} not yet supported");
+                                this.UnknownContentHandler.Handle(reader);
+                                break;
                         }
                     }
                 }

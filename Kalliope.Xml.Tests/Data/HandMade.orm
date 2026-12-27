@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Hand-made model, not saved by NORMA. It contains element kinds that the readers support but that do not occur in the
+  other test models. The structure of the ElementOrganizations is based on what the readers expect, as there is no
+  schema or sample file for it in this repository.
+-->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+  <orm:ORMModel id="_MODEL" Name="HandMade">
+    <orm:Objects>
+      <orm:EntityType id="_E1" Name="Person">
+        <orm:PlayedRoles>
+          <orm:Role ref="_R1" />
+        </orm:PlayedRoles>
+      </orm:EntityType>
+    </orm:Objects>
+    <orm:Facts>
+      <orm:Fact id="_F1" _Name="PersonSmokes">
+        <orm:FactRoles>
+          <orm:Role id="_R1" Name="">
+            <orm:RolePlayer ref="_E1" />
+            <orm:ValueRestriction>
+              <orm:RoleValueConstraint id="_RVC1" Name="RoleValueConstraint1">
+                <orm:Definitions>
+                  <orm:Definition id="_DEF1">
+                    <orm:Text>The allowed values</orm:Text>
+                  </orm:Definition>
+                </orm:Definitions>
+                <orm:ValueRanges>
+                  <orm:ValueRange id="_VR1" MinValue="1" MaxValue="5" MinInclusion="NotSet" MaxInclusion="NotSet" />
+                </orm:ValueRanges>
+              </orm:RoleValueConstraint>
+            </orm:ValueRestriction>
+          </orm:Role>
+        </orm:FactRoles>
+      </orm:Fact>
+    </orm:Facts>
+    <orm:DataTypes>
+      <orm:AutoCounterNumericDataType id="_DT01" />
+      <orm:AutoTimestampTemporalDataType id="_DT02" />
+      <orm:DateAndTimeTemporalDataType id="_DT03" />
+      <orm:DateTemporalDataType id="_DT04" />
+      <orm:DecimalNumericDataType id="_DT05" />
+      <orm:DoublePrecisionFloatingPointNumericDataType id="_DT06" />
+      <orm:FixedLengthRawDataDataType id="_DT07" />
+      <orm:FixedLengthTextDataType id="_DT08" />
+      <orm:FloatingPointNumericDataType id="_DT09" />
+      <orm:LargeLengthRawDataDataType id="_DT10" />
+      <orm:LargeLengthTextDataType id="_DT11" />
+      <orm:MoneyNumericDataType id="_DT12" />
+      <orm:ObjectIdOtherDataType id="_DT13" />
+      <orm:OleObjectRawDataDataType id="_DT14" />
+      <orm:PictureRawDataDataType id="_DT15" />
+      <orm:RowIdOtherDataType id="_DT16" />
+      <orm:SignedIntegerNumericDataType id="_DT17" />
+      <orm:SignedLargeIntegerNumericDataType id="_DT18" />
+      <orm:SignedSmallIntegerNumericDataType id="_DT19" />
+      <orm:SinglePrecisionFloatingPointNumericDataType id="_DT20" />
+      <orm:TimeTemporalDataType id="_DT21" />
+      <orm:TrueOrFalseLogicalDataType id="_DT22" />
+      <orm:UnsignedIntegerNumericDataType id="_DT23" />
+      <orm:UnsignedLargeIntegerNumericDataType id="_DT24" />
+      <orm:UnsignedSmallIntegerNumericDataType id="_DT25" />
+      <orm:UnsignedTinyIntegerNumericDataType id="_DT26" />
+      <orm:UnspecifiedDataType id="_DT27" />
+      <orm:UUIDNumericDataType id="_DT28" />
+      <orm:VariableLengthRawDataDataType id="_DT29" />
+      <orm:VariableLengthTextDataType id="_DT30" />
+      <orm:YesOrNoLogicalDataType id="_DT31" />
+    </orm:DataTypes>
+  </orm:ORMModel>
+  <ElementOrganizations id="_EO1">
+    <ORMModel ref="_MODEL" />
+    <Hierarchies>
+      <Hierarchy id="_H1" RootElementName="people">
+        <ObjectTypes>
+          <ObjectType id="_AO1" ref="_E1" XmlName="person">
+            <AbsorbedRoles>
+              <AbsorbedRole id="_AR1" XmlName="smokes">
+                <AbsorbedFactType ref="_AF1" />
+                <AbsorbedObjectType ref="_AO1" />
+              </AbsorbedRole>
+            </AbsorbedRoles>
+            <HierarchyChildren>
+              <HierarchyChild id="_HC1" XmlName="child" />
+            </HierarchyChildren>
+            <PossibleChildRoles>
+              <ChildRole id="_CR1" XmlName="smoker" />
+            </PossibleChildRoles>
+          </ObjectType>
+        </ObjectTypes>
+        <FactTypes>
+          <FactType id="_AF1" XmlName="personSmokes">
+            <PossibleChildRoles>
+              <ChildRole id="_CR2" XmlName="smoker" />
+            </PossibleChildRoles>
+            <AbsorbedRoles>
+              <AbsorbedRole id="_AR2" XmlName="smokes" />
+            </AbsorbedRoles>
+          </FactType>
+        </FactTypes>
+      </Hierarchy>
+    </Hierarchies>
+    <HierarchyColorSchemes>
+      <HierarchyColorScheme id="_CS1">
+        <ColorAspects>
+          <TopLevel>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="Red" />
+          </TopLevel>
+          <Absorbed>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="Green" />
+          </Absorbed>
+          <NotIncluded>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="Gray" />
+          </NotIncluded>
+          <AbsorptionAttachPoint>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="Blue" />
+          </AbsorptionAttachPoint>
+          <PrimaryLocation>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="White" />
+          </PrimaryLocation>
+          <ReferenceLocation>
+            <ORMDiagramDynamicColor ColorRole="Background" ColorValue="Black" />
+          </ReferenceLocation>
+        </ColorAspects>
+        <DisplayedHierarchies>
+          <DisplayedHierarchy ref="_H1" />
+        </DisplayedHierarchies>
+      </HierarchyColorScheme>
+    </HierarchyColorSchemes>
+    <ActiveOrganization ref="_H1" />
+  </ElementOrganizations>
+</ormRoot:ORM2>

@@ -24,6 +24,7 @@ namespace Kalliope.Xml.Readers
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="NoteXmlReader"/> is to deserialize a <see cref="Note"/>
@@ -31,6 +32,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class NoteXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NoteXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public NoteXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="Definition"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -54,7 +66,10 @@ namespace Kalliope.Xml.Readers
                     switch (reader.LocalName)
                     {
                         case "Text":
-                            note.Text = reader.ReadElementContentAsString();
+                            note.Text = reader.ReadElementText();
+                            break;
+                        default:
+                            this.UnknownContentHandler.Handle(reader);
                             break;
                     }
                 }

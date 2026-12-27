@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ObjectifiedTypeXmlReader : ObjectTypeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectifiedTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectifiedTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the preferred identifier
         /// </summary>
         /// <param name="reader">
@@ -53,6 +64,8 @@ namespace Kalliope.Xml.Readers
                         {
                             ((ObjectifiedType)objectType).PreferredIdentifier = reference;
                         }
+
+                        this.UnknownContentHandler.HandleChildElements(preferredIdentifierSubtree);
                     }
                 }
             }
@@ -73,7 +86,7 @@ namespace Kalliope.Xml.Readers
         public override void ReadNestedPredicate(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
         {
             var objectification = new Objectification();
-            var objectificationXmlReader = new ObjectificationXmlReader();
+            var objectificationXmlReader = new ObjectificationXmlReader(this.UnknownContentHandler);
             objectificationXmlReader.ReadXml(objectification, reader, modelThings);
             objectification.Container = objectType.Id;
             objectification.NestingType = objectType.Id;

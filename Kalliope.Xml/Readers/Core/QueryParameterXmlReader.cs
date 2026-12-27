@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class QueryParameterXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="QueryParameterXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public QueryParameterXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="QueryParameter"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="queryParameter">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(QueryParameter queryParameter, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(queryParameter, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

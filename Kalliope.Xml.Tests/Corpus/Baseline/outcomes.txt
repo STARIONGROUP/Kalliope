@@ -1,4 +1,5 @@
 Bird Identification.orm | Ok
+HandMade.orm | Ok
 IT Management data model.orm | Ok
 NORMA/Documentation/ORMCoreMetaModel.orm | Ok
 NORMA/Documentation/OrmMetaModel.orm | Ok
@@ -17,11 +18,11 @@ NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Compare.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Load.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test4.Compare.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test4.Load.orm | Ok
-NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.FullyAbsorbed.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
-NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateObjectification.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
-NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateRemoteSupertype.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
-NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
-NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Load.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.FullyAbsorbed.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateObjectification.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateRemoteSupertype.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Load.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test6.Compare.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test6.Load.orm | Ok
 NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test7.Compare.orm | Ok
@@ -92,20 +93,20 @@ NORMA/TestSuites/TestSample/Sample/Tests.Test1.Compare.orm | Ok
 NORMA/TestSuites/TestSample/Sample/Tests.Test1.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
 NORMA/TestSuites/TestSample/Sample/Tests.Test2.Compare.orm | Ok
 NORMA/TestSuites/TestSample/Sample/Tests.Test2.Load.orm | Ok
-NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Compare.orm | Reader: NotSupportedException: Instances not yet supported
-NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Load.orm | Reader: NotSupportedException: Instances not yet supported
+NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Compare.orm | Ok
+NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Load.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.AddPreferredLoadTest1.Compare.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.AddPreferredLoadTest1.Load.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTest1.Compare.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTest1.Load.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Compare.orm | Ok
 NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Load.orm | Ok
-NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
-NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
-NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
-NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
-NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
-NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Compare.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Load.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Compare.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Load.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Compare.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Load.orm | Ok
 NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMDatabaseImport.orm | Reader: XmlException: Data at the root level is invalid. Line 1, position 1.
 NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMModel.orm | Ok
 NORMA/XML/GenerationSamples/BlogDemo.CoRef.orm | Empty
@@ -113,7 +114,7 @@ NORMA/XML/GenerationSamples/BlogDemo.orm | Ok
 NORMA/XML/GenerationSamples/PersonCountryDemo.CoRef.orm | Empty
 NORMA/XML/GenerationSamples/PersonCountryDemo.orm | Ok
 NORMA/XML/GenerationSamples/SampleModel.CoRef.orm | Empty
-NORMA/XML/GenerationSamples/SampleModel.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/XML/GenerationSamples/SampleModel.orm | Ok
 ORM_Lab1.orm | Ok
 ORM_Lab2.orm | Ok
 ORM_Lab3.orm | Ok

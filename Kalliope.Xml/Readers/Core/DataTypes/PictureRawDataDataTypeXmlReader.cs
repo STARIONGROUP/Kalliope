@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     internal class PictureRawDataDataTypeXmlReader : RawDataDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PictureRawDataDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public PictureRawDataDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

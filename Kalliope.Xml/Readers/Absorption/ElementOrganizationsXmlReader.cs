@@ -20,12 +20,10 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="ElementOrganizationsXmlReader"/> is to deserialize a <see cref="ElementOrganizations"/>
@@ -33,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ElementOrganizationsXmlReader : ModelThingXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ElementOrganizationsXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ElementOrganizationsXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="ElementOrganizations"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -79,17 +88,10 @@ namespace Kalliope.Xml.Readers
                         case "ActiveOrganization":
                             elementOrganizations.ActiveOrganization = reader.GetAttribute("ref");
                             break;
-                        case "XmlSchemaCustomization":
-                            Console.WriteLine($"{reader.Name} not yet supported");
-                            reader.RunToEndOfSubtree();
-                            break;
-                        case "GlobalDefaultReferenceModeNaming":
-                            Console.WriteLine($"{reader.Name} not yet supported");
-                            reader.RunToEndOfSubtree();
-                            break;
                             
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -122,14 +124,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 hierarchySubtree.MoveToContent();
                                 var hierarchy= new Hierarchy();
-                                var hierarchyXmlReader = new HierarchyXmlReader();
+                                var hierarchyXmlReader = new HierarchyXmlReader(this.UnknownContentHandler);
                                 hierarchyXmlReader.ReadXml(hierarchy, hierarchySubtree, modelThings);
                                 hierarchy.Container = elementOrganizations.Id;
                                 elementOrganizations.Hierarchies.Add(hierarchy.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -162,14 +165,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 hierarchyColorSchemeSubtree.MoveToContent();
                                 var hierarchyColorScheme = new HierarchyColorScheme();
-                                var hierarchyColorSchemeXmlReader = new HierarchyColorSchemeXmlReader();
+                                var hierarchyColorSchemeXmlReader = new HierarchyColorSchemeXmlReader(this.UnknownContentHandler);
                                 hierarchyColorSchemeXmlReader.ReadXml(hierarchyColorScheme, hierarchyColorSchemeSubtree, modelThings);
                                 hierarchyColorScheme.Container = elementOrganizations.Id;
                                 elementOrganizations.HierarchyColorSchemes.Add(hierarchyColorScheme.Id);
                             }
                             break;
                         default:
-                            throw new System.NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

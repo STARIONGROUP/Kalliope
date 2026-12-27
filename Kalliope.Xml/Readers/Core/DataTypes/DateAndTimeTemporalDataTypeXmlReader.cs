@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class DateAndTimeTemporalDataTypeXmlReader : TemporalDataTypeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DateAndTimeTemporalDataTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public DateAndTimeTemporalDataTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

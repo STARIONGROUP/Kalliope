@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class SetConstraintXmlReader : ConstraintRoleSequenceXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SetConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected SetConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="SetConstraint"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -73,7 +83,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 roleProxySubTree.MoveToContent();
                                 var roleProxy = new RoleProxy();
-                                var roleProxyXmlReader = new RoleProxyXmlReader();
+                                var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
                                 roleProxyXmlReader.ReadXml(roleProxy, roleProxySubTree, modelThings);
                                 roleProxy.Container = setConstraint.Id;
                                 setConstraint.Roles.Add(roleProxy.Id);
@@ -87,7 +97,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
 
                 }
@@ -118,14 +129,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 joinPathSubTree.MoveToContent();
                                 var constraintRoleSequenceJoinPath = new ConstraintRoleSequenceJoinPath();
-                                var constraintRoleSequenceJoinPathXmlReader = new ConstraintRoleSequenceJoinPathXmlReader();
+                                var constraintRoleSequenceJoinPathXmlReader = new ConstraintRoleSequenceJoinPathXmlReader(this.UnknownContentHandler);
                                 constraintRoleSequenceJoinPathXmlReader.ReadXml(constraintRoleSequenceJoinPath, joinPathSubTree, modelThings);
                                 constraintRoleSequenceJoinPath.Container = setConstraint.Id;
                                 setConstraint.JoinPath = constraintRoleSequenceJoinPath.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

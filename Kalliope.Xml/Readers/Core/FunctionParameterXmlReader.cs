@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class FunctionParameterXmlReader : OrmNamedElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="FunctionParameterXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FunctionParameterXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="FunctionParameter"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="functionParameter">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(FunctionParameter functionParameter, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(functionParameter, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

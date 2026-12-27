@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class ReferenceModeXmlReader : OrmNamedElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReferenceModeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected ReferenceModeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="ReferenceMode"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -67,14 +77,16 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
         }
 
         /// <summary>
-        /// reads the CustomFormatString for the <see cref="ReferenceMode"/>
+        /// Reads the CustomFormatString, which is only supported by a <see cref="CustomReferenceMode"/> and handled as an
+        /// unknown element for other <see cref="ReferenceMode"/>s
         /// </summary>
         /// <param name="referenceMode">
         /// The subject <see cref="ReferenceMode"/>
@@ -84,7 +96,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public virtual void ReadCustomFormatString(ReferenceMode referenceMode, XmlReader reader)
         {
-            throw new InvalidOperationException("only supported by CustomReferenceMode");
+            this.UnknownContentHandler.Handle(reader);
         }
     }
 }

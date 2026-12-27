@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class FactTypeLinkConnectorShapeXmlReader : LinkConnectorShapeXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeLinkConnectorShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeLinkConnectorShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

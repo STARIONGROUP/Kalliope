@@ -31,6 +31,17 @@ namespace Kalliope.Xml.Readers
 	/// </summary>
 	public class ObjectTypeCardinalityRestrictionXmlReader : ModelThingXmlReader
 	{
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectTypeCardinalityRestrictionXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectTypeCardinalityRestrictionXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
 		/// <summary>
 		/// Reads the properties of the provided <see cref="SubtypeDerivationRule"/> from the <see cref="XmlReader"/>
 		/// </summary>
@@ -60,13 +71,14 @@ namespace Kalliope.Xml.Readers
 							{
 								cardinalityConstraintSubtree.MoveToContent();
 								var objectTypeCardinalityConstraint = new ObjectTypeCardinalityConstraint();
-								var objectTypeCardinalityConstraintXmlReader = new ObjectTypeCardinalityConstraintXmlReader();
+								var objectTypeCardinalityConstraintXmlReader = new ObjectTypeCardinalityConstraintXmlReader(this.UnknownContentHandler);
 								objectTypeCardinalityConstraintXmlReader.ReadXml(objectTypeCardinalityConstraint, cardinalityConstraintSubtree, modelThings);
 								objectTypeCardinalityConstraint.Container = objectTypeCardinalityRestriction.Id;
 							}
 							break;
 						default:
-							throw new NotSupportedException($"{localName} not yet supported");
+							this.UnknownContentHandler.Handle(reader);
+							break;
 					}
 				}
 			}

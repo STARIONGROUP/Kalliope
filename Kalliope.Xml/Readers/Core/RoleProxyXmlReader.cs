@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class RoleProxyXmlReader : RoleBaseXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RoleProxyXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RoleProxyXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="RoleProxy"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -67,10 +77,13 @@ namespace Kalliope.Xml.Readers
                             {
                                 rolesSubtree.MoveToContent();
                                 roleProxy.TargetRole = rolesSubtree.GetAttribute("ref");
+
+                                this.UnknownContentHandler.HandleChildElements(rolesSubtree);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

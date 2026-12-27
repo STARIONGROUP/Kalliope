@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ValueTypeInstanceXmlReader : ObjectTypeInstanceXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ValueTypeInstanceXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ValueTypeInstanceXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ValueTypeInstance"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="valueTypeInstance">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ValueTypeInstance valueTypeInstance, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(valueTypeInstance, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

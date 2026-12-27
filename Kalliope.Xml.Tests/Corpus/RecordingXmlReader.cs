@@ -27,7 +27,7 @@ namespace Kalliope.Xml.Tests.Corpus
     /// An <see cref="XmlReader"/> that delegates to another <see cref="XmlReader"/> and records
     /// for which elements, and for which attributes of those elements, a value was requested
     /// </summary>
-    public class RecordingXmlReader : XmlReader
+    public class RecordingXmlReader : XmlReader, IXmlLineInfo
     {
         /// <summary>
         /// The <see cref="XmlReader"/> that does the actual reading
@@ -45,6 +45,11 @@ namespace Kalliope.Xml.Tests.Corpus
         private readonly HashSet<(int Line, int Position)> readElements;
 
         /// <summary>
+        /// The (line, position) of each element of which the name or at least one attribute was requested
+        /// </summary>
+        private readonly HashSet<(int Line, int Position)> inspectedElements;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RecordingXmlReader"/> class
         /// </summary>
         /// <param name="inner">
@@ -56,11 +61,15 @@ namespace Kalliope.Xml.Tests.Corpus
         /// <param name="readElements">
         /// The set to which the (line, position) of each element with a requested attribute is added
         /// </param>
-        public RecordingXmlReader(XmlReader inner, HashSet<(int Line, int Position, string Attribute)> readAttributes, HashSet<(int Line, int Position)> readElements)
+        /// <param name="inspectedElements">
+        /// The set to which the (line, position) of each element with a requested name or attribute is added
+        /// </param>
+        public RecordingXmlReader(XmlReader inner, HashSet<(int Line, int Position, string Attribute)> readAttributes, HashSet<(int Line, int Position)> readElements, HashSet<(int Line, int Position)> inspectedElements)
         {
             this.inner = inner;
             this.readAttributes = readAttributes;
             this.readElements = readElements;
+            this.inspectedElements = inspectedElements;
         }
 
         /// <summary>
@@ -89,9 +98,30 @@ namespace Kalliope.Xml.Tests.Corpus
         public override bool IsEmptyElement => this.inner.IsEmptyElement;
 
         /// <summary>
-        /// Gets the local name of the current node
+        /// Gets the line number of the current node, or 0 when the inner <see cref="XmlReader"/> has no line information
         /// </summary>
-        public override string LocalName => this.inner.LocalName;
+        public int LineNumber => (this.inner as IXmlLineInfo)?.LineNumber ?? 0;
+
+        /// <summary>
+        /// Gets the line position of the current node, or 0 when the inner <see cref="XmlReader"/> has no line information
+        /// </summary>
+        public int LinePosition => (this.inner as IXmlLineInfo)?.LinePosition ?? 0;
+
+        /// <summary>
+        /// Gets the local name of the current node, and records that the element was inspected
+        /// </summary>
+        public override string LocalName
+        {
+            get
+            {
+                if (this.inner.NodeType == XmlNodeType.Element)
+                {
+                    this.inspectedElements.Add((this.LineNumber, this.LinePosition));
+                }
+
+                return this.inner.LocalName;
+            }
+        }
 
         /// <summary>
         /// Gets the qualified name of the current node
@@ -221,7 +251,18 @@ namespace Kalliope.Xml.Tests.Corpus
         /// </returns>
         public override XmlReader ReadSubtree()
         {
-            return new RecordingXmlReader(this.inner.ReadSubtree(), this.readAttributes, this.readElements);
+            return new RecordingXmlReader(this.inner.ReadSubtree(), this.readAttributes, this.readElements, this.inspectedElements);
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether the inner <see cref="XmlReader"/> has line information
+        /// </summary>
+        /// <returns>
+        /// true when the inner <see cref="XmlReader"/> has line information, false otherwise
+        /// </returns>
+        public bool HasLineInfo()
+        {
+            return (this.inner as IXmlLineInfo)?.HasLineInfo() ?? false;
         }
 
         /// <summary>

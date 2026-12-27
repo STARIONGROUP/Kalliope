@@ -26,7 +26,6 @@ namespace Kalliope.Xml.Readers
 
     using Kalliope.Common;
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="RoleXmlReader"/> is to deserialize a <see cref="Role"/>
@@ -34,6 +33,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class RoleXmlReader : RoleBaseXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RoleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RoleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="Role"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -101,8 +111,7 @@ namespace Kalliope.Xml.Readers
                                 break;
 
                             default:
-                                Console.WriteLine($"Role.ReadXml did not process the {localName} XML element");
-                                reader.RunToEndOfSubtree();
+                                this.UnknownContentHandler.Handle(roleSubtree);
                                 break;
                         }
                     }
@@ -138,7 +147,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 customPropertySubtree.MoveToContent();
                                 var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader();
+                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
                                 customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
                                 customProperty.Container = role.Id;
                                 role.Extensions.Add(customProperty.Id);
@@ -147,7 +156,8 @@ namespace Kalliope.Xml.Readers
                             break;
 
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -181,14 +191,15 @@ namespace Kalliope.Xml.Readers
                                 valueRestrictionSubTree.MoveToContent();
 
                                 var roleValueConstraint = new RoleValueConstraint();
-                                var roleValueConstraintXmlReader = new RoleValueConstraintXmlReader();
+                                var roleValueConstraintXmlReader = new RoleValueConstraintXmlReader(this.UnknownContentHandler);
                                 roleValueConstraintXmlReader.ReadXml(roleValueConstraint, valueRestrictionSubTree, modelThings);
                                 roleValueConstraint.Container = role.Id;
                                 role.ValueConstraint = roleValueConstraint.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

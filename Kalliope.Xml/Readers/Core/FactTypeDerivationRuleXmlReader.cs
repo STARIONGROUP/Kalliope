@@ -20,13 +20,11 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.Common;
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="FactTypeDerivationRuleXmlReader"/> is to deserialize a <see cref="FactTypeDerivationRule"/>
@@ -34,6 +32,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class FactTypeDerivationRuleXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeDerivationRuleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public FactTypeDerivationRuleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="FactTypeDerivationRule"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -58,24 +67,19 @@ namespace Kalliope.Xml.Readers
 
                     switch (localName)
                     {
-                        case "DerivationExpression":
-                            reader.RunToEndOfSubtree();
-                            //Ignore due to Deprecated state of DerivationExpression
-
-                            break;
-
                         case "FactTypeDerivationPath":
                             using (var factTypeDerivationPathSubtree = reader.ReadSubtree())
                             {
                                 factTypeDerivationPathSubtree.MoveToContent();
                                 var factTypeDerivationPath = new FactTypeDerivationPath();
-                                var factTypeDerivationPathXmlReader = new FactTypeDerivationPathXmlReader();
+                                var factTypeDerivationPathXmlReader = new FactTypeDerivationPathXmlReader(this.UnknownContentHandler);
                                 factTypeDerivationPathXmlReader.ReadXml(factTypeDerivationPath, factTypeDerivationPathSubtree, modelThings);
                                 factTypeDerivationRule.FactTypeDerivationPath = factTypeDerivationPath.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

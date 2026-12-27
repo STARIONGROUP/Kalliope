@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class GenerationStateXmlReader : ModelThingXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="GenerationStateXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public GenerationStateXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="GenerationState"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="generationState">
@@ -48,6 +59,8 @@ namespace Kalliope.Xml.Readers
             base.ReadXml(generationState, reader, modelThings);
 
             generationState.Id = reader.GetAttribute("id");
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

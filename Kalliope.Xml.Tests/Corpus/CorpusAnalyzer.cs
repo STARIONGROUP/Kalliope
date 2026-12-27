@@ -54,6 +54,26 @@ namespace Kalliope.Xml.Tests.Corpus
         private const string OutcomeOk = "Ok";
 
         /// <summary>
+        /// The name of the elements that are added to a file to check that they are reported as skipped
+        /// </summary>
+        private const string UnknownElementName = "UnknownContent";
+
+        /// <summary>
+        /// The names of the elements that contain text and can therefore not contain an unknown element
+        /// </summary>
+        private static readonly HashSet<string> TextElementNames = new HashSet<string> { "Text", "Data", "Body" };
+
+        /// <summary>
+        /// The number of occurrences that were reported as skipped, per element kind
+        /// </summary>
+        private readonly ConcurrentDictionary<string, int> skippedCounters = new ConcurrentDictionary<string, int>();
+
+        /// <summary>
+        /// The deviations that were found when an unknown element was added to each element of a file
+        /// </summary>
+        private readonly ConcurrentDictionary<string, bool> unknownContentDeviations = new ConcurrentDictionary<string, bool>();
+
+        /// <summary>
         /// The number of occurrences, and of unread occurrences, per element kind
         /// </summary>
         private readonly ConcurrentDictionary<string, Counter> elementCounters = new ConcurrentDictionary<string, Counter>();
@@ -67,6 +87,50 @@ namespace Kalliope.Xml.Tests.Corpus
         /// The outcome per file
         /// </summary>
         private readonly ConcurrentDictionary<string, string> outcomes = new ConcurrentDictionary<string, string>();
+
+        /// <summary>
+        /// The elements that were not inspected by any reader and not reported as skipped either
+        /// </summary>
+        private readonly ConcurrentBag<string> unnoticedElements = new ConcurrentBag<string>();
+
+        /// <summary>
+        /// Gets the elements that were not inspected by any reader and not reported as skipped either, ordered.
+        /// Elements inside a skipped or unnoticed element are not included
+        /// </summary>
+        public IReadOnlyList<string> UnnoticedElements
+        {
+            get
+            {
+                return this.unnoticedElements.OrderBy(x => x, StringComparer.Ordinal).ToList();
+            }
+        }
+
+        /// <summary>
+        /// Gets the content that the readers reported as skipped in the files that could be read,
+        /// one line per element kind, ordered. Elements inside a skipped element are not included
+        /// </summary>
+        public IReadOnlyList<string> SkippedContent
+        {
+            get
+            {
+                return this.skippedCounters
+                    .Select(x => $"{x.Key} | skipped {x.Value}")
+                    .OrderBy(x => x, StringComparer.Ordinal)
+                    .ToList();
+            }
+        }
+
+        /// <summary>
+        /// Gets the deviations that were found when an unknown element was added to each element of the files that could
+        /// be read: the element kinds in which it was not reported, and the files that did not give the same result
+        /// </summary>
+        public IReadOnlyList<string> UnknownContentDeviations
+        {
+            get
+            {
+                return this.unknownContentDeviations.Keys.OrderBy(x => x, StringComparer.Ordinal).ToList();
+            }
+        }
 
         /// <summary>
         /// Gets the outcome per file, one line per file, ordered by path
@@ -114,30 +178,19 @@ namespace Kalliope.Xml.Tests.Corpus
 
             var options = new ParallelOptions { MaxDegreeOfParallelism = Math.Min(Environment.ProcessorCount, 6) };
 
-            var consoleOut = Console.Out;
-
-            try
+            Parallel.ForEach(files, options, file =>
             {
-                // the readers write to the console for content they skip
-                Console.SetOut(TextWriter.Null);
+                var relativePath = Path.GetRelativePath(directory.FullName, file.FullName).Replace('\\', '/');
 
-                Parallel.ForEach(files, options, file =>
+                var outcome = this.DetermineOutcome(file.FullName);
+                this.outcomes[relativePath] = outcome;
+
+                if (outcome == OutcomeOk)
                 {
-                    var relativePath = Path.GetRelativePath(directory.FullName, file.FullName).Replace('\\', '/');
-
-                    var outcome = this.DetermineOutcome(file.FullName);
-                    this.outcomes[relativePath] = outcome;
-
-                    if (outcome == OutcomeOk)
-                    {
-                        this.CountUnreadContent(file.FullName);
-                    }
-                });
-            }
-            finally
-            {
-                Console.SetOut(consoleOut);
-            }
+                    this.CountUnreadContent(file.FullName, relativePath);
+                    this.CheckAddedUnknownContent(file.FullName, relativePath);
+                }
+            });
         }
 
         /// <summary>
@@ -186,27 +239,27 @@ namespace Kalliope.Xml.Tests.Corpus
         /// <param name="path">
         /// The path of the .orm file
         /// </param>
-        private void CountUnreadContent(string path)
+        /// <param name="relativePath">
+        /// The path of the .orm file as used in the report
+        /// </param>
+        private void CountUnreadContent(string path, string relativePath)
         {
             var readAttributes = new HashSet<(int Line, int Position, string Attribute)>();
             var readElements = new HashSet<(int Line, int Position)>();
+            var inspectedElements = new HashSet<(int Line, int Position)>();
+            var skippedElementLogger = new SkippedElementLogger();
 
             using (var xmlReader = XmlReader.Create(path))
-            using (var recordingXmlReader = new RecordingXmlReader(xmlReader, readAttributes, readElements))
+            using (var recordingXmlReader = new RecordingXmlReader(xmlReader, readAttributes, readElements, inspectedElements))
             {
-                var dtos = new List<ModelThing>();
-
-                while (recordingXmlReader.Read())
-                {
-                    if (recordingXmlReader.NodeType == XmlNodeType.Element && recordingXmlReader.Name == "ormRoot:ORM2")
-                    {
-                        var ormRootXmlReader = new OrmRootXmlReader();
-                        ormRootXmlReader.ReadXml(new OrmRoot(), recordingXmlReader, dtos);
-                    }
-                }
+                ReadModelThings(recordingXmlReader, skippedElementLogger);
             }
 
             var document = XDocument.Load(path, LoadOptions.SetLineInfo);
+
+            var skippedElements = new HashSet<(int Line, int Position)>(skippedElementLogger.SkippedElements.Select(x => (x.Line, x.Position)));
+
+            this.CollectUnnoticedElements(document.Root, inspectedElements, skippedElements, relativePath);
 
             foreach (var element in document.Root.Descendants())
             {
@@ -222,8 +275,7 @@ namespace Kalliope.Xml.Tests.Corpus
                 var lineInfo = (IXmlLineInfo)element;
                 var position = (lineInfo.LineNumber, lineInfo.LinePosition);
 
-                var parentName = element.Parent == document.Root ? "(root)" : element.Parent.Name.LocalName;
-                var elementKey = $"{element.Name.NamespaceName.Replace(NamespacePrefix, string.Empty)} | {parentName}/{element.Name.LocalName}";
+                var elementKey = QueryElementKey(element);
 
                 var isElementRead = readElements.Contains(position);
 
@@ -241,6 +293,183 @@ namespace Kalliope.Xml.Tests.Corpus
                     this.attributeCounters.GetOrAdd($"{elementKey} @{attribute.Name.LocalName}", x => new Counter()).Count(!isAttributeRead);
                 }
             }
+        }
+
+        /// <summary>
+        /// Collects the descendants of the provided element that were neither inspected nor reported as skipped
+        /// </summary>
+        /// <param name="parent">
+        /// The element of which the descendants are checked
+        /// </param>
+        /// <param name="inspectedElements">
+        /// The (line, position) of the elements that were inspected by a reader
+        /// </param>
+        /// <param name="skippedElements">
+        /// The (line, position) of the elements that were reported as skipped
+        /// </param>
+        /// <param name="relativePath">
+        /// The path of the .orm file as used in the report
+        /// </param>
+        private void CollectUnnoticedElements(XElement parent, HashSet<(int Line, int Position)> inspectedElements, HashSet<(int Line, int Position)> skippedElements, string relativePath)
+        {
+            foreach (var element in parent.Elements())
+            {
+                var lineInfo = (IXmlLineInfo)element;
+                var position = (lineInfo.LineNumber, lineInfo.LinePosition);
+
+                if (skippedElements.Contains(position))
+                {
+                    this.skippedCounters.AddOrUpdate(QueryElementKey(element), 1, (key, count) => count + 1);
+                    continue;
+                }
+
+                if (!inspectedElements.Contains(position))
+                {
+                    this.unnoticedElements.Add($"{relativePath} | {parent.Name.LocalName}/{element.Name.LocalName} at line {lineInfo.LineNumber}");
+                    continue;
+                }
+
+                this.CollectUnnoticedElements(element, inspectedElements, skippedElements, relativePath);
+            }
+        }
+
+        /// <summary>
+        /// Adds an unknown element as first child to each element in the file, removes the whitespace between the
+        /// elements, and checks that each unknown element is reported and that the result of reading does not change
+        /// </summary>
+        /// <param name="path">
+        /// The path of the .orm file
+        /// </param>
+        /// <param name="relativePath">
+        /// The path of the .orm file as used in the report
+        /// </param>
+        private void CheckAddedUnknownContent(string path, string relativePath)
+        {
+            List<ModelThing> expected;
+
+            using (var xmlReader = XmlReader.Create(path))
+            {
+                expected = ReadModelThings(xmlReader, new SkippedElementLogger());
+            }
+
+            var document = XDocument.Load(path);
+
+            foreach (var element in document.Root.DescendantsAndSelf().ToList())
+            {
+                if (!TextElementNames.Contains(element.Name.LocalName) && !element.Nodes().OfType<XText>().Any())
+                {
+                    element.AddFirst(new XElement(UnknownElementName));
+                }
+            }
+
+            var xml = document.ToString(SaveOptions.DisableFormatting);
+            var skippedElementLogger = new SkippedElementLogger();
+
+            using (var xmlReader = XmlReader.Create(new StringReader(xml)))
+            {
+                var actual = ReadModelThings(xmlReader, skippedElementLogger);
+
+                if (!actual.Select(Describe).SequenceEqual(expected.Select(Describe)))
+                {
+                    this.unknownContentDeviations.TryAdd($"{relativePath} | the result of reading is different", true);
+                }
+            }
+
+            var skippedElements = new HashSet<(int Line, int Position)>(skippedElementLogger.SkippedElements.Select(x => (x.Line, x.Position)));
+
+            this.CollectUnreportedUnknownContent(XDocument.Parse(xml, LoadOptions.SetLineInfo).Root, skippedElements);
+        }
+
+        /// <summary>
+        /// Collects the kinds of element in which an added unknown element was not reported as skipped
+        /// </summary>
+        /// <param name="parent">
+        /// The element of which the descendants are checked
+        /// </param>
+        /// <param name="skippedElements">
+        /// The (line, position) of the elements that were reported as skipped
+        /// </param>
+        private void CollectUnreportedUnknownContent(XElement parent, HashSet<(int Line, int Position)> skippedElements)
+        {
+            foreach (var element in parent.Elements())
+            {
+                var lineInfo = (IXmlLineInfo)element;
+
+                if (skippedElements.Contains((lineInfo.LineNumber, lineInfo.LinePosition)))
+                {
+                    continue;
+                }
+
+                if (element.Name.LocalName == UnknownElementName)
+                {
+                    this.unknownContentDeviations.TryAdd($"{QueryElementKey(parent)} | an unknown child element is not reported", true);
+                    continue;
+                }
+
+                this.CollectUnreportedUnknownContent(element, skippedElements);
+            }
+        }
+
+        /// <summary>
+        /// Reads the <see cref="ModelThing"/>s from the provided <see cref="XmlReader"/>
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// </param>
+        /// <param name="skippedElementLogger">
+        /// The <see cref="SkippedElementLogger"/> that collects the elements that are skipped
+        /// </param>
+        /// <returns>
+        /// The <see cref="ModelThing"/>s that are read
+        /// </returns>
+        private static List<ModelThing> ReadModelThings(XmlReader reader, SkippedElementLogger skippedElementLogger)
+        {
+            var modelThings = new List<ModelThing>();
+
+            while (reader.Read())
+            {
+                if (reader.NodeType == XmlNodeType.Element && reader.Name == "ormRoot:ORM2")
+                {
+                    var ormRootXmlReader = new OrmRootXmlReader(new UnknownContentHandler(skippedElementLogger, false));
+                    ormRootXmlReader.ReadXml(new OrmRoot(), reader, modelThings);
+                }
+            }
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Describes a <see cref="ModelThing"/> by its type and the values of its properties
+        /// </summary>
+        /// <param name="modelThing">
+        /// The <see cref="ModelThing"/> to describe
+        /// </param>
+        /// <returns>
+        /// The description
+        /// </returns>
+        private static string Describe(ModelThing modelThing)
+        {
+            var values = modelThing.GetType().GetProperties()
+                .Select(x => (x.Name, Value: x.GetValue(modelThing)))
+                .Select(x => $"{x.Name}={(x.Value is IEnumerable<string> list ? string.Join(",", list) : x.Value)}");
+
+            return $"{modelThing.GetType().Name}|{string.Join("|", values)}";
+        }
+
+        /// <summary>
+        /// Queries the key under which an element is reported: its namespace, the name of its parent and its name
+        /// </summary>
+        /// <param name="element">
+        /// The element
+        /// </param>
+        /// <returns>
+        /// The key
+        /// </returns>
+        private static string QueryElementKey(XElement element)
+        {
+            var parentName = element.Parent == null || element.Parent.Parent == null ? "(root)" : element.Parent.Name.LocalName;
+
+            return $"{element.Name.NamespaceName.Replace(NamespacePrefix, string.Empty)} | {parentName}/{element.Name.LocalName}";
         }
 
         /// <summary>

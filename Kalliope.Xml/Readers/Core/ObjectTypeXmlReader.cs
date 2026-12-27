@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public abstract class ObjectTypeXmlReader : OrmNamedElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectTypeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected ObjectTypeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="ObjectType"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -107,7 +117,7 @@ namespace Kalliope.Xml.Readers
                                 if (dataTypeUseSubtree.MoveToContent() == XmlNodeType.Element)
                                 {
                                     var dataTypeRef = new DataTypeUse();
-                                    var dataTypeRefXmlReader = new DataTypeUseXmlReader();
+                                    var dataTypeRefXmlReader = new DataTypeUseXmlReader(this.UnknownContentHandler);
                                     dataTypeRefXmlReader.ReadXml(dataTypeRef, dataTypeUseSubtree, modelThings);
                                     dataTypeRef.Container = objectType.Id;
                                     objectType.ConceptualDataType = dataTypeRef.Id;
@@ -124,6 +134,7 @@ namespace Kalliope.Xml.Readers
                         case "ValueRestriction":
                             using (var valueRestrictionSubtree = reader.ReadSubtree())
                             {
+                                valueRestrictionSubtree.MoveToContent();
                                 this.ReadValueRestriction(objectType, valueRestrictionSubtree, modelThings);
                             }
                             break;
@@ -132,7 +143,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 subtypeDerivationRuleSubtree.MoveToContent();
                                 var subtypeDerivationRule = new SubtypeDerivationRule();
-                                var subtypeDerivationRuleXmlReader = new SubtypeDerivationRuleXmlReader();
+                                var subtypeDerivationRuleXmlReader = new SubtypeDerivationRuleXmlReader(this.UnknownContentHandler);
                                 subtypeDerivationRuleXmlReader.ReadXml(subtypeDerivationRule, subtypeDerivationRuleSubtree, modelThings);
                                 subtypeDerivationRule.Container = objectType.Id;
                                 objectType.DerivationRule = subtypeDerivationRule.Id;
@@ -150,21 +161,23 @@ namespace Kalliope.Xml.Readers
 	                        {
 		                        cardinalityRestrictionSubtree.MoveToContent();
 		                        var objectTypeCardinalityRestriction = new ObjectTypeCardinalityRestriction();
-		                        var objectTypeCardinalityRestrictionXmlReader = new ObjectTypeCardinalityRestrictionXmlReader();
+		                        var objectTypeCardinalityRestrictionXmlReader = new ObjectTypeCardinalityRestrictionXmlReader(this.UnknownContentHandler);
 		                        objectTypeCardinalityRestrictionXmlReader.ReadXml(objectTypeCardinalityRestriction, cardinalityRestrictionSubtree, modelThings);
 		                        objectTypeCardinalityRestriction.Container = objectType.Id;
 		                        objectType.Cardinality = objectTypeCardinalityRestriction.Id;
 	                        }
 	                        break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
         }
 
         /// <summary>
-        /// reads the <see cref="Objectification"/>
+        /// Reads the <see cref="Objectification"/>, which is only supported by an <see cref="ObjectifiedType"/>
+        /// and handled as an unknown element for other <see cref="ObjectType"/>s
         /// </summary>
         /// <param name="objectType">
         /// The <see cref="ObjectType"/> that owns the <see cref="Objectification"/>
@@ -177,11 +190,12 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public virtual void ReadNestedPredicate(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
         {
-            throw new InvalidOperationException("only supported by ObjectifiedType");
+            this.UnknownContentHandler.Handle(reader);
         }
 
         /// <summary>
-        /// Reads the preferred identifier
+        /// Reads the preferred identifier, which is only supported by an <see cref="EntityType"/> and an
+        /// <see cref="ObjectifiedType"/> and handled as an unknown element for other <see cref="ObjectType"/>s
         /// </summary>
         /// <param name="reader">
         /// an instance of <see cref="XmlReader"/> used to read the .orm file
@@ -191,7 +205,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public virtual void ReadPreferredIdentifier(XmlReader reader, ObjectType objectType)
         {
-            throw new InvalidOperationException("only supported by EntityType and ObjectifiedType");
+            this.UnknownContentHandler.Handle(reader);
         }
 
         /// <summary>
@@ -221,14 +235,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 definitionSubtree.MoveToContent();
                                 var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader();
+                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
                                 definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
                                 definition.Container = objectType.Id;
                                 objectType.Definition = definition.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -261,14 +276,15 @@ namespace Kalliope.Xml.Readers
 					        {
 						        nameAliasSubtree.MoveToContent();
 								var nameAlias = new NameAlias();
-								var nameAliasXmlReader = new NameAliasXmlReader();
+								var nameAliasXmlReader = new NameAliasXmlReader(this.UnknownContentHandler);
 						        nameAliasXmlReader.ReadXml(nameAlias, nameAliasSubtree, modelThings);
 						        nameAlias.Container = objectType.Id;
 								objectType.Abbreviations.Add(nameAlias.Id);
 					        }
 							break;
 				        default:
-					        throw new NotSupportedException($"{localName} not yet supported");
+					        this.UnknownContentHandler.Handle(reader);
+					        break;
 			        }
 		        }
 	        }
@@ -302,14 +318,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 noteSubtree.MoveToContent();
                                 var note = new Note();
-                                var noteXmlReader = new NoteXmlReader();
+                                var noteXmlReader = new NoteXmlReader(this.UnknownContentHandler);
                                 noteXmlReader.ReadXml(note, noteSubtree, modelThings);
                                 note.Container = objectType.Id;
                                 objectType.Note = note.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -356,7 +373,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -378,15 +396,27 @@ namespace Kalliope.Xml.Readers
         {
             while (reader.Read())
             {
-                var localName = reader.LocalName;
-
-                if (localName == "ValueConstraint")
+                if (reader.MoveToContent() == XmlNodeType.Element)
                 {
-                    var valueTypeValueConstraint = new ValueTypeValueConstraint();
-                    var valueTypeValueConstraintXmlReader = new ValueTypeValueConstraintXmlReader();
-                    valueTypeValueConstraintXmlReader.ReadXml(valueTypeValueConstraint,reader, modelThings);
-                    valueTypeValueConstraint.Container = objectType.Id;
-                    objectType.ValueConstraint = valueTypeValueConstraint.Id;
+                    var localName = reader.LocalName;
+
+                    switch (localName)
+                    {
+                        case "ValueConstraint":
+                            using (var valueConstraintSubtree = reader.ReadSubtree())
+                            {
+                                valueConstraintSubtree.MoveToContent();
+                                var valueTypeValueConstraint = new ValueTypeValueConstraint();
+                                var valueTypeValueConstraintXmlReader = new ValueTypeValueConstraintXmlReader(this.UnknownContentHandler);
+                                valueTypeValueConstraintXmlReader.ReadXml(valueTypeValueConstraint, valueConstraintSubtree, modelThings);
+                                valueTypeValueConstraint.Container = objectType.Id;
+                                objectType.ValueConstraint = valueTypeValueConstraint.Id;
+                            }
+                            break;
+                        default:
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
+                    }
                 }
             }
         }
@@ -419,14 +449,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 customPropertySubtree.MoveToContent();
                                 var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader();
+                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
                                 customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
                                 customProperty.Container = objectType.Id;
                                 objectType.Extensions.Add(customProperty.Id);
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

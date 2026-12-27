@@ -34,6 +34,17 @@ namespace Kalliope.Xml.Readers
     public class ReferenceModeKindXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ReferenceModeKindXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ReferenceModeKindXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ReferenceModeKind"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="referenceModeKind">
@@ -57,6 +68,8 @@ namespace Kalliope.Xml.Readers
             {
                 referenceModeKind.ReferenceModeType = referenceModeType;
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

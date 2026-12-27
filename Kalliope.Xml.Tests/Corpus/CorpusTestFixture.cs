@@ -63,6 +63,34 @@ namespace Kalliope.Xml.Tests.Corpus
         }
 
         /// <summary>
+        /// Verifies that the content that the readers report as skipped is as recorded in the baseline
+        /// </summary>
+        [Test]
+        public void Verify_that_the_skipped_content_is_as_recorded_in_the_baseline()
+        {
+            this.AssertThatLinesAreAsRecorded("skipped-content.txt", this.corpusAnalyzer.SkippedContent);
+        }
+
+        /// <summary>
+        /// Verifies that an unknown element is reported in whichever element it occurs, and that it does not
+        /// influence the reading of the other content
+        /// </summary>
+        [Test]
+        public void Verify_that_an_unknown_element_is_reported_wherever_it_is_added()
+        {
+            Assert.That(this.corpusAnalyzer.UnknownContentDeviations, Is.Empty);
+        }
+
+        /// <summary>
+        /// Verifies that no element is ignored without a report
+        /// </summary>
+        [Test]
+        public void Verify_that_every_element_is_inspected_by_a_reader_or_reported_as_skipped()
+        {
+            Assert.That(this.corpusAnalyzer.UnnoticedElements, Is.Empty);
+        }
+
+        /// <summary>
         /// Asserts that the actual lines are equal to the lines in the baseline file, and writes the actual
         /// lines to a file with the same name in the corpus-actual directory
         /// </summary>

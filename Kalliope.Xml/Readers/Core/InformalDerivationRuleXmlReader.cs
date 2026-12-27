@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -32,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     internal class InformalDerivationRuleXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="InformalDerivationRuleXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public InformalDerivationRuleXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="InformalDerivationRule"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -61,14 +71,15 @@ namespace Kalliope.Xml.Readers
                             {
                                 derivationNoteSubtree.MoveToContent();
                                 var derivationNote = new DerivationNote();
-                                var derivationNoteXmlReader = new DerivationNoteXmlReader();
+                                var derivationNoteXmlReader = new DerivationNoteXmlReader(this.UnknownContentHandler);
                                 derivationNoteXmlReader.ReadXml(derivationNote, derivationNoteSubtree, modelThings);
                                 derivationNote.Container = informalDerivationRule.Id;
                                 informalDerivationRule.DerivationNote = derivationNote.Id;
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

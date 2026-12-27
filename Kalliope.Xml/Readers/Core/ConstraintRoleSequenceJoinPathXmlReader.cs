@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ConstraintRoleSequenceJoinPathXmlReader : RolePathOwnerXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ConstraintRoleSequenceJoinPathXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ConstraintRoleSequenceJoinPathXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ConstraintRoleSequenceJoinPath"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="constraintRoleSequenceJoinPath">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ConstraintRoleSequenceJoinPath constraintRoleSequenceJoinPath, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(constraintRoleSequenceJoinPath, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

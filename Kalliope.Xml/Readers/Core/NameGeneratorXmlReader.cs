@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class NameGeneratorXmlReader : NameConsumerXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="NameGeneratorXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public NameGeneratorXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="NameGenerator"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="nameGenerator">
@@ -64,6 +75,8 @@ namespace Kalliope.Xml.Readers
             {
                 nameGenerator.UserDefinedMaximum = XmlConvert.ToInt32(userDefinedMaximum);
             }
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

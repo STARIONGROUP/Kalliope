@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class CardinalityConstraintShapeXmlReader : FloatingTextShapeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="CardinalityConstraintShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CardinalityConstraintShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="CardinalityConstraintShape"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="cardinalityConstraintShape">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(CardinalityConstraintShape cardinalityConstraintShape, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(cardinalityConstraintShape, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

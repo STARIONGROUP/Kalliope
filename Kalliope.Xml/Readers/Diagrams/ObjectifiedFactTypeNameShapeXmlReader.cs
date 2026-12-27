@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class ObjectifiedFactTypeNameShapeXmlReader : FloatingTextShapeXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectifiedFactTypeNameShapeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ObjectifiedFactTypeNameShapeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ObjectifiedFactTypeNameShape"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="objectifiedFactTypeNameShape">
@@ -46,6 +57,8 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ObjectifiedFactTypeNameShape objectifiedFactTypeNameShape, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(objectifiedFactTypeNameShape, reader, modelThings);
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
     }
 }

@@ -20,12 +20,10 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.DTO;
-    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="SubtypeDerivationPathXmlReader"/> is to deserialize a <see cref="SubtypeDerivationPath"/>
@@ -33,6 +31,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SubtypeDerivationPathXmlReader : RolePathOwnerXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SubtypeDerivationPathXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SubtypeDerivationPathXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="SubtypeDerivationPath"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -68,7 +77,7 @@ namespace Kalliope.Xml.Readers
                             {
                                 informalRuleSubtree.MoveToContent();
                                 var informalDerivationRule = new InformalDerivationRule();
-                                var informalDerivationRuleXmlReader = new InformalDerivationRuleXmlReader();
+                                var informalDerivationRuleXmlReader = new InformalDerivationRuleXmlReader(this.UnknownContentHandler);
                                 informalDerivationRuleXmlReader.ReadXml(informalDerivationRule, informalRuleSubtree, modelThings);
                                 informalDerivationRule.Container = subtypeDerivationPath.Id;
                                 subtypeDerivationPath.InformalRule = informalDerivationRule.Id;
@@ -82,7 +91,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -102,9 +112,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         private void ReadPathComponents(SubtypeDerivationPath subtypeDerivationPath, XmlReader reader, List<ModelThing> modelThings)
         {
-            //TODO implement PathComponents GH27
-            Console.WriteLine($"{reader.Name} not yet supported");
-            reader.RunToEndOfSubtree();
+            this.UnknownContentHandler.Handle(reader);
         }
     }
 }

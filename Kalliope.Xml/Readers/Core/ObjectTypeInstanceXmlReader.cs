@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public abstract class ObjectTypeInstanceXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="ObjectTypeInstanceXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        protected ObjectTypeInstanceXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="ObjectTypeInstance"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="objectTypeInstance">

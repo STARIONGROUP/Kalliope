@@ -20,11 +20,11 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="ReadingXmlReader"/> is to deserialize a <see cref="Reading"/>
@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class ReadingXmlReader : OrmModelElementXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReadingXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public ReadingXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
         /// <summary>
         /// Reads the properties of the provided <see cref="Reading"/> from the <see cref="XmlReader"/>
         /// </summary>
@@ -57,7 +68,7 @@ namespace Kalliope.Xml.Readers
                     switch (localName)
                     {
                         case "Data":
-                            reading.Data = reader.ReadElementContentAsString();
+                            reading.Data = reader.ReadElementText();
                             break;
                         case "ExpandedData":
                             using (var expandedDataSubtree = reader.ReadSubtree())
@@ -67,7 +78,8 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }
@@ -97,13 +109,14 @@ namespace Kalliope.Xml.Readers
                     {
                         case "RoleText":
                             var roleText = new RoleText();
-                            var roleTextXmlReader = new RoleTextXmlReader();
+                            var roleTextXmlReader = new RoleTextXmlReader(this.UnknownContentHandler);
                             roleTextXmlReader.ReadXml(roleText, reader, modelThings);
                             roleText.Container = reading.Id;
                             reading.ExpandedData.Add(roleText.RoleIndex.ToString());
                             break;
                         default:
-                            throw new NotSupportedException($"{localName} not yet supported");
+                            this.UnknownContentHandler.Handle(reader);
+                            break;
                     }
                 }
             }

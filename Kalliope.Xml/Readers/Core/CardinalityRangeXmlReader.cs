@@ -32,6 +32,17 @@ namespace Kalliope.Xml.Readers
     public class CardinalityRangeXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="CardinalityRangeXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public CardinalityRangeXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
+
+        /// <summary>
         /// Reads the properties of the provided <see cref="CustomReferenceMode"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="cardinalityRange">
@@ -58,6 +69,8 @@ namespace Kalliope.Xml.Readers
 			{
 				cardinalityRange.UpperBound = XmlConvert.ToInt32(upperBoundValue);
 			}
+
+            this.UnknownContentHandler.HandleChildElements(reader);
         }
 	}
 }

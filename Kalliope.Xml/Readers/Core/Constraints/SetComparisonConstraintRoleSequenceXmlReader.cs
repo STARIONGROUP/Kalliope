@@ -28,5 +28,15 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class SetComparisonConstraintRoleSequenceXmlReader : ConstraintRoleSequenceXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SetComparisonConstraintRoleSequenceXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public SetComparisonConstraintRoleSequenceXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }
