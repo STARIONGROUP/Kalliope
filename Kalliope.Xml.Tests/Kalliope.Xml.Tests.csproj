@@ -73,4 +73,15 @@
       </None>
     </ItemGroup>
 
+    <ItemGroup>
+      <None Update="Data\NORMA\**\*.orm">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Include="..\Kalliope.OO.Tests\Data\StarionTest*.orm" Link="Data\Starion\%(Filename)%(Extension)">
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </None>
+      <None Update="Corpus\Baseline\*.txt">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+    </ItemGroup>
 </Project>
