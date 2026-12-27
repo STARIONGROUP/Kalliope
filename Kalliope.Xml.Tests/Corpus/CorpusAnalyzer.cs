@@ -61,7 +61,7 @@ namespace Kalliope.Xml.Tests.Corpus
         /// <summary>
         /// The names of the elements that contain text and can therefore not contain an unknown element
         /// </summary>
-        private static readonly HashSet<string> TextElementNames = new HashSet<string> { "Text", "Data", "Body" };
+        private static readonly HashSet<string> TextElementNames = new HashSet<string> { "Text", "Data", "Body", "CustomFormatString" };
 
         /// <summary>
         /// The number of occurrences that were reported as skipped, per element kind

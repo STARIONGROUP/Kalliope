@@ -24,6 +24,7 @@ namespace Kalliope.Xml.Readers
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="CustomReferenceModeXmlReader"/> is to deserialize a <see cref="CustomReferenceMode"/>
@@ -71,7 +72,26 @@ namespace Kalliope.Xml.Readers
         public override void ReadCustomFormatString(ReferenceMode referenceMode, XmlReader reader)
         {
             var customReferenceMode = (CustomReferenceMode)referenceMode;
-            customReferenceMode.CustomFormatString = string.Empty;
+            customReferenceMode.CustomFormatString = reader.ReadElementText();
+        }
+
+        /// <summary>
+        /// Reads the reference to the DefaultDataType of the <see cref="CustomReferenceMode"/>
+        /// </summary>
+        /// <param name="referenceMode">
+        /// The subject <see cref="ReferenceMode"/>
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        public override void ReadDefaultDataType(ReferenceMode referenceMode, XmlReader reader)
+        {
+            var defaultDataTypeReference = reader.GetAttribute("ref");
+            if (!string.IsNullOrEmpty(defaultDataTypeReference))
+            {
+                var customReferenceMode = (CustomReferenceMode)referenceMode;
+                customReferenceMode.DefaultDataType = defaultDataTypeReference;
+            }
         }
     }
 }

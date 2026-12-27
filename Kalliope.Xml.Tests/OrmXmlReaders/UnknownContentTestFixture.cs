@@ -25,6 +25,7 @@ namespace Kalliope.Xml.Tests
     using System.IO;
     using System.Linq;
     using System.Text;
+    using System.Xml;
 
     using Kalliope.DTO;
     using Kalliope.Xml.Readers;
@@ -226,6 +227,38 @@ namespace Kalliope.Xml.Tests
 
             Assert.That(modelThings.OfType<OrmDiagram>().Single().Id, Is.EqualTo("_DIAGRAM"));
             Assert.That(this.logger.SkippedElements.Select(x => x.Name), Is.EqualTo(new[] { expected }));
+        }
+
+        /// <summary>
+        /// Verifies that the elements that only a <see cref="CustomReferenceMode"/> supports are skipped and logged for an
+        /// <see cref="IntrinsicReferenceMode"/>, and that the kind after it is read
+        /// </summary>
+        /// <param name="element">
+        /// The XML of the element that is not supported
+        /// </param>
+        /// <param name="expected">
+        /// The name of the element that is expected to be skipped
+        /// </param>
+        [TestCase("<orm:CustomFormatString>{0}{1}</orm:CustomFormatString>", "orm:CustomFormatString")]
+        [TestCase("<orm:DefaultDataType ref=\"_D\"/>", "orm:DefaultDataType")]
+        public void Verify_that_the_elements_of_a_custom_reference_mode_are_skipped_for_an_intrinsic_reference_mode(string element, string expected)
+        {
+            var xml = "<orm:IntrinsicReferenceMode xmlns:orm=\"http://schemas.neumont.edu/ORM/2006-04/ORMCore\" id=\"_I\" Name=\"id\">"
+                + element
+                + "<orm:Kind ref=\"_K\"/></orm:IntrinsicReferenceMode>";
+
+            var intrinsicReferenceMode = new IntrinsicReferenceMode();
+            var intrinsicReferenceModeXmlReader = new IntrinsicReferenceModeXmlReader(new UnknownContentHandler(this.logger, false));
+
+            using (var stringReader = new StringReader(xml))
+            using (var xmlReader = XmlReader.Create(stringReader))
+            {
+                xmlReader.MoveToContent();
+                intrinsicReferenceModeXmlReader.ReadXml(intrinsicReferenceMode, xmlReader, new List<ModelThing>());
+            }
+
+            Assert.That(this.logger.SkippedElements.Select(x => x.Name), Is.EqualTo(new[] { expected }));
+            Assert.That(intrinsicReferenceMode.Kind, Is.EqualTo("_K"));
         }
 
         /// <summary>
