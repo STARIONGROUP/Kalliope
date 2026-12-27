@@ -86,6 +86,13 @@ namespace Kalliope.Xml.Readers
                                 var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
                                 roleProxyXmlReader.ReadXml(roleProxy, roleProxySubTree, modelThings);
                                 roleProxy.Container = setConstraint.Id;
+
+                                // the id is optional in the ORM2 schema
+                                if (string.IsNullOrEmpty(roleProxy.Id))
+                                {
+                                    roleProxy.Id = $"{setConstraint.Id}:{setConstraint.Roles.Count}:{roleProxy.TargetRole}";
+                                }
+
                                 setConstraint.Roles.Add(roleProxy.Id);
                             }
                             break;
