@@ -82,6 +82,9 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
         public IEnumerable<DTO.ModelThing> Read(string xmlFilePath, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
             if (string.IsNullOrEmpty(xmlFilePath))
@@ -118,6 +121,9 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
         public IEnumerable<DTO.ModelThing> Read(Stream stream, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
             if (!validate && validationEventHandler != null)
@@ -242,20 +248,14 @@ namespace Kalliope.Xml
             {
                 var sw = Stopwatch.StartNew();
 
-                OrmRoot ormRoot = null;
-
                 this.logger.LogTrace("starting to read xml");
 
-                while (xmlReader.Read())
-                {
-                    if ((xmlReader.NodeType == XmlNodeType.Element) && (xmlReader.Name == "ormRoot:ORM2"))
-                    {
-                        ormRoot = new OrmRoot();
-                        var ormRootXmlReader = new OrmRootXmlReader(new UnknownContentHandler(this.logger, this.Strict));
-                        ormRootXmlReader.ReadXml(ormRoot, xmlReader, result);
-                        result.Add(ormRoot);
-                    }
-                }
+                OrmFormatVerifier.MoveToRoot(xmlReader);
+
+                var ormRoot = new OrmRoot();
+                var ormRootXmlReader = new OrmRootXmlReader(new UnknownContentHandler(this.logger, this.Strict));
+                ormRootXmlReader.ReadXml(ormRoot, xmlReader, result);
+                result.Add(ormRoot);
 
                 this.logger.LogTrace("xml read in {time}", sw.ElapsedMilliseconds);
                 sw.Stop();

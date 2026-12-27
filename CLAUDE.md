@@ -96,6 +96,8 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 2. Regenerate the DTO and Dal code as described above.
 3. Update the matching reader in `Kalliope.Xml/Readers/` by hand. A new contained class also needs a `case` in its parent reader; without it the element is skipped.
 
+`OrmXmlReader` only accepts files with an `ORM2` root element and the 2006-04 namespaces. `OrmFormatVerifier` rejects other files with an `UnsupportedOrmFormatException`, whether or not the reader is strict.
+
 Every element that a reader does not support goes through `UnknownContentHandler`, which each reader gets in its constructor: it skips the element and logs a warning, or throws `NotSupportedException` when `OrmXmlReader.Strict` is set. Call `Handle` in the `default` branch of a `switch` on child elements, and `HandleChildElements` after reading the attributes of an element of which only the attributes are read. Read the text of an element with the `ReadElementText` extension; `ReadElementContentAsString` moves past the end of the element, so the reading loop would miss the next element. Do not write to the console or skip an element silently.
 
 ## Testing

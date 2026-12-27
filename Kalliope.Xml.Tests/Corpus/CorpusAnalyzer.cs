@@ -200,7 +200,7 @@ namespace Kalliope.Xml.Tests.Corpus
         /// The path of the .orm file
         /// </param>
         /// <returns>
-        /// "Ok", "Empty" when no error occurred but nothing was read, or the failure
+        /// "Ok" or the failure
         /// </returns>
         private string DetermineOutcome(string path)
         {
@@ -213,11 +213,6 @@ namespace Kalliope.Xml.Tests.Corpus
             catch (Exception exception)
             {
                 return $"Reader: {exception.GetType().Name}: {exception.Message}";
-            }
-
-            if (dtos.Count == 0)
-            {
-                return "Empty";
             }
 
             try

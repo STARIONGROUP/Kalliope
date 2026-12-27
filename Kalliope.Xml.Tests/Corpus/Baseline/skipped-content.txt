@@ -1,7 +1,3 @@
-2006-01/ORMCore | InternalConstraints/InternalUniquenessConstraint | skipped 30
-2006-01/ORMCore | InternalConstraints/SimpleMandatoryConstraint | skipped 18
-2006-01/ORMCore | ModelErrors/FrequencyConstraintMinMaxError | skipped 4
-2006-01/ORMCore | ORMModel/ExternalConstraints | skipped 6
 2006-04/ORMCore | DerivationRule/DerivationExpression | skipped 5
 2006-04/ORMCore | EntityType/Instances | skipped 2
 2006-04/ORMCore | EqualityConstraint/RoleSequences | skipped 7
