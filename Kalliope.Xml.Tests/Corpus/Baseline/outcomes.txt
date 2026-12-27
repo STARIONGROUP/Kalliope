@@ -1,0 +1,129 @@
+Bird Identification.orm | Ok
+IT Management data model.orm | Ok
+NORMA/Documentation/ORMCoreMetaModel.orm | Ok
+NORMA/Documentation/OrmMetaModel.orm | Ok
+NORMA/ORM2CommandLineTest/ORMModel.orm | Ok
+NORMA/ORMModel/Shell/ProjectItems/NewFileItems/ORMModel.orm | Ok
+NORMA/Oial/OialModel/OIAL.orm | Ok
+NORMA/TestSuites/AutomationTestSample/EmptyModel.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test1.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test1.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test2.Compare.WithIndependent.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test2.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test2.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Compare.AfterReorder.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Compare.OriginalOrder.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test3.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test4.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test4.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.FullyAbsorbed.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateObjectification.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.SeparateRemoteSupertype.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Compare.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test5.Load.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test6.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test6.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test7.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test7.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test8.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test8.Load.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test9.Compare.orm | Ok
+NORMA/TestSuites/RelationalTests/FullRegeneration/Tests.Test9.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ConstContradictTests_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ConstContradictTests_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ConstContradictTests_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ConstContradictTests_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionMandatoryContra_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionMandatoryContra_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionMandatoryContra_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionMandatoryContra_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionSubsetContra_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionSubsetContra_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionSubsetContra_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintContradictionTests/ConstraintContradictionTests.ExclusionSubsetContra_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.EqualityMandatoryImplied_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.EqualityMandatoryImplied_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.EqualityMandatoryImplied_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.EqualityMandatoryImplied_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.MandatoryMandatory_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.MandatoryMandatory_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.MandatoryMandatory_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.MandatoryMandatory_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.UniqueUniqueImplied_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/ConstraintImplicationTests/ImplicationErrorTests.UniqueUniqueImplied_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1c.Compare.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/DTBlankTests/DTBlankTests.DTBlankTest2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest_1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCExactlyOneTests.ExactlyOneTest_1b.Load.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1c.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/FCMinMaxTests/FCMinMaxTests.FCMinMaxTest2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1c.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test1c.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2a.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2b.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NMinus1Tests/NMinus1Tests.NMinus1Test2b.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/NotWellModeledTests/NotWellModeledTests.SubsetMandatory_1a.Compare.orm | Ok
+NORMA/TestSuites/TestSample/NotWellModeledTests/NotWellModeledTests.SubsetMandatory_1a.Load.orm | Ok
+NORMA/TestSuites/TestSample/Sample/Tests.Test1.Compare.orm | Ok
+NORMA/TestSuites/TestSample/Sample/Tests.Test1.Load.orm | Assembler: ArgumentNullException: Value cannot be null. (Parameter 'key')
+NORMA/TestSuites/TestSample/Sample/Tests.Test2.Compare.orm | Ok
+NORMA/TestSuites/TestSample/Sample/Tests.Test2.Load.orm | Ok
+NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Compare.orm | Reader: NotSupportedException: Instances not yet supported
+NORMA/TestSuites/TestSample/SamplePopulationTests/PopulationTests.PopulationSampleTest.Load.orm | Reader: NotSupportedException: Instances not yet supported
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.AddPreferredLoadTest1.Compare.orm | Ok
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.AddPreferredLoadTest1.Load.orm | Ok
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTest1.Compare.orm | Ok
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ClearPreferredLoadTest1.Load.orm | Ok
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Compare.orm | Ok
+NORMA/TestSuites/TestSample/SubtypeTests/PreferredPathTests.ResolvePreferredTest1.Load.orm | Ok
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FCLoadTest1.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FCLoadTest2.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Compare.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/TestSuites/TestSample/Tests.FrequencyConstraintErrorTest.Load.orm | Reader: NotSupportedException: InternalUniquenessConstraint not yet supported
+NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMDatabaseImport.orm | Reader: XmlException: Data at the root level is invalid. Line 1, position 1.
+NORMA/VSIXInstall/VSIXOnly/ItemTemplates/ORMModel.orm | Ok
+NORMA/XML/GenerationSamples/BlogDemo.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/BlogDemo.orm | Ok
+NORMA/XML/GenerationSamples/PersonCountryDemo.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/PersonCountryDemo.orm | Ok
+NORMA/XML/GenerationSamples/SampleModel.CoRef.orm | Empty
+NORMA/XML/GenerationSamples/SampleModel.orm | Reader: NotSupportedException: ObjectifiedUnaryRole not yet supported
+ORM_Lab1.orm | Ok
+ORM_Lab2.orm | Ok
+ORM_Lab3.orm | Ok
+ORM_Lab4.orm | Ok
+ORM_Lab7.orm | Ok
+ORM_Lab8.orm | Ok
+ReservationModel5.orm | Ok
+Starion/StarionTest.orm | Ok
+Starion/StarionTest_Derivation.orm | Ok
+Starion/StarionTest_MandatoryProperties.orm | Ok
+Starion/StarionTest_Objectified_ExtraProp.orm | Ok
+Starion/StarionTest_Ternary.orm | Ok
+Talent.orm | Ok
