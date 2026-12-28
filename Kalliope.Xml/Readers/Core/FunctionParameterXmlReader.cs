@@ -58,6 +58,8 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(functionParameter, reader, modelThings);
 
+            functionParameter.BagInput = this.ReadBooleanAttribute(reader, "BagInput", functionParameter.BagInput);
+
             this.UnknownContentHandler.HandleChildElements(reader);
         }
     }

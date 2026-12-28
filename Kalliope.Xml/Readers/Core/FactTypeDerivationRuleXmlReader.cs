@@ -23,7 +23,6 @@ namespace Kalliope.Xml.Readers
     using System.Collections.Generic;
     using System.Xml;
 
-    using Kalliope.Common;
     using Kalliope.DTO;
 
     /// <summary>
@@ -49,40 +48,87 @@ namespace Kalliope.Xml.Readers
         /// <param name="factTypeDerivationRule">
         /// The subject <see cref="FactTypeDerivationRule"/> that is to be deserialized
         /// </param>
+        /// <param name="factType">
+        /// The <see cref="FactType"/> that contains the <see cref="FactTypeDerivationRule"/>
+        /// </param>
         /// <param name="reader">
         /// The <see cref="XmlReader"/> that contains the .orm XML
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        public void ReadXml(FactTypeDerivationRule factTypeDerivationRule, XmlReader reader, List<ModelThing> modelThings)
+        public void ReadXml(FactTypeDerivationRule factTypeDerivationRule, FactType factType, XmlReader reader, List<ModelThing> modelThings)
         {
+            factTypeDerivationRule.Container = factType.Id;
             base.ReadXml(factTypeDerivationRule, reader, modelThings);
+            factTypeDerivationRule.Id = CreateId(factType, null);
 
-            while (reader.Read())
+            this.ReadChildElements(reader, element => this.ReadElement(factTypeDerivationRule, factType, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="FactTypeDerivationRule"/>
+        /// </summary>
+        /// <param name="factTypeDerivationRule">
+        /// The <see cref="FactTypeDerivationRule"/> that contains the element
+        /// </param>
+        /// <param name="factType">
+        /// The <see cref="FactType"/> that contains the <see cref="FactTypeDerivationRule"/>
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(FactTypeDerivationRule factTypeDerivationRule, FactType factType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
+                case "DerivationExpression":
+                    using (var subtree = reader.ReadSubtree())
                     {
-                        case "FactTypeDerivationPath":
-                            using (var factTypeDerivationPathSubtree = reader.ReadSubtree())
-                            {
-                                factTypeDerivationPathSubtree.MoveToContent();
-                                var factTypeDerivationPath = new FactTypeDerivationPath();
-                                var factTypeDerivationPathXmlReader = new FactTypeDerivationPathXmlReader(this.UnknownContentHandler);
-                                factTypeDerivationPathXmlReader.ReadXml(factTypeDerivationPath, factTypeDerivationPathSubtree, modelThings);
-                                factTypeDerivationRule.FactTypeDerivationPath = factTypeDerivationPath.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
+                        subtree.MoveToContent();
+                        var factTypeDerivationExpression = new FactTypeDerivationExpression();
+                        var factTypeDerivationExpressionXmlReader = new FactTypeDerivationExpressionXmlReader(this.UnknownContentHandler);
+                        factTypeDerivationExpressionXmlReader.ReadXml(factTypeDerivationExpression, subtree, modelThings);
+                        factTypeDerivationExpression.Container = factType.Id;
+                        factType.DerivationExpression = factTypeDerivationExpression.Id;
                     }
-                }
+                    break;
+                case "FactTypeDerivationPath":
+                    using (var subtree = reader.ReadSubtree())
+                    {
+                        subtree.MoveToContent();
+                        var factTypeDerivationPath = new FactTypeDerivationPath();
+                        var factTypeDerivationPathXmlReader = new FactTypeDerivationPathXmlReader(this.UnknownContentHandler);
+                        factTypeDerivationPathXmlReader.ReadXml(factTypeDerivationPath, subtree, modelThings);
+                        factTypeDerivationRule.FactTypeDerivationPath = factTypeDerivationPath.Id;
+                        factTypeDerivationRule.Id = CreateId(factType, factTypeDerivationPath.Id);
+                        factTypeDerivationPath.Container = factTypeDerivationRule.Id;
+                    }
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
+        }
+
+        /// <summary>
+        /// Creates the unique identifier of a <see cref="FactTypeDerivationRule"/>, which has no id in the file
+        /// </summary>
+        /// <param name="factType">
+        /// The <see cref="FactType"/> that contains the <see cref="FactTypeDerivationRule"/>
+        /// </param>
+        /// <param name="derivationPath">
+        /// The unique identifier of the <see cref="FactTypeDerivationPath"/>, which is null when the rule has none
+        /// </param>
+        /// <returns>
+        /// The unique identifier
+        /// </returns>
+        private static string CreateId(FactType factType, string derivationPath)
+        {
+            return $"{factType.Id}:DerivationRuleHavingPath:{derivationPath}";
         }
     }
 }

@@ -20,6 +20,8 @@
 
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     /// <summary>
@@ -35,12 +37,10 @@ namespace Kalliope.Core
         /// </summary>
         public FactTypeDerivationPath()
         {
+            this.DerivationProjections = new List<RoleSetDerivationProjection>();
             this.DerivationCompleteness = DerivationCompleteness.FullyDerived;
             this.DerivationStorage = DerivationStorage.NotStored;
         }
-
-        //TODO: DerivationProjections in ORM2Core.xsd
-        //TODO: InformalRule in ORM2Core.xsd
 
         /// <summary>
         /// Specify if a fact can be explicitly populated without satisfying the derivation path
@@ -76,5 +76,19 @@ namespace Kalliope.Core
         [Description("An empty path is a placeholder for an externally defined derivation rule and is not validated")]
         [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "")]
         public bool ExternalDerivation { get; set; }
+
+        /// <summary>
+        /// Gets or sets the projections of the role paths onto the roles of the derived fact type
+        /// </summary>
+        [Description("The projections of the role paths onto the roles of the derived fact type")]
+        [Property(name: "DerivationProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleSetDerivationProjection")]
+        public List<RoleSetDerivationProjection> DerivationProjections { get; set; }
+
+        /// <summary>
+        /// Gets or sets the informal description of the derivation rule
+        /// </summary>
+        [Description("The informal description of the derivation rule")]
+        [Property(name: "InformalRule", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "InformalDerivationRule")]
+        public InformalDerivationRule InformalRule { get; set; }
     }
 }

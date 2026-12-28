@@ -20,18 +20,20 @@
 
 namespace Kalliope.DTO
 {
-	/// <summary>
-	/// hand-coded partial <see cref="ObjectTypeCardinalityRestriction"/> class
-	/// </summary>
-	public partial class ObjectTypeCardinalityRestriction
-	{
-		/// <summary>
-		/// Computes the value for the generated <see cref="Id"/> property
-		/// </summary>
-		/// <returns></returns>
-		public string ComputeId()
-		{
-			return $"{this.Container}:SubtypeDerivationRule";
-		}
-	}
+    /// <summary>
+    /// hand-coded partial <see cref="ObjectTypeCardinalityRestriction"/> class
+    /// </summary>
+    public partial class ObjectTypeCardinalityRestriction
+    {
+        /// <summary>
+        /// Computes the value for the generated <see cref="Id"/> property
+        /// </summary>
+        /// <returns>
+        /// The unique identifier, which is derived from the <see cref="ObjectType"/> that contains the restriction
+        /// </returns>
+        public string ComputeId()
+        {
+            return $"{this.Container}:CardinalityRestriction";
+        }
+    }
 }

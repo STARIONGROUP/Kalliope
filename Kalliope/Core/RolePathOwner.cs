@@ -42,56 +42,62 @@ namespace Kalliope.Core
             this.SharedLeadRolePaths = new List<LeadRolePath>();
             this.OwnedSubqueries = new List<Subquery>();
             this.SharedSubqueries = new List<Subquery>();
-            this.CalculatedConditions = new List<CalculatedPathValue>();
         }
 
         /// <summary>
-        /// Gets or sets the contained <see cref="LeadRolePath"/>s
+        /// Gets or sets the role paths that are used by this owner: the role paths that it owns and the ones that it shares with their owner
         /// </summary>
-        [Description("")]
-        [Property(name: "LeadRolePaths", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
+        [Description("The role paths that are used by this owner: the role paths that it owns and the ones that it shares with their owner")]
+        [Property(name: "LeadRolePaths", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
         public List<LeadRolePath> LeadRolePaths { get; set; }
 
         /// <summary>
-        /// Gets or sets the contained <see cref="Subquery"/>s
+        /// Gets or sets the role paths that are owned by this owner
         /// </summary>
-        [Description("")]
-        [Property(name: "Subqueries", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
-        public List<Subquery> Subqueries { get; set; }
-
-        [Description("")]
-        [Property(name: "PathComponent", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
-        public LeadRolePath PathComponent { get; set; }
-
-        [Description("")]
-        [Property(name: "OwnedLeadRolePaths", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
+        [Description("The role paths that are owned by this owner")]
+        [Property(name: "OwnedLeadRolePaths", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
         public List<LeadRolePath> OwnedLeadRolePaths { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the role paths that are owned by another role path owner and are also used by this owner
+        /// </summary>
+        [Description("The role paths that are owned by another role path owner and are also used by this owner")]
         [Property(name: "SharedLeadRolePaths", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
         public List<LeadRolePath> SharedLeadRolePaths { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the role path that is used by this owner, when it uses exactly one role path
+        /// </summary>
+        [Description("The role path that is used by this owner, when it uses exactly one role path")]
         [Property(name: "SingleLeadRolePath", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
         public LeadRolePath SingleLeadRolePath { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the role path that is owned by this owner, when it uses exactly one role path
+        /// </summary>
+        [Description("The role path that is owned by this owner, when it uses exactly one role path")]
         [Property(name: "SingleOwnedLeadRolePath", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
         public LeadRolePath SingleOwnedLeadRolePath { get; set; }
 
-        [Description("")]
-        [Property(name: "OwnedSubqueries", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
-        public List<Subquery> OwnedSubqueries { get; set; }
-
-        [Description("")]
-        [Property(name: "SharedSubqueries", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
-        public List<Subquery> SharedSubqueries { get; set; }
+        /// <summary>
+        /// Gets or sets the subqueries that are used by the role paths of this owner: the subqueries that it owns and the ones that it shares with their owner
+        /// </summary>
+        [Description("The subqueries that are used by the role paths of this owner: the subqueries that it owns and the ones that it shares with their owner")]
+        [Property(name: "Subqueries", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
+        public List<Subquery> Subqueries { get; set; }
 
         /// <summary>
-        /// The calculated values that must be satisfied by the path
+        /// Gets or sets the subqueries that are owned by this owner
         /// </summary>
-        [Description("")]
-        [Property(name: "CalculatedConditions", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue")]
-        public List<CalculatedPathValue> CalculatedConditions { get; set; }
+        [Description("The subqueries that are owned by this owner")]
+        [Property(name: "OwnedSubqueries", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
+        public List<Subquery> OwnedSubqueries { get; set; }
+
+        /// <summary>
+        /// Gets or sets the subqueries that are owned by another role path owner and are also used by this owner
+        /// </summary>
+        [Description("The subqueries that are owned by another role path owner and are also used by this owner")]
+        [Property(name: "SharedSubqueries", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Subquery")]
+        public List<Subquery> SharedSubqueries { get; set; }
     }
 }

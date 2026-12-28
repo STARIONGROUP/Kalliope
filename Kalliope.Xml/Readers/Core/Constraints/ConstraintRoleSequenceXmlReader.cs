@@ -79,17 +79,12 @@ namespace Kalliope.Xml.Readers
                     using (var roleProxySubtree = reader.ReadSubtree())
                     {
                         roleProxySubtree.MoveToContent();
+                        // the id is optional in the ORM2 schema
+                        var defaultId = $"{constraintRoleSequence.Id}:{constraintRoleSequence.Roles.Count}:{roleProxySubtree.GetAttribute("ref")}";
                         var roleProxy = new RoleProxy();
                         var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
-                        roleProxyXmlReader.ReadXml(roleProxy, roleProxySubtree, modelThings);
+                        roleProxyXmlReader.ReadXml(roleProxy, roleProxySubtree, modelThings, defaultId);
                         roleProxy.Container = constraintRoleSequence.Id;
-
-                        // the id is optional in the ORM2 schema
-                        if (string.IsNullOrEmpty(roleProxy.Id))
-                        {
-                            roleProxy.Id = $"{constraintRoleSequence.Id}:{constraintRoleSequence.Roles.Count}:{roleProxy.TargetRole}";
-                        }
-
                         constraintRoleSequence.Roles.Add(roleProxy.Id);
                     }
                     break;

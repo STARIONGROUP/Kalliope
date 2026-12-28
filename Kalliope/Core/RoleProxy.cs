@@ -37,5 +37,26 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "TargetRole", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role")]
         public Role TargetRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets the pathed role that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path
+        /// </summary>
+        [Description("The pathed role that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromPathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public PathedRole ProjectedFromPathedRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets the calculated value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path
+        /// </summary>
+        [Description("The calculated value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromCalculatedValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue")]
+        public CalculatedPathValue ProjectedFromCalculatedValue { get; set; }
+
+        /// <summary>
+        /// Gets or sets the constant value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path
+        /// </summary>
+        [Description("The constant value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant")]
+        public PathConstant ProjectedFromConstant { get; set; }
     }
 }

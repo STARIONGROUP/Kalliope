@@ -37,7 +37,7 @@ namespace Kalliope.Core
         /// </summary>
         public QueryParameter()
         {
-            this.PathBindings = new List<LeadRolePath>();
+            this.PathBindings = new List<QueryParameterBinding>();
         }
 
         /// <summary>
@@ -47,12 +47,18 @@ namespace Kalliope.Core
         [Property(name: "Name", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "")]
         public string Name { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the object type of this parameter
+        /// </summary>
+        [Description("The object type of this parameter")]
         [Property(name: "ParameterType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType")]
         public ObjectType ParameterType { get; set; }
 
-        [Description("")]
-        [Property(name: "PathBindings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
-        public List<LeadRolePath> PathBindings { get; set; }
+        /// <summary>
+        /// Gets or sets the bindings of this parameter to the nodes of the role paths in the query
+        /// </summary>
+        [Description("The bindings of this parameter to the nodes of the role paths in the query")]
+        [Property(name: "PathBindings", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryParameterBinding")]
+        public List<QueryParameterBinding> PathBindings { get; set; }
     }
 }

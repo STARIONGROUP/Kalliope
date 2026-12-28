@@ -32,8 +32,7 @@ namespace Kalliope.Core
     /// </remarks>
     [Description("A top level role path starting at a root object type. Provides a context for subpaths, functions, and constraints specific to this path")]
     [Domain(isAbstract: false, general: "RolePath")]
-    [Container(typeName: "ConstraintRoleSequenceJoinPath", propertyName: "ProjectedPathComponents")]
-    [Container(typeName: "RolePathOwner", propertyName: "LeadRolePaths")]
+    [Container(typeName: "RolePathOwner", propertyName: "OwnedLeadRolePaths")]
     public class LeadRolePath : RolePath
     {
         /// <summary>
@@ -43,7 +42,8 @@ namespace Kalliope.Core
         {
             this.ObjectUnifiers = new List<PathObjectUnifier>();
             this.CalculatedValues = new List<CalculatedPathValue>();
-            this.ProjectedPathComponents = new List<LeadRolePath>();
+            this.CalculatedConditions = new List<CalculatedPathValue>();
+            this.SubqueryParameterInputs = new List<SubqueryParameterInputs>();
         }
 
         /// <summary>
@@ -68,10 +68,17 @@ namespace Kalliope.Core
         public List<CalculatedPathValue> CalculatedValues { get; set; }
 
         /// <summary>
-        /// Gets or sets the referenced <see cref="LeadRolePath"/>s
+        /// Gets or sets the calculated boolean values that must be satisfied by this role path
         /// </summary>
-        [Description("")]
-        [Property(name: "ProjectedPathComponents", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
-        public List<LeadRolePath> ProjectedPathComponents { get; set; }
+        [Description("The calculated boolean values that must be satisfied by this role path")]
+        [Property(name: "CalculatedConditions", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue")]
+        public List<CalculatedPathValue> CalculatedConditions { get; set; }
+
+        /// <summary>
+        /// Gets or sets the inputs that this role path passes to the parameters of the subqueries that it steps into
+        /// </summary>
+        [Description("The inputs that this role path passes to the parameters of the subqueries that it steps into")]
+        [Property(name: "SubqueryParameterInputs", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SubqueryParameterInputs")]
+        public List<SubqueryParameterInputs> SubqueryParameterInputs { get; set; }
     }
 }

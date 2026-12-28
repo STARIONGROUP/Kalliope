@@ -95,6 +95,22 @@ namespace Kalliope.Dal
 
             poco.Name = dto.Name;
 
+            if (poco.ProjectedFromCalculatedValue != null && poco.ProjectedFromCalculatedValue.Id != dto.ProjectedFromCalculatedValue)
+            {
+                poco.ProjectedFromCalculatedValue = null;
+            }
+
+            if (poco.ProjectedFromConstant != null && poco.ProjectedFromConstant.Id != dto.ProjectedFromConstant)
+            {
+                identifiersOfObjectsToDelete.Add(poco.ProjectedFromConstant.Id);
+                poco.ProjectedFromConstant = null;
+            }
+
+            if (poco.ProjectedFromPathedRole != null && poco.ProjectedFromPathedRole.Id != dto.ProjectedFromPathedRole)
+            {
+                poco.ProjectedFromPathedRole = null;
+            }
+
             if (poco.TargetRole != null && poco.TargetRole.Id != dto.TargetRole)
             {
                 poco.TargetRole = null;
@@ -165,6 +181,21 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out lazyPoco))
+            {
+                poco.ProjectedFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+            }
+
+            if (poco.ProjectedFromConstant == null && !string.IsNullOrEmpty(dto.ProjectedFromConstant) && cache.TryGetValue(dto.ProjectedFromConstant, out lazyPoco))
+            {
+                poco.ProjectedFromConstant = (PathConstant)lazyPoco.Value;
+            }
+
+            if (poco.ProjectedFromPathedRole == null && !string.IsNullOrEmpty(dto.ProjectedFromPathedRole) && cache.TryGetValue(dto.ProjectedFromPathedRole, out lazyPoco))
+            {
+                poco.ProjectedFromPathedRole = (PathedRole)lazyPoco.Value;
             }
 
             if (poco.TargetRole == null && !string.IsNullOrEmpty(dto.TargetRole) && cache.TryGetValue(dto.TargetRole, out lazyPoco))

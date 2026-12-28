@@ -58,7 +58,41 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(calculatedPathValueInput, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            calculatedPathValueInput.DistinctValues = this.ReadBooleanAttribute(reader, "DistinctValues", calculatedPathValueInput.DistinctValues);
+
+            this.ReadChildElements(reader, element => this.ReadElement(calculatedPathValueInput, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="CalculatedPathValueInput"/>
+        /// </summary>
+        /// <param name="calculatedPathValueInput">
+        /// The <see cref="CalculatedPathValueInput"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(CalculatedPathValueInput calculatedPathValueInput, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Parameter":
+                    calculatedPathValueInput.Parameter = this.ReadReference(reader);
+                    break;
+                case "Source":
+                    var source = new PathSourceXmlReader(this.UnknownContentHandler).Read(calculatedPathValueInput.Id, reader, modelThings, "PathRoot", "PathedRole", "CalculatedValue", "Constant");
+                    calculatedPathValueInput.SourcePathRoot = source.PathRoot;
+                    calculatedPathValueInput.SourcePathedRole = source.PathedRole;
+                    calculatedPathValueInput.SourceCalculatedValue = source.CalculatedValue;
+                    calculatedPathValueInput.SourceConstant = source.Constant;
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

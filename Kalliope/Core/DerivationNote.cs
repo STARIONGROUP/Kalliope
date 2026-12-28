@@ -27,8 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("An informal note describing the purpose of a derivation rule")]
     [Domain(isAbstract: false, general: "Expression")]
-    [Container(typeName: "FactTypeDerivationRule", propertyName: "DerivationNote")]
-    [Container(typeName: "SubtypeDerivationRule", propertyName: "DerivationNote")]
+    [Container(typeName: "InformalDerivationRule", propertyName: "DerivationNote")]
     public class DerivationNote : Expression
     {
     }

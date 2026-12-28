@@ -43,14 +43,13 @@ namespace Kalliope.DTO
         /// </summary>
         public ConstraintRoleSequenceJoinPath()
         {
-            this.ProjectedPathComponents = new List<string>();
+            this.JoinPathProjections = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a IsAutomatic
@@ -58,21 +57,20 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "IsAutomatic", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool IsAutomatic { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the contained <see cref="LeadRolePath"/> instances
+        /// Gets or sets a list unique identifiers of the contained <see cref="ConstraintRoleSequenceJoinPathProjection"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "ProjectedPathComponents", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> ProjectedPathComponents { get; set; }
- 
+        [Description("The projections of the role paths onto the constrained roles")]
+        [Property(name: "JoinPathProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleSequenceJoinPathProjection", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> JoinPathProjections { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="ConstraintRoleSequenceJoinPathRequiresProjectionError"/>
         /// </summary>
         [Description("")]
         [Property(name: "ProjectionRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleSequenceJoinPathRequiresProjectionError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ProjectionRequiredError { get; set; }
- 
     }
 }
 

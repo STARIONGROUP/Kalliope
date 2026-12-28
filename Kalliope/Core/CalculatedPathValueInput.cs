@@ -60,5 +60,19 @@ namespace Kalliope.Core
         [Description("The pathed value bound to this function input")]
         [Property(name: "SourceCalculatedValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue")]
         public CalculatedPathValue SourceCalculatedValue { get; set; }
+
+        /// <summary>
+        /// Gets or sets the path root that is bound to this function input
+        /// </summary>
+        [Description("The path root that is bound to this function input")]
+        [Property(name: "SourcePathRoot", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot")]
+        public RolePathObjectTypeRoot SourcePathRoot { get; set; }
+
+        /// <summary>
+        /// Gets or sets the pathed role that is bound to this function input
+        /// </summary>
+        [Description("The pathed role that is bound to this function input")]
+        [Property(name: "SourcePathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public PathedRole SourcePathedRole { get; set; }
     }
 }

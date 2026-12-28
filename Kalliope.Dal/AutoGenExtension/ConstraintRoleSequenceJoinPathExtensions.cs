@@ -78,13 +78,6 @@ namespace Kalliope.Dal
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var calculatedConditionsToDelete = poco.CalculatedConditions.Select(x => x.Id).Except(dto.CalculatedConditions).ToList();
-            foreach (var identifier in calculatedConditionsToDelete)
-            {
-                var calculatedPathValue = poco.CalculatedConditions.Single(x => x.Id == identifier);
-                poco.CalculatedConditions.Remove(calculatedPathValue);
-            }
-
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
@@ -102,8 +95,15 @@ namespace Kalliope.Dal
 
             poco.IsAutomatic = dto.IsAutomatic;
 
+            var joinPathProjectionsToDelete = poco.JoinPathProjections.Select(x => x.Id).Except(dto.JoinPathProjections).ToList();
+            identifiersOfObjectsToDelete.AddRange(joinPathProjectionsToDelete);
+            foreach (var identifier in joinPathProjectionsToDelete)
+            {
+                var constraintRoleSequenceJoinPathProjection = poco.JoinPathProjections.Single(x => x.Id == identifier);
+                poco.JoinPathProjections.Remove(constraintRoleSequenceJoinPathProjection);
+            }
+
             var leadRolePathsToDelete = poco.LeadRolePaths.Select(x => x.Id).Except(dto.LeadRolePaths).ToList();
-            identifiersOfObjectsToDelete.AddRange(leadRolePathsToDelete);
             foreach (var identifier in leadRolePathsToDelete)
             {
                 var leadRolePath = poco.LeadRolePaths.Single(x => x.Id == identifier);
@@ -111,6 +111,7 @@ namespace Kalliope.Dal
             }
 
             var ownedLeadRolePathsToDelete = poco.OwnedLeadRolePaths.Select(x => x.Id).Except(dto.OwnedLeadRolePaths).ToList();
+            identifiersOfObjectsToDelete.AddRange(ownedLeadRolePathsToDelete);
             foreach (var identifier in ownedLeadRolePathsToDelete)
             {
                 var leadRolePath = poco.OwnedLeadRolePaths.Single(x => x.Id == identifier);
@@ -118,23 +119,11 @@ namespace Kalliope.Dal
             }
 
             var ownedSubqueriesToDelete = poco.OwnedSubqueries.Select(x => x.Id).Except(dto.OwnedSubqueries).ToList();
+            identifiersOfObjectsToDelete.AddRange(ownedSubqueriesToDelete);
             foreach (var identifier in ownedSubqueriesToDelete)
             {
                 var subquery = poco.OwnedSubqueries.Single(x => x.Id == identifier);
                 poco.OwnedSubqueries.Remove(subquery);
-            }
-
-            if (poco.PathComponent != null && poco.PathComponent.Id != dto.PathComponent)
-            {
-                poco.PathComponent = null;
-            }
-
-            var projectedPathComponentsToDelete = poco.ProjectedPathComponents.Select(x => x.Id).Except(dto.ProjectedPathComponents).ToList();
-            identifiersOfObjectsToDelete.AddRange(projectedPathComponentsToDelete);
-            foreach (var identifier in projectedPathComponentsToDelete)
-            {
-                var leadRolePath = poco.ProjectedPathComponents.Single(x => x.Id == identifier);
-                poco.ProjectedPathComponents.Remove(leadRolePath);
             }
 
             if (poco.ProjectionRequiredError != null && poco.ProjectionRequiredError.Id != dto.ProjectionRequiredError)
@@ -168,7 +157,6 @@ namespace Kalliope.Dal
             }
 
             var subqueriesToDelete = poco.Subqueries.Select(x => x.Id).Except(dto.Subqueries).ToList();
-            identifiersOfObjectsToDelete.AddRange(subqueriesToDelete);
             foreach (var identifier in subqueriesToDelete)
             {
                 var subquery = poco.Subqueries.Single(x => x.Id == identifier);
@@ -222,16 +210,6 @@ namespace Kalliope.Dal
                 }
             }
 
-            var calculatedConditionsToAdd = dto.CalculatedConditions.Except(poco.CalculatedConditions.Select(x => x.Id));
-            foreach (var identifier in calculatedConditionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValue = (CalculatedPathValue)lazyPoco.Value;
-                    poco.CalculatedConditions.Add(calculatedPathValue);
-                }
-            }
-
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
             foreach (var identifier in extensionModelErrorsToAdd)
             {
@@ -249,6 +227,16 @@ namespace Kalliope.Dal
                 {
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
+                }
+            }
+
+            var joinPathProjectionsToAdd = dto.JoinPathProjections.Except(poco.JoinPathProjections.Select(x => x.Id));
+            foreach (var identifier in joinPathProjectionsToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var constraintRoleSequenceJoinPathProjection = (ConstraintRoleSequenceJoinPathProjection)lazyPoco.Value;
+                    poco.JoinPathProjections.Add(constraintRoleSequenceJoinPathProjection);
                 }
             }
 
@@ -279,21 +267,6 @@ namespace Kalliope.Dal
                 {
                     var subquery = (Subquery)lazyPoco.Value;
                     poco.OwnedSubqueries.Add(subquery);
-                }
-            }
-
-            if (poco.PathComponent == null && !string.IsNullOrEmpty(dto.PathComponent) && cache.TryGetValue(dto.PathComponent, out lazyPoco))
-            {
-                poco.PathComponent = (LeadRolePath)lazyPoco.Value;
-            }
-
-            var projectedPathComponentsToAdd = dto.ProjectedPathComponents.Except(poco.ProjectedPathComponents.Select(x => x.Id));
-            foreach (var identifier in projectedPathComponentsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.ProjectedPathComponents.Add(leadRolePath);
                 }
             }
 

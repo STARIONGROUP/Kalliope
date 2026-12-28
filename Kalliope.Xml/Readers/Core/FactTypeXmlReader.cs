@@ -64,55 +64,70 @@ namespace Kalliope.Xml.Readers
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)
                 {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Definitions":
-                            factType.Definition = this.ReadDefinitions(factType, reader, modelThings);
-                            break;
-                        case "Notes":
-                            factType.Note = this.ReadNotes(factType, reader, modelThings);
-                            break;
-                        case "FactRoles":
-                            using (var rolesSubtree = reader.ReadSubtree())
-                            {
-                                rolesSubtree.MoveToContent();
-                                this.ReadFactRoles(factType, rolesSubtree, modelThings);
-                            }
-                            break;
-                        case "ReadingOrders":
-                            using (var readingOrdersSubtree = reader.ReadSubtree())
-                            {
-                                readingOrdersSubtree.MoveToContent();
-                                this.ReadReadingOrders(factType, readingOrdersSubtree, modelThings);
-                            }
-                            break;
-                        case "InternalConstraints":
-                            using (var internalConstraintsSubtree = reader.ReadSubtree())
-                            {
-                                internalConstraintsSubtree.MoveToContent();
-                                this.ReadInternalConstraints(factType, internalConstraintsSubtree);
-                            }
-                            break;
-                        case "DerivationRule":
-                            using (var derivationRuleSubtree = reader.ReadSubtree())
-                            {
-                                derivationRuleSubtree.MoveToContent();
-                                this.ReadDerivationRule(factType, derivationRuleSubtree, modelThings);
-                            }
-                            break;
-                        case "ImpliedByObjectification":
-                            this.ReadImpliedByObjectification(factType, reader);
-                            break;
-                        case "Extensions":
-                            this.ReadExtensions(factType, reader, modelThings);
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
+                    this.ReadElement(factType, reader, modelThings);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="FactType"/>
+        /// </summary>
+        /// <param name="factType">
+        /// The <see cref="FactType"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(FactType factType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Definitions":
+                    factType.Definition = this.ReadDefinitions(factType, reader, modelThings);
+                    break;
+                case "Notes":
+                    factType.Note = this.ReadNotes(factType, reader, modelThings);
+                    break;
+                case "FactRoles":
+                    using (var rolesSubtree = reader.ReadSubtree())
+                    {
+                        rolesSubtree.MoveToContent();
+                        this.ReadFactRoles(factType, rolesSubtree, modelThings);
+                    }
+                    break;
+                case "ReadingOrders":
+                    using (var readingOrdersSubtree = reader.ReadSubtree())
+                    {
+                        readingOrdersSubtree.MoveToContent();
+                        this.ReadReadingOrders(factType, readingOrdersSubtree, modelThings);
+                    }
+                    break;
+                case "InternalConstraints":
+                    using (var internalConstraintsSubtree = reader.ReadSubtree())
+                    {
+                        internalConstraintsSubtree.MoveToContent();
+                        this.ReadInternalConstraints(factType, internalConstraintsSubtree);
+                    }
+                    break;
+                case "DerivationRule":
+                    using (var derivationRuleSubtree = reader.ReadSubtree())
+                    {
+                        derivationRuleSubtree.MoveToContent();
+                        this.ReadDerivationRule(factType, derivationRuleSubtree, modelThings);
+                    }
+                    break;
+                case "ImpliedByObjectification":
+                    this.ReadImpliedByObjectification(factType, reader);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(factType, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
 
@@ -173,6 +188,17 @@ namespace Kalliope.Xml.Readers
                                 roleProxyXmlReader.ReadXml(roleProxy, roleProxySubtree, modelThings);
                                 roleProxy.Container = factType.Id;
                                 factType.Roles.Add(roleProxy.Id);
+                            }
+                            break;
+                        case "ObjectifiedUnaryRole":
+                            using (var objectifiedUnaryRoleSubtree = reader.ReadSubtree())
+                            {
+                                objectifiedUnaryRoleSubtree.MoveToContent();
+                                var objectifiedUnaryRole = new ObjectifiedUnaryRole();
+                                var objectifiedUnaryRoleXmlReader = new ObjectifiedUnaryRoleXmlReader(this.UnknownContentHandler);
+                                objectifiedUnaryRoleXmlReader.ReadXml(objectifiedUnaryRole, objectifiedUnaryRoleSubtree, modelThings);
+                                objectifiedUnaryRole.Container = factType.Id;
+                                factType.Roles.Add(objectifiedUnaryRole.Id);
                             }
                             break;
                         default:
@@ -284,10 +310,8 @@ namespace Kalliope.Xml.Readers
                 factTypeDerivationRuleSubtree.MoveToContent();
                 var factTypeDerivationRule = new FactTypeDerivationRule();
                 var factTypeDerivationRuleXmlReader = new FactTypeDerivationRuleXmlReader(this.UnknownContentHandler);
-                factTypeDerivationRuleXmlReader.ReadXml(factTypeDerivationRule, factTypeDerivationRuleSubtree, modelThings);
-                factTypeDerivationRule.Id = $"{factType.Id}:DerivationRuleHavingPath:{factTypeDerivationRule.FactTypeDerivationPath}"; 
+                factTypeDerivationRuleXmlReader.ReadXml(factTypeDerivationRule, factType, factTypeDerivationRuleSubtree, modelThings);
                 factType.DerivationRule = factTypeDerivationRule.Id;
-                factTypeDerivationRule.Container = factType.Id;
             }
         }
     }

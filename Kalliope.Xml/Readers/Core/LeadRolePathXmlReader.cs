@@ -43,22 +43,80 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
-        /// Reads the properties of the provided <see cref="LeadRolePath"/> from the <see cref="XmlReader"/>
+        /// Reads a child element of a <see cref="LeadRolePath"/>
         /// </summary>
-        /// <param name="leadRolePath">
-        /// The subject <see cref="LeadRolePath"/> that is to be deserialized
+        /// <param name="rolePath">
+        /// The <see cref="LeadRolePath"/> that contains the element
         /// </param>
         /// <param name="reader">
-        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        public void ReadXml(LeadRolePath leadRolePath, XmlReader reader, List<ModelThing> modelThings)
+        protected override void ReadElement(RolePath rolePath, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(leadRolePath, reader, modelThings);
+            var leadRolePath = (LeadRolePath)rolePath;
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            switch (reader.LocalName)
+            {
+                case "ObjectUnifiers":
+                    this.ReadContainedElements(reader, "ObjectUnifier", element =>
+                    {
+                        var pathObjectUnifier = new PathObjectUnifier();
+                        var pathObjectUnifierXmlReader = new PathObjectUnifierXmlReader(this.UnknownContentHandler);
+                        pathObjectUnifierXmlReader.ReadXml(pathObjectUnifier, element, modelThings);
+                        pathObjectUnifier.Container = leadRolePath.Id;
+                        leadRolePath.ObjectUnifiers.Add(pathObjectUnifier.Id);
+                    });
+                    break;
+                case "SubqueryParameterInputs":
+                    this.ReadContainedElements(reader, "SubqueryParameterInputsFor", element =>
+                    {
+                        var subqueryParameterInputs = new SubqueryParameterInputs();
+                        var subqueryParameterInputsXmlReader = new SubqueryParameterInputsXmlReader(this.UnknownContentHandler);
+                        subqueryParameterInputsXmlReader.ReadXml(subqueryParameterInputs, element, modelThings);
+                        subqueryParameterInputs.Container = leadRolePath.Id;
+                        leadRolePath.SubqueryParameterInputs.Add(subqueryParameterInputs.Id);
+                    });
+                    break;
+                case "CalculatedValues":
+                    this.ReadCalculatedValues(leadRolePath, reader, modelThings);
+                    break;
+                case "Conditions":
+                    this.ReadReferences(reader, "CalculatedCondition", leadRolePath.CalculatedConditions);
+                    break;
+                case "Notes":
+                    leadRolePath.Note = this.ReadNotes(leadRolePath, reader, modelThings);
+                    break;
+                default:
+                    base.ReadElement(rolePath, reader, modelThings);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the <see cref="CalculatedPathValue"/>s of a <see cref="LeadRolePath"/>
+        /// </summary>
+        /// <param name="leadRolePath">
+        /// The <see cref="LeadRolePath"/> to which the <see cref="CalculatedPathValue"/>s belong
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that contains the list
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        internal void ReadCalculatedValues(LeadRolePath leadRolePath, XmlReader reader, List<ModelThing> modelThings)
+        {
+            this.ReadContainedElements(reader, "CalculatedValue", element =>
+            {
+                var calculatedPathValue = new CalculatedPathValue();
+                var calculatedPathValueXmlReader = new CalculatedPathValueXmlReader(this.UnknownContentHandler);
+                calculatedPathValueXmlReader.ReadXml(calculatedPathValue, element, modelThings);
+                calculatedPathValue.Container = leadRolePath.Id;
+                leadRolePath.CalculatedValues.Add(calculatedPathValue.Id);
+            });
         }
     }
 }

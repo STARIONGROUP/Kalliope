@@ -93,11 +93,18 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
-            var rolesToDelete = poco.Roles.Select(x => x.Id).Except(dto.Roles).ToList();
-            foreach (var identifier in rolesToDelete)
+            var pathedRolesToDelete = poco.PathedRoles.Select(x => x.Id).Except(dto.PathedRoles).ToList();
+            identifiersOfObjectsToDelete.AddRange(pathedRolesToDelete);
+            foreach (var identifier in pathedRolesToDelete)
             {
-                var role = poco.Roles.Single(x => x.Id == identifier);
-                poco.Roles.Remove(role);
+                var pathedRole = poco.PathedRoles.Single(x => x.Id == identifier);
+                poco.PathedRoles.Remove(pathedRole);
+            }
+
+            if (poco.PathRoot != null && poco.PathRoot.Id != dto.PathRoot)
+            {
+                identifiersOfObjectsToDelete.Add(poco.PathRoot.Id);
+                poco.PathRoot = null;
             }
 
             if (poco.RootObjectType != null && poco.RootObjectType.Id != dto.RootObjectType)
@@ -190,14 +197,19 @@ namespace Kalliope.Dal
                 }
             }
 
-            var rolesToAdd = dto.Roles.Except(poco.Roles.Select(x => x.Id));
-            foreach (var identifier in rolesToAdd)
+            var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));
+            foreach (var identifier in pathedRolesToAdd)
             {
                 if (cache.TryGetValue(identifier, out lazyPoco))
                 {
-                    var role = (Role)lazyPoco.Value;
-                    poco.Roles.Add(role);
+                    var pathedRole = (PathedRole)lazyPoco.Value;
+                    poco.PathedRoles.Add(pathedRole);
                 }
+            }
+
+            if (poco.PathRoot == null && !string.IsNullOrEmpty(dto.PathRoot) && cache.TryGetValue(dto.PathRoot, out lazyPoco))
+            {
+                poco.PathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
             }
 
             if (poco.RootObjectType == null && !string.IsNullOrEmpty(dto.RootObjectType) && cache.TryGetValue(dto.RootObjectType, out lazyPoco))

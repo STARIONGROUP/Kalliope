@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of role paths. It contains every element of a role path in the ORM2 schema that is not deprecated -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="RolePaths">
+		<orm:Objects>
+			<orm:EntityType id="_Country" Name="Country">
+				<orm:PlayedRoles>
+					<orm:Role ref="_LivesIn.Country"/>
+					<orm:Role ref="_AverageAge.Country"/>
+					<orm:Role ref="_FixedAge.Country"/>
+				</orm:PlayedRoles>
+			</orm:EntityType>
+			<orm:EntityType id="_Person" Name="Person">
+				<orm:PlayedRoles>
+					<orm:Role ref="_LivesIn.Person"/>
+					<orm:Role ref="_HasAge.Person"/>
+				</orm:PlayedRoles>
+			</orm:EntityType>
+			<orm:EntityType id="_Adult" Name="Adult">
+				<orm:SubtypeDerivationRule>
+					<orm:SubtypeDerivationPath id="_AdultPath" DerivationCompleteness="PartiallyDerived" DerivationStorage="Stored">
+						<orm:PathComponents>
+							<orm:RolePath id="_AdultRolePath">
+								<orm:RootObjectType id="_AdultRoot" ref="_Person"/>
+								<orm:PathedRoles>
+									<orm:PathedRole id="_AdultPerson" ref="_HasAge.Person" Purpose="PostInnerJoin"/>
+								</orm:PathedRoles>
+							</orm:RolePath>
+						</orm:PathComponents>
+						<orm:InformalRule>
+							<orm:DerivationNote id="_AdultNote">
+								<orm:Body>Each Adult is a Person who has an Age of at least 18</orm:Body>
+							</orm:DerivationNote>
+						</orm:InformalRule>
+					</orm:SubtypeDerivationPath>
+				</orm:SubtypeDerivationRule>
+			</orm:EntityType>
+			<orm:ValueType id="_Age" Name="Age">
+				<orm:PlayedRoles>
+					<orm:Role ref="_HasAge.Age"/>
+					<orm:Role ref="_AverageAge.Age"/>
+					<orm:Role ref="_FixedAge.Age"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_AgeDataType" ref="_Integer" Scale="0" Length="0"/>
+			</orm:ValueType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_LivesIn" _Name="PersonLivesInCountry">
+				<orm:FactRoles>
+					<orm:Role id="_LivesIn.Person" Name="">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_LivesIn.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+				</orm:FactRoles>
+			</orm:Fact>
+			<orm:Fact id="_HasAge" _Name="PersonHasAge">
+				<orm:FactRoles>
+					<orm:Role id="_HasAge.Person" Name="">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_HasAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+			</orm:Fact>
+			<orm:Fact id="_AverageAge" _Name="CountryHasAverageAge">
+				<orm:FactRoles>
+					<orm:Role id="_AverageAge.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+					<orm:Role id="_AverageAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:DerivationRule>
+					<orm:FactTypeDerivationPath id="_AveragePath" Name="CountryHasAverageAge" SetProjection="true">
+						<orm:PathComponents>
+							<orm:RolePath id="_RolePath" SplitIsNegated="true" SplitCombinationOperator="Or">
+								<orm:RootObjectType id="_Root" ref="_Country" IsNegated="true">
+									<orm:ValueRestriction>
+										<orm:PathRootConditionValueConstraint id="_RootCondition">
+											<orm:ValueRanges>
+												<orm:ValueRange id="_RootRange" MinValue="NL" MaxValue="NL" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+											</orm:ValueRanges>
+										</orm:PathRootConditionValueConstraint>
+									</orm:ValueRestriction>
+								</orm:RootObjectType>
+								<orm:PathedRoles>
+									<orm:PathedRole id="_Path1" ref="_LivesIn.Country" Purpose="PostInnerJoin"/>
+									<orm:PathedRole id="_Path2" ref="_LivesIn.Person" Purpose="SameFactType"/>
+									<orm:PathedRole id="_Path3" ref="_LivesIn.Person" Purpose="PostInnerJoin"/>
+									<orm:PathedRole id="_Path4" ref="_LivesIn.Country" Purpose="SameFactType"/>
+								</orm:PathedRoles>
+								<orm:SubPaths>
+									<orm:SubPath id="_SubPath1">
+										<orm:PathedRoles>
+											<orm:PathedRole id="_Path5" ref="_HasAge.Person" Purpose="PostOuterJoin" IsNegated="true"/>
+											<orm:PathedRole id="_Path6" ref="_HasAge.Age" Purpose="SameFactType">
+												<orm:ValueRestriction>
+													<orm:PathedRoleConditionValueConstraint id="_RoleCondition">
+														<orm:ValueRanges>
+															<orm:ValueRange id="_RoleRange" MinValue="18" MaxValue="" MinInclusion="Closed" MaxInclusion="NotSet"/>
+														</orm:ValueRanges>
+													</orm:PathedRoleConditionValueConstraint>
+												</orm:ValueRestriction>
+											</orm:PathedRole>
+										</orm:PathedRoles>
+									</orm:SubPath>
+									<orm:SubPath id="_SubPath2">
+										<orm:RootObjectType id="_SubRoot" ref="_Person"/>
+										<orm:PathedRoles>
+											<orm:PathedRole id="_Path7" ref="_Query.Person" Purpose="PostInnerJoin"/>
+										</orm:PathedRoles>
+										<orm:SubPaths>
+											<orm:SubPath id="_SubSubPath"/>
+										</orm:SubPaths>
+									</orm:SubPath>
+								</orm:SubPaths>
+								<orm:ObjectUnifiers>
+									<orm:ObjectUnifier id="_Unifier">
+										<orm:PathRoot ref="_SubRoot"/>
+										<orm:PathedRole ref="_Path2"/>
+										<orm:PathedRole ref="_Path5"/>
+									</orm:ObjectUnifier>
+								</orm:ObjectUnifiers>
+								<orm:SubqueryParameterInputs>
+									<orm:SubqueryParameterInputsFor id="_Inputs" ref="_Path7">
+										<orm:ParameterInput id="_InputFromRoot" ref="_Parameter1">
+											<orm:InputFrom>
+												<orm:PathRoot ref="_Root"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromRole" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:PathedRole ref="_Path6"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromValue" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:CalculatedValue ref="_Average"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromConstant" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:Constant id="_InputConstant">
+													<orm:Value>65</orm:Value>
+												</orm:Constant>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+									</orm:SubqueryParameterInputsFor>
+								</orm:SubqueryParameterInputs>
+								<orm:CalculatedValues>
+									<orm:CalculatedValue id="_Average">
+										<orm:Function ref="_AverageFunction"/>
+										<orm:AggregationContext>
+											<orm:PathRoot ref="_Root"/>
+											<orm:PathedRole ref="_Path1"/>
+										</orm:AggregationContext>
+										<orm:Inputs>
+											<orm:Input id="_AverageInput" DistinctValues="true">
+												<orm:Parameter ref="_AverageParameter"/>
+												<orm:Source>
+													<orm:PathedRole ref="_Path6"/>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+									<orm:CalculatedValue id="_Total" UniversalAggregationContext="true">
+										<orm:Function ref="_AverageFunction"/>
+										<orm:Inputs>
+											<orm:Input id="_TotalInput">
+												<orm:Parameter ref="_AverageParameter"/>
+												<orm:Source>
+													<orm:PathRoot ref="_Root"/>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+									<orm:CalculatedValue id="_IsGreater">
+										<orm:Function ref="_GreaterFunction"/>
+										<orm:Inputs>
+											<orm:Input id="_LeftInput">
+												<orm:Parameter ref="_Left"/>
+												<orm:Source>
+													<orm:CalculatedValue ref="_Average"/>
+												</orm:Source>
+											</orm:Input>
+											<orm:Input id="_RightInput">
+												<orm:Parameter ref="_Right"/>
+												<orm:Source>
+													<orm:Constant id="_RightConstant">
+														<orm:Value>40</orm:Value>
+													</orm:Constant>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+								</orm:CalculatedValues>
+								<orm:Conditions>
+									<orm:CalculatedCondition ref="_IsGreater"/>
+								</orm:Conditions>
+								<orm:Notes>
+									<orm:Note id="_PathNote">
+										<orm:Text>A note on a role path</orm:Text>
+									</orm:Note>
+								</orm:Notes>
+							</orm:RolePath>
+						</orm:PathComponents>
+						<orm:Subqueries>
+							<orm:Subquery id="_Query" _Signature="Query(Country, Age):Person">
+								<orm:Definitions>
+									<orm:Definition id="_QueryDefinition">
+										<orm:Text>A definition of a query</orm:Text>
+									</orm:Definition>
+								</orm:Definitions>
+								<orm:QueryRoles>
+									<orm:Role id="_Query.Person" Name="">
+										<orm:RolePlayer ref="_Person"/>
+									</orm:Role>
+								</orm:QueryRoles>
+								<orm:DerivationRule>
+									<orm:QueryDerivationPath id="_QueryPath">
+										<orm:PathComponents>
+											<orm:RolePath id="_QueryRolePath">
+												<orm:RootObjectType id="_QueryRoot" ref="_Country"/>
+												<orm:PathedRoles>
+													<orm:PathedRole id="_QueryPath1" ref="_LivesIn.Country" Purpose="PostInnerJoin"/>
+													<orm:PathedRole id="_QueryPath2" ref="_LivesIn.Person" Purpose="SameFactType"/>
+												</orm:PathedRoles>
+											</orm:RolePath>
+										</orm:PathComponents>
+										<orm:DerivationProjections>
+											<orm:DerivationProjection id="_QueryProjection" ref="_QueryRolePath">
+												<orm:RoleProjection id="_QueryRoleProjection" ref="_Query.Person">
+													<orm:DerivationSource>
+														<orm:PathedRole ref="_QueryPath2"/>
+													</orm:DerivationSource>
+												</orm:RoleProjection>
+											</orm:DerivationProjection>
+										</orm:DerivationProjections>
+									</orm:QueryDerivationPath>
+								</orm:DerivationRule>
+								<orm:QueryParameters>
+									<orm:QueryParameter id="_Parameter1" Name="country">
+										<orm:ParameterType ref="_Country"/>
+										<orm:ParameterBindings>
+											<orm:ParameterBinding id="_Binding1" ref="_QueryRolePath">
+												<orm:BoundTo>
+													<orm:PathRoot ref="_QueryRoot"/>
+												</orm:BoundTo>
+											</orm:ParameterBinding>
+										</orm:ParameterBindings>
+									</orm:QueryParameter>
+									<orm:QueryParameter id="_Parameter2" Name="age">
+										<orm:ParameterType ref="_Age"/>
+										<orm:ParameterBindings>
+											<orm:ParameterBinding id="_Binding2" ref="_QueryRolePath">
+												<orm:BoundTo>
+													<orm:PathedRole ref="_QueryPath1"/>
+												</orm:BoundTo>
+											</orm:ParameterBinding>
+										</orm:ParameterBindings>
+									</orm:QueryParameter>
+								</orm:QueryParameters>
+							</orm:Subquery>
+						</orm:Subqueries>
+						<orm:DerivationProjections>
+							<orm:DerivationProjection id="_Projection" ref="_RolePath">
+								<orm:RoleProjection id="_CountryProjection" ref="_AverageAge.Country" IsAutomatic="true">
+									<orm:DerivationSource>
+										<orm:PathRoot ref="_Root"/>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+								<orm:RoleProjection id="_AgeProjection" ref="_AverageAge.Age">
+									<orm:DerivationSource>
+										<orm:CalculatedValue ref="_Average"/>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+							</orm:DerivationProjection>
+						</orm:DerivationProjections>
+						<orm:InformalRule>
+							<orm:DerivationNote id="_AverageNote">
+								<orm:Body>The average age of the inhabitants</orm:Body>
+							</orm:DerivationNote>
+						</orm:InformalRule>
+					</orm:FactTypeDerivationPath>
+				</orm:DerivationRule>
+			</orm:Fact>
+			<orm:Fact id="_FixedAge" _Name="CountryHasFixedAge">
+				<orm:FactRoles>
+					<orm:Role id="_FixedAge.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+					<orm:Role id="_FixedAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:DerivationRule>
+					<orm:FactTypeDerivationPath id="_FixedPath" DerivationCompleteness="PartiallyDerived" DerivationStorage="Stored">
+						<orm:PathComponents>
+							<orm:RolePath id="_FixedRolePath">
+								<orm:RootObjectType id="_FixedRoot" ref="_Country"/>
+							</orm:RolePath>
+							<orm:SharedRolePath ref="_RolePath"/>
+						</orm:PathComponents>
+						<orm:Subqueries>
+							<orm:SharedSubquery ref="_Query"/>
+						</orm:Subqueries>
+						<orm:DerivationProjections>
+							<orm:DerivationProjection id="_FixedProjection" ref="_FixedRolePath">
+								<orm:RoleProjection id="_FixedAgeProjection" ref="_FixedAge.Age">
+									<orm:DerivationSource>
+										<orm:Constant id="_FixedConstant">
+											<orm:Value>21</orm:Value>
+										</orm:Constant>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+							</orm:DerivationProjection>
+						</orm:DerivationProjections>
+					</orm:FactTypeDerivationPath>
+				</orm:DerivationRule>
+			</orm:Fact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_Unique" Name="ExternalUniquenessConstraint1">
+				<orm:RoleSequence>
+					<orm:Role id="_Unique1" ref="_LivesIn.Country"/>
+					<orm:Role id="_Unique2" ref="_HasAge.Age"/>
+					<orm:Role id="_Unique3" ref="_AverageAge.Age"/>
+					<orm:Role id="_Unique4" ref="_FixedAge.Age"/>
+					<orm:JoinRule>
+						<orm:JoinPath id="_JoinPath" IsAutomatic="true">
+							<orm:PathComponents>
+								<orm:RolePath id="_JoinRolePath">
+									<orm:RootObjectType id="_JoinRoot" ref="_Person"/>
+									<orm:PathedRoles>
+										<orm:PathedRole id="_JoinPath1" ref="_LivesIn.Person" Purpose="PostInnerJoin"/>
+										<orm:PathedRole id="_JoinPath2" ref="_LivesIn.Country" Purpose="SameFactType"/>
+									</orm:PathedRoles>
+									<orm:CalculatedValues>
+										<orm:CalculatedValue id="_JoinValue"/>
+									</orm:CalculatedValues>
+								</orm:RolePath>
+							</orm:PathComponents>
+							<orm:JoinPathProjections>
+								<orm:JoinPathProjection id="_JoinProjection" ref="_JoinRolePath">
+									<orm:ConstraintRoleProjection id="_JoinProjection1" ref="_Unique1" IsAutomatic="true">
+										<orm:ProjectedFrom>
+											<orm:PathedRole ref="_JoinPath2"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection2" ref="_Unique2">
+										<orm:ProjectedFrom>
+											<orm:PathRoot ref="_JoinRoot"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection3" ref="_Unique3">
+										<orm:ProjectedFrom>
+											<orm:CalculatedValue ref="_JoinValue"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection4" ref="_Unique4">
+										<orm:ProjectedFrom>
+											<orm:Constant id="_JoinConstant">
+												<orm:Value>1</orm:Value>
+											</orm:Constant>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+								</orm:JoinPathProjection>
+							</orm:JoinPathProjections>
+						</orm:JoinPath>
+					</orm:JoinRule>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+		</orm:Constraints>
+		<orm:DataTypes>
+			<orm:SignedIntegerNumericDataType id="_Integer"/>
+		</orm:DataTypes>
+		<orm:Functions>
+			<orm:Function id="_AverageFunction" Name="avg">
+				<orm:Parameters>
+					<orm:Parameter id="_AverageParameter" Name="values" BagInput="true"/>
+				</orm:Parameters>
+			</orm:Function>
+			<orm:Function id="_GreaterFunction" Name="greaterThan" IsBoolean="true" OperatorSymbol="&gt;">
+				<orm:Parameters>
+					<orm:Parameter id="_Left" Name="left"/>
+					<orm:Parameter id="_Right" Name="right"/>
+				</orm:Parameters>
+			</orm:Function>
+		</orm:Functions>
+	</orm:ORMModel>
+</ormRoot:ORM2>

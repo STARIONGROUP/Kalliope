@@ -122,6 +122,7 @@ ORM_Lab4.orm | Ok
 ORM_Lab7.orm | Ok
 ORM_Lab8.orm | Ok
 ReservationModel5.orm | Ok
+RolePaths.orm | Ok
 Starion/StarionTest.orm | Ok
 Starion/StarionTest_Derivation.orm | Ok
 Starion/StarionTest_MandatoryProperties.orm | Ok

@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Value constraint applied to a path root in a role path
     /// </remarks>
+    [Container(typeName: "RolePathObjectTypeRoot", propertyName: "ValueConstraint")]
     public partial class PathConditionRootValueConstraint : ValueConstraint
     {
         /// <summary>
@@ -43,7 +44,11 @@ namespace Kalliope.DTO
         public PathConditionRootValueConstraint()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
     }
 }
 

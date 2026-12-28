@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A role path used to define the population of a derived subtype")]
     [Domain(isAbstract: false, general: "RolePathOwner")]
+    [Container(typeName: "SubtypeDerivationRule", propertyName: "SubtypeDerivationPath")]
     public class SubtypeDerivationPath : RolePathOwner
     {
         /// <summary>
@@ -42,7 +43,7 @@ namespace Kalliope.Core
         /// An empty derivation rule is externally defined
         /// </summary>
         [Description("An empty derivation rule is externally defined")]
-        [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "", typeName: "")]
+        [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "")]
         public bool ExternalDerivation { get; set; }
 
         /// <summary>

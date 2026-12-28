@@ -29,7 +29,7 @@ namespace Kalliope.Xml.Readers
     /// The purpose of the <see cref="SubtypeDerivationRuleXmlReader"/> is to deserialize a <see cref="SubtypeDerivationRule"/>
     /// from an .orm XML file
     /// </summary>
-    public class SubtypeDerivationRuleXmlReader : RolePathOwnerXmlReader
+    public class SubtypeDerivationRuleXmlReader : OrmModelElementXmlReader
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SubtypeDerivationRuleXmlReader"/> class
@@ -48,39 +48,68 @@ namespace Kalliope.Xml.Readers
         /// <param name="subtypeDerivationRule">
         /// The subject <see cref="SubtypeDerivationRule"/> that is to be deserialized
         /// </param>
+        /// <param name="objectType">
+        /// The <see cref="ObjectType"/> that contains the <see cref="SubtypeDerivationRule"/>
+        /// </param>
         /// <param name="reader">
         /// The <see cref="XmlReader"/> that contains the .orm XML
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        public void ReadXml(SubtypeDerivationRule subtypeDerivationRule, XmlReader reader, List<ModelThing> modelThings)
+        public void ReadXml(SubtypeDerivationRule subtypeDerivationRule, ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
         {
+            // the id is derived from the container
+            subtypeDerivationRule.Container = objectType.Id;
             base.ReadXml(subtypeDerivationRule, reader, modelThings);
 
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
+            this.ReadChildElements(reader, element => this.ReadElement(subtypeDerivationRule, objectType, element, modelThings));
+        }
 
-                    switch (localName)
+        /// <summary>
+        /// Reads a child element of a <see cref="SubtypeDerivationRule"/>
+        /// </summary>
+        /// <param name="subtypeDerivationRule">
+        /// The <see cref="SubtypeDerivationRule"/> that contains the element
+        /// </param>
+        /// <param name="objectType">
+        /// The <see cref="ObjectType"/> that contains the <see cref="SubtypeDerivationRule"/>
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(SubtypeDerivationRule subtypeDerivationRule, ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "SubtypeDerivationExpression":
+                    using (var subtree = reader.ReadSubtree())
                     {
-                        case "SubtypeDerivationPath":
-                            using (var subtypeDerivationPathSubtree = reader.ReadSubtree())
-                            {
-                                subtypeDerivationPathSubtree.MoveToContent();
-                                var subtypeDerivationPath = new SubtypeDerivationPath();
-                                var subtypeDerivationPathXmlReader = new SubtypeDerivationPathXmlReader(this.UnknownContentHandler);
-                                subtypeDerivationPathXmlReader.ReadXml(subtypeDerivationPath, subtypeDerivationPathSubtree, modelThings);
-                                subtypeDerivationRule.Container = subtypeDerivationPath.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
+                        subtree.MoveToContent();
+                        var subtypeDerivationExpression = new SubtypeDerivationExpression();
+                        var subtypeDerivationExpressionXmlReader = new SubtypeDerivationExpressionXmlReader(this.UnknownContentHandler);
+                        subtypeDerivationExpressionXmlReader.ReadXml(subtypeDerivationExpression, subtree, modelThings);
+                        subtypeDerivationExpression.Container = objectType.Id;
+                        objectType.DerivationExpression = subtypeDerivationExpression.Id;
                     }
-                }
+                    break;
+                case "SubtypeDerivationPath":
+                    using (var subtree = reader.ReadSubtree())
+                    {
+                        subtree.MoveToContent();
+                        var subtypeDerivationPath = new SubtypeDerivationPath();
+                        var subtypeDerivationPathXmlReader = new SubtypeDerivationPathXmlReader(this.UnknownContentHandler);
+                        subtypeDerivationPathXmlReader.ReadXml(subtypeDerivationPath, subtree, modelThings);
+                        subtypeDerivationPath.Container = subtypeDerivationRule.Id;
+                        subtypeDerivationRule.SubtypeDerivationPath = subtypeDerivationPath.Id;
+                    }
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
     }

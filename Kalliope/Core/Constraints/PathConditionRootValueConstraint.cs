@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Value constraint applied to a path root in a role path")]
     [Domain(isAbstract: false, general: "ValueConstraint")]
+    [Container(typeName: "RolePathObjectTypeRoot", propertyName: "ValueConstraint")]
     public class PathConditionRootValueConstraint : ValueConstraint
     {
     }

@@ -37,7 +37,7 @@ namespace Kalliope.Core
         /// </summary>
         public ConstraintRoleSequenceJoinPath()
         {
-            this.ProjectedPathComponents = new List<LeadRolePath>();
+            this.JoinPathProjections = new List<ConstraintRoleSequenceJoinPathProjection>();
         }
 
         /// <summary>
@@ -48,17 +48,17 @@ namespace Kalliope.Core
         public bool IsAutomatic { get; set; }
 
         /// <summary>
-        /// Gets or sets the referenced list of <see cref="LeadRolePath"/>s
-        /// </summary>
-        [Description("")]
-        [Property(name: "ProjectedPathComponents", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath")]
-        public List<LeadRolePath> ProjectedPathComponents { get; set; }
-
-        /// <summary>
         /// Gets or sets the owned <see cref="ConstraintRoleSequenceJoinPathRequiresProjectionError"/>
         /// </summary>
         [Description("")]
         [Property(name: "ProjectionRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleSequenceJoinPathRequiresProjectionError")]
         public ConstraintRoleSequenceJoinPathRequiresProjectionError ProjectionRequiredError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the projections of the role paths onto the constrained roles
+        /// </summary>
+        [Description("The projections of the role paths onto the constrained roles")]
+        [Property(name: "JoinPathProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleSequenceJoinPathProjection")]
+        public List<ConstraintRoleSequenceJoinPathProjection> JoinPathProjections { get; set; }
     }
 }

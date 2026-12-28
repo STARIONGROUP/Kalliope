@@ -26,7 +26,17 @@ namespace Kalliope.Xml.Readers
     /// The purpose of the <see cref="PathConditionRoleValueConstraintXmlReader"/> is to deserialize a <see cref="PathConditionRoleValueConstraint"/>
     /// from an .orm XML file
     /// </summary>
-    public class PathConditionRoleValueConstraintXmlReader
+    public class PathConditionRoleValueConstraintXmlReader : ValueConstraintXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PathConditionRoleValueConstraintXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public PathConditionRoleValueConstraintXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

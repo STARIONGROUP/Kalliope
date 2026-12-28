@@ -26,7 +26,17 @@ namespace Kalliope.Xml.Readers
     /// The purpose of the <see cref="RoleSubPathXmlReader"/> is to deserialize a <see cref="RoleSubPath"/>
     /// from an .orm XML file
     /// </summary>
-    public class RoleSubPathXmlReader
+    public class RoleSubPathXmlReader : RolePathXmlReader
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RoleSubPathXmlReader"/> class
+        /// </summary>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        public RoleSubPathXmlReader(UnknownContentHandler unknownContentHandler)
+            : base(unknownContentHandler)
+        {
+        }
     }
 }

@@ -58,7 +58,44 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(queryParameter, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            queryParameter.Name = reader.GetAttribute("Name");
+
+            this.ReadChildElements(reader, element => this.ReadElement(queryParameter, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="QueryParameter"/>
+        /// </summary>
+        /// <param name="queryParameter">
+        /// The <see cref="QueryParameter"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(QueryParameter queryParameter, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "ParameterType":
+                    queryParameter.ParameterType = this.ReadReference(reader);
+                    break;
+                case "ParameterBindings":
+                    this.ReadContainedElements(reader, "ParameterBinding", element =>
+                    {
+                        var queryParameterBinding = new QueryParameterBinding();
+                        var queryParameterBindingXmlReader = new QueryParameterBindingXmlReader(this.UnknownContentHandler);
+                        queryParameterBindingXmlReader.ReadXml(queryParameterBinding, element, modelThings);
+                        queryParameterBinding.Container = queryParameter.Id;
+                        queryParameter.PathBindings.Add(queryParameterBinding.Id);
+                    });
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

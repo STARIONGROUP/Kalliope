@@ -58,5 +58,32 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(objectifiedUnaryRole, reader, modelThings);
         }
+
+        /// <summary>
+        /// Reads a child element of an <see cref="ObjectifiedUnaryRole"/>
+        /// </summary>
+        /// <param name="role">
+        /// The <see cref="ObjectifiedUnaryRole"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(Role role, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var objectifiedUnaryRole = (ObjectifiedUnaryRole)role;
+
+            switch (reader.LocalName)
+            {
+                case "UnaryRole":
+                    objectifiedUnaryRole.TargetRole = this.ReadReference(reader);
+                    break;
+                default:
+                    base.ReadElement(role, reader, modelThings);
+                    break;
+            }
+        }
     }
 }

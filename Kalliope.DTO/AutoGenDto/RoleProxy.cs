@@ -40,7 +40,27 @@ namespace Kalliope.DTO
         public RoleProxy()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="CalculatedPathValue"/>
+        /// </summary>
+        [Description("The calculated value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromCalculatedValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ProjectedFromCalculatedValue { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="PathConstant"/>
+        /// </summary>
+        [Description("The constant value that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ProjectedFromConstant { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="PathedRole"/>
+        /// </summary>
+        [Description("The pathed role that populates this constrained role. Deprecated in the file format, replaced by the projections of the join path")]
+        [Property(name: "ProjectedFromPathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ProjectedFromPathedRole { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="Role"/>
@@ -48,7 +68,6 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "TargetRole", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role", allowOverride: false, isOverride: false, isDerived: false)]
         public string TargetRole { get; set; }
- 
     }
 }
 

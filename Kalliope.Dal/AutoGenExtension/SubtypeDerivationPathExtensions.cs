@@ -78,13 +78,6 @@ namespace Kalliope.Dal
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
-            var calculatedConditionsToDelete = poco.CalculatedConditions.Select(x => x.Id).Except(dto.CalculatedConditions).ToList();
-            foreach (var identifier in calculatedConditionsToDelete)
-            {
-                var calculatedPathValue = poco.CalculatedConditions.Single(x => x.Id == identifier);
-                poco.CalculatedConditions.Remove(calculatedPathValue);
-            }
-
             poco.DerivationCompleteness = dto.DerivationCompleteness;
 
             poco.DerivationStorage = dto.DerivationStorage;
@@ -113,7 +106,6 @@ namespace Kalliope.Dal
             }
 
             var leadRolePathsToDelete = poco.LeadRolePaths.Select(x => x.Id).Except(dto.LeadRolePaths).ToList();
-            identifiersOfObjectsToDelete.AddRange(leadRolePathsToDelete);
             foreach (var identifier in leadRolePathsToDelete)
             {
                 var leadRolePath = poco.LeadRolePaths.Single(x => x.Id == identifier);
@@ -121,6 +113,7 @@ namespace Kalliope.Dal
             }
 
             var ownedLeadRolePathsToDelete = poco.OwnedLeadRolePaths.Select(x => x.Id).Except(dto.OwnedLeadRolePaths).ToList();
+            identifiersOfObjectsToDelete.AddRange(ownedLeadRolePathsToDelete);
             foreach (var identifier in ownedLeadRolePathsToDelete)
             {
                 var leadRolePath = poco.OwnedLeadRolePaths.Single(x => x.Id == identifier);
@@ -128,15 +121,11 @@ namespace Kalliope.Dal
             }
 
             var ownedSubqueriesToDelete = poco.OwnedSubqueries.Select(x => x.Id).Except(dto.OwnedSubqueries).ToList();
+            identifiersOfObjectsToDelete.AddRange(ownedSubqueriesToDelete);
             foreach (var identifier in ownedSubqueriesToDelete)
             {
                 var subquery = poco.OwnedSubqueries.Single(x => x.Id == identifier);
                 poco.OwnedSubqueries.Remove(subquery);
-            }
-
-            if (poco.PathComponent != null && poco.PathComponent.Id != dto.PathComponent)
-            {
-                poco.PathComponent = null;
             }
 
             var sharedLeadRolePathsToDelete = poco.SharedLeadRolePaths.Select(x => x.Id).Except(dto.SharedLeadRolePaths).ToList();
@@ -164,7 +153,6 @@ namespace Kalliope.Dal
             }
 
             var subqueriesToDelete = poco.Subqueries.Select(x => x.Id).Except(dto.Subqueries).ToList();
-            identifiersOfObjectsToDelete.AddRange(subqueriesToDelete);
             foreach (var identifier in subqueriesToDelete)
             {
                 var subquery = poco.Subqueries.Single(x => x.Id == identifier);
@@ -215,16 +203,6 @@ namespace Kalliope.Dal
                 {
                     var modelError = (ModelError)lazyPoco.Value;
                     poco.AssociatedModelErrors.Add(modelError);
-                }
-            }
-
-            var calculatedConditionsToAdd = dto.CalculatedConditions.Except(poco.CalculatedConditions.Select(x => x.Id));
-            foreach (var identifier in calculatedConditionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValue = (CalculatedPathValue)lazyPoco.Value;
-                    poco.CalculatedConditions.Add(calculatedPathValue);
                 }
             }
 
@@ -281,11 +259,6 @@ namespace Kalliope.Dal
                     var subquery = (Subquery)lazyPoco.Value;
                     poco.OwnedSubqueries.Add(subquery);
                 }
-            }
-
-            if (poco.PathComponent == null && !string.IsNullOrEmpty(dto.PathComponent) && cache.TryGetValue(dto.PathComponent, out lazyPoco))
-            {
-                poco.PathComponent = (LeadRolePath)lazyPoco.Value;
             }
 
             var sharedLeadRolePathsToAdd = dto.SharedLeadRolePaths.Except(poco.SharedLeadRolePaths.Select(x => x.Id));

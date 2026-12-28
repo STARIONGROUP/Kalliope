@@ -35,7 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A query used as a component of a role path
     /// </remarks>
-    [Container(typeName: "RolePathOwner", propertyName: "Subqueries")]
+    [Container(typeName: "RolePathOwner", propertyName: "OwnedSubqueries")]
     public partial class Subquery : QueryBase
     {
         /// <summary>
@@ -44,7 +44,6 @@ namespace Kalliope.DTO
         public Subquery()
         {
         }
- 
     }
 }
 

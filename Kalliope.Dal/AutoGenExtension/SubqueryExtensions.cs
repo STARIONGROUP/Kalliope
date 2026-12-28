@@ -160,6 +160,12 @@ namespace Kalliope.Dal
                 poco.Parameters.Remove(queryParameter);
             }
 
+            if (poco.QueryDerivationRule != null && poco.QueryDerivationRule.Id != dto.QueryDerivationRule)
+            {
+                identifiersOfObjectsToDelete.Add(poco.QueryDerivationRule.Id);
+                poco.QueryDerivationRule = null;
+            }
+
             var readingOrdersToDelete = poco.ReadingOrders.Select(x => x.Id).Except(dto.ReadingOrders).ToList();
             identifiersOfObjectsToDelete.AddRange(readingOrdersToDelete);
             foreach (var identifier in readingOrdersToDelete)
@@ -307,6 +313,11 @@ namespace Kalliope.Dal
                     var queryParameter = (QueryParameter)lazyPoco.Value;
                     poco.Parameters.Add(queryParameter);
                 }
+            }
+
+            if (poco.QueryDerivationRule == null && !string.IsNullOrEmpty(dto.QueryDerivationRule) && cache.TryGetValue(dto.QueryDerivationRule, out lazyPoco))
+            {
+                poco.QueryDerivationRule = (QueryDerivationRule)lazyPoco.Value;
             }
 
             var readingOrdersToAdd = dto.ReadingOrders.Except(poco.ReadingOrders.Select(x => x.Id));

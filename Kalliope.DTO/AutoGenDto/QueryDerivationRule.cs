@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Role path(s) defining a query
     /// </remarks>
+    [Container(typeName: "QueryBase", propertyName: "QueryDerivationRule")]
     public partial class QueryDerivationRule : OrmModelElement
     {
         /// <summary>
@@ -43,7 +44,18 @@ namespace Kalliope.DTO
         public QueryDerivationRule()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="QueryDerivationPath"/>
+        /// </summary>
+        [Description("The role paths that populate the query")]
+        [Property(name: "QueryDerivationPath", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryDerivationPath", allowOverride: false, isOverride: false, isDerived: false)]
+        public string QueryDerivationPath { get; set; }
     }
 }
 

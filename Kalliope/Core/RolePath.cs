@@ -27,7 +27,7 @@ namespace Kalliope.Core
     /// <summary>
     /// An ordered sequence of roles through ORM space with a tail split branching into other subpaths
     /// </summary>
-    [Description("Indicates if the tail split in its entirety should be treated as a negation")]
+    [Description("An ordered sequence of roles through ORM space with a tail split branching into other subpaths")]
     [Domain(isAbstract: true, general: "OrmModelElement")]
     public abstract class RolePath : OrmModelElement
     {
@@ -38,7 +38,7 @@ namespace Kalliope.Core
         {
             this.SplitCombinationOperator = LogicalCombinationOperator.And;
             this.SubPaths = new List<RoleSubPath>();
-            this.Roles = new List<Role>();
+            this.PathedRoles = new List<PathedRole>();
         }
 
         /// <summary>
@@ -73,15 +73,25 @@ namespace Kalliope.Core
         [Property(name: "RootObjectTypeRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathRequiresRootObjectTypeError")]
         public PathRequiresRootObjectTypeError RootObjectTypeRequiredError { get; set; }
 
-        [Description("RootObjectType")]
+        /// <summary>
+        /// Gets or sets the object type that the role path starts from, which is the root object type of the path root
+        /// </summary>
+        [Description("The object type that the role path starts from, which is the root object type of the path root")]
         [Property(name: "RootObjectType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType")]
         public ObjectType RootObjectType { get; set; }
 
         /// <summary>
-        /// The roles included in this path
+        /// Gets or sets the start of the role path, to which projections and other elements of the model can refer
         /// </summary>
-        [Description("The roles included in this path")]
-        [Property(name: "Roles", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role")]
-        public List<Role> Roles { get; set; }
+        [Description("The start of the role path, to which projections and other elements of the model can refer")]
+        [Property(name: "PathRoot", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot")]
+        public RolePathObjectTypeRoot PathRoot { get; set; }
+
+        /// <summary>
+        /// Gets or sets the roles that are included in this path, in the order of the path
+        /// </summary>
+        [Description("The roles that are included in this path, in the order of the path")]
+        [Property(name: "PathedRoles", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public List<PathedRole> PathedRoles { get; set; }
     }
 }

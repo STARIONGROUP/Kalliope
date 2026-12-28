@@ -35,8 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A top level role path starting at a root object type. Provides a context for subpaths, functions, and constraints specific to this path
     /// </remarks>
-    [Container(typeName: "ConstraintRoleSequenceJoinPath", propertyName: "ProjectedPathComponents")]
-    [Container(typeName: "RolePathOwner", propertyName: "LeadRolePaths")]
+    [Container(typeName: "RolePathOwner", propertyName: "OwnedLeadRolePaths")]
     public partial class LeadRolePath : RolePath
     {
         /// <summary>
@@ -44,16 +43,23 @@ namespace Kalliope.DTO
         /// </summary>
         public LeadRolePath()
         {
+            this.CalculatedConditions = new List<string>();
             this.CalculatedValues = new List<string>();
             this.ObjectUnifiers = new List<string>();
-            this.ProjectedPathComponents = new List<string>();
+            this.SubqueryParameterInputs = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="CalculatedPathValue"/> instances
+        /// </summary>
+        [Description("The calculated boolean values that must be satisfied by this role path")]
+        [Property(name: "CalculatedConditions", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> CalculatedConditions { get; set; }
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="CalculatedPathValue"/> instances
@@ -61,28 +67,27 @@ namespace Kalliope.DTO
         [Description("The values calculated using roles in this component")]
         [Property(name: "CalculatedValues", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> CalculatedValues { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="Note"/>
         /// </summary>
         [Description("")]
         [Property(name: "Note", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Note", allowOverride: false, isOverride: false, isDerived: false)]
         public string Note { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="PathObjectUnifier"/> instances
         /// </summary>
         [Description("The object unifier that uses pathed roles and path roots in this role path")]
         [Property(name: "ObjectUnifiers", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathObjectUnifier", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ObjectUnifiers { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="LeadRolePath"/> instances
+        /// Gets or sets a list unique identifiers of the contained <see cref="SubqueryParameterInputs"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "ProjectedPathComponents", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> ProjectedPathComponents { get; set; }
- 
+        [Description("The inputs that this role path passes to the parameters of the subqueries that it steps into")]
+        [Property(name: "SubqueryParameterInputs", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SubqueryParameterInputs", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> SubqueryParameterInputs { get; set; }
     }
 }
 

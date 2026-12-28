@@ -74,6 +74,7 @@ namespace Kalliope.Xml.Readers
 								var objectTypeCardinalityConstraintXmlReader = new ObjectTypeCardinalityConstraintXmlReader(this.UnknownContentHandler);
 								objectTypeCardinalityConstraintXmlReader.ReadXml(objectTypeCardinalityConstraint, cardinalityConstraintSubtree, modelThings);
 								objectTypeCardinalityConstraint.Container = objectTypeCardinalityRestriction.Id;
+								objectTypeCardinalityRestriction.CardinalityConstraint = objectTypeCardinalityConstraint.Id;
 							}
 							break;
 						default:

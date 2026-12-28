@@ -28,6 +28,11 @@ namespace Kalliope.Core
     [Description("A constant value used directly in a path")]
     [Domain(isAbstract: false, general: "OrmModelElement")]
     [Container(typeName: "CalculatedPathValueInput", propertyName: "SourceConstant")]
+    [Container(typeName: "ConstraintRoleProjection", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "DerivedRoleProjection", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "Role", propertyName: "DerivedFromConstant")]
+    [Container(typeName: "RoleProxy", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "SubqueryParameterInput", propertyName: "InputFromConstant")]
     public class PathConstant : OrmModelElement
     {
         /// <summary>

@@ -67,49 +67,47 @@ namespace Kalliope.Xml.Readers
 
             role.Multiplicity = this.ReadEnumAttribute(reader, "_Multiplicity", role.Multiplicity);
 
-            using (var roleSubtree = reader.ReadSubtree())
+            this.ReadChildElements(reader, element => this.ReadElement(role, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="Role"/>
+        /// </summary>
+        /// <param name="role">
+        /// The <see cref="Role"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(Role role, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
             {
-                roleSubtree.MoveToContent();
-
-                while (roleSubtree.Read())
-                {
-                    if (roleSubtree.MoveToContent() == XmlNodeType.Element)
+                case "RolePlayer":
+                    role.RolePlayer = this.ReadReference(reader);
+                    break;
+                case "ValueRestriction":
+                    using (var valueRestrictionSubTree = reader.ReadSubtree())
                     {
-                        var localName = roleSubtree.LocalName;
-
-                        switch (localName)
-                        {
-                            case "RolePlayer":
-                                var rolePlayerReference = reader.GetAttribute("ref");
-
-                                if (!string.IsNullOrEmpty(rolePlayerReference))
-                                {
-                                    role.RolePlayer = rolePlayerReference;
-                                }
-
-                                break;
-                            case "ValueRestriction":
-                                using (var valueRestrictionSubTree = reader.ReadSubtree())
-                                {
-                                    valueRestrictionSubTree.MoveToContent();
-                                    this.ReadValueRestriction(role, valueRestrictionSubTree, modelThings);
-                                }
-
-                                break;
-
-                            case "CardinalityRestriction":
-                                this.ReadCardinalityRestriction(role, reader, modelThings);
-                                break;
-                            case "Extensions":
-                                this.ReadExtensions(role, reader, modelThings);
-                                break;
-
-                            default:
-                                this.UnknownContentHandler.Handle(roleSubtree);
-                                break;
-                        }
+                        valueRestrictionSubTree.MoveToContent();
+                        this.ReadValueRestriction(role, valueRestrictionSubTree, modelThings);
                     }
-                }
+                    break;
+                case "CardinalityRestriction":
+                    this.ReadCardinalityRestriction(role, reader, modelThings);
+                    break;
+                case "DerivationSource":
+                    this.ReadDerivationSource(role, reader, modelThings);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(role, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
 
@@ -197,6 +195,26 @@ namespace Kalliope.Xml.Readers
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Reads the deprecated form of a projection onto the <see cref="Role"/> of a derived fact type
+        /// </summary>
+        /// <param name="role">
+        /// The <see cref="Role"/> that is populated
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadDerivationSource(Role role, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var source = new PathSourceXmlReader(this.UnknownContentHandler).Read(role.Id, reader, modelThings, "PathedRole", "CalculatedValue", "Constant");
+            role.DerivedFromPathedRole = source.PathedRole;
+            role.DerivedFromCalculatedValue = source.CalculatedValue;
+            role.DerivedFromConstant = source.Constant;
         }
     }
 }
