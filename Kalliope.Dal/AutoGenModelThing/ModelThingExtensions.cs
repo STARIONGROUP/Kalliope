@@ -101,9 +101,6 @@ namespace Kalliope.Dal
                 case "CalculatedPathValueRequiresFunctionError":
                     var calculatedPathValueRequiresFunctionError = poco as Kalliope.Core.CalculatedPathValueRequiresFunctionError;
                     return calculatedPathValueRequiresFunctionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.CalculatedPathValueRequiresFunctionError)dto);
-                case "CalculatedValue":
-                    var calculatedValue = poco as Kalliope.Core.CalculatedValue;
-                    return calculatedValue.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.CalculatedValue)dto);
                 case "CardinalityConstraintShape":
                     var cardinalityConstraintShape = poco as Kalliope.Diagrams.CardinalityConstraintShape;
                     return cardinalityConstraintShape.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.CardinalityConstraintShape)dto);
@@ -827,10 +824,6 @@ namespace Kalliope.Dal
                 case "CalculatedPathValueRequiresFunctionError":
                     var calculatedPathValueRequiresFunctionError = poco as Kalliope.Core.CalculatedPathValueRequiresFunctionError;
                     calculatedPathValueRequiresFunctionError.UpdateReferenceProperties((Kalliope.DTO.CalculatedPathValueRequiresFunctionError)dto, cache);
-                    break;
-                case "CalculatedValue":
-                    var calculatedValue = poco as Kalliope.Core.CalculatedValue;
-                    calculatedValue.UpdateReferenceProperties((Kalliope.DTO.CalculatedValue)dto, cache);
                     break;
                 case "CardinalityConstraintShape":
                     var cardinalityConstraintShape = poco as Kalliope.Diagrams.CardinalityConstraintShape;

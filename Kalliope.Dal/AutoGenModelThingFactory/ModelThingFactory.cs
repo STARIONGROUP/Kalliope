@@ -99,10 +99,6 @@ namespace Kalliope.Dal
                     var calculatedPathValueRequiresFunctionError = dto as Kalliope.DTO.CalculatedPathValueRequiresFunctionError;
                     var calculatedPathValueRequiresFunctionErrorFactory = new CalculatedPathValueRequiresFunctionErrorFactory();
                     return calculatedPathValueRequiresFunctionErrorFactory.Create(calculatedPathValueRequiresFunctionError);
-                case "CalculatedValue":
-                    var calculatedValue = dto as Kalliope.DTO.CalculatedValue;
-                    var calculatedValueFactory = new CalculatedValueFactory();
-                    return calculatedValueFactory.Create(calculatedValue);
                 case "CardinalityConstraintShape":
                     var cardinalityConstraintShape = dto as Kalliope.DTO.CardinalityConstraintShape;
                     var cardinalityConstraintShapeFactory = new CardinalityConstraintShapeFactory();
