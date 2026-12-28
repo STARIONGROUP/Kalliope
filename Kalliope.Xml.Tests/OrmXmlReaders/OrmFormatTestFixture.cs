@@ -37,7 +37,7 @@ namespace Kalliope.Xml.Tests
     public class OrmFormatTestFixture
     {
         /// <summary>
-        /// Verifies that a file is rejected, and that the message says why
+        /// Verifies that a file is rejected, and that the message says why, with and without validation
         /// </summary>
         /// <param name="content">
         /// The content of the file
@@ -50,12 +50,14 @@ namespace Kalliope.Xml.Tests
         [TestCase("<ORM2/>", "The ORM format with namespace '' is not supported")]
         [TestCase("<ormRoot:ORM2 xmlns:ormRoot='http://schemas.neumont.edu/ORM/2006-04/ORMRoot'><o:ORMModel xmlns:o='http://schemas.neumont.edu/ORM/2006-01/ORMCore'/></ormRoot:ORM2>", "The ORM model format with namespace 'http://schemas.neumont.edu/ORM/2006-01/ORMCore' is not supported")]
         [TestCase("<o:ORMModel xmlns:o='http://schemas.neumont.edu/ORM/2006-04/ORMCore'/>", "The file has an ORMModel as root element")]
+        [TestCase("<o:Other xmlns:o='http://schemas.neumont.edu/ORM/2006-04/ORMCore'/>", "The file is not an ORM file: the root element is 'o:Other'")]
         [TestCase("<html><body/></html>", "The file is not an ORM file: the root element is 'html'")]
         [TestCase("$DcilFile$", "The file is not an ORM file, it cannot be read as XML")]
         [TestCase(" ", "The file is not an ORM file, it cannot be read as XML")]
         public void Verify_that_a_file_with_another_format_is_rejected(string content, string reason)
         {
             Assert.That(() => Read(content), Throws.TypeOf<UnsupportedOrmFormatException>().With.Message.StartsWith(reason));
+            Assert.That(() => Read(content, true), Throws.TypeOf<UnsupportedOrmFormatException>().With.Message.StartsWith(reason));
         }
 
         /// <summary>
@@ -99,14 +101,17 @@ namespace Kalliope.Xml.Tests
         /// <param name="content">
         /// The content of the file
         /// </param>
+        /// <param name="validate">
+        /// a value indicating whether the content is validated
+        /// </param>
         /// <returns>
         /// The <see cref="ModelThing"/>s that are read
         /// </returns>
-        private static List<ModelThing> Read(string content)
+        private static List<ModelThing> Read(string content, bool validate = false)
         {
             using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(content)))
             {
-                return new OrmXmlReader().Read(stream).ToList();
+                return new OrmXmlReader().Read(stream, validate).ToList();
             }
         }
     }

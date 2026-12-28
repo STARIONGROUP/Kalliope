@@ -41,6 +41,9 @@ namespace Kalliope.Xml.Tests
         private static readonly Dictionary<string, string[]> ExpectedProblems = new Dictionary<string, string[]>
         {
             { "HandMade.orm", new[] { "invalid child element 'ElementOrganizations'" } },
+            { "InvalidAfterExtension.orm", new[] { "'InvalidAfterExtensions' attribute is not declared", "'InvalidAfterOther' attribute is not declared", "Reference to undeclared ID is '_Missing'" } },
+            { "InvalidCustomProperty.orm", new[] { "required attribute 'value' is missing" } },
+            { "InvalidDiagram.orm", new[] { "invalid child element 'Unknown'" } },
             { "UndeclaredReference.orm", new[] { "Reference to undeclared ID is '_Missing'" } }
         };
 
@@ -107,12 +110,71 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that neither a schema in the file, nor a schema to which the file refers, is used to validate it
+        /// </summary>
+        [Test]
+        public void Verify_that_the_schemas_of_a_file_are_not_used()
+        {
+            var problems = new List<string>();
+
+            new OrmXmlReader().Read(FindFile("OwnSchema.orm"), true, (sender, args) => problems.Add($"{args.Severity}: {args.Message}"));
+
+            Assert.That(problems, Is.Empty);
+        }
+
+        /// <summary>
+        /// Verifies that a problem has the line number of the original file, also when an extension is removed before that line
+        /// </summary>
+        [Test]
+        public void Verify_that_a_problem_has_the_line_number_of_the_file()
+        {
+            var path = FindFile("InvalidAfterExtension.orm");
+            var expected = File.ReadAllLines(path).TakeWhile(x => !x.Contains("InvalidAfterOther")).Count() + 1;
+            var lineNumbers = new Dictionary<string, int>();
+
+            new OrmXmlReader().Read(path, true, (sender, args) => lineNumbers[args.Message] = args.Exception.LineNumber);
+
+            Assert.That(lineNumbers.Single(x => x.Key.Contains("InvalidAfterOther")).Value, Is.EqualTo(expected));
+        }
+
+        /// <summary>
+        /// Verifies that a stream is validated and read from its current position
+        /// </summary>
+        [Test]
+        public void Verify_that_a_stream_is_validated_and_read_from_its_current_position()
+        {
+            var path = FindFile("SamplePopulation.orm");
+            var prefix = new byte[] { 1, 2, 3 };
+
+            using (var stream = new MemoryStream(prefix.Concat(File.ReadAllBytes(path)).ToArray()))
+            {
+                stream.Position = prefix.Length;
+
+                Assert.That(Serialize(new OrmXmlReader().Read(stream, true)), Is.EqualTo(Serialize(new OrmXmlReader().Read(path))));
+            }
+        }
+
+        /// <summary>
+        /// Verifies that a handler is not accepted when the file is not validated
+        /// </summary>
+        [Test]
+        public void Verify_that_a_handler_without_validation_is_rejected()
+        {
+            var fileReader = new OrmFileReader { OrmXmlReader = new OrmXmlReader() };
+
+            Assert.That(() => fileReader.Read(FindFile("SamplePopulation.orm"), false, (sender, args) => { }), Throws.ArgumentException);
+        }
+
+        /// <summary>
         /// Verifies that an invalid file causes an exception when there is no handler
         /// </summary>
         /// <param name="fileName">
         /// The name of the file
         /// </param>
         [TestCase("HandMade.orm")]
+        [TestCase("InvalidAfterExtension.orm")]
+        [TestCase("InvalidCustomProperty.orm")]
+        [TestCase("InvalidDiagram.orm")]
         [TestCase("UndeclaredReference.orm")]
         public void Verify_that_an_invalid_file_throws_without_a_handler(string fileName)
         {

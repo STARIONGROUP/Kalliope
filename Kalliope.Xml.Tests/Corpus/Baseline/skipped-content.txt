@@ -18,6 +18,7 @@
 2006-04/ORMCore | NameGenerator/Refinements | skipped 37
 2006-04/ORMDiagram | CardinalityConstraintShape/Subject | skipped 1
 2006-04/ORMDiagram | ModelNoteShape/Subject | skipped 130
+2006-04/ORMDiagram | ORMDiagram/Unknown | skipped 1
 2007-11/RelationalView | (root)/RelationalDiagram | skipped 10
 2008-11/DiagramDisplay | (root)/DiagramDisplay | skipped 5
 Abstraction/2007-06/Core | (root)/model | skipped 28
@@ -25,3 +26,7 @@ Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/Bridge | skipped 28
 Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/MappingCustomization | skipped 8
 Bridge/2007-06/ORMToORMAbstraction | (root)/Bridge | skipped 28
 Relational/2007-06/ConceptualDatabase | (root)/Catalog | skipped 28
+http://example.org/extension | (root)/Data | skipped 1
+http://example.org/extension | Extensions/Data | skipped 1
+http://example.org/extension | Objects/Other | skipped 1
+http://www.w3.org/2001/XMLSchema | (root)/schema | skipped 1

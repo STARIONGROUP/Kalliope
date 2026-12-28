@@ -25,6 +25,7 @@ namespace Kalliope.Xml.Tests
     using System.Linq;
 
     using Kalliope.Core;
+    using Kalliope.CustomProperties;
     using Kalliope.Dal;
 
     using NUnit.Framework;
@@ -94,6 +95,25 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that the custom property of an instance is read
+        /// </summary>
+        /// <param name="identifier">
+        /// The identifier of the instance
+        /// </param>
+        [TestCase("_AnnName")]
+        [TestCase("_Rating1")]
+        [TestCase("_Enrollment1")]
+        [TestCase("_AnnEnrolledInLogic")]
+        public void Verify_that_the_custom_properties_of_an_instance_are_read(string identifier)
+        {
+            var cache = Synchronize(new Assembler(), "SamplePopulation.orm").Cache;
+            var customProperty = (CustomProperty)((OrmModelElement)cache[identifier].Value).Extensions.Single();
+
+            Assert.That(customProperty.Value, Is.EqualTo("survey"));
+            Assert.That(customProperty.CustomPropertyDefinition, Is.SameAs(cache["_Source"].Value));
+        }
+
+        /// <summary>
         /// Verifies that the unary roles that are populated by an instance are read
         /// </summary>
         [Test]
@@ -142,6 +162,7 @@ namespace Kalliope.Xml.Tests
         [TestCase("_AnnName", "_PersonName")]
         [TestCase("_BobRatedLogic", "_PersonRatedCourse")]
         [TestCase("_Ann.Name", "_PersonHasName.Name")]
+        [TestCase("_AnnName.Source", "_AnnName")]
         [TestCase("_BobRatedLogic.Person", "_PersonRatedCourse.Person")]
         public void Verify_that_the_containers_are_set(string identifier, string container)
         {

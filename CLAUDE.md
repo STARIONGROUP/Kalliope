@@ -98,7 +98,7 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 
 `OrmXmlReader` only accepts files with an `ORM2` root element and the 2006-04 namespaces. `OrmFormatVerifier` rejects other files with an `UnsupportedOrmFormatException`, whether or not the reader is strict.
 
-`OrmXmlReader.Read` and `OrmFileReader.Read` validate against the ORM2 schemas when `validate` is true, in a separate pass, because a validating `XmlReader` adds the default values of the schemas to the content. The `.xsd` files in `Resources/` are copies of those in the NORMA source; a new one also needs an `EmbeddedResource` entry and a place in `OrmXmlReader.SchemaResourceNames`. Content in a namespace without a schema (a NORMA extension) is not validated.
+`OrmXmlReader.Read` and `OrmFileReader.Read` validate against the ORM2 schemas when `validate` is true, in a separate pass, because a validating `XmlReader` adds the default values of the schemas to the content. The `.xsd` files in `Resources/` are copies of those in the NORMA source; a new one also needs an `EmbeddedResource` entry and a place in `OrmXmlReader.SchemaResourceNames`. Before validating, the elements and attributes in a namespace without a schema (a NORMA extension) are removed, together with the elements that refer to them, as NORMA does.
 
 The base readers of the constraints (`SetConstraintXmlReader`, `SetComparisonConstraintXmlReader`), role paths (`RolePathXmlReader`, `RolePathOwnerXmlReader`), fact types (`FactTypeXmlReader`), roles (`RoleXmlReader`) and object type instances (`ObjectTypeInstanceXmlReader`) also read the child elements, so a derived reader reads its own attributes before it calls `base.ReadXml`, and its own elements in an override of `ReadElement`.
 

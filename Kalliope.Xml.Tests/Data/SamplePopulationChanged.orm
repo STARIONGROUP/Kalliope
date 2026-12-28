@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A later version of SamplePopulation.orm, also written by hand. It has an instance that populates a unary role, and Rating1 is the rating of
      Ann instead of Bob -->
-<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:cp="http://schemas.neumont.edu/ORM/2007-11/CustomProperties" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
 	<orm:ORMModel id="_Model" Name="SamplePopulation">
 		<orm:Objects>
 			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="name">
@@ -34,6 +34,11 @@
 				<orm:Instances>
 					<orm:ValueTypeInstance id="_AnnName">
 						<orm:Value>Ann</orm:Value>
+						<orm:Extensions>
+							<cp:CustomProperty id="_AnnName.Source" value="survey">
+								<cp:Definition ref="_Source"/>
+							</cp:CustomProperty>
+						</orm:Extensions>
 					</orm:ValueTypeInstance>
 					<orm:ValueTypeInstance id="_BobName">
 						<orm:Value>Bob</orm:Value>
@@ -111,6 +116,11 @@
 					<orm:EntityTypeSubtypeInstance id="_Enrollment1">
 						<orm:SupertypeInstance ref="_Registration1"/>
 						<orm:ObjectifiedInstance ref="_AnnEnrolledInLogic"/>
+						<orm:Extensions>
+							<cp:CustomProperty id="_Enrollment1.Source" value="survey">
+								<cp:Definition ref="_Source"/>
+							</cp:CustomProperty>
+						</orm:Extensions>
 					</orm:EntityTypeSubtypeInstance>
 				</orm:Instances>
 			</orm:ObjectifiedType>
@@ -123,6 +133,11 @@
 				<orm:Instances>
 					<orm:EntityTypeInstance id="_Rating1">
 						<orm:ObjectifiedInstance ref="_AnnRatedLogic"/>
+						<orm:Extensions>
+							<cp:CustomProperty id="_Rating1.Source" value="survey">
+								<cp:Definition ref="_Source"/>
+							</cp:CustomProperty>
+						</orm:Extensions>
 					</orm:EntityTypeInstance>
 				</orm:Instances>
 			</orm:ObjectifiedType>
@@ -305,6 +320,11 @@
 							<orm:FactTypeRoleInstance ref="_AnnEnrolledInLogic.Student"/>
 							<orm:FactTypeRoleInstance ref="_AnnEnrolledInLogic.Course"/>
 						</orm:RoleInstances>
+						<orm:Extensions>
+							<cp:CustomProperty id="_AnnEnrolledInLogic.Source" value="survey">
+								<cp:Definition ref="_Source"/>
+							</cp:CustomProperty>
+						</orm:Extensions>
 					</orm:FactTypeInstance>
 				</orm:Instances>
 			</orm:Fact>
@@ -554,4 +574,9 @@
 		</ormDiagram:Shapes>
 		<ormDiagram:Subject ref="_Model"/>
 	</ormDiagram:ORMDiagram>
+	<cp:CustomPropertyGroup id="_Provenance" name="Provenance">
+		<cp:PropertyDefinitions>
+			<cp:Definition id="_Source" name="Source" dataType="String" ORMTypes="EntityType, ValueType, FactType"/>
+		</cp:PropertyDefinitions>
+	</cp:CustomPropertyGroup>
 </ormRoot:ORM2>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the validation: the diagram has an unknown element -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="InvalidDiagram"/>
+	<ormDiagram:ORMDiagram id="_Diagram" Name="InvalidDiagram" IsCompleteView="false" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068">
+		<ormDiagram:Shapes/>
+		<ormDiagram:Unknown/>
+		<ormDiagram:Subject ref="_Model"/>
+	</ormDiagram:ORMDiagram>
+</ormRoot:ORM2>

@@ -24,10 +24,12 @@ namespace Kalliope.Xml
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
+    using System.Linq;
     using System.Resources;
     using System.Threading;
     using System.Threading.Tasks;
     using System.Xml;
+    using System.Xml.Linq;
     using System.Xml.Schema;
 
     using Kalliope.DTO;
@@ -78,17 +80,28 @@ namespace Kalliope.Xml
         /// The Path of the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
         /// <exception cref="UnsupportedOrmFormatException">
         /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// path is null or empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
         /// </exception>
         public IEnumerable<DTO.ModelThing> Read(string xmlFilePath, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
@@ -118,17 +131,31 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
         /// <exception cref="UnsupportedOrmFormatException">
         /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// thrown when the <paramref name="stream"/> is null
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// <paramref name="stream"/> is empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
         /// </exception>
         public IEnumerable<DTO.ModelThing> Read(Stream stream, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
@@ -160,11 +187,12 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
@@ -198,11 +226,12 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
@@ -234,11 +263,12 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
@@ -288,11 +318,12 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
@@ -328,56 +359,60 @@ namespace Kalliope.Xml
 
             var settings = new XmlReaderSettings { ValidationType = ValidationType.Schema, Schemas = schemaSet };
             settings.ValidationFlags |= XmlSchemaValidationFlags.ReportValidationWarnings;
-            settings.ValidationEventHandler += (sender, args) => HandleValidationEvent(sender, args, schemaSet, validationEventHandler);
+            settings.ValidationEventHandler += validationEventHandler;
 
-            using (var xmlReader = XmlReader.Create(stream, settings))
+            using (var xmlReader = XmlReader.Create(stream))
             {
                 OrmFormatVerifier.MoveToRoot(xmlReader);
 
-                while (xmlReader.Read())
+                var document = XDocument.Load(xmlReader, LoadOptions.PreserveWhitespace | LoadOptions.SetLineInfo);
+
+                foreach (var model in document.Root.Elements().Where(x => x.Name.LocalName == "ORMModel"))
                 {
-                    // reading the content validates it
+                    OrmFormatVerifier.VerifyModel(model.Name.NamespaceName);
+                }
+
+                RemoveExtensionsWithoutSchema(document.Root, schemaSet);
+
+                using (var documentReader = document.CreateReader())
+                using (var validatingReader = XmlReader.Create(documentReader, settings))
+                {
+                    while (validatingReader.Read())
+                    {
+                        // reading the content validates it
+                    }
                 }
             }
         }
 
         /// <summary>
-        /// Handles a problem that is found by the validation. A problem with the content of an extension of which the schema is not
-        /// included is ignored, as NORMA does with the extensions that are not loaded
+        /// Removes the elements and attributes of the extensions of which the schema is not included, and the elements that refer to
+        /// a removed element. NORMA does the same with the extensions that are not loaded, before it validates a file
         /// </summary>
-        /// <param name="sender">
-        /// The <see cref="XmlReader"/> that validates, positioned at the content that has the problem
-        /// </param>
-        /// <param name="args">
-        /// The <see cref="ValidationEventArgs"/> that describe the problem
+        /// <param name="root">
+        /// The root element of the ORM file
         /// </param>
         /// <param name="schemaSet">
         /// The schemas that are used to validate
         /// </param>
-        /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> to which the problem is passed on; when null, an error is thrown
-        /// </param>
-        /// <exception cref="XmlSchemaValidationException">
-        /// thrown when the problem is an error and there is no <paramref name="validationEventHandler"/>
-        /// </exception>
-        private static void HandleValidationEvent(object sender, ValidationEventArgs args, XmlSchemaSet schemaSet, ValidationEventHandler validationEventHandler)
+        private static void RemoveExtensionsWithoutSchema(XElement root, XmlSchemaSet schemaSet)
         {
-            if (sender is XmlReader xmlReader && xmlReader.NodeType == XmlNodeType.Element && !schemaSet.Contains(xmlReader.NamespaceURI))
-            {
-                // an unknown root element is reported by the OrmFormatVerifier; an extension always has a namespace
-                if (xmlReader.Depth == 0 || xmlReader.NamespaceURI != string.Empty)
-                {
-                    return;
-                }
-            }
+            // content without a namespace is not an extension, and the XSI attributes are part of XML schema itself
+            bool IsExtension(XName name) => name.NamespaceName != string.Empty && name.NamespaceName != XmlSchema.InstanceNamespace && !schemaSet.Contains(name.NamespaceName);
 
-            if (validationEventHandler != null)
+            root.DescendantsAndSelf().Attributes().Where(x => !x.IsNamespaceDeclaration && IsExtension(x.Name)).Remove();
+
+            var removedIds = new HashSet<string>();
+            var elements = root.Descendants().Where(x => IsExtension(x.Name)).ToList();
+
+            while (elements.Count > 0)
             {
-                validationEventHandler(sender, args);
-            }
-            else if (args.Severity == XmlSeverityType.Error)
-            {
-                throw args.Exception;
+                removedIds.UnionWith(elements.DescendantsAndSelf().Attributes("id").Select(x => x.Value));
+                elements.Remove();
+
+                elements = root.Descendants()
+                    .Where(x => x.Attributes().Any(y => y.Name != "id" && removedIds.Contains(y.Value)))
+                    .ToList();
             }
         }
 

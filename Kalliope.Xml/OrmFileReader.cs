@@ -42,19 +42,32 @@ namespace Kalliope.Xml
         public IOrmXmlReader OrmXmlReader { get; set; }
 
         /// <summary>
-        /// Opens a file and populates the cache of the associated <see cref="Assembler"/>
+        /// Opens a file and populates the cache of the associated <see cref="Assembler"/>, which does not change when the file cannot be read
         /// </summary>
         /// <param name="xmlFilePath">
         /// The Path of the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
-        /// included in Kalliope is not validated
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation; when null, an error
-        /// is thrown as an <see cref="XmlSchemaValidationException"/> and the <see cref="Assembler"/> is not changed
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// path is null or empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
         public void Read(string xmlFilePath, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
             var dtos = this.OrmXmlReader.Read(xmlFilePath, validate, validationEventHandler);

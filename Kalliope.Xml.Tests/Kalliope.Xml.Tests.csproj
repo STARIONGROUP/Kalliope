@@ -68,6 +68,18 @@
       <None Update="Data\RolePaths.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Data\InvalidAfterExtension.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="Data\InvalidCustomProperty.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="Data\InvalidDiagram.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
+      <None Update="Data\OwnSchema.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Data\SamplePopulation.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
