@@ -68,6 +68,7 @@ namespace Kalliope.Core
         /// <summary>
         /// The model defining this function
         /// </summary>
+        [Ignore(description: "The reference to the parent is not set yet, see https://github.com/STARIONGROUP/Kalliope/issues/91")]
         public OrmModel Model { get; set; }
 
         /// <summary>

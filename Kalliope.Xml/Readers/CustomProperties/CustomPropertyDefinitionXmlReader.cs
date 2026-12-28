@@ -71,6 +71,12 @@ namespace Kalliope.Xml.Readers
                 customPropertyDefinition.DataType = customPropertyDataType;
             }
 
+            var verbalizeDefaultValueAttribute = reader.GetAttribute("verbalizeDefaultValue");
+            if (verbalizeDefaultValueAttribute != null)
+            {
+                customPropertyDefinition.VerbalizeDefaultValue = XmlConvert.ToBoolean(verbalizeDefaultValueAttribute);
+            }
+
             var ormTypesAttribute = reader.GetAttribute("ORMTypes");
             var ormTypes =  ormTypesAttribute.Split(',');
             foreach (var ormType in ormTypes)

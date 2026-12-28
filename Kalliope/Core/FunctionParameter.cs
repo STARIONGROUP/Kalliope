@@ -46,6 +46,7 @@ namespace Kalliope.Core
         /// <summary>
         /// The <see cref="Function"/> this parameter is defined for
         /// </summary>
+        [Ignore(description: "The reference to the parent is not set yet, see https://github.com/STARIONGROUP/Kalliope/issues/91")]
         public Function Function { get; set; }
     }
 }

@@ -44,6 +44,7 @@ namespace Kalliope.DTO
         public CustomPropertyDefinition()
         {
             this.ORMTypes = new List<ORMType>();
+            this.VerbalizeDefaultValue = true;
         }
 
         /// <summary>

@@ -36,7 +36,6 @@ namespace Kalliope.Core
         /// </summary>
         public OrmModel()
         {
-            this.Definitions = new List<Definition>();
             this.ObjectTypes = new List<ObjectType>();
             this.FactTypes = new List<FactType>();
             this.DataTypes = new List<DataType>();
@@ -49,26 +48,6 @@ namespace Kalliope.Core
             this.SetConstraints = new List<SetConstraint>();
             this.SetComparisonConstraints = new List<SetComparisonConstraint>();
         }
-        
-        /// <summary>
-        /// The value of the referenced element's unique id
-        /// </summary>
-        public string Reference { get; set; }
-
-        /// <summary>
-        /// Gets or sets the referenced <see cref="ReferenceModeKind"/>
-        /// </summary>
-        public ReferenceModeKind ReferenceModeKind { get; set; }
-
-        /// <summary>
-        /// Gets or sets the referenced <see cref="ReferenceMode"/>
-        /// </summary>
-        public ReferenceMode ReferenceMode { get; set; }
-
-        /// <summary>
-        /// The <see cref="Definitions"/>s contained by the <see cref="OrmModel"/>
-        /// </summary>
-        public List<Definition> Definitions { get; set; }
         
         /// <summary>
         /// The <see cref="ObjectType"/>s contained by the <see cref="OrmModel"/>

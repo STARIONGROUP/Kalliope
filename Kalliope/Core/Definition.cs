@@ -40,6 +40,7 @@ namespace Kalliope.Core
         /// <summary>
         /// Gets or sets the container <see cref="OrmModelElement"/>
         /// </summary>
+        [Ignore(description: "The reference to the parent is not set yet, see https://github.com/STARIONGROUP/Kalliope/issues/91")]
         public OrmModelElement Container { get; set; }
 
         /// <summary>

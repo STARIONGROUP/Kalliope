@@ -41,6 +41,7 @@ namespace Kalliope.ShapeGrouping
         /// <summary>
         /// Gets or sets the <see cref="List{DiagramDynamicColor}"/>
         /// </summary>
+        [Ignore(description: "Shape grouping is not supported yet, see https://github.com/STARIONGROUP/Kalliope/issues/18")]
         public List<DiagramDynamicColor> DiagramDynamicColor { get; set; }
     }
 }

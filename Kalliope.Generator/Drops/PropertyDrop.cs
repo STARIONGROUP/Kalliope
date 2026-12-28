@@ -181,5 +181,12 @@ namespace Kalliope.Generator
         /// Gets the default value for the property
         /// </summary>
         public string DefaultValue => this.PropertyAttribute.DefaultValue;
+
+        /// <summary>
+        /// Gets a value indicating whether the property is a boolean or a number with a default value other than the one that C#
+        /// gives it, which has to be set in the constructor
+        /// </summary>
+        public bool HasInitialValue => (this.PropertyAttribute.TypeKind == TypeKind.Boolean || this.PropertyAttribute.TypeKind == TypeKind.Int32)
+                                       && !string.IsNullOrEmpty(this.DefaultValue) && this.DefaultValue != "false" && this.DefaultValue != "0";
     }
 }
