@@ -1,6 +1,28 @@
 version: 2
 
 updates:
+  # The package versions in Directory.Packages.props and the tools in .config/dotnet-tools.json. The
+  # nuget-reference-check workflow lists the outdated and deprecated packages, and fails on vulnerable ones.
+  - package-ecosystem: "nuget"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # wait until a version has been available for 7 days
+    cooldown:
+      default-days: 7
+    # one pull request for all minor and patch updates, and one for each major update
+    groups:
+      nuget:
+        update-types: ["minor", "patch"]
+    ignore:
+      # These versions belong to .NET 11, while the generator and the tests use .NET 10. Update them by hand, together
+      # with the target framework and the dotnet-version of the workflows.
+      - dependency-name: "Microsoft.Extensions.*"
+        versions: [">= 11.0.0"]
+    # the trailing space prevents that Dependabot adds a colon
+    commit-message:
+      prefix: "[Update] "
+
   # The actions are pinned to a commit hash. Dependabot updates the hash and the version comment.
   - package-ecosystem: "github-actions"
     directory: "/"

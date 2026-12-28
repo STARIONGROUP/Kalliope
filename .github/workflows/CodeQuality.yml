@@ -2,13 +2,23 @@ name: Build & Test & SonarQube
 
 on:
   push:
+    branches: [development, master]
   pull_request:
     types: [opened, synchronize, reopened]
-    
+
+# A new push to a pull request cancels the older run of that pull request. Other runs are not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    env:
+      # Pull requests of Dependabot and from forks do not get the secrets. The build and the tests still run for them,
+      # only the SonarQube analysis is skipped.
+      HAS_SONAR_TOKEN: ${{ secrets.SONAR_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,6 +41,7 @@ jobs:
         run: dotnet tool restore
 
       - name: Sonarqube Begin
+        if: env.HAS_SONAR_TOKEN == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -45,6 +56,7 @@ jobs:
         run: dotnet coverage collect "dotnet test Kalliope.slnx --no-restore --no-build --verbosity normal" -f xml -o "coverage.xml"
         
       - name: Sonarqube end
+        if: env.HAS_SONAR_TOKEN == 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

@@ -127,4 +127,5 @@ Every element that a reader does not support goes through `UnknownContentHandler
 - `master` — stable releases
 - `development` — integration branch
 - Feature branches off `development`, kept up to date by rebasing; PRs go to `development`, never from/to `master` directly
+- The build and CodeQL workflows run on pull requests and on pushes to `development` and `master`, so a branch without a pull request is not checked. Dependabot updates the NuGet packages, tools and actions weekly.
 - Each library's `.csproj` holds its own `VersionPrefix` and `PackageReleaseNotes`; the release workflow builds the GitHub release notes from the latter. The workflow is started by hand, runs on the default branch, updates `CITATION.cff` and publishes to NuGet.

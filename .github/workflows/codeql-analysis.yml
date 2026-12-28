@@ -2,14 +2,25 @@ name: "Code scanning - action"
 
 on:
   push:
+    branches: [development, master]
   pull_request:
   schedule:
     - cron: '0 18 * * 1'
+
+# A new push to a pull request cancels the older run of that pull request. Other runs are not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 
 jobs:
   CodeQL-Build:
 
     runs-on: ubuntu-latest
+    # The token of a Dependabot run is read-only by default, while uploading the analysis needs security-events: write.
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
 
     steps:
     - name: Checkout repository

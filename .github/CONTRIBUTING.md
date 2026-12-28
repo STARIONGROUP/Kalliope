@@ -46,6 +46,8 @@ When you're ready to go you should confirm that you are up to date and rebased w
 1. Send a descriptive [Pull Request](https://help.github.com/articles/creating-a-pull-request/) on GitHub - making sure you have selected the correct branch in the GitHub UI!
 1. Wait for @samatstarion to merge your changes in.
 
+The build, the tests and the code analysis run on pull requests, and not on a branch without one. Open a [draft pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests#draft-pull-requests) to have your work checked before it is ready.
+
 And remember; **A pull-request with tests is a pull-request that's likely to be pulled in.** :grin: Bonus points if you document your feature in our [wiki](https://github.com/STARIONGROUP/Kalliope/wiki) once it has been pulled in
 
 ## Style Guidelines
