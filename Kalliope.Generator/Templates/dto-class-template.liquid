@@ -56,6 +56,8 @@ namespace Kalliope.DTO
             this.{{ property.Name }} = new List<string>();
 			{% elseif property.IsEnumeration == true and property.DefaultValue != '' %}
             this.{{ property.Name }} = {{property.TypeName}}.{{ property.DefaultValue }};
+			{% elseif property.HasInitialValue == true %}
+            this.{{ property.Name }} = {{ property.DefaultValue }};
 			{% endif %}
 			{% endfor %}
         }

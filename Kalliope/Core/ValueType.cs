@@ -32,6 +32,7 @@ namespace Kalliope.Core
         /// <summary>
         /// Gets or sets the owned <see cref="DataTypeNotSpecifiedError"/>
         /// </summary>
+        [Ignore(description: "This error belongs to the DataTypeUse, see https://github.com/STARIONGROUP/Kalliope/issues/71")]
         public DataTypeNotSpecifiedError DataTypeNotSpecifiedError { get; set; }
     }
 }

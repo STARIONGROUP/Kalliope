@@ -40,18 +40,6 @@ namespace Kalliope.Core
         }
 
         /// <summary>
-        /// The lower bound of the cardinality range.
-        /// A value of zero indicates than an empty population is allowed
-        /// </summary>
-        public int From { get; set; }
-
-        /// <summary>
-        /// The upper bound of the cardinality range.
-        /// Set to the same value as the 'From' attribute for a single-valued range. If this is omitted, then an unbounded range is assumed
-        /// </summary>
-        public int To { get; set; }
-
-        /// <summary>
         /// The lower bound for the cardinality range. An equivalent upper bound indicates a discrete value. This has a minimum number of 0
         /// </summary>
         [Description("The lower bound for the cardinality range. An equivalent upper bound indicates a discrete value. This has a minimum number of 0")]

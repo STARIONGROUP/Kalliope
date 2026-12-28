@@ -20,8 +20,6 @@
 
 namespace Kalliope.Core
 {
-    using System.Collections.Generic;
-
     using Kalliope.Common;
 
     /// <summary>
@@ -44,10 +42,5 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "NestedPredicate", aggregation: AggregationKind.Composite, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Objectification")]
         public Objectification NestedPredicate { get; set; }
-
-        /// <summary>
-        /// Gets or sets the referenced <see cref="ObjectTypeInstance"/>
-        /// </summary>
-        public List<ObjectTypeInstance> Instances { get; set; }
     }
 }

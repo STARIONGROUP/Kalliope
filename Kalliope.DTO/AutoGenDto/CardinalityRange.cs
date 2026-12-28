@@ -43,13 +43,13 @@ namespace Kalliope.DTO
         /// </summary>
         public CardinalityRange()
         {
+            this.UpperBound = -1;
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a LowerBound
@@ -57,14 +57,13 @@ namespace Kalliope.DTO
         [Description("The lower bound for the cardinality range. An equivalent upper bound indicates a discrete value. This has a minimum number of 0")]
         [Property(name: "LowerBound", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "0", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public int LowerBound { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a UpperBound
         /// </summary>
         [Description("The upper bound of the range, or -1 if the range is unbounded")]
         [Property(name: "UpperBound", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "-1", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public int UpperBound { get; set; }
- 
     }
 }
 

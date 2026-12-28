@@ -86,6 +86,7 @@ namespace Kalliope.Core
         /// <summary>
         /// Gets or sets the container <see cref="ValueConstraint"/>
         /// </summary>
+        [Ignore(description: "The reference to the parent is not set yet, see https://github.com/STARIONGROUP/Kalliope/issues/91")]
         public ValueConstraint ValueConstraint { get; set; }
 
         /// <summary>

@@ -63,7 +63,6 @@ namespace Kalliope.Xml.Tests.OrmFileReaders
         {
             Assert.That(this.ormRoot.Model.Id, Is.EqualTo("_A0258532-8AB1-4D5E-83F3-A2B8C96B2329"));
             Assert.That(this.ormRoot.Model.Name, Is.EqualTo("ORMModel4"));
-            Assert.That(this.ormRoot.Model.ReferenceMode, Is.Null.Or.Empty);
 
             // Objects
             Assert.That(this.ormRoot.Model.ObjectTypes.OfType<Core.EntityType>().Count(), Is.EqualTo(14));

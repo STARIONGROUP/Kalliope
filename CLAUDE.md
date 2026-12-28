@@ -92,7 +92,7 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 
 ### Adding a model class or property
 
-1. Add or change the POCO in `Kalliope`, with its attributes.
+1. Add or change the POCO in `Kalliope`, with its attributes. The generator skips a property without `[Property]`, so `ModelPropertyTestFixture` fails on it. Give a property that is left out on purpose an `[Ignore]` attribute with the reason. Set a default value both in the constructor and in the `defaultValue` of the attribute, which is used for the DTO; `DefaultValueTestFixture` fails when they differ.
 2. Regenerate the DTO and Dal code as described above.
 3. Update the matching reader in `Kalliope.Xml/Readers/` by hand. A new contained class also needs a `case` in its parent reader; without it the element is skipped.
 

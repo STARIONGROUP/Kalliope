@@ -95,7 +95,7 @@ namespace Kalliope.Core
         /// (DSL) Specify if names generated for this context should be automatically shortened if they are too long for the generation target
         /// </remarks>
         [Description("Specify if names generated for this context should be automatically shortened if they are too long for the generation target")]
-        [Property(name: "AutomaticallyShortenNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false")]
+        [Property(name: "AutomaticallyShortenNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true")]
         public bool AutomaticallyShortenNames { get; set; }
 
         /// <summary>
@@ -106,7 +106,7 @@ namespace Kalliope.Core
         /// (DSL) Specify a custom maximum name length for this name generation context
         /// </remarks>
         [Description("Specify a custom maximum name length for this name generation context")]
-        [Property(name: "UserDefinedMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "")]
+        [Property(name: "UserDefinedMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "128")]
         public int UserDefinedMaximum { get; set; }
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace Kalliope.Core
         /// (DSL) Specify if the default maximum name length for this name generation context should be used when shortening names
         /// </remarks>
         [Description("Specify if the default maximum name length for this name generation context should be used when shortening names")]
-        [Property(name: "UseTargetDefaultMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false")]
+        [Property(name: "UseTargetDefaultMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true")]
         public bool UseTargetDefaultMaximum { get; set; }
 
         /// <summary>

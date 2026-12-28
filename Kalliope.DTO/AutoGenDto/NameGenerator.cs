@@ -43,80 +43,81 @@ namespace Kalliope.DTO
         /// </summary>
         public NameGenerator()
         {
+            this.AutomaticallyShortenNames = true;
             this.CasingOption = NameGeneratorCasingOption.Uninitialized;
             this.RefinedByGenerators = new List<string>();
             this.SpacingFormat = NameGeneratorSpacingFormat.Retain;
+            this.UserDefinedMaximum = 128;
+            this.UseTargetDefaultMaximum = true;
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a AutomaticallyShortenNames
         /// </summary>
         [Description("Specify if names generated for this context should be automatically shortened if they are too long for the generation target")]
-        [Property(name: "AutomaticallyShortenNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "AutomaticallyShortenNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool AutomaticallyShortenNames { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a CasingOption
         /// </summary>
         [Description("Specify upper/lower case settings of names generated for this context")]
         [Property(name: "CasingOption", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Uninitialized", typeName: "NameGeneratorCasingOption", allowOverride: false, isOverride: false, isDerived: false)]
         public NameGeneratorCasingOption CasingOption { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a NameUsage
         /// </summary>
         [Description("")]
         [Property(name: "NameUsage", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string NameUsage { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="NameGenerator"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "RefinedByGenerators", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "NameGenerator", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> RefinedByGenerators { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="OrmModelElement"/>
         /// </summary>
         [Description("")]
         [Property(name: "RefinedInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
         public string RefinedInstance { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a SpacingFormat
         /// </summary>
         [Description("Specify if whitespace is preserved, removed, or replaced in names generated for this context")]
         [Property(name: "SpacingFormat", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Retain", typeName: "NameGeneratorSpacingFormat", allowOverride: false, isOverride: false, isDerived: false)]
         public NameGeneratorSpacingFormat SpacingFormat { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a SpacingReplacement
         /// </summary>
         [Description("Specify the characters used instead of spaces in names generated for this context")]
         [Property(name: "SpacingReplacement", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string SpacingReplacement { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a UserDefinedMaximum
         /// </summary>
         [Description("Specify a custom maximum name length for this name generation context")]
-        [Property(name: "UserDefinedMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "UserDefinedMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "128", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public int UserDefinedMaximum { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a UseTargetDefaultMaximum
         /// </summary>
         [Description("Specify if the default maximum name length for this name generation context should be used when shortening names")]
-        [Property(name: "UseTargetDefaultMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "UseTargetDefaultMaximum", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool UseTargetDefaultMaximum { get; set; }
- 
     }
 }
 
