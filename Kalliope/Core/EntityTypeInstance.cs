@@ -20,6 +20,8 @@
 
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     [Description("")]
@@ -27,6 +29,29 @@ namespace Kalliope.Core
     [Container(typeName: "ObjectType", propertyName: "EntityTypeInstances")]
     public class EntityTypeInstance : ObjectTypeInstance
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="EntityTypeInstance"/> class
+        /// </summary>
+        public EntityTypeInstance()
+        {
+            this.RoleInstances = new List<EntityTypeRoleInstance>();
+            this.UnaryRoleInstances = new List<Role>();
+        }
+
+        /// <summary>
+        /// Gets or sets the role instances that identify this instance, one for each populated role of the preferred identifier
+        /// </summary>
+        [Description("The role instances that identify this instance, one for each populated role of the preferred identifier")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "EntityTypeRoleInstance")]
+        public List<EntityTypeRoleInstance> RoleInstances { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unary roles that are populated by this instance
+        /// </summary>
+        [Description("The unary roles that are populated by this instance")]
+        [Property(name: "UnaryRoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role")]
+        public List<Role> UnaryRoleInstances { get; set; }
+
         /// <summary>
         /// Gets or sets the owned <see cref="TooFewEntityTypeRoleInstancesError"/>
         /// </summary>

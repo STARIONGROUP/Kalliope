@@ -40,8 +40,21 @@ namespace Kalliope.DTO
         /// </summary>
         public EntityTypeInstance()
         {
+            this.RoleInstances = new List<string>();
+            this.UnaryRoleInstances = new List<string>();
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="EntityTypeRoleInstance"/> instances
+        /// </summary>
+        [Description("The role instances that identify this instance, one for each populated role of the preferred identifier")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "EntityTypeRoleInstance", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> RoleInstances { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="TooFewEntityTypeRoleInstancesError"/>
@@ -49,7 +62,13 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "TooFewEntityTypeRoleInstancesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "TooFewEntityTypeRoleInstancesError", allowOverride: false, isOverride: false, isDerived: false)]
         public string TooFewEntityTypeRoleInstancesError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="Role"/> instances
+        /// </summary>
+        [Description("The unary roles that are populated by this instance")]
+        [Property(name: "UnaryRoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> UnaryRoleInstances { get; set; }
     }
 }
 

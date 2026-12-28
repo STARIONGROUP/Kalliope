@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of sample populations, until there is a model that is saved by NORMA (GitHub issue 102). It has an instance
+     of a subtype and of two objectified fact types, of which one is objectified by a subtype. The sample models of NORMA do not have these -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="SamplePopulation">
+		<orm:Objects>
+			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="name">
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonHasName.Person"/>
+					<orm:Role ref="_PersonSmokes.Person"/>
+					<orm:Role ref="_PersonRatedCourse.Person"/>
+					<orm:SupertypeMetaRole ref="_StudentIsPerson.Person"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Person"/>
+				<orm:Instances>
+					<orm:EntityTypeInstance id="_Ann">
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance ref="_Ann.Name"/>
+						</orm:RoleInstances>
+					</orm:EntityTypeInstance>
+					<orm:EntityTypeInstance id="_Bob">
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance ref="_Bob.Name"/>
+						</orm:RoleInstances>
+					</orm:EntityTypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:ValueType id="_PersonName" Name="Person_name">
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonHasName.Name"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_PersonName.DataType" ref="_Text" Scale="0" Length="0"/>
+				<orm:Instances>
+					<orm:ValueTypeInstance id="_AnnName">
+						<orm:Value>Ann</orm:Value>
+					</orm:ValueTypeInstance>
+					<orm:ValueTypeInstance id="_BobName">
+						<orm:Value>Bob</orm:Value>
+					</orm:ValueTypeInstance>
+				</orm:Instances>
+			</orm:ValueType>
+			<orm:EntityType id="_Student" Name="Student">
+				<orm:PlayedRoles>
+					<orm:SubtypeMetaRole ref="_StudentIsPerson.Student"/>
+					<orm:Role ref="_StudentEnrolledInCourse.Student"/>
+				</orm:PlayedRoles>
+				<orm:Instances>
+					<orm:EntityTypeSubtypeInstance id="_AnnAsStudent">
+						<orm:SupertypeInstance ref="_Ann"/>
+					</orm:EntityTypeSubtypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:EntityType id="_Course" Name="Course" _ReferenceMode="code">
+				<orm:PlayedRoles>
+					<orm:Role ref="_CourseHasCode.Course"/>
+					<orm:Role ref="_StudentEnrolledInCourse.Course"/>
+					<orm:Role ref="_PersonRatedCourse.Course"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Course"/>
+				<orm:Instances>
+					<orm:EntityTypeInstance id="_Logic">
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance ref="_Logic.Code"/>
+						</orm:RoleInstances>
+					</orm:EntityTypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:ValueType id="_CourseCode" Name="Course_code">
+				<orm:PlayedRoles>
+					<orm:Role ref="_CourseHasCode.Code"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_CourseCode.DataType" ref="_Text" Scale="0" Length="0"/>
+				<orm:Instances>
+					<orm:ValueTypeInstance id="_LogicCode">
+						<orm:Value>LOG1</orm:Value>
+					</orm:ValueTypeInstance>
+				</orm:Instances>
+			</orm:ValueType>
+			<orm:EntityType id="_Registration" Name="Registration" _ReferenceMode="nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_RegistrationHasNr.Registration"/>
+					<orm:SupertypeMetaRole ref="_EnrollmentIsRegistration.Registration"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Registration"/>
+				<orm:Instances>
+					<orm:EntityTypeInstance id="_Registration1">
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance ref="_Registration1.Nr"/>
+						</orm:RoleInstances>
+					</orm:EntityTypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:ValueType id="_RegistrationNr" Name="Registration_nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_RegistrationHasNr.Nr"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_RegistrationNr.DataType" ref="_Text" Scale="0" Length="0"/>
+				<orm:Instances>
+					<orm:ValueTypeInstance id="_Nr1">
+						<orm:Value>R1</orm:Value>
+					</orm:ValueTypeInstance>
+				</orm:Instances>
+			</orm:ValueType>
+			<orm:ObjectifiedType id="_Enrollment" Name="Enrollment">
+				<orm:PlayedRoles>
+					<orm:SubtypeMetaRole ref="_EnrollmentIsRegistration.Enrollment"/>
+				</orm:PlayedRoles>
+				<orm:NestedPredicate id="_Enrollment.Objectification" ref="_StudentEnrolledInCourse"/>
+				<orm:Instances>
+					<orm:EntityTypeSubtypeInstance id="_Enrollment1">
+						<orm:SupertypeInstance ref="_Registration1"/>
+						<orm:ObjectifiedInstance ref="_AnnEnrolledInLogic"/>
+					</orm:EntityTypeSubtypeInstance>
+				</orm:Instances>
+			</orm:ObjectifiedType>
+			<orm:ObjectifiedType id="_Rating" Name="Rating">
+				<orm:PlayedRoles>
+					<orm:Role ref="_RatingHasScore.Rating"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Rating"/>
+				<orm:NestedPredicate id="_Rating.Objectification" ref="_PersonRatedCourse"/>
+				<orm:Instances>
+					<orm:EntityTypeInstance id="_Rating1">
+						<orm:ObjectifiedInstance ref="_BobRatedLogic"/>
+					</orm:EntityTypeInstance>
+				</orm:Instances>
+			</orm:ObjectifiedType>
+			<orm:ValueType id="_Score" Name="Score">
+				<orm:PlayedRoles>
+					<orm:Role ref="_RatingHasScore.Score"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Score.DataType" ref="_Decimal" Scale="0" Length="0"/>
+				<orm:Instances>
+					<orm:ValueTypeInstance id="_Score1">
+						<orm:Value>7,5</orm:Value>
+						<orm:InvariantValue>7.5</orm:InvariantValue>
+					</orm:ValueTypeInstance>
+				</orm:Instances>
+			</orm:ValueType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_PersonHasName" _Name="PersonHasName">
+				<orm:FactRoles>
+					<orm:Role id="_PersonHasName.Person" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_PersonHasName.Name" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_PersonName"/>
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance id="_Ann.Name" ref="_AnnName"/>
+							<orm:EntityTypeRoleInstance id="_Bob.Name" ref="_BobName"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonHasName.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonHasName.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonHasName.Person"/>
+							<orm:Role ref="_PersonHasName.Name"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Person"/>
+					<orm:UniquenessConstraint ref="_UC_PersonName"/>
+					<orm:MandatoryConstraint ref="_MC_PersonName"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_PersonSmokes" _Name="PersonSmokes">
+				<orm:FactRoles>
+					<orm:Role id="_PersonSmokes.Person" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonSmokes.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonSmokes.Reading">
+								<orm:Data>{0} smokes</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" smokes"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonSmokes.Person"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+			</orm:Fact>
+			<orm:Fact id="_CourseHasCode" _Name="CourseHasCode">
+				<orm:FactRoles>
+					<orm:Role id="_CourseHasCode.Course" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Course"/>
+					</orm:Role>
+					<orm:Role id="_CourseHasCode.Code" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_CourseCode"/>
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance id="_Logic.Code" ref="_LogicCode"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_CourseHasCode.Order">
+						<orm:Readings>
+							<orm:Reading id="_CourseHasCode.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_CourseHasCode.Course"/>
+							<orm:Role ref="_CourseHasCode.Code"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Course"/>
+					<orm:UniquenessConstraint ref="_UC_CourseCode"/>
+					<orm:MandatoryConstraint ref="_MC_CourseCode"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_RegistrationHasNr" _Name="RegistrationHasNr">
+				<orm:FactRoles>
+					<orm:Role id="_RegistrationHasNr.Registration" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Registration"/>
+					</orm:Role>
+					<orm:Role id="_RegistrationHasNr.Nr" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_RegistrationNr"/>
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance id="_Registration1.Nr" ref="_Nr1"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_RegistrationHasNr.Order">
+						<orm:Readings>
+							<orm:Reading id="_RegistrationHasNr.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_RegistrationHasNr.Registration"/>
+							<orm:Role ref="_RegistrationHasNr.Nr"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Registration"/>
+					<orm:UniquenessConstraint ref="_UC_RegistrationNr"/>
+					<orm:MandatoryConstraint ref="_MC_RegistrationNr"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_StudentEnrolledInCourse" _Name="StudentEnrolledInCourse">
+				<orm:FactRoles>
+					<orm:Role id="_StudentEnrolledInCourse.Student" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Student"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_AnnEnrolledInLogic.Student" ref="_AnnAsStudent"/>
+						</orm:RoleInstances>
+					</orm:Role>
+					<orm:Role id="_StudentEnrolledInCourse.Course" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Course"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_AnnEnrolledInLogic.Course" ref="_Logic"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_StudentEnrolledInCourse.Order">
+						<orm:Readings>
+							<orm:Reading id="_StudentEnrolledInCourse.Reading">
+								<orm:Data>{0} enrolled in {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" enrolled in "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_StudentEnrolledInCourse.Student"/>
+							<orm:Role ref="_StudentEnrolledInCourse.Course"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Enrollment"/>
+				</orm:InternalConstraints>
+				<orm:Instances>
+					<orm:FactTypeInstance id="_AnnEnrolledInLogic">
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance ref="_AnnEnrolledInLogic.Student"/>
+							<orm:FactTypeRoleInstance ref="_AnnEnrolledInLogic.Course"/>
+						</orm:RoleInstances>
+					</orm:FactTypeInstance>
+				</orm:Instances>
+			</orm:Fact>
+			<orm:Fact id="_PersonRatedCourse" _Name="PersonRatedCourse">
+				<orm:FactRoles>
+					<orm:Role id="_PersonRatedCourse.Person" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Person"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_AnnRatedLogic.Person" ref="_Ann"/>
+							<orm:FactTypeRoleInstance id="_BobRatedLogic.Person" ref="_Bob"/>
+						</orm:RoleInstances>
+					</orm:Role>
+					<orm:Role id="_PersonRatedCourse.Course" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Course"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_AnnRatedLogic.Course" ref="_Logic"/>
+							<orm:FactTypeRoleInstance id="_BobRatedLogic.Course" ref="_Logic"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonRatedCourse.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonRatedCourse.Reading">
+								<orm:Data>{0} rated {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" rated "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonRatedCourse.Person"/>
+							<orm:Role ref="_PersonRatedCourse.Course"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Rating"/>
+				</orm:InternalConstraints>
+				<orm:Instances>
+					<orm:FactTypeInstance id="_AnnRatedLogic">
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance ref="_AnnRatedLogic.Person"/>
+							<orm:FactTypeRoleInstance ref="_AnnRatedLogic.Course"/>
+						</orm:RoleInstances>
+					</orm:FactTypeInstance>
+					<orm:FactTypeInstance id="_BobRatedLogic">
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance ref="_BobRatedLogic.Person"/>
+							<orm:FactTypeRoleInstance ref="_BobRatedLogic.Course"/>
+						</orm:RoleInstances>
+					</orm:FactTypeInstance>
+				</orm:Instances>
+			</orm:Fact>
+			<orm:Fact id="_RatingHasScore" _Name="RatingHasScore">
+				<orm:FactRoles>
+					<orm:Role id="_RatingHasScore.Rating" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Rating"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_Rating1HasScore.Rating" ref="_Rating1"/>
+						</orm:RoleInstances>
+					</orm:Role>
+					<orm:Role id="_RatingHasScore.Score" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Score"/>
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance id="_Rating1HasScore.Score" ref="_Score1"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_RatingHasScore.Order">
+						<orm:Readings>
+							<orm:Reading id="_RatingHasScore.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_RatingHasScore.Rating"/>
+							<orm:Role ref="_RatingHasScore.Score"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Score"/>
+				</orm:InternalConstraints>
+				<orm:Instances>
+					<orm:FactTypeInstance id="_Rating1HasScore">
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance ref="_Rating1HasScore.Rating"/>
+							<orm:FactTypeRoleInstance ref="_Rating1HasScore.Score"/>
+						</orm:RoleInstances>
+					</orm:FactTypeInstance>
+				</orm:Instances>
+			</orm:Fact>
+			<orm:SubtypeFact id="_StudentIsPerson" _Name="StudentIsASubtypeOfPerson" PreferredIdentificationPath="true">
+				<orm:FactRoles>
+					<orm:SubtypeMetaRole id="_StudentIsPerson.Student" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Student"/>
+					</orm:SubtypeMetaRole>
+					<orm:SupertypeMetaRole id="_StudentIsPerson.Person" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:SupertypeMetaRole>
+				</orm:FactRoles>
+			</orm:SubtypeFact>
+			<orm:SubtypeFact id="_EnrollmentIsRegistration" _Name="EnrollmentIsASubtypeOfRegistration" PreferredIdentificationPath="true">
+				<orm:FactRoles>
+					<orm:SubtypeMetaRole id="_EnrollmentIsRegistration.Enrollment" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Enrollment"/>
+					</orm:SubtypeMetaRole>
+					<orm:SupertypeMetaRole id="_EnrollmentIsRegistration.Registration" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_Registration"/>
+					</orm:SupertypeMetaRole>
+				</orm:FactRoles>
+			</orm:SubtypeFact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_UC_Person" Name="InternalUniquenessConstraint1" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasName.Name"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Person"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_PersonName" Name="InternalUniquenessConstraint2" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasName.Person"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Course" Name="InternalUniquenessConstraint3" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_CourseHasCode.Code"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Course"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_CourseCode" Name="InternalUniquenessConstraint4" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_CourseHasCode.Course"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Registration" Name="InternalUniquenessConstraint5" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_RegistrationHasNr.Nr"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Registration"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_RegistrationNr" Name="InternalUniquenessConstraint6" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_RegistrationHasNr.Registration"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Rating" Name="InternalUniquenessConstraint7" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonRatedCourse.Person"/>
+					<orm:Role ref="_PersonRatedCourse.Course"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Rating"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Enrollment" Name="InternalUniquenessConstraint8" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_StudentEnrolledInCourse.Student"/>
+					<orm:Role ref="_StudentEnrolledInCourse.Course"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Score" Name="InternalUniquenessConstraint9" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_RatingHasScore.Rating"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:MandatoryConstraint id="_MC_PersonName" Name="SimpleMandatoryConstraint1" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasName.Person"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:MandatoryConstraint id="_MC_CourseCode" Name="SimpleMandatoryConstraint2" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_CourseHasCode.Course"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:MandatoryConstraint id="_MC_RegistrationNr" Name="SimpleMandatoryConstraint3" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_RegistrationHasNr.Registration"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+		</orm:Constraints>
+		<orm:DataTypes>
+			<orm:VariableLengthTextDataType id="_Text"/>
+			<orm:DecimalNumericDataType id="_Decimal"/>
+		</orm:DataTypes>
+	</orm:ORMModel>
+	<ormDiagram:ORMDiagram id="_Diagram" IsCompleteView="false" Name="SamplePopulation" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068">
+		<ormDiagram:Shapes>
+			<ormDiagram:ObjectTypeShape id="_Registration.Shape" IsExpanded="true" AbsoluteBounds="3.0750, 0.2205, 0.85, 0.359">
+				<ormDiagram:Subject ref="_Registration"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Student.Shape" IsExpanded="true" AbsoluteBounds="1.2000, 1.2853, 0.6, 0.2295">
+				<ormDiagram:Subject ref="_Student"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Person.Shape" IsExpanded="true" AbsoluteBounds="1.2000, 2.4205, 0.6, 0.359">
+				<ormDiagram:Subject ref="_Person"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Course.Shape" IsExpanded="true" AbsoluteBounds="5.4000, 1.8205, 0.6, 0.359">
+				<ormDiagram:Subject ref="_Course"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Score.Shape" IsExpanded="true" AbsoluteBounds="5.9500, 3.2853, 0.5, 0.2295">
+				<ormDiagram:Subject ref="_Score"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:FactTypeShape id="_StudentEnrolledInCourse.Shape" IsExpanded="true" AbsoluteBounds="3.1881, 1.2180, 0.6239, 0.3639">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_StudentEnrolledInCourse.ReadingShape" IsExpanded="true" AbsoluteBounds="3.2000, 1.6172, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_StudentEnrolledInCourse.Order"/>
+					</ormDiagram:ReadingShape>
+					<ormDiagram:ObjectifiedFactTypeNameShape id="_Enrollment.NameShape" IsExpanded="true" AbsoluteBounds="3.9250, 1.3352, 0.65, 0.1295">
+						<ormDiagram:Subject ref="_Enrollment"/>
+					</ormDiagram:ObjectifiedFactTypeNameShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_StudentEnrolledInCourse"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_PersonRatedCourse.Shape" IsExpanded="true" AbsoluteBounds="3.1881, 2.4181, 0.6239, 0.3639">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_PersonRatedCourse.ReadingShape" IsExpanded="true" AbsoluteBounds="3.2000, 2.8172, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_PersonRatedCourse.Order"/>
+					</ormDiagram:ReadingShape>
+					<ormDiagram:ObjectifiedFactTypeNameShape id="_Rating.NameShape" IsExpanded="true" AbsoluteBounds="3.1750, 2.2533, 0.65, 0.1295">
+						<ormDiagram:Subject ref="_Rating"/>
+					</ormDiagram:ObjectifiedFactTypeNameShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_PersonRatedCourse"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_PersonSmokes.Shape" IsExpanded="true" AbsoluteBounds="1.3881, 3.3131, 0.2239, 0.1739">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_PersonSmokes.ReadingShape" IsExpanded="true" AbsoluteBounds="1.2000, 3.5222, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_PersonSmokes.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_PersonSmokes"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_RatingHasScore.Shape" IsExpanded="true" AbsoluteBounds="4.7081, 3.2780, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_RatingHasScore.ReadingShape" IsExpanded="true" AbsoluteBounds="4.6000, 3.5572, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_RatingHasScore.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_RatingHasScore"/>
+			</ormDiagram:FactTypeShape>
+		</ormDiagram:Shapes>
+		<ormDiagram:Subject ref="_Model"/>
+	</ormDiagram:ORMDiagram>
+</ormRoot:ORM2>

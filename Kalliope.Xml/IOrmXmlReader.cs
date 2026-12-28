@@ -40,7 +40,8 @@ namespace Kalliope.Xml
         /// The Path of the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
@@ -57,7 +58,8 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
@@ -77,7 +79,8 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
@@ -97,7 +100,8 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.

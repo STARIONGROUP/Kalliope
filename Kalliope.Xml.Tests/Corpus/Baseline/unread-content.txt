@@ -12,9 +12,6 @@
 2006-04/ORMCore | FrequencyConstraintMinMaxError/FrequencyConstraint | unread 6 of 6
 2006-04/ORMCore | ImplicationError/SetConstraint | unread 3 of 3
 2006-04/ORMCore | ImpliedInternalUniquenessConstraintError/Fact | unread 3 of 3
-2006-04/ORMCore | Instances/EntityTypeInstance | unread 4 of 4
-2006-04/ORMCore | Instances/FactTypeInstance | unread 6 of 6
-2006-04/ORMCore | Instances/ValueTypeInstance | unread 10 of 10
 2006-04/ORMCore | JoinPathRequiredError/ConstraintRoleSequence | unread 2 of 2
 2006-04/ORMCore | ModelErrors/DataTypeNotSpecifiedError | unread 6 of 6
 2006-04/ORMCore | ModelErrors/EntityTypeRequiresReferenceSchemeError | unread 9 of 9
@@ -34,8 +31,6 @@
 2006-04/ORMCore | NMinusOneError/UniquenessConstraint | unread 6 of 6
 2006-04/ORMCore | ReferencedBy/FactType | unread 10 of 10
 2006-04/ORMCore | ReferencedBy/ObjectType | unread 74 of 74
-2006-04/ORMCore | RoleInstances/EntityTypeRoleInstance | unread 8 of 8
-2006-04/ORMCore | RoleInstances/FactTypeRoleInstance | unread 24 of 24
 2006-04/ORMCore | RolePlayerRequiredError/Role | unread 2 of 2
 2006-04/ORMCore | ValueTypeDetachedError/ValueConstraint | unread 3 of 3
 2006-04/ORMDiagram | CardinalityConstraintShape/Subject | unread 1 of 1

@@ -43,7 +43,7 @@ namespace Kalliope.Generator.Tests
         [Test]
         public void Verify_that_the_generator_generates_the_expected_amount_of_type_drops()
         {
-            Assert.That(this.typeDrops.Count, Is.EqualTo(282));
+            Assert.That(this.typeDrops.Count, Is.EqualTo(285));
         }
 
         [Test]
@@ -76,7 +76,7 @@ namespace Kalliope.Generator.Tests
 
             var objectTypeDrop = this.typeDrops.Single(x => x.Name == "ObjectType");
             Assert.That(objectTypeDrop.IsContained, Is.True);
-            Assert.That(objectTypeDrop.AllReferencePropertiesCount, Is.EqualTo(24));
+            Assert.That(objectTypeDrop.AllReferencePropertiesCount, Is.EqualTo(23));
         }
     }
 }

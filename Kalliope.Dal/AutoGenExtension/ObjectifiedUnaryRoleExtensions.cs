@@ -127,11 +127,12 @@ namespace Kalliope.Dal
 
             poco.ObjectificationOppositeRoleName = dto.ObjectificationOppositeRoleName;
 
-            var objectTypeInstancesToDelete = poco.ObjectTypeInstances.Select(x => x.Id).Except(dto.ObjectTypeInstances).ToList();
-            foreach (var identifier in objectTypeInstancesToDelete)
+            var roleInstancesToDelete = poco.RoleInstances.Select(x => x.Id).Except(dto.RoleInstances).ToList();
+            identifiersOfObjectsToDelete.AddRange(roleInstancesToDelete);
+            foreach (var identifier in roleInstancesToDelete)
             {
-                var objectTypeInstance = poco.ObjectTypeInstances.Single(x => x.Id == identifier);
-                poco.ObjectTypeInstances.Remove(objectTypeInstance);
+                var roleInstance = poco.RoleInstances.Single(x => x.Id == identifier);
+                poco.RoleInstances.Remove(roleInstance);
             }
 
             if (poco.RolePlayer != null && poco.RolePlayer.Id != dto.RolePlayer)
@@ -245,13 +246,13 @@ namespace Kalliope.Dal
                 }
             }
 
-            var objectTypeInstancesToAdd = dto.ObjectTypeInstances.Except(poco.ObjectTypeInstances.Select(x => x.Id));
-            foreach (var identifier in objectTypeInstancesToAdd)
+            var roleInstancesToAdd = dto.RoleInstances.Except(poco.RoleInstances.Select(x => x.Id));
+            foreach (var identifier in roleInstancesToAdd)
             {
                 if (cache.TryGetValue(identifier, out lazyPoco))
                 {
-                    var objectTypeInstance = (ObjectTypeInstance)lazyPoco.Value;
-                    poco.ObjectTypeInstances.Add(objectTypeInstance);
+                    var roleInstance = (RoleInstance)lazyPoco.Value;
+                    poco.RoleInstances.Add(roleInstance);
                 }
             }
 

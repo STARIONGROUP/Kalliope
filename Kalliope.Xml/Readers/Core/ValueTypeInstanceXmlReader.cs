@@ -24,6 +24,7 @@ namespace Kalliope.Xml.Readers
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="ValueTypeInstanceXmlReader"/> is to deserialize a <see cref="ValueTypeInstance"/>
@@ -57,8 +58,36 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ValueTypeInstance valueTypeInstance, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(valueTypeInstance, reader, modelThings);
+        }
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+        /// <summary>
+        /// Reads a child element of an <see cref="ObjectTypeInstance"/>
+        /// </summary>
+        /// <param name="objectTypeInstance">
+        /// The <see cref="ObjectTypeInstance"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(ObjectTypeInstance objectTypeInstance, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var valueTypeInstance = (ValueTypeInstance)objectTypeInstance;
+
+            switch (reader.LocalName)
+            {
+                case "Value":
+                    valueTypeInstance.Value = reader.ReadElementText();
+                    break;
+                case "InvariantValue":
+                    valueTypeInstance.InvariantValue = reader.ReadElementText();
+                    break;
+                default:
+                    base.ReadElement(objectTypeInstance, reader, modelThings);
+                    break;
+            }
         }
     }
 }

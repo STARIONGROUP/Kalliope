@@ -40,7 +40,6 @@ namespace Kalliope.Core
             this.Abbreviations = new List<NameAlias>();
             this.EntityTypeInstances = new List<EntityTypeInstance>();
             this.EntityTypeSubtypeInstances = new List<EntityTypeSubtypeInstance>();
-            this.ObjectTypeInstances = new List<ObjectTypeInstance>();
             this.PlayedRoles = new List<Role>();
             this.ValueTypeInstances = new List<ValueTypeInstance>();
         }
@@ -220,13 +219,6 @@ namespace Kalliope.Core
         public ValueTypeValueConstraint ValueConstraint { get; set; }
 
         /// <summary>
-        /// Gets or sets the contained <see cref="ObjectTypeInstance"/>s
-        /// </summary>
-        [Description("")]
-        [Property(name: "ObjectTypeInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance")]
-        public List<ObjectTypeInstance> ObjectTypeInstances { get; set; }
-
-        /// <summary>
         /// Gets or sets the contained <see cref="EntityTypeInstance"/>s
         /// </summary>
         [Description("")]
@@ -234,14 +226,14 @@ namespace Kalliope.Core
         public List<EntityTypeInstance> EntityTypeInstances { get; set; }
 
         /// <summary>
-        /// Gets or sets the contained <see cref="EntityTypeInstance"/>s
+        /// Gets or sets the contained <see cref="EntityTypeSubtypeInstance"/>s
         /// </summary>
         [Description("")]
         [Property(name: "EntityTypeSubtypeInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "EntityTypeSubtypeInstance")]
         public List<EntityTypeSubtypeInstance> EntityTypeSubtypeInstances { get; set; }
 
         /// <summary>
-        /// Gets or sets the contained <see cref="EntityTypeInstance"/>s
+        /// Gets or sets the contained <see cref="ValueTypeInstance"/>s
         /// </summary>
         [Description("")]
         [Property(name: "ValueTypeInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ValueTypeInstance")]

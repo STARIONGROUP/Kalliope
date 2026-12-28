@@ -43,7 +43,6 @@ namespace Kalliope.DTO
             this.Abbreviations = new List<string>();
             this.EntityTypeInstances = new List<string>();
             this.EntityTypeSubtypeInstances = new List<string>();
-            this.ObjectTypeInstances = new List<string>();
             this.PlayedRoles = new List<string>();
             this.ValueTypeInstances = new List<string>();
         }
@@ -227,13 +226,6 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "Note", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Note", allowOverride: false, isOverride: false, isDerived: false)]
         public string Note { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list unique identifiers of the contained <see cref="ObjectTypeInstance"/> instances
-        /// </summary>
-        [Description("")]
-        [Property(name: "ObjectTypeInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> ObjectTypeInstances { get; set; }
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="Role"/> instances

@@ -40,13 +40,13 @@ namespace Kalliope.DTO
         /// </summary>
         public FactTypeInstance()
         {
+            this.RoleInstances = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a Name
@@ -54,28 +54,35 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "Name", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string Name { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectTypeInstance"/>
         /// </summary>
-        [Description("")]
+        [Description("The instance of the objectifying entity type that is associated with this instance")]
         [Property(name: "ObjectifyingInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
+        [Calculated("The .orm file only contains the reference from the other side, in ObjectTypeInstance.ObjectifiedInstance")]
         public string ObjectifyingInstance { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="ObjectifyingInstanceRequiredError"/>
         /// </summary>
         [Description("")]
         [Property(name: "ObjectifyingInstanceRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectifyingInstanceRequiredError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ObjectifyingInstanceRequiredError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="FactTypeRoleInstance"/> instances
+        /// </summary>
+        [Description("The role instances of this instance, one for each populated role of the fact type")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeRoleInstance", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> RoleInstances { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="TooFewFactTypeRoleInstancesError"/>
         /// </summary>
         [Description("")]
         [Property(name: "TooFewFactTypeRoleInstancesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "TooFewFactTypeRoleInstancesError", allowOverride: false, isOverride: false, isDerived: false)]
         public string TooFewFactTypeRoleInstancesError { get; set; }
- 
     }
 }
 

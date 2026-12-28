@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the validation: the preferred identifier refers to a constraint that does not exist -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="UndeclaredReference">
+		<orm:Objects>
+			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="">
+				<orm:PreferredIdentifier ref="_Missing"/>
+			</orm:EntityType>
+		</orm:Objects>
+	</orm:ORMModel>
+</ormRoot:ORM2>

@@ -24,7 +24,6 @@ namespace Kalliope.Xml
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.IO;
-    using System.Reflection;
     using System.Resources;
     using System.Threading;
     using System.Threading.Tasks;
@@ -42,6 +41,11 @@ namespace Kalliope.Xml
     /// </summary>
     public class OrmXmlReader : IOrmXmlReader
     {
+        /// <summary>
+        /// The names of the embedded resources that contain the schemas of the supported ORM format
+        /// </summary>
+        private static readonly string[] SchemaResourceNames = { "ORM2Root.xsd", "ORM2Core.xsd", "ORM2Diagram.xsd", "CustomProperties.xsd" };
+
         /// <summary>
         /// The <see cref="ILogger"/> used to log
         /// </summary>
@@ -74,7 +78,8 @@ namespace Kalliope.Xml
         /// The Path of the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -113,7 +118,8 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -154,7 +160,8 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -191,7 +198,8 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -226,7 +234,8 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -236,15 +245,20 @@ namespace Kalliope.Xml
         /// </returns>
         private IEnumerable<DTO.ModelThing> ReadOrmRoot(Stream stream, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
-            XmlReader xmlReader;
-
-            var settings = this.CreateXmlReaderSettings(validate, validationEventHandler);
+            if (validate)
+            {
+                // a validating XmlReader adds the default values of the schemas to the content. The validation is done
+                // separately to make sure that it does not influence the result
+                var position = stream.Position;
+                Validate(stream, validationEventHandler);
+                stream.Position = position;
+            }
 
             this.logger.LogTrace("reading from ORM file");
 
             var result = new List<DTO.ModelThing>();
 
-            using (xmlReader = XmlReader.Create(stream, settings))
+            using (var xmlReader = XmlReader.Create(stream))
             {
                 var sw = Stopwatch.StartNew();
 
@@ -274,7 +288,8 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
         /// </param>
         /// <param name="validationEventHandler">
         /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
@@ -288,81 +303,110 @@ namespace Kalliope.Xml
         }
 
         /// <summary>
-        /// Creates an instance of <see cref="XmlReaderSettings"/> with or without validation settings
+        /// Validates the content of a <see cref="Stream"/> against the schemas of the supported ORM format
         /// </summary>
-        /// <param name="validate">
-        /// a value indicating whether the <see cref="XmlReaderSettings"/> should be created with validation settings or not
+        /// <param name="stream">
+        /// The <see cref="Stream"/> that contains the .orm file
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found; when null, an error is thrown
         /// </param>
-        /// <returns>
-        /// An instance of <see cref="XmlReaderSettings"/>
-        /// </returns>
-        private XmlReaderSettings CreateXmlReaderSettings(bool validate = false, ValidationEventHandler validationEventHandler = null, bool asynchronous = false)
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        private static void Validate(Stream stream, ValidationEventHandler validationEventHandler)
         {
-            XmlReaderSettings settings;
+            var schemaSet = new XmlSchemaSet { XmlResolver = new OrmSchemaResolver() };
 
-            if (validate)
+            // the schemas import each other without a location, so each of them has to be added
+            foreach (var schemaResourceName in SchemaResourceNames)
             {
-                settings = new XmlReaderSettings { ValidationType = ValidationType.Schema };
-                settings.ValidationFlags |= XmlSchemaValidationFlags.ProcessInlineSchema;
-                settings.ValidationFlags |= XmlSchemaValidationFlags.ProcessSchemaLocation;
-                settings.ValidationFlags |= XmlSchemaValidationFlags.ReportValidationWarnings;
-                settings.ValidationEventHandler += validationEventHandler;
-
-                var schemaSet = new XmlSchemaSet { XmlResolver = new OrmSchemaResolver() };
-
-                // add validation schema
-                schemaSet.Add(this.GetSchemaFromResource("ORM2Root.xsd", validationEventHandler));
-                schemaSet.ValidationEventHandler += validationEventHandler;
-
-                // now combine and use the custom xmlresolver to serve all xsd references from resource manifest
-                schemaSet.Compile();
-
-                // register the resolved schema set to the reader settings
-                settings.Schemas.Add(schemaSet);
-            }
-            else
-            {
-                settings = new XmlReaderSettings();
+                schemaSet.Add(GetSchemaFromResource(schemaResourceName));
             }
 
-            settings.Async = asynchronous;
+            schemaSet.Compile();
 
-            return settings;
+            var settings = new XmlReaderSettings { ValidationType = ValidationType.Schema, Schemas = schemaSet };
+            settings.ValidationFlags |= XmlSchemaValidationFlags.ReportValidationWarnings;
+            settings.ValidationEventHandler += (sender, args) => HandleValidationEvent(sender, args, schemaSet, validationEventHandler);
+
+            using (var xmlReader = XmlReader.Create(stream, settings))
+            {
+                OrmFormatVerifier.MoveToRoot(xmlReader);
+
+                while (xmlReader.Read())
+                {
+                    // reading the content validates it
+                }
+            }
         }
 
         /// <summary>
-        /// Gets the <see cref="ORMModel"/> schema for the embedded resources.
+        /// Handles a problem that is found by the validation. A problem with the content of an extension of which the schema is not
+        /// included is ignored, as NORMA does with the extensions that are not loaded
+        /// </summary>
+        /// <param name="sender">
+        /// The <see cref="XmlReader"/> that validates, positioned at the content that has the problem
+        /// </param>
+        /// <param name="args">
+        /// The <see cref="ValidationEventArgs"/> that describe the problem
+        /// </param>
+        /// <param name="schemaSet">
+        /// The schemas that are used to validate
+        /// </param>
+        /// <param name="validationEventHandler">
+        /// The <see cref="ValidationEventHandler"/> to which the problem is passed on; when null, an error is thrown
+        /// </param>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when the problem is an error and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        private static void HandleValidationEvent(object sender, ValidationEventArgs args, XmlSchemaSet schemaSet, ValidationEventHandler validationEventHandler)
+        {
+            if (sender is XmlReader xmlReader && xmlReader.NodeType == XmlNodeType.Element && !schemaSet.Contains(xmlReader.NamespaceURI))
+            {
+                // an unknown root element is reported by the OrmFormatVerifier; an extension always has a namespace
+                if (xmlReader.Depth == 0 || xmlReader.NamespaceURI != string.Empty)
+                {
+                    return;
+                }
+            }
+
+            if (validationEventHandler != null)
+            {
+                validationEventHandler(sender, args);
+            }
+            else if (args.Severity == XmlSeverityType.Error)
+            {
+                throw args.Exception;
+            }
+        }
+
+        /// <summary>
+        /// Gets a schema from the embedded resources.
         /// </summary>
         /// <param name="resourceName">
         /// The resource Name.
         /// </param>
-        /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="ORMModel"/> validation.
-        /// </param>
         /// <returns>
-        /// An fully resolved instance of <see cref="XmlSchema"/>
+        /// The <see cref="XmlSchema"/>
         /// </returns>
         /// <exception cref="MissingManifestResourceException">
         /// the schema resource could not be found.
         /// </exception>
-        private XmlSchema GetSchemaFromResource(string resourceName, ValidationEventHandler validationEventHandler)
+        private static XmlSchema GetSchemaFromResource(string resourceName)
         {
-            var a = Assembly.GetExecutingAssembly();
-            var type = this.GetType();
-            var @namespace = type.Namespace;
-            var reqifSchemaResourceName = $"{@namespace}.Resources.{resourceName}";
+            var type = typeof(OrmXmlReader);
+            var schemaResourceName = $"{type.Namespace}.Resources.{resourceName}";
 
-            var stream = a.GetManifestResourceStream(reqifSchemaResourceName);
-
-            if (stream == null)
+            using (var stream = type.Assembly.GetManifestResourceStream(schemaResourceName))
             {
-                throw new MissingManifestResourceException($"The {reqifSchemaResourceName} resource could not be found");
-            }
+                if (stream == null)
+                {
+                    throw new MissingManifestResourceException($"The {schemaResourceName} resource could not be found");
+                }
 
-            return XmlSchema.Read(stream, validationEventHandler);
+                return XmlSchema.Read(stream, null);
+            }
         }
     }
 }

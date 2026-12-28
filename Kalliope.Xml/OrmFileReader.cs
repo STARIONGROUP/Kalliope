@@ -22,6 +22,7 @@ namespace Kalliope.Xml
 {
     using System;
     using System.Threading.Tasks;
+    using System.Xml.Schema;
 
     using Kalliope.Dal;
     
@@ -46,11 +47,18 @@ namespace Kalliope.Xml
         /// <param name="xmlFilePath">
         /// The Path of the .orm file to read
         /// </param>
-        /// <returns></returns>
-        public void Read(string xmlFilePath)
+        /// <param name="validate">
+        /// a value indicating whether the XML document needs to be validated or not. Content of extensions of which the schema is not
+        /// included in Kalliope is not validated
+        /// </param>
+        /// <param name="validationEventHandler">
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation; when null, an error
+        /// is thrown as an <see cref="XmlSchemaValidationException"/> and the <see cref="Assembler"/> is not changed
+        /// </param>
+        public void Read(string xmlFilePath, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
-            var dtos = this.OrmXmlReader.Read(xmlFilePath, false, null);
-            
+            var dtos = this.OrmXmlReader.Read(xmlFilePath, validate, validationEventHandler);
+
             this.Assembler = new Assembler();
             this.Assembler.Synchronize(dtos);
         }

@@ -26,7 +26,6 @@ namespace Kalliope.Core
 
     [Description("")]
     [Domain(isAbstract: true, general: "OrmModelElement")]
-    [Container(typeName: "ObjectType", propertyName: "ObjectTypeInstances")]
     public abstract class ObjectTypeInstance : OrmModelElement
     {
         /// <summary>
@@ -43,6 +42,13 @@ namespace Kalliope.Core
         [Description("An ordered tuple of values for this instance, ignores objectification of the associated ObjectType")]
         [Property(name: "IdentifierName", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "")]
         public string IdentifierName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the instance of the objectified fact type that is associated with this instance
+        /// </summary>
+        [Description("The instance of the objectified fact type that is associated with this instance")]
+        [Property(name: "ObjectifiedInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeInstance")]
+        public FactTypeInstance ObjectifiedInstance { get; set; }
 
         /// <summary>
         /// Gets or sets the owned <see cref="ObjectifiedInstanceRequiredError"/>

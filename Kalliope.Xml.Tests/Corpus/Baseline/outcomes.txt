@@ -123,9 +123,12 @@ ORM_Lab7.orm | Ok
 ORM_Lab8.orm | Ok
 ReservationModel5.orm | Ok
 RolePaths.orm | Ok
+SamplePopulation.orm | Ok
+SamplePopulationChanged.orm | Ok
 Starion/StarionTest.orm | Ok
 Starion/StarionTest_Derivation.orm | Ok
 Starion/StarionTest_MandatoryProperties.orm | Ok
 Starion/StarionTest_Objectified_ExtraProp.orm | Ok
 Starion/StarionTest_Ternary.orm | Ok
 Talent.orm | Ok
+UndeclaredReference.orm | Ok
