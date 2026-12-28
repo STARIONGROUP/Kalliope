@@ -20,6 +20,8 @@
 
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     [Description("")]
@@ -27,6 +29,21 @@ namespace Kalliope.Core
     [Container(typeName: "FactType", propertyName: "FactTypeInstances")]
     public class FactTypeInstance : OrmModelElement
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FactTypeInstance"/> class
+        /// </summary>
+        public FactTypeInstance()
+        {
+            this.RoleInstances = new List<FactTypeRoleInstance>();
+        }
+
+        /// <summary>
+        /// Gets or sets the role instances of this instance, one for each populated role of the fact type
+        /// </summary>
+        [Description("The role instances of this instance, one for each populated role of the fact type")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeRoleInstance")]
+        public List<FactTypeRoleInstance> RoleInstances { get; set; }
+
         [Description("")]
         [Property(name: "Name", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "")]
         public string Name { get; set; }
@@ -46,10 +63,11 @@ namespace Kalliope.Core
         public TooFewFactTypeRoleInstancesError TooFewFactTypeRoleInstancesError { get; set; }
 
         /// <summary>
-        /// Gets or sets the referenced <see cref="ObjectTypeInstance"/>
+        /// Gets or sets the instance of the objectifying entity type that is associated with this instance
         /// </summary>
-        [Description("")]
+        [Description("The instance of the objectifying entity type that is associated with this instance")]
         [Property(name: "ObjectifyingInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance")]
+        [Calculated("The .orm file only contains the reference from the other side, in ObjectTypeInstance.ObjectifiedInstance")]
         public ObjectTypeInstance ObjectifyingInstance { get; set; }
     }
 }

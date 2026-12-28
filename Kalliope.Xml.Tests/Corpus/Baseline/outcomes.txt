@@ -1,6 +1,9 @@
 Bird Identification.orm | Ok
 HandMade.orm | Ok
 IT Management data model.orm | Ok
+InvalidAfterExtension.orm | Ok
+InvalidCustomProperty.orm | Ok
+InvalidDiagram.orm | Ok
 NORMA/Documentation/ORMCoreMetaModel.orm | Ok
 NORMA/Documentation/OrmMetaModel.orm | Ok
 NORMA/ORM2CommandLineTest/ORMModel.orm | Ok
@@ -121,11 +124,15 @@ ORM_Lab3.orm | Ok
 ORM_Lab4.orm | Ok
 ORM_Lab7.orm | Ok
 ORM_Lab8.orm | Ok
+OwnSchema.orm | Ok
 ReservationModel5.orm | Ok
 RolePaths.orm | Ok
+SamplePopulation.orm | Ok
+SamplePopulationChanged.orm | Ok
 Starion/StarionTest.orm | Ok
 Starion/StarionTest_Derivation.orm | Ok
 Starion/StarionTest_MandatoryProperties.orm | Ok
 Starion/StarionTest_Objectified_ExtraProp.orm | Ok
 Starion/StarionTest_Ternary.orm | Ok
 Talent.orm | Ok
+UndeclaredReference.orm | Ok

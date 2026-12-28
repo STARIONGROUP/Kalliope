@@ -98,7 +98,9 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 
 `OrmXmlReader` only accepts files with an `ORM2` root element and the 2006-04 namespaces. `OrmFormatVerifier` rejects other files with an `UnsupportedOrmFormatException`, whether or not the reader is strict.
 
-The base readers of the constraints (`SetConstraintXmlReader`, `SetComparisonConstraintXmlReader`), role paths (`RolePathXmlReader`, `RolePathOwnerXmlReader`), fact types (`FactTypeXmlReader`) and roles (`RoleXmlReader`) also read the child elements, so a derived reader reads its own attributes before it calls `base.ReadXml`, and its own elements in an override of `ReadElement`.
+`OrmXmlReader.Read` and `OrmFileReader.Read` validate against the ORM2 schemas when `validate` is true, in a separate pass, because a validating `XmlReader` adds the default values of the schemas to the content. The `.xsd` files in `Resources/` are copies of those in the NORMA source; a new one also needs an `EmbeddedResource` entry and a place in `OrmXmlReader.SchemaResourceNames`. Before validating, the elements and attributes in a namespace without a schema (a NORMA extension) are removed, together with the elements that refer to them, as NORMA does.
+
+The base readers of the constraints (`SetConstraintXmlReader`, `SetComparisonConstraintXmlReader`), role paths (`RolePathXmlReader`, `RolePathOwnerXmlReader`), fact types (`FactTypeXmlReader`), roles (`RoleXmlReader`) and object type instances (`ObjectTypeInstanceXmlReader`) also read the child elements, so a derived reader reads its own attributes before it calls `base.ReadXml`, and its own elements in an override of `ReadElement`.
 
 New readers use the helpers of `ModelThingXmlReader` instead of their own reading loop: `ReadChildElements` for the child elements of an element, `ReadContainedElements` and `ReadReferences` for a list with one kind of element, `ReadReference` for an element with a `ref`, and `ReadBooleanAttribute`. They report unknown content.
 
@@ -109,6 +111,7 @@ Every element that a reader does not support goes through `UnknownContentHandler
 - NUnit 4.x with `[TestFixture]` classes named `*TestFixture`. Mocking with Moq. Use `Assert.That` syntax.
 - The XML and OO tests read `.orm` models from their project's `Data/` directory. A new model file needs a `CopyToOutputDirectory` entry in the `.csproj`.
 - `CorpusTestFixture` (Kalliope.Xml.Tests) reads every `.orm` file under `Data/`, including the NORMA sample models in `Data/NORMA`, and compares three results with `Corpus/Baseline/`: the outcome per file (`outcomes.txt`), the XML elements and attributes that no reader asks for (`unread-content.txt`) and the elements that are reported as skipped (`skipped-content.txt`). When reader work changes the result, the test fails and writes the actual result to `bin/Debug/net10.0/corpus-actual/`; check the difference and copy the file over the baseline. `unread-content.txt` does not list unread elements that have no attributes, or unread element text. The fixture also adds an unknown element to every element of every file and fails when one is not reported or changes the result.
+- `SchemaValidationTestFixture` validates every `.orm` file under `Data/` and lists the files that are invalid. Write a test model as a file in `Data/`, not as a string in a test, so that it is validated too.
 - A new file in `Expected/` needs both a `Compile Remove` and a `None Include` entry in `Kalliope.Generator.Tests.csproj`.
 
 ## Code Style

@@ -102,6 +102,9 @@ namespace Kalliope.Xml.Readers
                 case "DerivationSource":
                     this.ReadDerivationSource(role, reader, modelThings);
                     break;
+                case "RoleInstances":
+                    this.ReadChildElements(reader, element => this.ReadRoleInstance(role, element, modelThings));
+                    break;
                 case "Extensions":
                     this.ReadExtensions(role, reader, modelThings);
                     break;
@@ -215,6 +218,40 @@ namespace Kalliope.Xml.Readers
             role.DerivedFromPathedRole = source.PathedRole;
             role.DerivedFromCalculatedValue = source.CalculatedValue;
             role.DerivedFromConstant = source.Constant;
+        }
+
+        /// <summary>
+        /// Reads the use of an instance of the role player by a <see cref="Role"/>
+        /// </summary>
+        /// <param name="role">
+        /// The <see cref="Role"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadRoleInstance(Role role, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "EntityTypeRoleInstance":
+                    var entityTypeRoleInstance = new EntityTypeRoleInstance();
+                    new EntityTypeRoleInstanceXmlReader(this.UnknownContentHandler).ReadXml(entityTypeRoleInstance, reader, modelThings);
+                    entityTypeRoleInstance.Container = role.Id;
+                    role.RoleInstances.Add(entityTypeRoleInstance.Id);
+                    break;
+                case "FactTypeRoleInstance":
+                    var factTypeRoleInstance = new FactTypeRoleInstance();
+                    new FactTypeRoleInstanceXmlReader(this.UnknownContentHandler).ReadXml(factTypeRoleInstance, reader, modelThings);
+                    factTypeRoleInstance.Container = role.Id;
+                    role.RoleInstances.Add(factTypeRoleInstance.Id);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

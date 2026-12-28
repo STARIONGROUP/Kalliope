@@ -58,7 +58,35 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(factTypeInstance, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadChildElements(reader, element => this.ReadElement(factTypeInstance, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="FactTypeInstance"/>
+        /// </summary>
+        /// <param name="factTypeInstance">
+        /// The <see cref="FactTypeInstance"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(FactTypeInstance factTypeInstance, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "RoleInstances":
+                    this.ReadReferences(reader, "FactTypeRoleInstance", factTypeInstance.RoleInstances);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(factTypeInstance, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the validation: the custom property has no value -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot" xmlns:cp="http://schemas.neumont.edu/ORM/2007-11/CustomProperties">
+	<orm:ORMModel id="_Model" Name="InvalidCustomProperty">
+		<orm:Objects>
+			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="">
+				<orm:Extensions>
+					<cp:CustomProperty id="_Property">
+						<cp:Definition ref="_Definition"/>
+					</cp:CustomProperty>
+				</orm:Extensions>
+			</orm:EntityType>
+		</orm:Objects>
+	</orm:ORMModel>
+	<cp:CustomPropertyGroup id="_Group" name="Group">
+		<cp:PropertyDefinitions>
+			<cp:Definition id="_Definition" name="Definition" dataType="String" ORMTypes="EntityType"/>
+		</cp:PropertyDefinitions>
+	</cp:CustomPropertyGroup>
+</ormRoot:ORM2>

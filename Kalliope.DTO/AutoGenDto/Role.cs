@@ -43,7 +43,7 @@ namespace Kalliope.DTO
         public Role()
         {
             this.Multiplicity = Multiplicity.Unspecified;
-            this.ObjectTypeInstances = new List<string>();
+            this.RoleInstances = new List<string>();
         }
 
         /// <summary>
@@ -111,11 +111,11 @@ namespace Kalliope.DTO
         public string ObjectificationOppositeRoleName { get; set; }
 
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="ObjectTypeInstance"/> instances
+        /// Gets or sets a list unique identifiers of the contained <see cref="RoleInstance"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "ObjectTypeInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> ObjectTypeInstances { get; set; }
+        [Description("The uses of instances of the role player by this role, in the sample population of an entity type or a fact type")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleInstance", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> RoleInstances { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>

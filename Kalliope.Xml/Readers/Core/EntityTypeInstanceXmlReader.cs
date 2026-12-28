@@ -57,8 +57,58 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(EntityTypeInstance entityTypeInstance, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(entityTypeInstance, reader, modelThings);
+        }
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+        /// <summary>
+        /// Reads a child element of an <see cref="ObjectTypeInstance"/>
+        /// </summary>
+        /// <param name="objectTypeInstance">
+        /// The <see cref="ObjectTypeInstance"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(ObjectTypeInstance objectTypeInstance, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var entityTypeInstance = (EntityTypeInstance)objectTypeInstance;
+
+            switch (reader.LocalName)
+            {
+                case "RoleInstances":
+                    this.ReadChildElements(reader, element => this.ReadRoleInstance(entityTypeInstance, element));
+                    break;
+                default:
+                    base.ReadElement(objectTypeInstance, reader, modelThings);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads a reference to a role instance or to a unary role that is populated by an <see cref="EntityTypeInstance"/>
+        /// </summary>
+        /// <param name="entityTypeInstance">
+        /// The <see cref="EntityTypeInstance"/> that contains the reference
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        private void ReadRoleInstance(EntityTypeInstance entityTypeInstance, XmlReader reader)
+        {
+            switch (reader.LocalName)
+            {
+                case "EntityTypeRoleInstance":
+                    AddReference(entityTypeInstance.RoleInstances, this.ReadReference(reader));
+                    break;
+                case "EntityTypeUnaryRoleInstance":
+                    AddReference(entityTypeInstance.UnaryRoleInstances, this.ReadReference(reader));
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

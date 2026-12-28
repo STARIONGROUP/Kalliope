@@ -11,12 +11,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Resources\CustomProperties.xsd" />
     <None Remove="Resources\ORM2Core.xsd" />
     <None Remove="Resources\ORM2Diagram.xsd" />
     <None Remove="Resources\ORM2Root.xsd" />
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="Resources\CustomProperties.xsd">
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\ORM2Core.xsd">
       <SubType>Designer</SubType>
     </EmbeddedResource>

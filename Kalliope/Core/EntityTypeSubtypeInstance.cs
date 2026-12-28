@@ -41,12 +41,5 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "SupertypeInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "EntityTypeInstance")]
         public EntityTypeInstance SupertypeInstance { get; set; }
-
-        /// <summary>
-        /// Gets or sets a reference to the fact instance associated with this subtype instance
-        /// </summary>
-        [Description("A reference to the fact instance associated with this subtype instance")]
-        [Property(name: "ObjectifiedInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeInstance")]
-        public FactTypeInstance ObjectifiedInstance { get; set; }
     }
 }

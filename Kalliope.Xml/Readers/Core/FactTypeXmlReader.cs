@@ -122,6 +122,16 @@ namespace Kalliope.Xml.Readers
                 case "ImpliedByObjectification":
                     this.ReadImpliedByObjectification(factType, reader);
                     break;
+                case "Instances":
+                    this.ReadContainedElements(reader, "FactTypeInstance", element =>
+                    {
+                        var factTypeInstance = new FactTypeInstance();
+                        var factTypeInstanceXmlReader = new FactTypeInstanceXmlReader(this.UnknownContentHandler);
+                        factTypeInstanceXmlReader.ReadXml(factTypeInstance, element, modelThings);
+                        factTypeInstance.Container = factType.Id;
+                        factType.FactTypeInstances.Add(factTypeInstance.Id);
+                    });
+                    break;
                 case "Extensions":
                     this.ReadExtensions(factType, reader, modelThings);
                     break;

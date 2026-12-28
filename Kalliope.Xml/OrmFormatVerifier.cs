@@ -85,17 +85,17 @@ namespace Kalliope.Xml
         /// <summary>
         /// Verifies that the ORM model on which the <see cref="XmlReader"/> is positioned does not use another version of the format
         /// </summary>
-        /// <param name="reader">
-        /// The <see cref="XmlReader"/> that is positioned on the start of the ORMModel element
+        /// <param name="namespaceUri">
+        /// The namespace of the ORMModel element
         /// </param>
         /// <exception cref="UnsupportedOrmFormatException">
         /// thrown when the ORM model uses another version of the format
         /// </exception>
-        internal static void VerifyModel(XmlReader reader)
+        internal static void VerifyModel(string namespaceUri)
         {
-            if (reader.NamespaceURI != CoreNamespace && reader.NamespaceURI.EndsWith(CoreNamespaceSuffix, StringComparison.Ordinal))
+            if (namespaceUri != CoreNamespace && namespaceUri.EndsWith(CoreNamespaceSuffix, StringComparison.Ordinal))
             {
-                throw new UnsupportedOrmFormatException($"The ORM model format with namespace '{reader.NamespaceURI}' is not supported, only '{CoreNamespace}' is.");
+                throw new UnsupportedOrmFormatException($"The ORM model format with namespace '{namespaceUri}' is not supported, only '{CoreNamespace}' is.");
             }
         }
     }

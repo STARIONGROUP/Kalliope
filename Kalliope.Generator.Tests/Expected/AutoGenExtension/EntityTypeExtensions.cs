@@ -207,14 +207,6 @@ namespace Kalliope.Dal
                 poco.Note = null;
             }
 
-            var objectTypeInstancesToDelete = poco.ObjectTypeInstances.Select(x => x.Id).Except(dto.ObjectTypeInstances).ToList();
-            identifiersOfObjectsToDelete.AddRange(objectTypeInstancesToDelete);
-            foreach (var identifier in objectTypeInstancesToDelete)
-            {
-                var objectTypeInstance = poco.ObjectTypeInstances.Single(x => x.Id == identifier);
-                poco.ObjectTypeInstances.Remove(objectTypeInstance);
-            }
-
             var playedRolesToDelete = poco.PlayedRoles.Select(x => x.Id).Except(dto.PlayedRoles).ToList();
             foreach (var identifier in playedRolesToDelete)
             {
@@ -418,16 +410,6 @@ namespace Kalliope.Dal
             if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
             {
                 poco.Note = (Note)lazyPoco.Value;
-            }
-
-            var objectTypeInstancesToAdd = dto.ObjectTypeInstances.Except(poco.ObjectTypeInstances.Select(x => x.Id));
-            foreach (var identifier in objectTypeInstancesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectTypeInstance = (ObjectTypeInstance)lazyPoco.Value;
-                    poco.ObjectTypeInstances.Add(objectTypeInstance);
-                }
             }
 
             var playedRolesToAdd = dto.PlayedRoles.Except(poco.PlayedRoles.Select(x => x.Id));

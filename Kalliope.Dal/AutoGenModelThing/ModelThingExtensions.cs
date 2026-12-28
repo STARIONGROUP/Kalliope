@@ -224,6 +224,9 @@ namespace Kalliope.Dal
                 case "EntityTypeRequiresReferenceSchemeError":
                     var entityTypeRequiresReferenceSchemeError = poco as Kalliope.Core.EntityTypeRequiresReferenceSchemeError;
                     return entityTypeRequiresReferenceSchemeError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EntityTypeRequiresReferenceSchemeError)dto);
+                case "EntityTypeRoleInstance":
+                    var entityTypeRoleInstance = poco as Kalliope.Core.EntityTypeRoleInstance;
+                    return entityTypeRoleInstance.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EntityTypeRoleInstance)dto);
                 case "EntityTypeSubtypeInstance":
                     var entityTypeSubtypeInstance = poco as Kalliope.Core.EntityTypeSubtypeInstance;
                     return entityTypeSubtypeInstance.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EntityTypeSubtypeInstance)dto);
@@ -287,6 +290,9 @@ namespace Kalliope.Dal
                 case "FactTypeRequiresReadingError":
                     var factTypeRequiresReadingError = poco as Kalliope.Core.FactTypeRequiresReadingError;
                     return factTypeRequiresReadingError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeRequiresReadingError)dto);
+                case "FactTypeRoleInstance":
+                    var factTypeRoleInstance = poco as Kalliope.Core.FactTypeRoleInstance;
+                    return factTypeRoleInstance.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeRoleInstance)dto);
                 case "FactTypeShape":
                     var factTypeShape = poco as Kalliope.Diagrams.FactTypeShape;
                     return factTypeShape.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeShape)dto);
@@ -1016,6 +1022,10 @@ namespace Kalliope.Dal
                     var entityTypeRequiresReferenceSchemeError = poco as Kalliope.Core.EntityTypeRequiresReferenceSchemeError;
                     entityTypeRequiresReferenceSchemeError.UpdateReferenceProperties((Kalliope.DTO.EntityTypeRequiresReferenceSchemeError)dto, cache);
                     break;
+                case "EntityTypeRoleInstance":
+                    var entityTypeRoleInstance = poco as Kalliope.Core.EntityTypeRoleInstance;
+                    entityTypeRoleInstance.UpdateReferenceProperties((Kalliope.DTO.EntityTypeRoleInstance)dto, cache);
+                    break;
                 case "EntityTypeSubtypeInstance":
                     var entityTypeSubtypeInstance = poco as Kalliope.Core.EntityTypeSubtypeInstance;
                     entityTypeSubtypeInstance.UpdateReferenceProperties((Kalliope.DTO.EntityTypeSubtypeInstance)dto, cache);
@@ -1099,6 +1109,10 @@ namespace Kalliope.Dal
                 case "FactTypeRequiresReadingError":
                     var factTypeRequiresReadingError = poco as Kalliope.Core.FactTypeRequiresReadingError;
                     factTypeRequiresReadingError.UpdateReferenceProperties((Kalliope.DTO.FactTypeRequiresReadingError)dto, cache);
+                    break;
+                case "FactTypeRoleInstance":
+                    var factTypeRoleInstance = poco as Kalliope.Core.FactTypeRoleInstance;
+                    factTypeRoleInstance.UpdateReferenceProperties((Kalliope.DTO.FactTypeRoleInstance)dto, cache);
                     break;
                 case "FactTypeShape":
                     var factTypeShape = poco as Kalliope.Diagrams.FactTypeShape;

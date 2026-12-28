@@ -106,6 +106,13 @@ namespace Kalliope.Dal
                 poco.ObjectifyingInstanceRequiredError = null;
             }
 
+            var roleInstancesToDelete = poco.RoleInstances.Select(x => x.Id).Except(dto.RoleInstances).ToList();
+            foreach (var identifier in roleInstancesToDelete)
+            {
+                var factTypeRoleInstance = poco.RoleInstances.Single(x => x.Id == identifier);
+                poco.RoleInstances.Remove(factTypeRoleInstance);
+            }
+
             if (poco.TooFewFactTypeRoleInstancesError != null && poco.TooFewFactTypeRoleInstancesError.Id != dto.TooFewFactTypeRoleInstancesError)
             {
                 identifiersOfObjectsToDelete.Add(poco.TooFewFactTypeRoleInstancesError.Id);
@@ -187,6 +194,16 @@ namespace Kalliope.Dal
             if (poco.ObjectifyingInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifyingInstanceRequiredError) && cache.TryGetValue(dto.ObjectifyingInstanceRequiredError, out lazyPoco))
             {
                 poco.ObjectifyingInstanceRequiredError = (ObjectifyingInstanceRequiredError)lazyPoco.Value;
+            }
+
+            var roleInstancesToAdd = dto.RoleInstances.Except(poco.RoleInstances.Select(x => x.Id));
+            foreach (var identifier in roleInstancesToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var factTypeRoleInstance = (FactTypeRoleInstance)lazyPoco.Value;
+                    poco.RoleInstances.Add(factTypeRoleInstance);
+                }
             }
 
             if (poco.TooFewFactTypeRoleInstancesError == null && !string.IsNullOrEmpty(dto.TooFewFactTypeRoleInstancesError) && cache.TryGetValue(dto.TooFewFactTypeRoleInstancesError, out lazyPoco))

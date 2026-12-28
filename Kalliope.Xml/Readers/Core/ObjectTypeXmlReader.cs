@@ -140,6 +140,9 @@ namespace Kalliope.Xml.Readers
                                 objectType.DerivationRule = subtypeDerivationRule.Id;
                             }
                             break;
+                        case "Instances":
+                            this.ReadChildElements(reader, element => this.ReadInstance(objectType, element, modelThings));
+                            break;
                         case "Extensions":
                             this.ReadExtensions(objectType, reader, modelThings);
                             break;
@@ -323,6 +326,46 @@ namespace Kalliope.Xml.Readers
                             break;
                     }
                 }
+            }
+        }
+
+        /// <summary>
+        /// Reads an instance of the sample population of an <see cref="ObjectType"/>
+        /// </summary>
+        /// <param name="objectType">
+        /// The <see cref="ObjectType"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadInstance(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "EntityTypeInstance":
+                    var entityTypeInstance = new EntityTypeInstance();
+                    new EntityTypeInstanceXmlReader(this.UnknownContentHandler).ReadXml(entityTypeInstance, reader, modelThings);
+                    entityTypeInstance.Container = objectType.Id;
+                    objectType.EntityTypeInstances.Add(entityTypeInstance.Id);
+                    break;
+                case "EntityTypeSubtypeInstance":
+                    var entityTypeSubtypeInstance = new EntityTypeSubtypeInstance();
+                    new EntityTypeSubtypeInstanceXmlReader(this.UnknownContentHandler).ReadXml(entityTypeSubtypeInstance, reader, modelThings);
+                    entityTypeSubtypeInstance.Container = objectType.Id;
+                    objectType.EntityTypeSubtypeInstances.Add(entityTypeSubtypeInstance.Id);
+                    break;
+                case "ValueTypeInstance":
+                    var valueTypeInstance = new ValueTypeInstance();
+                    new ValueTypeInstanceXmlReader(this.UnknownContentHandler).ReadXml(valueTypeInstance, reader, modelThings);
+                    valueTypeInstance.Container = objectType.Id;
+                    objectType.ValueTypeInstances.Add(valueTypeInstance.Id);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
     }

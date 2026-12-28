@@ -20,6 +20,7 @@
 
 namespace Kalliope.Xml
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
     using System.Threading;
@@ -40,14 +41,29 @@ namespace Kalliope.Xml
         /// The Path of the .orm file to deserialize
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// path is null or empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
         IEnumerable<ModelThing> Read(string xmlFilePath, bool validate = false, ValidationEventHandler validationEventHandler = null);
 
         /// <summary>
@@ -57,14 +73,32 @@ namespace Kalliope.Xml
         /// The <see cref="Stream"/> that contains the .orm file to read
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// thrown when the <paramref name="stream"/> is null
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// <paramref name="stream"/> is empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
         IEnumerable<ModelThing> Read(Stream stream, bool validate = false, ValidationEventHandler validationEventHandler = null);
 
         /// <summary>
@@ -77,10 +111,12 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
@@ -97,10 +133,12 @@ namespace Kalliope.Xml
         /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not
+        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
+        /// not included in Kalliope are not validated
         /// </param>
         /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the result of the <see cref="OrmRoot"/> validation.
+        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
+        /// invalid file causes an exception and warnings are ignored
         /// </param>
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source

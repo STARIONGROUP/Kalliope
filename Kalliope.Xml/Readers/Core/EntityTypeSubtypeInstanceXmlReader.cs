@@ -57,8 +57,33 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(EntityTypeSubtypeInstance entityTypeSubtypeInstance, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(entityTypeSubtypeInstance, reader, modelThings);
+        }
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+        /// <summary>
+        /// Reads a child element of an <see cref="ObjectTypeInstance"/>
+        /// </summary>
+        /// <param name="objectTypeInstance">
+        /// The <see cref="ObjectTypeInstance"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(ObjectTypeInstance objectTypeInstance, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var entityTypeSubtypeInstance = (EntityTypeSubtypeInstance)objectTypeInstance;
+
+            switch (reader.LocalName)
+            {
+                case "SupertypeInstance":
+                    entityTypeSubtypeInstance.SupertypeInstance = this.ReadReference(reader);
+                    break;
+                default:
+                    base.ReadElement(objectTypeInstance, reader, modelThings);
+                    break;
+            }
         }
     }
 }

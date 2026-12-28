@@ -37,7 +37,7 @@ namespace Kalliope.Core
         public Role()
         {
             this.Multiplicity = Multiplicity.Unspecified;
-            this.ObjectTypeInstances = new List<ObjectTypeInstance>();
+            this.RoleInstances = new List<RoleInstance>();
         }
 
         /// <summary>
@@ -118,9 +118,12 @@ namespace Kalliope.Core
         [Property(name: "RolePlayerRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePlayerRequiredError")]
         public RolePlayerRequiredError RolePlayerRequiredError { get; set; }
 
-        [Description("")]
-        [Property(name: "ObjectTypeInstances", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance")]
-        public List<ObjectTypeInstance> ObjectTypeInstances { get; set; }
+        /// <summary>
+        /// Gets or sets the uses of instances of the role player by this role, in the sample population of an entity type or a fact type
+        /// </summary>
+        [Description("The uses of instances of the role player by this role, in the sample population of an entity type or a fact type")]
+        [Property(name: "RoleInstances", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleInstance")]
+        public List<RoleInstance> RoleInstances { get; set; }
 
         /// <summary>
         /// The calculated value used to populate the derived fact type for this role

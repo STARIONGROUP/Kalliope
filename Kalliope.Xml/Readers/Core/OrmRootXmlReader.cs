@@ -76,7 +76,7 @@ namespace Kalliope.Xml.Readers
                     switch (localName)
                     {
                         case "ORMModel":
-                            OrmFormatVerifier.VerifyModel(reader);
+                            OrmFormatVerifier.VerifyModel(reader.NamespaceURI);
 
                             using (var ormModelSubtree = reader.ReadSubtree())
                             {

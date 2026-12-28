@@ -32,7 +32,6 @@ namespace Kalliope.DTO
     /// <summary>
     /// A Data Transfer Object that represents a ObjectTypeInstance
     /// </summary>
-    [Container(typeName: "ObjectType", propertyName: "ObjectTypeInstances")]
     public abstract partial class ObjectTypeInstance : OrmModelElement
     {
         /// <summary>
@@ -42,12 +41,6 @@ namespace Kalliope.DTO
         {
             this.PopulationMandatoryErrors = new List<string>();
         }
- 
-        /// <summary>
-        /// Gets or sets the unique identifier of the container
-        /// </summary>
-        public string Container {get; set;}
- 
 
         /// <summary>
         /// Gets or sets a IdentifierName
@@ -55,21 +48,27 @@ namespace Kalliope.DTO
         [Description("An ordered tuple of values for this instance, ignores objectification of the associated ObjectType")]
         [Property(name: "IdentifierName", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string IdentifierName { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="FactTypeInstance"/>
+        /// </summary>
+        [Description("The instance of the objectified fact type that is associated with this instance")]
+        [Property(name: "ObjectifiedInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ObjectifiedInstance { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="ObjectifiedInstanceRequiredError"/>
         /// </summary>
         [Description("")]
         [Property(name: "ObjectifiedInstanceRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectifiedInstanceRequiredError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ObjectifiedInstanceRequiredError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="PopulationMandatoryError"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "PopulationMandatoryErrors", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PopulationMandatoryError", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> PopulationMandatoryErrors { get; set; }
- 
     }
 }
 

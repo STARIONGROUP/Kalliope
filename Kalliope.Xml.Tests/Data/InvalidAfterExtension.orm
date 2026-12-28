@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the validation: there are errors after an extension in Extensions, and after an extension in a
+     place where the schema does not allow one. The other content of the extension, and the reference to it, is not an error -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot" xmlns:x="http://example.org/extension">
+	<orm:ORMModel id="_Model" Name="InvalidAfterExtension">
+		<orm:Objects>
+			<orm:EntityType id="_A" Name="A" _ReferenceMode="" x:note="attribute of an extension">
+				<orm:Extensions>
+					<x:Data id="_Data"/>
+				</orm:Extensions>
+			</orm:EntityType>
+			<orm:EntityType id="_B" Name="B" _ReferenceMode="" InvalidAfterExtensions="1"/>
+			<x:Other id="_Other"/>
+			<orm:EntityType id="_C" Name="C" _ReferenceMode="" InvalidAfterOther="1">
+				<orm:PreferredIdentifier ref="_Missing"/>
+			</orm:EntityType>
+			<orm:EntityType id="_D" Name="D" _ReferenceMode="">
+				<orm:PreferredIdentifier ref="_Other"/>
+			</orm:EntityType>
+		</orm:Objects>
+	</orm:ORMModel>
+</ormRoot:ORM2>

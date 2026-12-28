@@ -263,6 +263,10 @@ namespace Kalliope.Dal
                     var entityTypeRequiresReferenceSchemeError = dto as Kalliope.DTO.EntityTypeRequiresReferenceSchemeError;
                     var entityTypeRequiresReferenceSchemeErrorFactory = new EntityTypeRequiresReferenceSchemeErrorFactory();
                     return entityTypeRequiresReferenceSchemeErrorFactory.Create(entityTypeRequiresReferenceSchemeError);
+                case "EntityTypeRoleInstance":
+                    var entityTypeRoleInstance = dto as Kalliope.DTO.EntityTypeRoleInstance;
+                    var entityTypeRoleInstanceFactory = new EntityTypeRoleInstanceFactory();
+                    return entityTypeRoleInstanceFactory.Create(entityTypeRoleInstance);
                 case "EntityTypeSubtypeInstance":
                     var entityTypeSubtypeInstance = dto as Kalliope.DTO.EntityTypeSubtypeInstance;
                     var entityTypeSubtypeInstanceFactory = new EntityTypeSubtypeInstanceFactory();
@@ -347,6 +351,10 @@ namespace Kalliope.Dal
                     var factTypeRequiresReadingError = dto as Kalliope.DTO.FactTypeRequiresReadingError;
                     var factTypeRequiresReadingErrorFactory = new FactTypeRequiresReadingErrorFactory();
                     return factTypeRequiresReadingErrorFactory.Create(factTypeRequiresReadingError);
+                case "FactTypeRoleInstance":
+                    var factTypeRoleInstance = dto as Kalliope.DTO.FactTypeRoleInstance;
+                    var factTypeRoleInstanceFactory = new FactTypeRoleInstanceFactory();
+                    return factTypeRoleInstanceFactory.Create(factTypeRoleInstance);
                 case "FactTypeShape":
                     var factTypeShape = dto as Kalliope.DTO.FactTypeShape;
                     var factTypeShapeFactory = new FactTypeShapeFactory();

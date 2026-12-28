@@ -44,22 +44,18 @@ namespace Kalliope.DTO
         public EntityTypeSubtypeInstance()
         {
         }
- 
 
         /// <summary>
-        /// Gets or sets the unique identifier of the referenced <see cref="FactTypeInstance"/>
+        /// Gets or sets the unique identifier of the container
         /// </summary>
-        [Description("A reference to the fact instance associated with this subtype instance")]
-        [Property(name: "ObjectifiedInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
-        public string ObjectifiedInstance { get; set; }
- 
+        public string Container { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="EntityTypeInstance"/>
         /// </summary>
         [Description("")]
         [Property(name: "SupertypeInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "EntityTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
         public string SupertypeInstance { get; set; }
- 
     }
 }
 

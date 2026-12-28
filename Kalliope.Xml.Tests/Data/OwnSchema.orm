@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the validation: the file has a schema for an extension that it does not comply with, and refers to
+     a schema that does not exist. Neither of them is used -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot" xmlns:x="http://example.org/extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://example.org/missing missing.xsd">
+	<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="http://example.org/extension">
+		<xs:element name="Data">
+			<xs:complexType>
+				<xs:attribute name="number" type="xs:int"/>
+			</xs:complexType>
+		</xs:element>
+	</xs:schema>
+	<orm:ORMModel id="_Model" Name="OwnSchema"/>
+	<x:Data number="not a number"/>
+</ormRoot:ORM2>
