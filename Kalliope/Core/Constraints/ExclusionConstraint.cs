@@ -37,6 +37,13 @@ namespace Kalliope.Core
         }
         
         /// <summary>
+        /// Gets or sets the referenced <see cref="MandatoryConstraint"/>, with which this <see cref="ExclusionConstraint"/> forms an exclusive-or constraint
+        /// </summary>
+        [Description("The mandatory constraint with which this exclusion constraint forms an exclusive-or constraint")]
+        [Property(name: "ExclusiveOrMandatoryConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint")]
+        public MandatoryConstraint ExclusiveOrMandatoryConstraint { get; set; }
+
+        /// <summary>
         /// Gets or sets the referenced <see cref="ExclusionContradictsMandatoryError"/>
         /// </summary>
         [Description("")]

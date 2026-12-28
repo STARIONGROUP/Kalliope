@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -62,12 +61,7 @@ namespace Kalliope.Xml.Readers
 
             referenceModeKind.FormatString = reader.GetAttribute("FormatString");
 
-            var referenceModeTypeAttribute = reader.GetAttribute("ReferenceModeType");
-
-            if (Enum.TryParse(referenceModeTypeAttribute, out ReferenceModeType referenceModeType))
-            {
-                referenceModeKind.ReferenceModeType = referenceModeType;
-            }
+            referenceModeKind.ReferenceModeType = this.ReadEnumAttribute(reader, "ReferenceModeType", referenceModeKind.ReferenceModeType);
 
             this.UnknownContentHandler.HandleChildElements(reader);
         }

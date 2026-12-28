@@ -22,11 +22,7 @@ namespace Kalliope.Xml.Tests
 {
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Linq;
-    using System.Text;
-
-    using Kalliope.Dal;
 
     using NUnit.Framework;
 
@@ -97,7 +93,7 @@ namespace Kalliope.Xml.Tests
         [TestCase("From='0'", 0, -1)]
         public void Verify_that_the_bounds_of_a_cardinality_range_are_read(string attributes, int lowerBound, int upperBound)
         {
-            var assembler = Read("<orm:ORMModel id='_M'><orm:Objects><orm:EntityType id='_E' Name='Person'><orm:CardinalityRestriction>"
+            var assembler = OrmContentReader.Read("<orm:ORMModel id='_M'><orm:Objects><orm:EntityType id='_E' Name='Person'><orm:CardinalityRestriction>"
                                  + $"<orm:CardinalityConstraint id='_C' Name='CardinalityConstraint1'><orm:Ranges><orm:CardinalityRange id='_R' {attributes}/></orm:Ranges></orm:CardinalityConstraint>"
                                  + "</orm:CardinalityRestriction></orm:EntityType></orm:Objects></orm:ORMModel>");
 
@@ -127,7 +123,7 @@ namespace Kalliope.Xml.Tests
         [TestCase("AutomaticallyShortenNames='false' UseTargetDefaultMaximum='false' UserDefinedMaximum='64'", false, false, 64)]
         public void Verify_that_the_settings_of_a_name_generator_are_read(string attributes, bool automaticallyShortenNames, bool useTargetDefaultMaximum, int userDefinedMaximum)
         {
-            var assembler = Read($"<orm:ORMModel id='_M'/><orm:NameGenerator id='_N' {attributes}/>");
+            var assembler = OrmContentReader.Read($"<orm:ORMModel id='_M'/><orm:NameGenerator id='_N' {attributes}/>");
 
             var nameGenerator = (Core.NameGenerator)assembler.Cache["_N"].Value;
 
@@ -151,37 +147,13 @@ namespace Kalliope.Xml.Tests
         [TestCase("verbalizeDefaultValue='false'", false)]
         public void Verify_that_verbalizeDefaultValue_is_read(string attribute, bool expected)
         {
-            var assembler = Read("<orm:ORMModel id='_M'/><cp:CustomPropertyGroup id='_G' name='Group' isDefault='false'><cp:PropertyDefinitions>"
+            var assembler = OrmContentReader.Read("<orm:ORMModel id='_M'/><cp:CustomPropertyGroup id='_G' name='Group' isDefault='false'><cp:PropertyDefinitions>"
                                  + $"<cp:Definition id='_D' name='Property' category='Category' dataType='String' ORMTypes='EntityType' {attribute}/>"
                                  + "</cp:PropertyDefinitions></cp:CustomPropertyGroup>");
 
             var customPropertyDefinition = (CustomProperties.CustomPropertyDefinition)assembler.Cache["_D"].Value;
 
             Assert.That(customPropertyDefinition.VerbalizeDefaultValue, Is.EqualTo(expected));
-        }
-
-        /// <summary>
-        /// Reads the content of an .orm file into an object graph
-        /// </summary>
-        /// <param name="content">
-        /// The XML inside the root element
-        /// </param>
-        /// <returns>
-        /// The <see cref="Assembler"/> that contains the object graph
-        /// </returns>
-        private static Assembler Read(string content)
-        {
-            var file = "<ormRoot:ORM2 xmlns:ormRoot='http://schemas.neumont.edu/ORM/2006-04/ORMRoot' xmlns:orm='http://schemas.neumont.edu/ORM/2006-04/ORMCore' xmlns:cp='http://schemas.neumont.edu/ORM/2007-11/CustomProperties'>"
-                       + content
-                       + "</ormRoot:ORM2>";
-
-            using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(file)))
-            {
-                var assembler = new Assembler();
-                assembler.Synchronize(new OrmXmlReader { Strict = true }.Read(stream).ToList());
-
-                return assembler;
-            }
         }
     }
 }

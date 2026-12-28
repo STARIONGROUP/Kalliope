@@ -58,5 +58,92 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(constraintRoleSequence, reader, modelThings);
         }
+
+        /// <summary>
+        /// Reads an element of a role sequence, which is a constrained role or the rule that joins the roles
+        /// </summary>
+        /// <param name="constraintRoleSequence">
+        /// The <see cref="ConstraintRoleSequence"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected void ReadRoleSequenceElement(ConstraintRoleSequence constraintRoleSequence, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Role":
+                    using (var roleProxySubtree = reader.ReadSubtree())
+                    {
+                        roleProxySubtree.MoveToContent();
+                        var roleProxy = new RoleProxy();
+                        var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
+                        roleProxyXmlReader.ReadXml(roleProxy, roleProxySubtree, modelThings);
+                        roleProxy.Container = constraintRoleSequence.Id;
+
+                        // the id is optional in the ORM2 schema
+                        if (string.IsNullOrEmpty(roleProxy.Id))
+                        {
+                            roleProxy.Id = $"{constraintRoleSequence.Id}:{constraintRoleSequence.Roles.Count}:{roleProxy.TargetRole}";
+                        }
+
+                        constraintRoleSequence.Roles.Add(roleProxy.Id);
+                    }
+                    break;
+                case "JoinRule":
+                    this.ReadJoinRule(constraintRoleSequence, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the rule that joins the roles of a role sequence
+        /// </summary>
+        /// <param name="constraintRoleSequence">
+        /// The <see cref="ConstraintRoleSequence"/> that contains the join rule
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadJoinRule(ConstraintRoleSequence constraintRoleSequence, XmlReader reader, List<ModelThing> modelThings)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
+                    {
+                        switch (subtree.LocalName)
+                        {
+                            case "JoinPath":
+                                using (var constraintRoleSequenceJoinPathSubtree = subtree.ReadSubtree())
+                                {
+                                    constraintRoleSequenceJoinPathSubtree.MoveToContent();
+                                    var constraintRoleSequenceJoinPath = new ConstraintRoleSequenceJoinPath();
+                                    var constraintRoleSequenceJoinPathXmlReader = new ConstraintRoleSequenceJoinPathXmlReader(this.UnknownContentHandler);
+                                    constraintRoleSequenceJoinPathXmlReader.ReadXml(constraintRoleSequenceJoinPath, constraintRoleSequenceJoinPathSubtree, modelThings);
+                                    constraintRoleSequenceJoinPath.Container = constraintRoleSequence.Id;
+                                    constraintRoleSequence.JoinPath = constraintRoleSequenceJoinPath.Id;
+                                }
+                                break;
+                            default:
+                                this.UnknownContentHandler.Handle(subtree);
+                                break;
+                        }
+                    }
+                }
+            }
+        }
     }
 }

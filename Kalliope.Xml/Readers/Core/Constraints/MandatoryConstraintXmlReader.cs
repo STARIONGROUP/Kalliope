@@ -20,11 +20,9 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
-    using Kalliope.Common;
     using Kalliope.DTO;
 
     /// <summary>
@@ -58,8 +56,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(MandatoryConstraint mandatoryConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(mandatoryConstraint, reader, modelThings);
-
+            // the attributes are not available anymore after the base class has read the elements
             var isSimple = reader.GetAttribute("IsSimple");
             if (isSimple != null)
             {
@@ -72,61 +69,39 @@ namespace Kalliope.Xml.Readers
                 mandatoryConstraint.IsImplied = XmlConvert.ToBoolean(isImplied);
             }
 
-            var modalityString = reader.GetAttribute("Modality");
-            if (modalityString != null)
+            base.ReadXml(mandatoryConstraint, reader, modelThings);
+        }
+
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="MandatoryConstraint"/>
+        /// </summary>
+        /// <param name="setConstraint">
+        /// The <see cref="MandatoryConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var mandatoryConstraint = (MandatoryConstraint)setConstraint;
+
+            switch (reader.LocalName)
             {
-                if (Enum.TryParse(modalityString, out ConstraintModality modality))
-                {
-                    mandatoryConstraint.Modality = modality;
-                }
-            }
-
-            using (var constraintSubtree = reader.ReadSubtree())
-            {
-                constraintSubtree.MoveToContent();
-
-                while (constraintSubtree.Read())
-                {
-                    if (constraintSubtree.MoveToContent() == XmlNodeType.Element)
-                    {
-                        var localName = reader.LocalName;
-
-                        switch (localName)
-                        {
-                            case "RoleSequence":
-                                using (var roleSequenceSubtree = constraintSubtree.ReadSubtree())
-                                {
-                                    roleSequenceSubtree.MoveToContent();
-                                    this.ReadRoleSequences(mandatoryConstraint, roleSequenceSubtree, modelThings);
-                                }
-                                break;
-                            case "ImpliedByObjectType":
-                                var impliedByObjectType = reader.GetAttribute("ref");
-                                if (!string.IsNullOrEmpty(impliedByObjectType) )
-                                {
-                                    mandatoryConstraint.ImpliedByObjectType = impliedByObjectType;
-                                }
-                                break;
-                            case "InherentForObjectType":
-                                var inherentForObjectType = reader.GetAttribute("ref");
-                                if (!string.IsNullOrEmpty(inherentForObjectType))
-                                {
-                                    mandatoryConstraint.InherentForObjectType = inherentForObjectType;
-                                }
-                                break;
-                            case "ExclusiveOrExclusionConstraint":
-                                var exclusiveOrExclusionConstraint = reader.GetAttribute("ref");
-                                if (!string.IsNullOrEmpty(exclusiveOrExclusionConstraint))
-                                {
-                                    mandatoryConstraint.ExclusiveOrExclusionConstraint = exclusiveOrExclusionConstraint;
-                                }
-                                break;
-                            default:
-                                this.UnknownContentHandler.Handle(reader);
-                                break;
-                        }
-                    }
-                }
+                case "ImpliedByObjectType":
+                    mandatoryConstraint.ImpliedByObjectType = reader.GetAttribute("ref");
+                    break;
+                case "InherentForObjectType":
+                    mandatoryConstraint.InherentForObjectType = reader.GetAttribute("ref");
+                    break;
+                case "ExclusiveOrExclusionConstraint":
+                    mandatoryConstraint.ExclusiveOrExclusionConstraint = reader.GetAttribute("ref");
+                    break;
+                default:
+                    base.ReadElement(setConstraint, reader, modelThings);
+                    break;
             }
         }
     }

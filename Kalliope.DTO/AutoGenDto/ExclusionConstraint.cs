@@ -43,7 +43,6 @@ namespace Kalliope.DTO
         public ExclusionConstraint()
         {
         }
- 
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ExclusionContradictsMandatoryError"/>
@@ -51,7 +50,13 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "ExclusionContradictsMandatoryError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ExclusionContradictsMandatoryError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ExclusionContradictsMandatoryError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="MandatoryConstraint"/>
+        /// </summary>
+        [Description("The mandatory constraint with which this exclusion constraint forms an exclusive-or constraint")]
+        [Property(name: "ExclusiveOrMandatoryConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ExclusiveOrMandatoryConstraint { get; set; }
     }
 }
 

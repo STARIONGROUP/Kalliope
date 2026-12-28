@@ -28,13 +28,13 @@ namespace Kalliope.Xml.Readers
     using Microsoft.Extensions.Logging;
 
     /// <summary>
-    /// The purpose of the <see cref="UnknownContentHandler"/> is to handle the XML elements that are not supported
-    /// by the readers in one way: the element is skipped and logged, or, when strict, an exception is thrown
+    /// The purpose of the <see cref="UnknownContentHandler"/> is to handle the XML elements and attribute values that are
+    /// not supported by the readers in one way: they are skipped and logged, or, when strict, an exception is thrown
     /// </summary>
     public class UnknownContentHandler
     {
         /// <summary>
-        /// The <see cref="ILogger"/> used to log the elements that are skipped
+        /// The <see cref="ILogger"/> used to log the elements and attribute values that are skipped
         /// </summary>
         private readonly ILogger logger;
 
@@ -42,10 +42,10 @@ namespace Kalliope.Xml.Readers
         /// Initializes a new instance of the <see cref="UnknownContentHandler"/> class
         /// </summary>
         /// <param name="logger">
-        /// The <see cref="ILogger"/> used to log the elements that are skipped
+        /// The <see cref="ILogger"/> used to log the elements and attribute values that are skipped
         /// </param>
         /// <param name="strict">
-        /// a value indicating whether an exception is thrown for an element that is not supported
+        /// a value indicating whether an exception is thrown for an element or attribute value that is not supported
         /// </param>
         public UnknownContentHandler(ILogger logger, bool strict)
         {
@@ -54,7 +54,7 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
-        /// Gets a value indicating whether an exception is thrown for an element that is not supported
+        /// Gets a value indicating whether an exception is thrown for an element or attribute value that is not supported
         /// </summary>
         public bool Strict { get; }
 
@@ -87,6 +87,40 @@ namespace Kalliope.Xml.Readers
             this.logger.LogWarning("The {ElementName} element at line {LineNumber}, position {LinePosition} is not supported and is skipped", reader.Name, lineNumber, linePosition);
 
             reader.RunToEndOfSubtree();
+        }
+
+        /// <summary>
+        /// Handles the value of an XML attribute that is not supported, such as a value that is not a literal of the enumeration
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// </param>
+        /// <param name="name">
+        /// The name of the XML attribute
+        /// </param>
+        /// <param name="value">
+        /// The value that is not supported
+        /// </param>
+        /// <exception cref="NotSupportedException">
+        /// thrown when <see cref="Strict"/> is true
+        /// </exception>
+        public void HandleAttributeValue(XmlReader reader, string name, string value)
+        {
+            if (reader == null)
+            {
+                throw new ArgumentNullException(nameof(reader));
+            }
+
+            var lineInfo = reader as IXmlLineInfo;
+            var lineNumber = lineInfo?.LineNumber ?? 0;
+            var linePosition = lineInfo?.LinePosition ?? 0;
+
+            if (this.Strict)
+            {
+                throw new NotSupportedException($"The value '{value}' of the {name} attribute of the {reader.Name} element at line {lineNumber}, position {linePosition} is not supported");
+            }
+
+            this.logger.LogWarning("The value '{AttributeValue}' of the {AttributeName} attribute of the {ElementName} element at line {LineNumber}, position {LinePosition} is not supported and is ignored", value, name, reader.Name, lineNumber, linePosition);
         }
 
         /// <summary>

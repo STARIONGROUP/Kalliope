@@ -20,11 +20,9 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
-    using Kalliope.Common;
     using Kalliope.DTO;
 
     /// <summary>
@@ -62,18 +60,10 @@ namespace Kalliope.Xml.Readers
 
             valueRange.MinValue = reader.GetAttribute("MinValue");
             valueRange.MaxValue = reader.GetAttribute("MaxValue");
-
-            var minInclusionAttribute = reader.GetAttribute("MinInclusion");
-            if (Enum.TryParse(minInclusionAttribute, out RangeInclusion minInclusion))
-            {
-                valueRange.MinInclusion = minInclusion;
-            }
-
-            var maxInclusionAttribute = reader.GetAttribute("MaxInclusion");
-            if (Enum.TryParse(maxInclusionAttribute, out RangeInclusion maxInclusion))
-            {
-                valueRange.MaxInclusion = maxInclusion;
-            }
+            valueRange.InvariantMinValue = reader.GetAttribute("InvariantMinValue");
+            valueRange.InvariantMaxValue = reader.GetAttribute("InvariantMaxValue");
+            valueRange.MinInclusion = this.ReadEnumAttribute(reader, "MinInclusion", valueRange.MinInclusion);
+            valueRange.MaxInclusion = this.ReadEnumAttribute(reader, "MaxInclusion", valueRange.MaxInclusion);
 
             this.UnknownContentHandler.HandleChildElements(reader);
         }

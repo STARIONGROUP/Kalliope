@@ -39,6 +39,11 @@ namespace Kalliope.Xml.Tests
         public List<(string Name, int Line, int Position)> SkippedElements { get; } = new List<(string Name, int Line, int Position)>();
 
         /// <summary>
+        /// Gets the element name, attribute name and value of each attribute value that was logged as a warning, in the order of logging
+        /// </summary>
+        public List<(string Element, string Attribute, string Value)> IgnoredValues { get; } = new List<(string Element, string Attribute, string Value)>();
+
+        /// <summary>
         /// Begins a logical operation scope, which is not supported by this logger
         /// </summary>
         /// <typeparam name="TState">
@@ -70,7 +75,8 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Adds the element that the log entry reports as skipped to the <see cref="SkippedElements"/>
+        /// Adds the element that the log entry reports as skipped to the <see cref="SkippedElements"/>, or the attribute value
+        /// that it reports as ignored to the <see cref="IgnoredValues"/>
         /// </summary>
         /// <typeparam name="TState">
         /// The type of the state
@@ -98,6 +104,12 @@ namespace Kalliope.Xml.Tests
             }
 
             var values = ((IEnumerable<KeyValuePair<string, object>>)state).ToDictionary(x => x.Key, x => x.Value);
+
+            if (values.TryGetValue("AttributeName", out var attributeName))
+            {
+                this.IgnoredValues.Add(((string)values["ElementName"], (string)attributeName, (string)values["AttributeValue"]));
+                return;
+            }
 
             this.SkippedElements.Add(((string)values["ElementName"], (int)values["LineNumber"], (int)values["LinePosition"]));
         }

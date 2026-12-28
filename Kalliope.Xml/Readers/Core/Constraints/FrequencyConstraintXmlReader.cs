@@ -56,9 +56,20 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(FrequencyConstraint frequencyConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(frequencyConstraint, reader, modelThings);
+            // the attributes are not available anymore after the base class has read the elements
+            var minFrequency = reader.GetAttribute("MinFrequency");
+            if (minFrequency != null)
+            {
+                frequencyConstraint.MinFrequency = XmlConvert.ToInt32(minFrequency);
+            }
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            var maxFrequency = reader.GetAttribute("MaxFrequency");
+            if (maxFrequency != null)
+            {
+                frequencyConstraint.MaxFrequency = XmlConvert.ToInt32(maxFrequency);
+            }
+
+            base.ReadXml(frequencyConstraint, reader, modelThings);
         }
     }
 }

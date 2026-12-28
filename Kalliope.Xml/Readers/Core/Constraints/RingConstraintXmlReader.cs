@@ -56,9 +56,10 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(RingConstraint ringConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(ringConstraint, reader, modelThings);
+            // the attributes are not available anymore after the base class has read the elements
+            ringConstraint.RingType = this.ReadEnumAttribute(reader, "Type", ringConstraint.RingType);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            base.ReadXml(ringConstraint, reader, modelThings);
         }
     }
 }

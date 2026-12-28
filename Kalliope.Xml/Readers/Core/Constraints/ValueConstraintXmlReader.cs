@@ -58,114 +58,90 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(valueConstraint, reader, modelThings);
 
+            valueConstraint.Modality = this.ReadEnumAttribute(reader, "Modality", valueConstraint.Modality);
+
             while (reader.Read())
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)
                 {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Definitions":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                this.ReadDefinitions(valueConstraint, definitionSubtree, modelThings);
-                            }
-                            break;
-
-                        case "ValueRanges":
-                            using (var valueRangesSubtree = reader.ReadSubtree())
-                            {
-                                valueRangesSubtree.MoveToContent();
-                                this.ReadValueRanges(valueConstraint, valueRangesSubtree, modelThings);
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
+                    this.ReadElement(valueConstraint, reader, modelThings);
                 }
             }
         }
 
         /// <summary>
-        /// reads the contained <see cref="Definition"/>s
+        /// Reads an element that is contained by the <see cref="ValueConstraint"/>
         /// </summary>
         /// <param name="valueConstraint">
-        /// The container <see cref="ValueConstraint"/> of the <see cref="Definition"/>
+        /// The <see cref="ValueConstraint"/> that contains the element
         /// </param>
         /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        private void ReadDefinitions(ValueConstraint valueConstraint, XmlReader reader, List<ModelThing> modelThings)
+        private void ReadElement(ValueConstraint valueConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            while (reader.Read())
+            switch (reader.LocalName)
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Definition":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
-                                definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
-                                definition.Container = valueConstraint.Id;
-                                valueConstraint.Definition = definition.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
+                case "Definitions":
+                    valueConstraint.Definition = this.ReadDefinitions(valueConstraint, reader, modelThings);
+                    break;
+                case "Notes":
+                    valueConstraint.Note = this.ReadNotes(valueConstraint, reader, modelThings);
+                    break;
+                case "ValueRanges":
+                    this.ReadValueRanges(valueConstraint, reader, modelThings);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(valueConstraint, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
 
         /// <summary>
-        /// Reads the <see cref="ValueRange"/> object from its XML representation.
+        /// Reads the <see cref="ValueRange"/>s of the <see cref="ValueConstraint"/>
         /// </summary>
         /// <param name="valueConstraint">
-        /// The subject <see cref="ValueConstraint"/> that is to be deserialized
+        /// The <see cref="ValueConstraint"/> that contains the <see cref="ValueRange"/>s
         /// </param>
         /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
         private void ReadValueRanges(ValueConstraint valueConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            while (reader.Read())
+            using (var subtree = reader.ReadSubtree())
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
+                subtree.MoveToContent();
 
-                    switch (localName)
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
                     {
-                        case "ValueRange":
-                            using (var valueRangeSubtree = reader.ReadSubtree())
-                            {
-                                valueRangeSubtree.MoveToContent();
-                                var valueRange = new ValueRange();
-                                var valueRangeXmlReader = new ValueRangeXmlReader(this.UnknownContentHandler);
-                                valueRangeXmlReader.ReadXml(valueRange, valueRangeSubtree, modelThings);
-                                valueRange.Container = valueConstraint.Id;
-                                valueConstraint.ValueRanges.Add(valueRange.Id);
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
+                        switch (subtree.LocalName)
+                        {
+                            case "ValueRange":
+                                using (var valueRangeSubtree = subtree.ReadSubtree())
+                                {
+                                    valueRangeSubtree.MoveToContent();
+                                    var valueRange = new ValueRange();
+                                    var valueRangeXmlReader = new ValueRangeXmlReader(this.UnknownContentHandler);
+                                    valueRangeXmlReader.ReadXml(valueRange, valueRangeSubtree, modelThings);
+                                    valueRange.Container = valueConstraint.Id;
+                                    valueConstraint.ValueRanges.Add(valueRange.Id);
+                                }
+                                break;
+                            default:
+                                this.UnknownContentHandler.Handle(subtree);
+                                break;
+                        }
                     }
                 }
             }

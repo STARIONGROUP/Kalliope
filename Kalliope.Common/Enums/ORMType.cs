@@ -50,7 +50,7 @@ namespace Kalliope.Common
 
         ExclusionConstraint = 1024,
 
-        SubsetConstraint = 2028,
+        SubsetConstraint = 2048,
 
         ValueConstraint = 4096,
 

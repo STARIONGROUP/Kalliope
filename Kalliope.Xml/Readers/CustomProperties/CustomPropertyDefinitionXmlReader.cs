@@ -20,8 +20,8 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Xml;
 
     using Kalliope.Common;
@@ -65,11 +65,7 @@ namespace Kalliope.Xml.Readers
             customPropertyDefinition.Description = reader.GetAttribute("description");
             customPropertyDefinition.Category = reader.GetAttribute("category");
 
-            var dataTypeAttribute = reader.GetAttribute("dataType");
-            if (Enum.TryParse(dataTypeAttribute, out CustomPropertyDataType customPropertyDataType))
-            {
-                customPropertyDefinition.DataType = customPropertyDataType;
-            }
+            customPropertyDefinition.DataType = this.ReadEnumAttribute(reader, "dataType", customPropertyDefinition.DataType);
 
             var verbalizeDefaultValueAttribute = reader.GetAttribute("verbalizeDefaultValue");
             if (verbalizeDefaultValueAttribute != null)
@@ -78,10 +74,10 @@ namespace Kalliope.Xml.Readers
             }
 
             var ormTypesAttribute = reader.GetAttribute("ORMTypes");
-            var ormTypes =  ormTypesAttribute.Split(',');
+            var ormTypes = ormTypesAttribute.Split(',').Select(x => x.Trim()).Where(x => x != string.Empty);
             foreach (var ormType in ormTypes)
             {
-                if (Enum.TryParse(ormType, out ORMType ormTypeInstance))
+                if (this.TryParseLiteral(reader, "ORMTypes", ormType, out ORMType ormTypeInstance))
                 {
                     customPropertyDefinition.ORMTypes.Add(ormTypeInstance);
                 }

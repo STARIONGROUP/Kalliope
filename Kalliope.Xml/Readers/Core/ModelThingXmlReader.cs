@@ -64,5 +64,68 @@ namespace Kalliope.Xml.Readers
         {
             modelThings.Add(modelThing);
         }
+
+        /// <summary>
+        /// Reads an XML attribute that contains the name of an enumeration literal
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the enumeration
+        /// </typeparam>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// </param>
+        /// <param name="name">
+        /// The name of the XML attribute
+        /// </param>
+        /// <param name="defaultValue">
+        /// The value to use when the element does not have the attribute, or when the value is not a literal of the enumeration
+        /// and the <see cref="UnknownContentHandler"/> is not strict
+        /// </param>
+        /// <returns>
+        /// The value of the XML attribute, or the default value
+        /// </returns>
+        protected T ReadEnumAttribute<T>(XmlReader reader, string name, T defaultValue) where T : struct
+        {
+            var value = reader.GetAttribute(name);
+
+            return value != null && this.TryParseLiteral(reader, name, value, out T literal) ? literal : defaultValue;
+        }
+
+        /// <summary>
+        /// Converts the name of an enumeration literal, and lets the <see cref="UnknownContentHandler"/> handle any other value
+        /// </summary>
+        /// <typeparam name="T">
+        /// The type of the enumeration
+        /// </typeparam>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// </param>
+        /// <param name="name">
+        /// The name of the XML attribute that contains the value
+        /// </param>
+        /// <param name="value">
+        /// The value to convert
+        /// </param>
+        /// <param name="literal">
+        /// The enumeration literal
+        /// </param>
+        /// <returns>
+        /// true when the value is the name of an enumeration literal
+        /// </returns>
+        protected bool TryParseLiteral<T>(XmlReader reader, string name, string value, out T literal) where T : struct
+        {
+            // Enum.TryParse also accepts numbers and lists of literals, which are not valid in an .orm file
+            if (Enum.IsDefined(typeof(T), value))
+            {
+                literal = (T)Enum.Parse(typeof(T), value);
+
+                return true;
+            }
+
+            this.UnknownContentHandler.HandleAttributeValue(reader, name, value);
+            literal = default;
+
+            return false;
+        }
     }
 }

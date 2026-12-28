@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -60,29 +59,13 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(factTypeShape, reader, modelThings);
 
-            var constraintDisplayPositionAttribute = reader.GetAttribute("ConstraintDisplayPosition");
-            if (Enum.TryParse(constraintDisplayPositionAttribute, out ConstraintDisplayPosition constraintDisplayPosition))
-            {
-                factTypeShape.ConstraintDisplayPosition = constraintDisplayPosition;
-            }
+            factTypeShape.ConstraintDisplayPosition = this.ReadEnumAttribute(reader, "ConstraintDisplayPosition", factTypeShape.ConstraintDisplayPosition);
 
-            var displayRoleNamesAttribute = reader.GetAttribute("DisplayRoleNames");
-            if (Enum.TryParse(displayRoleNamesAttribute, out DisplayRoleNames displayRoleNames))
-            {
-                factTypeShape.DisplayRoleNames = displayRoleNames;
-            }
+            factTypeShape.DisplayRoleNames = this.ReadEnumAttribute(reader, "DisplayRoleNames", factTypeShape.DisplayRoleNames);
 
-            var displayOrientationAttribute = reader.GetAttribute("DisplayOrientation");
-            if (Enum.TryParse(displayOrientationAttribute, out DisplayOrientation displayOrientation))
-            {
-                factTypeShape.DisplayOrientation = displayOrientation;
-            }
+            factTypeShape.DisplayOrientation = this.ReadEnumAttribute(reader, "DisplayOrientation", factTypeShape.DisplayOrientation);
 
-            var displayRelatedTypesAttribute = reader.GetAttribute("DisplayRelatedTypes");
-            if (Enum.TryParse(displayRelatedTypesAttribute, out RelatedTypesDisplay displayRelatedTypes))
-            {
-                factTypeShape.DisplayRelatedTypes = displayRelatedTypes;
-            }
+            factTypeShape.DisplayRelatedTypes = this.ReadEnumAttribute(reader, "DisplayRelatedTypes", factTypeShape.DisplayRelatedTypes);
 
             while (reader.Read())
             {

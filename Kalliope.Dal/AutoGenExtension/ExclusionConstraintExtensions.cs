@@ -131,6 +131,11 @@ namespace Kalliope.Dal
                 poco.ExclusionContradictsSubsetError = null;
             }
 
+            if (poco.ExclusiveOrMandatoryConstraint != null && poco.ExclusiveOrMandatoryConstraint.Id != dto.ExclusiveOrMandatoryConstraint)
+            {
+                poco.ExclusiveOrMandatoryConstraint = null;
+            }
+
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
@@ -288,6 +293,11 @@ namespace Kalliope.Dal
             if (poco.ExclusionContradictsSubsetError == null && !string.IsNullOrEmpty(dto.ExclusionContradictsSubsetError) && cache.TryGetValue(dto.ExclusionContradictsSubsetError, out lazyPoco))
             {
                 poco.ExclusionContradictsSubsetError = (ExclusionContradictsSubsetError)lazyPoco.Value;
+            }
+
+            if (poco.ExclusiveOrMandatoryConstraint == null && !string.IsNullOrEmpty(dto.ExclusiveOrMandatoryConstraint) && cache.TryGetValue(dto.ExclusiveOrMandatoryConstraint, out lazyPoco))
+            {
+                poco.ExclusiveOrMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
             }
 
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));

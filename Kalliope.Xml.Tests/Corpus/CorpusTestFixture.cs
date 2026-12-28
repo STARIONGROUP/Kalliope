@@ -91,6 +91,15 @@ namespace Kalliope.Xml.Tests.Corpus
         }
 
         /// <summary>
+        /// Verifies that the enumerations contain every literal that is used in the files
+        /// </summary>
+        [Test]
+        public void Verify_that_no_attribute_value_is_ignored()
+        {
+            Assert.That(this.corpusAnalyzer.IgnoredValues, Is.Empty);
+        }
+
+        /// <summary>
         /// Asserts that the actual lines are equal to the lines in the baseline file, and writes the actual
         /// lines to a file with the same name in the corpus-actual directory
         /// </summary>

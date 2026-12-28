@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -58,11 +57,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(FactTypeDerivationExpression factTypeDerivationExpression, XmlReader reader, List<ModelThing> modelThings)
         {
-            var derivationStorageAttribute = reader.GetAttribute("DerivationStorage");
-            if (Enum.TryParse(derivationStorageAttribute, out DerivationExpressionStorageType derivationExpressionStorageType))
-            {
-                factTypeDerivationExpression.DerivationStorage = derivationExpressionStorageType;
-            }
+            factTypeDerivationExpression.DerivationStorage = this.ReadEnumAttribute(reader, "DerivationStorage", factTypeDerivationExpression.DerivationStorage);
 
             base.ReadXml(factTypeDerivationExpression, reader, modelThings);
         }
