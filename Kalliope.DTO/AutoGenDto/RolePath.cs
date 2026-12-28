@@ -33,7 +33,7 @@ namespace Kalliope.DTO
     /// A Data Transfer Object that represents a RolePath
     /// </summary>
     /// <remarks>
-    /// Indicates if the tail split in its entirety should be treated as a negation
+    /// An ordered sequence of roles through ORM space with a tail split branching into other subpaths
     /// </remarks>
     public abstract partial class RolePath : OrmModelElement
     {
@@ -42,54 +42,59 @@ namespace Kalliope.DTO
         /// </summary>
         protected RolePath()
         {
-            this.Roles = new List<string>();
+            this.PathedRoles = new List<string>();
             this.SplitCombinationOperator = LogicalCombinationOperator.And;
             this.SubPaths = new List<string>();
         }
- 
 
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="Role"/> instances
+        /// Gets or sets a list unique identifiers of the contained <see cref="PathedRole"/> instances
         /// </summary>
-        [Description("The roles included in this path")]
-        [Property(name: "Roles", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Role", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> Roles { get; set; }
- 
+        [Description("The roles that are included in this path, in the order of the path")]
+        [Property(name: "PathedRoles", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> PathedRoles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="RolePathObjectTypeRoot"/>
+        /// </summary>
+        [Description("The start of the role path, to which projections and other elements of the model can refer")]
+        [Property(name: "PathRoot", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot", allowOverride: false, isOverride: false, isDerived: false)]
+        public string PathRoot { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>
         /// </summary>
-        [Description("RootObjectType")]
+        [Description("The object type that the role path starts from, which is the root object type of the path root")]
         [Property(name: "RootObjectType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public string RootObjectType { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="PathRequiresRootObjectTypeError"/>
         /// </summary>
         [Description("")]
         [Property(name: "RootObjectTypeRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathRequiresRootObjectTypeError", allowOverride: false, isOverride: false, isDerived: false)]
         public string RootObjectTypeRequiredError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a SplitCombinationOperator
         /// </summary>
         [Description("")]
         [Property(name: "SplitCombinationOperator", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "And", typeName: "LogicalCombinationOperator", allowOverride: false, isOverride: false, isDerived: false)]
         public LogicalCombinationOperator SplitCombinationOperator { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a SplitIsNegated
         /// </summary>
         [Description("Indicates if the tail split in its entirety should be treated as a negation")]
         [Property(name: "SplitIsNegated", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool SplitIsNegated { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="RoleSubPath"/> instances
         /// </summary>
         [Description("Sub paths branched from the end of the current path.")]
         [Property(name: "SubPaths", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleSubPath", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> SubPaths { get; set; }
- 
     }
 }
 

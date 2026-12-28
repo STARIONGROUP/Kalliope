@@ -35,8 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// An informal note describing the purpose of a derivation rule
     /// </remarks>
-    [Container(typeName: "FactTypeDerivationRule", propertyName: "DerivationNote")]
-    [Container(typeName: "SubtypeDerivationRule", propertyName: "DerivationNote")]
+    [Container(typeName: "InformalDerivationRule", propertyName: "DerivationNote")]
     public partial class DerivationNote : Expression
     {
         /// <summary>
@@ -45,12 +44,11 @@ namespace Kalliope.DTO
         public DerivationNote()
         {
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
     }
 }
 

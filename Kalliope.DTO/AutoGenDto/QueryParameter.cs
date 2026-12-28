@@ -45,12 +45,11 @@ namespace Kalliope.DTO
         {
             this.PathBindings = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a Name
@@ -58,21 +57,20 @@ namespace Kalliope.DTO
         [Description("The explicit name for this parameter")]
         [Property(name: "Name", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string Name { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>
         /// </summary>
-        [Description("")]
+        [Description("The object type of this parameter")]
         [Property(name: "ParameterType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public string ParameterType { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="LeadRolePath"/> instances
+        /// Gets or sets a list unique identifiers of the contained <see cref="QueryParameterBinding"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "PathBindings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "LeadRolePath", allowOverride: false, isOverride: false, isDerived: false)]
+        [Description("The bindings of this parameter to the nodes of the role paths in the query")]
+        [Property(name: "PathBindings", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryParameterBinding", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> PathBindings { get; set; }
- 
     }
 }
 

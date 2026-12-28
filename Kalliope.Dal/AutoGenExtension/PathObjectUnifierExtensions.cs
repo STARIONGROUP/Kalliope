@@ -99,6 +99,20 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            var pathedRolesToDelete = poco.PathedRoles.Select(x => x.Id).Except(dto.PathedRoles).ToList();
+            foreach (var identifier in pathedRolesToDelete)
+            {
+                var pathedRole = poco.PathedRoles.Single(x => x.Id == identifier);
+                poco.PathedRoles.Remove(pathedRole);
+            }
+
+            var pathRootsToDelete = poco.PathRoots.Select(x => x.Id).Except(dto.PathRoots).ToList();
+            foreach (var identifier in pathRootsToDelete)
+            {
+                var rolePathObjectTypeRoot = poco.PathRoots.Single(x => x.Id == identifier);
+                poco.PathRoots.Remove(rolePathObjectTypeRoot);
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -168,6 +182,26 @@ namespace Kalliope.Dal
                 {
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
+                }
+            }
+
+            var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));
+            foreach (var identifier in pathedRolesToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var pathedRole = (PathedRole)lazyPoco.Value;
+                    poco.PathedRoles.Add(pathedRole);
+                }
+            }
+
+            var pathRootsToAdd = dto.PathRoots.Except(poco.PathRoots.Select(x => x.Id));
+            foreach (var identifier in pathRootsToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var rolePathObjectTypeRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
+                    poco.PathRoots.Add(rolePathObjectTypeRoot);
                 }
             }
         }

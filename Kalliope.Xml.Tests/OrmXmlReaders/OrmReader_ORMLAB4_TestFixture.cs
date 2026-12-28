@@ -58,12 +58,11 @@ namespace Kalliope.Xml.Tests
             Assert.That(modelThings.OfType<EntityType>().Count(), Is.EqualTo(14));
             var entityType = modelThings.OfType<EntityType>().Single(x => x.Id == "_A5DE0D30-AC21-496C-9051-A8CE684C9548");
             Assert.That(entityType.Name, Is.EqualTo("FemaleEmployee"));
-            var derivationRuleId = entityType.DerivationRule;
-
-            // TODO: fix SubtypeDerivationPath
-            //var subtypeDerivationPath = modelThings.OfType<SubtypeDerivationPath>().Single(x => x.Id == derivationRuleId);
-            //var derivationNote = modelThings.OfType<DerivationNote>().Single(x => x.Id == subtypeDerivationPath.InformalRule);
-            //Assert.That(derivationNote.Body, Is.EqualTo(@"Each FemaleEmployee is an Employee of Gender 'F'"));
+            var derivationRule = modelThings.OfType<SubtypeDerivationRule>().Single(x => x.Id == entityType.DerivationRule);
+            var subtypeDerivationPath = modelThings.OfType<SubtypeDerivationPath>().Single(x => x.Id == derivationRule.SubtypeDerivationPath);
+            var informalRule = modelThings.OfType<InformalDerivationRule>().Single(x => x.Id == subtypeDerivationPath.InformalRule);
+            var derivationNote = modelThings.OfType<DerivationNote>().Single(x => x.Id == informalRule.DerivationNote);
+            Assert.That(derivationNote.Body, Is.EqualTo(@"Each FemaleEmployee is an Employee of Gender 'F'"));
 
             Assert.That(modelThings.OfType<ValueType>().Count(), Is.EqualTo(11));
             var valueType = modelThings.OfType<ValueType>().Single(x => x.Id == "_59F9F65F-2F50-46FC-8AD5-28BA64446924");

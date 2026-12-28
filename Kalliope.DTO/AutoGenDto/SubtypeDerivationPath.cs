@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A role path used to define the population of a derived subtype
     /// </remarks>
+    [Container(typeName: "SubtypeDerivationRule", propertyName: "SubtypeDerivationPath")]
     public partial class SubtypeDerivationPath : RolePathOwner
     {
         /// <summary>
@@ -45,7 +46,11 @@ namespace Kalliope.DTO
             this.DerivationCompleteness = DerivationCompleteness.FullyDerived;
             this.DerivationStorage = DerivationStorage.NotStored;
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a DerivationCompleteness
@@ -53,28 +58,27 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "DerivationCompleteness", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "FullyDerived", typeName: "DerivationCompleteness", allowOverride: false, isOverride: false, isDerived: false)]
         public DerivationCompleteness DerivationCompleteness { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a DerivationStorage
         /// </summary>
         [Description("")]
         [Property(name: "DerivationStorage", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotStored", typeName: "DerivationStorage", allowOverride: false, isOverride: false, isDerived: false)]
         public DerivationStorage DerivationStorage { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a ExternalDerivation
         /// </summary>
         [Description("An empty derivation rule is externally defined")]
-        [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool ExternalDerivation { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="InformalDerivationRule"/>
         /// </summary>
         [Description("")]
         [Property(name: "InformalRule", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "InformalDerivationRule", allowOverride: false, isOverride: false, isDerived: false)]
         public string InformalRule { get; set; }
- 
     }
 }
 

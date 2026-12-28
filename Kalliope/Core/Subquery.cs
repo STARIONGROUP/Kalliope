@@ -27,7 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A query used as a component of a role path")]
     [Domain(isAbstract: false, general: "QueryBase")]
-    [Container(typeName: "RolePathOwner", propertyName: "Subqueries")]
+    [Container(typeName: "RolePathOwner", propertyName: "OwnedSubqueries")]
     public class Subquery : QueryBase
     {
     }

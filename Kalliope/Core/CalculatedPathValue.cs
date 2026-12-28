@@ -37,6 +37,8 @@ namespace Kalliope.Core
         /// </summary>
         public CalculatedPathValue()
         {
+            this.AggregationContextPathedRoles = new List<PathedRole>();
+            this.AggregationContextPathRoots = new List<RolePathObjectTypeRoot>();
             this.Inputs = new List<CalculatedPathValueInput>();
             this.ParameterBindingErrors = new List<CalculatedPathValueParameterBindingError>();
         }
@@ -46,7 +48,7 @@ namespace Kalliope.Core
         /// instead of a context at one or more specific path nodes
         /// </summary>
         [Description("Set for a calculation with an aggregate function to use universal context (meaning all elements of the given type in the universal of discourse) instead of a context at one or more specific path nodes")]
-        [Property(name: "UniversalAggregationContext", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "", typeName: "false")]
+        [Property(name: "UniversalAggregationContext", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "")]
         public bool UniversalAggregationContext { get; set; }
 
         /// <summary>
@@ -90,5 +92,19 @@ namespace Kalliope.Core
         [Description("The Function used to calculate this value")]
         [Property(name: "Function", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Function")]
         public Function Function { get; set; }
+
+        /// <summary>
+        /// Gets or sets the pathed roles that form the context of an aggregate function
+        /// </summary>
+        [Description("The pathed roles that form the context of an aggregate function")]
+        [Property(name: "AggregationContextPathedRoles", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public List<PathedRole> AggregationContextPathedRoles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the path roots that form the context of an aggregate function
+        /// </summary>
+        [Description("The path roots that form the context of an aggregate function")]
+        [Property(name: "AggregationContextPathRoots", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot")]
+        public List<RolePathObjectTypeRoot> AggregationContextPathRoots { get; set; }
     }
 }

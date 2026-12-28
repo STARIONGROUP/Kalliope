@@ -44,7 +44,6 @@ namespace Kalliope.DTO
         {
             this.Parameters = new List<string>();
         }
- 
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="QueryParameter"/> instances
@@ -52,7 +51,13 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "Parameters", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryParameter", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> Parameters { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="QueryDerivationRule"/>
+        /// </summary>
+        [Description("The derivation rule that defines the query")]
+        [Property(name: "QueryDerivationRule", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryDerivationRule", allowOverride: false, isOverride: false, isDerived: false)]
+        public string QueryDerivationRule { get; set; }
     }
 }
 

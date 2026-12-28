@@ -57,9 +57,6 @@ namespace Kalliope.Dal
 
             var subtypeDerivationRule = new Kalliope.Core.SubtypeDerivationRule()
             {
-                DerivationCompleteness = dto.DerivationCompleteness,
-                DerivationStorage = dto.DerivationStorage,
-                ExternalDerivation = dto.ExternalDerivation,
                 Id = dto.Id,
             };
 

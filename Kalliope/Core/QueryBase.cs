@@ -45,5 +45,12 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "Parameters", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryParameter")]
         public List<QueryParameter> Parameters { get; set; }
+
+        /// <summary>
+        /// Gets or sets the derivation rule that defines the query
+        /// </summary>
+        [Description("The derivation rule that defines the query")]
+        [Property(name: "QueryDerivationRule", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryDerivationRule")]
+        public QueryDerivationRule QueryDerivationRule { get; set; }
     }
 }

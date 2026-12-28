@@ -36,6 +36,11 @@ namespace Kalliope.DTO
     /// A constant value used directly in a path
     /// </remarks>
     [Container(typeName: "CalculatedPathValueInput", propertyName: "SourceConstant")]
+    [Container(typeName: "ConstraintRoleProjection", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "DerivedRoleProjection", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "Role", propertyName: "DerivedFromConstant")]
+    [Container(typeName: "RoleProxy", propertyName: "ProjectedFromConstant")]
+    [Container(typeName: "SubqueryParameterInput", propertyName: "InputFromConstant")]
     public partial class PathConstant : OrmModelElement
     {
         /// <summary>
@@ -44,12 +49,11 @@ namespace Kalliope.DTO
         public PathConstant()
         {
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a LexicalValue
@@ -57,7 +61,6 @@ namespace Kalliope.DTO
         [Description("A lexical constant value interpreted based on context")]
         [Property(name: "LexicalValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string LexicalValue { get; set; }
- 
     }
 }
 

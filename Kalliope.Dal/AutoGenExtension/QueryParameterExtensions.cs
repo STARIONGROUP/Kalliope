@@ -101,10 +101,11 @@ namespace Kalliope.Dal
             }
 
             var pathBindingsToDelete = poco.PathBindings.Select(x => x.Id).Except(dto.PathBindings).ToList();
+            identifiersOfObjectsToDelete.AddRange(pathBindingsToDelete);
             foreach (var identifier in pathBindingsToDelete)
             {
-                var leadRolePath = poco.PathBindings.Single(x => x.Id == identifier);
-                poco.PathBindings.Remove(leadRolePath);
+                var queryParameterBinding = poco.PathBindings.Single(x => x.Id == identifier);
+                poco.PathBindings.Remove(queryParameterBinding);
             }
 
             return identifiersOfObjectsToDelete;
@@ -184,8 +185,8 @@ namespace Kalliope.Dal
             {
                 if (cache.TryGetValue(identifier, out lazyPoco))
                 {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.PathBindings.Add(leadRolePath);
+                    var queryParameterBinding = (QueryParameterBinding)lazyPoco.Value;
+                    poco.PathBindings.Add(queryParameterBinding);
                 }
             }
         }

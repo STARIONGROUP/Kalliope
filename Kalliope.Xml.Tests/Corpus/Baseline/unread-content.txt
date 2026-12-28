@@ -3,15 +3,8 @@
 2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithSubset | unread 2 of 2
 2006-04/ORMCore | Constraints/SubsetConstraint | unread 2 of 34
 2006-04/ORMCore | DataTypeNotSpecifiedError/ConceptualDataType | unread 6 of 6
-2006-04/ORMCore | DerivationProjection/RoleProjection | unread 6 of 6
-2006-04/ORMCore | DerivationProjections/DerivationProjection | unread 3 of 3
-2006-04/ORMCore | DerivationRule/DerivationExpression | unread 5 of 5
-2006-04/ORMCore | DerivationRule/FactTypeDerivationPath @Name | unread 8 of 8
-2006-04/ORMCore | DerivationSource/PathRoot | unread 3 of 3
-2006-04/ORMCore | DerivationSource/PathedRole | unread 3 of 3
 2006-04/ORMCore | EntityTypeRequiresReferenceSchemeError/EntityType | unread 9 of 9
 2006-04/ORMCore | ExternalConstraintRoleSequenceArityMismatchError/Constraint | unread 1 of 1
-2006-04/ORMCore | FactRoles/ObjectifiedUnaryRole | unread 6 of 6
 2006-04/ORMCore | FactTypeRequiresInternalUniquenessConstraintError/Fact | unread 6 of 6
 2006-04/ORMCore | FactTypeRequiresReadingError/Fact | unread 5 of 5
 2006-04/ORMCore | FrequencyConstraintContradictsInternalUniquenessConstraintError/Fact | unread 1 of 1
@@ -19,14 +12,10 @@
 2006-04/ORMCore | FrequencyConstraintMinMaxError/FrequencyConstraint | unread 6 of 6
 2006-04/ORMCore | ImplicationError/SetConstraint | unread 3 of 3
 2006-04/ORMCore | ImpliedInternalUniquenessConstraintError/Fact | unread 3 of 3
-2006-04/ORMCore | InformalRule/DerivationNote | unread 6 of 21
 2006-04/ORMCore | Instances/EntityTypeInstance | unread 4 of 4
 2006-04/ORMCore | Instances/FactTypeInstance | unread 6 of 6
 2006-04/ORMCore | Instances/ValueTypeInstance | unread 10 of 10
-2006-04/ORMCore | JoinPathProjection/ConstraintRoleProjection | unread 56 of 56
-2006-04/ORMCore | JoinPathProjections/JoinPathProjection | unread 28 of 28
 2006-04/ORMCore | JoinPathRequiredError/ConstraintRoleSequence | unread 2 of 2
-2006-04/ORMCore | JoinRule/JoinPath @IsAutomatic | unread 28 of 28
 2006-04/ORMCore | ModelErrors/DataTypeNotSpecifiedError | unread 6 of 6
 2006-04/ORMCore | ModelErrors/EntityTypeRequiresReferenceSchemeError | unread 9 of 9
 2006-04/ORMCore | ModelErrors/ExclusionContradictsEqualityError | unread 2 of 2
@@ -43,19 +32,11 @@
 2006-04/ORMCore | ModelErrors/RolePlayerRequiredError | unread 2 of 2
 2006-04/ORMCore | ModelErrors/ValueTypeDetachedError | unread 3 of 3
 2006-04/ORMCore | NMinusOneError/UniquenessConstraint | unread 6 of 6
-2006-04/ORMCore | ObjectifiedUnaryRole/RolePlayer | unread 6 of 6
-2006-04/ORMCore | ObjectifiedUnaryRole/UnaryRole | unread 6 of 6
-2006-04/ORMCore | PathComponents/RolePath | unread 31 of 31
-2006-04/ORMCore | PathedRoles/PathedRole | unread 118 of 118
-2006-04/ORMCore | ProjectedFrom/PathRoot | unread 2 of 2
-2006-04/ORMCore | ProjectedFrom/PathedRole | unread 54 of 54
 2006-04/ORMCore | ReferencedBy/FactType | unread 10 of 10
 2006-04/ORMCore | ReferencedBy/ObjectType | unread 74 of 74
 2006-04/ORMCore | RoleInstances/EntityTypeRoleInstance | unread 8 of 8
 2006-04/ORMCore | RoleInstances/FactTypeRoleInstance | unread 24 of 24
-2006-04/ORMCore | RolePath/RootObjectType | unread 31 of 31
 2006-04/ORMCore | RolePlayerRequiredError/Role | unread 2 of 2
-2006-04/ORMCore | SubPaths/SubPath | unread 52 of 52
 2006-04/ORMCore | ValueTypeDetachedError/ValueConstraint | unread 3 of 3
 2006-04/ORMDiagram | CardinalityConstraintShape/Subject | unread 1 of 1
 2006-04/ORMDiagram | ModelNoteShape/Subject | unread 130 of 130

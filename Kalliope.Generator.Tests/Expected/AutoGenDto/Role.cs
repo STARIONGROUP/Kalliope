@@ -61,11 +61,18 @@ namespace Kalliope.DTO
         public string DerivedFromCalculatedValue { get; set; }
 
         /// <summary>
-        /// Gets or sets the unique identifier of the referenced <see cref="PathConstant"/>
+        /// Gets or sets the unique identifier of the contained <see cref="PathConstant"/>
         /// </summary>
         [Description("The constant value used to populate this role in the derived fact type")]
-        [Property(name: "DerivedFromConstant", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "DerivedFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant", allowOverride: false, isOverride: false, isDerived: false)]
         public string DerivedFromConstant { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="PathedRole"/>
+        /// </summary>
+        [Description("The pathed role used to populate this role in the derived fact type. Deprecated in the file format, replaced by the projections of the derivation path")]
+        [Property(name: "DerivedFromPathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DerivedFromPathedRole { get; set; }
 
         /// <summary>
         /// Gets or sets a IsMandatory

@@ -44,12 +44,11 @@ namespace Kalliope.DTO
         public CalculatedPathValueInput()
         {
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a DistinctValues
@@ -57,28 +56,41 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "DistinctValues", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool DistinctValues { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="FunctionParameter"/>
         /// </summary>
         [Description("The function parameter associated with this input value")]
         [Property(name: "Parameter", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FunctionParameter", allowOverride: false, isOverride: false, isDerived: false)]
         public string Parameter { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="CalculatedPathValue"/>
         /// </summary>
         [Description("The pathed value bound to this function input")]
         [Property(name: "SourceCalculatedValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "CalculatedPathValue", allowOverride: false, isOverride: false, isDerived: false)]
         public string SourceCalculatedValue { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="PathConstant"/>
         /// </summary>
         [Description("The constant value bound to this function input")]
         [Property(name: "SourceConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant", allowOverride: false, isOverride: false, isDerived: false)]
         public string SourceConstant { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="PathedRole"/>
+        /// </summary>
+        [Description("The pathed role that is bound to this function input")]
+        [Property(name: "SourcePathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
+        public string SourcePathedRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="RolePathObjectTypeRoot"/>
+        /// </summary>
+        [Description("The path root that is bound to this function input")]
+        [Property(name: "SourcePathRoot", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot", allowOverride: false, isOverride: false, isDerived: false)]
+        public string SourcePathRoot { get; set; }
     }
 }
 

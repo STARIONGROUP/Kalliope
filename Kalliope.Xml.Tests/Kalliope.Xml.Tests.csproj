@@ -65,6 +65,9 @@
       <None Update="Data\ReservationModel5.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Data\RolePaths.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Data\Talent.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>

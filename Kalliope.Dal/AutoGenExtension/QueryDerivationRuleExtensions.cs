@@ -93,6 +93,12 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            if (poco.QueryDerivationPath != null && poco.QueryDerivationPath.Id != dto.QueryDerivationPath)
+            {
+                identifiersOfObjectsToDelete.Add(poco.QueryDerivationPath.Id);
+                poco.QueryDerivationPath = null;
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -158,6 +164,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.QueryDerivationPath == null && !string.IsNullOrEmpty(dto.QueryDerivationPath) && cache.TryGetValue(dto.QueryDerivationPath, out lazyPoco))
+            {
+                poco.QueryDerivationPath = (QueryDerivationPath)lazyPoco.Value;
             }
         }
     }

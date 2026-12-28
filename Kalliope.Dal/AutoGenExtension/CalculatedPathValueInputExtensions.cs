@@ -111,6 +111,16 @@ namespace Kalliope.Dal
                 poco.SourceConstant = null;
             }
 
+            if (poco.SourcePathedRole != null && poco.SourcePathedRole.Id != dto.SourcePathedRole)
+            {
+                poco.SourcePathedRole = null;
+            }
+
+            if (poco.SourcePathRoot != null && poco.SourcePathRoot.Id != dto.SourcePathRoot)
+            {
+                poco.SourcePathRoot = null;
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -191,6 +201,16 @@ namespace Kalliope.Dal
             if (poco.SourceConstant == null && !string.IsNullOrEmpty(dto.SourceConstant) && cache.TryGetValue(dto.SourceConstant, out lazyPoco))
             {
                 poco.SourceConstant = (PathConstant)lazyPoco.Value;
+            }
+
+            if (poco.SourcePathedRole == null && !string.IsNullOrEmpty(dto.SourcePathedRole) && cache.TryGetValue(dto.SourcePathedRole, out lazyPoco))
+            {
+                poco.SourcePathedRole = (PathedRole)lazyPoco.Value;
+            }
+
+            if (poco.SourcePathRoot == null && !string.IsNullOrEmpty(dto.SourcePathRoot) && cache.TryGetValue(dto.SourcePathRoot, out lazyPoco))
+            {
+                poco.SourcePathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
             }
         }
     }

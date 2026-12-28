@@ -56,7 +56,62 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(QueryBase queryBase, XmlReader reader, List<ModelThing> modelThings)
         {
+            var signature = reader.GetAttribute("_Signature");
+
             base.ReadXml(queryBase, reader, modelThings);
+
+            queryBase.Name = signature;
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="QueryBase"/>
+        /// </summary>
+        /// <param name="factType">
+        /// The <see cref="QueryBase"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(FactType factType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var queryBase = (QueryBase)factType;
+
+            switch (reader.LocalName)
+            {
+                case "QueryRoles":
+                    using (var subtree = reader.ReadSubtree())
+                    {
+                        subtree.MoveToContent();
+                        this.ReadFactRoles(queryBase, subtree, modelThings);
+                    }
+                    break;
+                case "DerivationRule":
+                    using (var subtree = reader.ReadSubtree())
+                    {
+                        subtree.MoveToContent();
+                        var queryDerivationRule = new QueryDerivationRule();
+                        var queryDerivationRuleXmlReader = new QueryDerivationRuleXmlReader(this.UnknownContentHandler);
+                        queryDerivationRuleXmlReader.ReadXml(queryDerivationRule, queryBase, subtree, modelThings);
+                        queryBase.QueryDerivationRule = queryDerivationRule.Id;
+                    }
+                    break;
+                case "QueryParameters":
+                    this.ReadContainedElements(reader, "QueryParameter", element =>
+                    {
+                        var queryParameter = new QueryParameter();
+                        var queryParameterXmlReader = new QueryParameterXmlReader(this.UnknownContentHandler);
+                        queryParameterXmlReader.ReadXml(queryParameter, element, modelThings);
+                        queryParameter.Container = queryBase.Id;
+                        queryBase.Parameters.Add(queryParameter.Id);
+                    });
+                    break;
+                default:
+                    base.ReadElement(factType, reader, modelThings);
+                    break;
+            }
         }
     }
 }

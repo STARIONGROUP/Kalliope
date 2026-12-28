@@ -54,9 +54,17 @@ namespace Kalliope.Xml.Readers
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        public void ReadXml(RoleProxy roleProxy, XmlReader reader, List<ModelThing> modelThings)
+        /// <param name="defaultId">
+        /// The unique identifier to use when the element has none, which is allowed for a role in a constraint
+        /// </param>
+        public void ReadXml(RoleProxy roleProxy, XmlReader reader, List<ModelThing> modelThings, string defaultId = null)
         {
             base.ReadXml(roleProxy, reader, modelThings);
+
+            if (string.IsNullOrEmpty(roleProxy.Id))
+            {
+                roleProxy.Id = defaultId;
+            }
 
             var roleReference = reader.GetAttribute("ref");
             if (!string.IsNullOrEmpty(roleReference))
@@ -81,12 +89,35 @@ namespace Kalliope.Xml.Readers
                                 this.UnknownContentHandler.HandleChildElements(rolesSubtree);
                             }
                             break;
+                        case "ProjectedFrom":
+                            this.ReadProjectedFrom(roleProxy, reader, modelThings);
+                            break;
                         default:
                             this.UnknownContentHandler.Handle(reader);
                             break;
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Reads the deprecated form of a projection of a join path onto a constrained role
+        /// </summary>
+        /// <param name="roleProxy">
+        /// The <see cref="RoleProxy"/> that represents the constrained role
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadProjectedFrom(RoleProxy roleProxy, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var source = new PathSourceXmlReader(this.UnknownContentHandler).Read(roleProxy.Id, reader, modelThings, "PathedRole", "CalculatedValue", "Constant");
+            roleProxy.ProjectedFromPathedRole = source.PathedRole;
+            roleProxy.ProjectedFromCalculatedValue = source.CalculatedValue;
+            roleProxy.ProjectedFromConstant = source.Constant;
         }
     }
 }

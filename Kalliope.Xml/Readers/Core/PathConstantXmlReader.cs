@@ -24,6 +24,7 @@ namespace Kalliope.Xml.Readers
     using System.Xml;
 
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="PathConstantXmlReader"/> is to deserialize a <see cref="PathConstant"/>
@@ -52,13 +53,13 @@ namespace Kalliope.Xml.Readers
         /// The <see cref="XmlReader"/> that contains the .orm XML
         /// </param>
         /// <param name="modelThings">
-        /// a list of <see cref="PathConstant"/>s to which the deserialized items are added
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
         public void ReadXml(PathConstant pathConstant, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(pathConstant, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadContainedElements(reader, "Value", element => pathConstant.LexicalValue = element.ReadElementText());
         }
     }
 }

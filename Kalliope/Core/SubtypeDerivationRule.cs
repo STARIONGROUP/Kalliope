@@ -29,53 +29,16 @@ namespace Kalliope.Core
     /// The formal derivation rule defining a subtype
     /// </remarks>
     [Description("A role path defining subtype population")]
-    [Domain(isAbstract: false, general: "RolePathOwner")]
+    [Domain(isAbstract: false, general: "OrmModelElement")]
     [Container(typeName: "ObjectType", propertyName: "DerivationRule")]
-    public class SubtypeDerivationRule : RolePathOwner
+    public class SubtypeDerivationRule : OrmModelElement
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="SubtypeDerivationRule"/> class
-        /// </summary>
-        public SubtypeDerivationRule()
-        {
-            this.DerivationCompleteness = DerivationCompleteness.FullyDerived;
-            this.DerivationStorage = DerivationStorage.NotStored;
-        }
-
 		/// <summary>
 		/// Gets the unique identifier of the <see cref="SubtypeDerivationRule"/>
 		/// </summary>
 		[Description("A unique identifier for this element")]
         [Property(name: "Id", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: true, isDerived: true)]
         public override string Id { get; set; }
-
-        /// <summary>
-        /// Specify if a subtype can be explicitly populated without satisfying the derivation path
-        /// </summary>
-        [Description("Specify if a subtype can be explicitly populated without satisfying the derivation path.")]
-        [Property(name: "DerivationCompleteness", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "FullyDerived", typeName: "DerivationCompleteness")]
-        public DerivationCompleteness DerivationCompleteness { get; set; }
-
-        /// <summary>
-        /// Specify if the derivation results are determined on demand or stored when derivation path components are changed
-        /// </summary>
-        [Description("Specify if the derivation results are determined on demand or stored when derivation path components are changed")]
-        [Property(name: "DerivationStorage", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotStored", typeName: "DerivationStorage")]
-        public DerivationStorage DerivationStorage { get; set; }
-
-        /// <summary>
-        /// An empty path is a placeholder for an externally defined derivation rule and is not validated
-        /// </summary>
-        [Description("An empty path is a placeholder for an externally defined derivation rule and is not validated")]
-        [Property(name: "ExternalDerivation", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "")]
-        public bool ExternalDerivation { get; set; }
-
-        /// <summary>
-        /// Gets or sets the owned <see cref="DerivationNote"/>
-        /// </summary>
-        [Description("")]
-        [Property(name: "DerivationNote", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DerivationNote")]
-        public DerivationNote DerivationNote { get; set; }
 
         /// <summary>
         /// Gets or sets the owned <see cref="SubtypeDerivationPath"/>

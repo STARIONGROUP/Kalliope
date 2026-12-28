@@ -136,8 +136,7 @@ namespace Kalliope.Xml.Readers
                                 subtypeDerivationRuleSubtree.MoveToContent();
                                 var subtypeDerivationRule = new SubtypeDerivationRule();
                                 var subtypeDerivationRuleXmlReader = new SubtypeDerivationRuleXmlReader(this.UnknownContentHandler);
-                                subtypeDerivationRuleXmlReader.ReadXml(subtypeDerivationRule, subtypeDerivationRuleSubtree, modelThings);
-                                subtypeDerivationRule.Container = objectType.Id;
+                                subtypeDerivationRuleXmlReader.ReadXml(subtypeDerivationRule, objectType, subtypeDerivationRuleSubtree, modelThings);
                                 objectType.DerivationRule = subtypeDerivationRule.Id;
                             }
                             break;
@@ -148,10 +147,11 @@ namespace Kalliope.Xml.Readers
 	                        using (var cardinalityRestrictionSubtree = reader.ReadSubtree())
 	                        {
 		                        cardinalityRestrictionSubtree.MoveToContent();
-		                        var objectTypeCardinalityRestriction = new ObjectTypeCardinalityRestriction();
+
+		                        // the id of the restriction and the container of its constraint are derived from the container
+		                        var objectTypeCardinalityRestriction = new ObjectTypeCardinalityRestriction { Container = objectType.Id };
 		                        var objectTypeCardinalityRestrictionXmlReader = new ObjectTypeCardinalityRestrictionXmlReader(this.UnknownContentHandler);
 		                        objectTypeCardinalityRestrictionXmlReader.ReadXml(objectTypeCardinalityRestriction, cardinalityRestrictionSubtree, modelThings);
-		                        objectTypeCardinalityRestriction.Container = objectType.Id;
 		                        objectType.Cardinality = objectTypeCardinalityRestriction.Id;
 	                        }
 	                        break;

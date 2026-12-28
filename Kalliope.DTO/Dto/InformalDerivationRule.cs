@@ -28,10 +28,12 @@ namespace Kalliope.DTO
         /// <summary>
         /// Computes the value for the generated <see cref="Id"/> property
         /// </summary>
-        /// <returns></returns>
+        /// <returns>
+        /// The unique identifier, which is based on the container because the element has no id in the file
+        /// </returns>
         public string ComputeId()
         {
-            return $"{this.Container}:SubtypeDerivationPath";
+            return $"{this.Container}:InformalRule";
         }
     }
 }

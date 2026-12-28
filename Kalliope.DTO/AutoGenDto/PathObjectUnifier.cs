@@ -43,13 +43,14 @@ namespace Kalliope.DTO
         /// </summary>
         public PathObjectUnifier()
         {
+            this.PathedRoles = new List<string>();
+            this.PathRoots = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="PathObjectUnifierRequiresCompatibleObjectTypesError"/>
@@ -57,7 +58,20 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "CompatibilityError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathObjectUnifierRequiresCompatibleObjectTypesError", allowOverride: false, isOverride: false, isDerived: false)]
         public string CompatibilityError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="PathedRole"/> instances
+        /// </summary>
+        [Description("The pathed roles that are unified")]
+        [Property(name: "PathedRoles", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> PathedRoles { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="RolePathObjectTypeRoot"/> instances
+        /// </summary>
+        [Description("The path roots that are unified")]
+        [Property(name: "PathRoots", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> PathRoots { get; set; }
     }
 }
 

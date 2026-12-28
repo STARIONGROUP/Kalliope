@@ -20,14 +20,31 @@
 
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     /// <summary>
-    /// A query representation based on a fact type structure. Queries support parameterization and do not need readings
+    /// A role path with projected nodes used to populate a query
     /// </summary>
-    [Description("A query representation based on a fact type structure. Queries support parameterization and do not need readings")]
+    [Description("A role path with projected nodes used to populate a query")]
     [Domain(isAbstract: false, general: "RolePathOwner")]
+    [Container(typeName: "QueryDerivationRule", propertyName: "QueryDerivationPath")]
     public class QueryDerivationPath : RolePathOwner
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="QueryDerivationPath"/> class
+        /// </summary>
+        public QueryDerivationPath()
+        {
+            this.DerivationProjections = new List<RoleSetDerivationProjection>();
+        }
+
+        /// <summary>
+        /// Gets or sets the projections of the role paths onto the roles of the query
+        /// </summary>
+        [Description("The projections of the role paths onto the roles of the query")]
+        [Property(name: "DerivationProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleSetDerivationProjection")]
+        public List<RoleSetDerivationProjection> DerivationProjections { get; set; }
     }
 }

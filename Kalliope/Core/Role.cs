@@ -133,7 +133,14 @@ namespace Kalliope.Core
         /// The constant value used to populate this role in the derived fact type
         /// </summary>
         [Description("The constant value used to populate this role in the derived fact type")]
-        [Property(name: "DerivedFromConstant", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant")]
+        [Property(name: "DerivedFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant")]
         public PathConstant DerivedFromConstant { get; set; }
+
+        /// <summary>
+        /// Gets or sets the pathed role used to populate this role in the derived fact type. Deprecated in the file format, replaced by the projections of the derivation path
+        /// </summary>
+        [Description("The pathed role used to populate this role in the derived fact type. Deprecated in the file format, replaced by the projections of the derivation path")]
+        [Property(name: "DerivedFromPathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public PathedRole DerivedFromPathedRole { get; set; }
     }
 }

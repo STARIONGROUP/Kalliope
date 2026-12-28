@@ -27,7 +27,14 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Role path(s) defining a query")]
     [Domain(isAbstract: false, general: "OrmModelElement")]
+    [Container(typeName: "QueryBase", propertyName: "QueryDerivationRule")]
     public class QueryDerivationRule : OrmModelElement
     {
+        /// <summary>
+        /// Gets or sets the role paths that populate the query
+        /// </summary>
+        [Description("The role paths that populate the query")]
+        [Property(name: "QueryDerivationPath", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "QueryDerivationPath")]
+        public QueryDerivationPath QueryDerivationPath { get; set; }
     }
 }

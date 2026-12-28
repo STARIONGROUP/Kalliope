@@ -71,6 +71,20 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
+            var aggregationContextPathedRolesToDelete = poco.AggregationContextPathedRoles.Select(x => x.Id).Except(dto.AggregationContextPathedRoles).ToList();
+            foreach (var identifier in aggregationContextPathedRolesToDelete)
+            {
+                var pathedRole = poco.AggregationContextPathedRoles.Single(x => x.Id == identifier);
+                poco.AggregationContextPathedRoles.Remove(pathedRole);
+            }
+
+            var aggregationContextPathRootsToDelete = poco.AggregationContextPathRoots.Select(x => x.Id).Except(dto.AggregationContextPathRoots).ToList();
+            foreach (var identifier in aggregationContextPathRootsToDelete)
+            {
+                var rolePathObjectTypeRoot = poco.AggregationContextPathRoots.Single(x => x.Id == identifier);
+                poco.AggregationContextPathRoots.Remove(rolePathObjectTypeRoot);
+            }
+
             if (poco.AggregationContextRequiredError != null && poco.AggregationContextRequiredError.Id != dto.AggregationContextRequiredError)
             {
                 identifiersOfObjectsToDelete.Add(poco.AggregationContextRequiredError.Id);
@@ -170,6 +184,26 @@ namespace Kalliope.Dal
             }
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
+
+            var aggregationContextPathedRolesToAdd = dto.AggregationContextPathedRoles.Except(poco.AggregationContextPathedRoles.Select(x => x.Id));
+            foreach (var identifier in aggregationContextPathedRolesToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var pathedRole = (PathedRole)lazyPoco.Value;
+                    poco.AggregationContextPathedRoles.Add(pathedRole);
+                }
+            }
+
+            var aggregationContextPathRootsToAdd = dto.AggregationContextPathRoots.Except(poco.AggregationContextPathRoots.Select(x => x.Id));
+            foreach (var identifier in aggregationContextPathRootsToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var rolePathObjectTypeRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
+                    poco.AggregationContextPathRoots.Add(rolePathObjectTypeRoot);
+                }
+            }
 
             if (poco.AggregationContextRequiredError == null && !string.IsNullOrEmpty(dto.AggregationContextRequiredError) && cache.TryGetValue(dto.AggregationContextRequiredError, out lazyPoco))
             {

@@ -56,63 +56,38 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(SubtypeDerivationPath subtypeDerivationPath, XmlReader reader, List<ModelThing> modelThings)
         {
+            subtypeDerivationPath.ExternalDerivation = this.ReadBooleanAttribute(reader, "ExternalDerivation", subtypeDerivationPath.ExternalDerivation);
+            subtypeDerivationPath.DerivationCompleteness = this.ReadEnumAttribute(reader, "DerivationCompleteness", subtypeDerivationPath.DerivationCompleteness);
+            subtypeDerivationPath.DerivationStorage = this.ReadEnumAttribute(reader, "DerivationStorage", subtypeDerivationPath.DerivationStorage);
+
             base.ReadXml(subtypeDerivationPath, reader, modelThings);
-
-            var externalDerivation = reader.GetAttribute("ExternalDerivation");
-            if (externalDerivation != null)
-            {
-                subtypeDerivationPath.ExternalDerivation = XmlConvert.ToBoolean(externalDerivation);
-            }
-
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "InformalRule":
-                            using (var informalRuleSubtree = reader.ReadSubtree())
-                            {
-                                informalRuleSubtree.MoveToContent();
-                                var informalDerivationRule = new InformalDerivationRule();
-                                var informalDerivationRuleXmlReader = new InformalDerivationRuleXmlReader(this.UnknownContentHandler);
-                                informalDerivationRuleXmlReader.ReadXml(informalDerivationRule, informalRuleSubtree, modelThings);
-                                informalDerivationRule.Container = subtypeDerivationPath.Id;
-                                subtypeDerivationPath.InformalRule = informalDerivationRule.Id;
-                            }
-                            break;
-                        case "PathComponents":
-                            using (var pathComponentsSubtree = reader.ReadSubtree())
-                            {
-                                pathComponentsSubtree.MoveToContent();
-                                this.ReadPathComponents(subtypeDerivationPath, pathComponentsSubtree, modelThings);
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
         }
 
         /// <summary>
-        /// reads the contained <see cref="Definition"/>s
+        /// Reads a child element of a <see cref="SubtypeDerivationPath"/>
         /// </summary>
-        /// <param name="subtypeDerivationPath">
-        /// The container <see cref="SubtypeDerivationPath"/> of the <see cref="RolePath"/>
+        /// <param name="rolePathOwner">
+        /// The <see cref="SubtypeDerivationPath"/> that contains the element
         /// </param>
         /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
         /// </param>
-        private void ReadPathComponents(SubtypeDerivationPath subtypeDerivationPath, XmlReader reader, List<ModelThing> modelThings)
+        protected override void ReadElement(RolePathOwner rolePathOwner, XmlReader reader, List<ModelThing> modelThings)
         {
-            this.UnknownContentHandler.Handle(reader);
+            var subtypeDerivationPath = (SubtypeDerivationPath)rolePathOwner;
+
+            switch (reader.LocalName)
+            {
+                case "InformalRule":
+                    subtypeDerivationPath.InformalRule = this.ReadInformalRule(subtypeDerivationPath, reader, modelThings);
+                    break;
+                default:
+                    base.ReadElement(rolePathOwner, reader, modelThings);
+                    break;
+            }
         }
     }
 }

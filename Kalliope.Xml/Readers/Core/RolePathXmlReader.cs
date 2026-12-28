@@ -57,6 +57,65 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(RolePath rolePath, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(rolePath, reader, modelThings);
+
+            rolePath.SplitIsNegated = this.ReadBooleanAttribute(reader, "SplitIsNegated", rolePath.SplitIsNegated);
+            rolePath.SplitCombinationOperator = this.ReadEnumAttribute(reader, "SplitCombinationOperator", rolePath.SplitCombinationOperator);
+
+            this.ReadChildElements(reader, element => this.ReadElement(rolePath, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="RolePath"/>
+        /// </summary>
+        /// <param name="rolePath">
+        /// The <see cref="RolePath"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(RolePath rolePath, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "RootObjectType":
+                    using (var subtree = reader.ReadSubtree())
+                    {
+                        subtree.MoveToContent();
+                        var rolePathObjectTypeRoot = new RolePathObjectTypeRoot();
+                        var rolePathObjectTypeRootXmlReader = new RolePathObjectTypeRootXmlReader(this.UnknownContentHandler);
+                        rolePathObjectTypeRootXmlReader.ReadXml(rolePathObjectTypeRoot, rolePath, subtree, modelThings);
+                        rolePathObjectTypeRoot.Container = rolePath.Id;
+                        rolePath.PathRoot = rolePathObjectTypeRoot.Id;
+                        rolePath.RootObjectType = rolePathObjectTypeRoot.RootObjectType;
+                    }
+                    break;
+                case "PathedRoles":
+                    this.ReadContainedElements(reader, "PathedRole", element =>
+                    {
+                        var pathedRole = new PathedRole();
+                        var pathedRoleXmlReader = new PathedRoleXmlReader(this.UnknownContentHandler);
+                        pathedRoleXmlReader.ReadXml(pathedRole, element, modelThings);
+                        pathedRole.Container = rolePath.Id;
+                        rolePath.PathedRoles.Add(pathedRole.Id);
+                    });
+                    break;
+                case "SubPaths":
+                    this.ReadContainedElements(reader, "SubPath", element =>
+                    {
+                        var roleSubPath = new RoleSubPath();
+                        var roleSubPathXmlReader = new RoleSubPathXmlReader(this.UnknownContentHandler);
+                        roleSubPathXmlReader.ReadXml(roleSubPath, element, modelThings);
+                        roleSubPath.Container = rolePath.Id;
+                        rolePath.SubPaths.Add(roleSubPath.Id);
+                    });
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

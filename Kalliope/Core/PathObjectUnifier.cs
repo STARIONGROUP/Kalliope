@@ -18,10 +18,10 @@
 // </copyright>
 // ------------------------------------------------------------------------------------------------
 
-using System.Collections.Generic;
-
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     /// <summary>
@@ -33,10 +33,33 @@ namespace Kalliope.Core
     public class PathObjectUnifier : OrmModelElement
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="PathObjectUnifier"/> class
+        /// </summary>
+        public PathObjectUnifier()
+        {
+            this.PathedRoles = new List<PathedRole>();
+            this.PathRoots = new List<RolePathObjectTypeRoot>();
+        }
+
+        /// <summary>
         /// Gets or sets the owned <see cref="PathObjectUnifierRequiresCompatibleObjectTypesError"/>
         /// </summary>
         [Description("")]
         [Property(name: "CompatibilityError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathObjectUnifierRequiresCompatibleObjectTypesError")]
         public PathObjectUnifierRequiresCompatibleObjectTypesError CompatibilityError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the pathed roles that are unified
+        /// </summary>
+        [Description("The pathed roles that are unified")]
+        [Property(name: "PathedRoles", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
+        public List<PathedRole> PathedRoles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the path roots that are unified
+        /// </summary>
+        [Description("The path roots that are unified")]
+        [Property(name: "PathRoots", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot")]
+        public List<RolePathObjectTypeRoot> PathRoots { get; set; }
     }
 }

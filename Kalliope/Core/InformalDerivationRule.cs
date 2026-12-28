@@ -27,11 +27,12 @@ namespace Kalliope.Core
     /// </summary>
     [Description("An informal description of the intent of a derivation rule")]
     [Domain(isAbstract: false, general: "OrmModelElement")]
-    [Container(typeName: "SubtypeDerivationPath", propertyName: "InformalDerivationRule")]
+    [Container(typeName: "FactTypeDerivationPath", propertyName: "InformalRule")]
+    [Container(typeName: "SubtypeDerivationPath", propertyName: "InformalRule")]
     public class InformalDerivationRule : OrmModelElement
     {
         /// <summary>
-        /// Gets the unique identifier of the <see cref="RoleText"/>
+        /// Gets the unique identifier of the <see cref="InformalDerivationRule"/>
         /// </summary>
         [Description("A unique identifier for this element")]
         [Property(name: "Id", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: true, isDerived: true)]

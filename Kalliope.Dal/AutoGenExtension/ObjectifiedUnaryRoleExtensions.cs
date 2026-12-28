@@ -91,7 +91,13 @@ namespace Kalliope.Dal
 
             if (poco.DerivedFromConstant != null && poco.DerivedFromConstant.Id != dto.DerivedFromConstant)
             {
+                identifiersOfObjectsToDelete.Add(poco.DerivedFromConstant.Id);
                 poco.DerivedFromConstant = null;
+            }
+
+            if (poco.DerivedFromPathedRole != null && poco.DerivedFromPathedRole.Id != dto.DerivedFromPathedRole)
+            {
+                poco.DerivedFromPathedRole = null;
             }
 
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
@@ -212,6 +218,11 @@ namespace Kalliope.Dal
             if (poco.DerivedFromConstant == null && !string.IsNullOrEmpty(dto.DerivedFromConstant) && cache.TryGetValue(dto.DerivedFromConstant, out lazyPoco))
             {
                 poco.DerivedFromConstant = (PathConstant)lazyPoco.Value;
+            }
+
+            if (poco.DerivedFromPathedRole == null && !string.IsNullOrEmpty(dto.DerivedFromPathedRole) && cache.TryGetValue(dto.DerivedFromPathedRole, out lazyPoco))
+            {
+                poco.DerivedFromPathedRole = (PathedRole)lazyPoco.Value;
             }
 
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));

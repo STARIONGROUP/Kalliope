@@ -58,7 +58,35 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(pathObjectUnifier, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadChildElements(reader, element => this.ReadElement(pathObjectUnifier, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="PathObjectUnifier"/>
+        /// </summary>
+        /// <param name="pathObjectUnifier">
+        /// The <see cref="PathObjectUnifier"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(PathObjectUnifier pathObjectUnifier, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "PathRoot":
+                    AddReference(pathObjectUnifier.PathRoots, this.ReadReference(reader));
+                    break;
+                case "PathedRole":
+                    AddReference(pathObjectUnifier.PathedRoles, this.ReadReference(reader));
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

@@ -363,13 +363,13 @@ namespace Kalliope.OO.StructuralFeature
                             {
                                 var classRole =
                                     factType.Roles
-                                        .Where(x => x.GetType() == typeof(Role))
+                                        .Where(x => x.GetType() == typeof(Role) || x is ObjectifiedUnaryRole)
                                         .Cast<Role>()
                                         .First(x => x.Id == playedRole.Id);
 
                                 var propertyRoles =
                                     factType.Roles
-                                        .Where(x => x.GetType() == typeof(Role))
+                                        .Where(x => x.GetType() == typeof(Role) || x is ObjectifiedUnaryRole)
                                         .Cast<Role>()
                                         .Union(factType.Roles.OfType<RoleProxy>().Select(x => x.TargetRole))
                                         .Where(x => x.Id != playedRole.Id)

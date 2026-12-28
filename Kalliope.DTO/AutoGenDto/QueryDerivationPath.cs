@@ -33,8 +33,9 @@ namespace Kalliope.DTO
     /// A Data Transfer Object that represents a QueryDerivationPath
     /// </summary>
     /// <remarks>
-    /// A query representation based on a fact type structure. Queries support parameterization and do not need readings
+    /// A role path with projected nodes used to populate a query
     /// </remarks>
+    [Container(typeName: "QueryDerivationRule", propertyName: "QueryDerivationPath")]
     public partial class QueryDerivationPath : RolePathOwner
     {
         /// <summary>
@@ -42,8 +43,20 @@ namespace Kalliope.DTO
         /// </summary>
         public QueryDerivationPath()
         {
+            this.DerivationProjections = new List<string>();
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the contained <see cref="RoleSetDerivationProjection"/> instances
+        /// </summary>
+        [Description("The projections of the role paths onto the roles of the query")]
+        [Property(name: "DerivationProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleSetDerivationProjection", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> DerivationProjections { get; set; }
     }
 }
 

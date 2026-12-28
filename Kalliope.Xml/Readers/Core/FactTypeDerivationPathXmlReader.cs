@@ -23,7 +23,6 @@ namespace Kalliope.Xml.Readers
     using System.Collections.Generic;
     using System.Xml;
 
-    using Kalliope.Common;
     using Kalliope.DTO;
 
     /// <summary>
@@ -44,7 +43,7 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
-        /// Reads the properties of the provided <see cref="FactType"/> from the <see cref="XmlReader"/>
+        /// Reads the properties of the provided <see cref="FactTypeDerivationPath"/> from the <see cref="XmlReader"/>
         /// </summary>
         /// <param name="factTypeDerivationPath">
         /// The subject <see cref="FactTypeDerivationPath"/> that is to be deserialized
@@ -57,27 +56,50 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(FactTypeDerivationPath factTypeDerivationPath, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(factTypeDerivationPath, reader, modelThings);
-
-            factTypeDerivationPath.Name = reader.GetAttribute("_Name");
-
-            var externalDerivationAttribute = reader.GetAttribute("ExternalDerivation");
-            if (externalDerivationAttribute != null)
-            {
-                factTypeDerivationPath.ExternalDerivation = XmlConvert.ToBoolean(externalDerivationAttribute);
-            }
-
-            var setProjectionAttribute = reader.GetAttribute("SetProjection");
-            if (setProjectionAttribute != null)
-            {
-                factTypeDerivationPath.ExternalDerivation = XmlConvert.ToBoolean(setProjectionAttribute);
-            }
-
+            factTypeDerivationPath.Name = reader.GetAttribute("Name");
+            factTypeDerivationPath.ExternalDerivation = this.ReadBooleanAttribute(reader, "ExternalDerivation", factTypeDerivationPath.ExternalDerivation);
+            factTypeDerivationPath.SetProjection = this.ReadBooleanAttribute(reader, "SetProjection", factTypeDerivationPath.SetProjection);
             factTypeDerivationPath.DerivationCompleteness = this.ReadEnumAttribute(reader, "DerivationCompleteness", factTypeDerivationPath.DerivationCompleteness);
-
             factTypeDerivationPath.DerivationStorage = this.ReadEnumAttribute(reader, "DerivationStorage", factTypeDerivationPath.DerivationStorage);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            base.ReadXml(factTypeDerivationPath, reader, modelThings);
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="FactTypeDerivationPath"/>
+        /// </summary>
+        /// <param name="rolePathOwner">
+        /// The <see cref="FactTypeDerivationPath"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(RolePathOwner rolePathOwner, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var factTypeDerivationPath = (FactTypeDerivationPath)rolePathOwner;
+
+            switch (reader.LocalName)
+            {
+                case "DerivationProjections":
+                    this.ReadContainedElements(reader, "DerivationProjection", element =>
+                    {
+                        var roleSetDerivationProjection = new RoleSetDerivationProjection();
+                        var roleSetDerivationProjectionXmlReader = new RoleSetDerivationProjectionXmlReader(this.UnknownContentHandler);
+                        roleSetDerivationProjectionXmlReader.ReadXml(roleSetDerivationProjection, element, modelThings);
+                        roleSetDerivationProjection.Container = factTypeDerivationPath.Id;
+                        factTypeDerivationPath.DerivationProjections.Add(roleSetDerivationProjection.Id);
+                    });
+                    break;
+                case "InformalRule":
+                    factTypeDerivationPath.InformalRule = this.ReadInformalRule(factTypeDerivationPath, reader, modelThings);
+                    break;
+                default:
+                    base.ReadElement(rolePathOwner, reader, modelThings);
+                    break;
+            }
         }
     }
 }

@@ -56,9 +56,43 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(ConstraintRoleSequenceJoinPath constraintRoleSequenceJoinPath, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(constraintRoleSequenceJoinPath, reader, modelThings);
+            constraintRoleSequenceJoinPath.IsAutomatic = this.ReadBooleanAttribute(reader, "IsAutomatic", constraintRoleSequenceJoinPath.IsAutomatic);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            base.ReadXml(constraintRoleSequenceJoinPath, reader, modelThings);
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="ConstraintRoleSequenceJoinPath"/>
+        /// </summary>
+        /// <param name="rolePathOwner">
+        /// The <see cref="ConstraintRoleSequenceJoinPath"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(RolePathOwner rolePathOwner, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var constraintRoleSequenceJoinPath = (ConstraintRoleSequenceJoinPath)rolePathOwner;
+
+            switch (reader.LocalName)
+            {
+                case "JoinPathProjections":
+                    this.ReadContainedElements(reader, "JoinPathProjection", element =>
+                    {
+                        var constraintRoleSequenceJoinPathProjection = new ConstraintRoleSequenceJoinPathProjection();
+                        var constraintRoleSequenceJoinPathProjectionXmlReader = new ConstraintRoleSequenceJoinPathProjectionXmlReader(this.UnknownContentHandler);
+                        constraintRoleSequenceJoinPathProjectionXmlReader.ReadXml(constraintRoleSequenceJoinPathProjection, element, modelThings);
+                        constraintRoleSequenceJoinPathProjection.Container = constraintRoleSequenceJoinPath.Id;
+                        constraintRoleSequenceJoinPath.JoinPathProjections.Add(constraintRoleSequenceJoinPathProjection.Id);
+                    });
+                    break;
+                default:
+                    base.ReadElement(rolePathOwner, reader, modelThings);
+                    break;
+            }
         }
     }
 }
