@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -74,17 +73,9 @@ namespace Kalliope.Xml.Readers
                 factTypeDerivationPath.ExternalDerivation = XmlConvert.ToBoolean(setProjectionAttribute);
             }
 
-            var derivationCompletenessAttribute = reader.GetAttribute("DerivationCompleteness");
-            if (Enum.TryParse(derivationCompletenessAttribute, out DerivationCompleteness derivationCompleteness))
-            {
-                factTypeDerivationPath.DerivationCompleteness = derivationCompleteness;
-            }
+            factTypeDerivationPath.DerivationCompleteness = this.ReadEnumAttribute(reader, "DerivationCompleteness", factTypeDerivationPath.DerivationCompleteness);
 
-            var derivationStorageAttribute = reader.GetAttribute("DerivationStorage");
-            if (Enum.TryParse(derivationStorageAttribute, out DerivationStorage derivationStorage))
-            {
-                factTypeDerivationPath.DerivationStorage = derivationStorage;
-            }
+            factTypeDerivationPath.DerivationStorage = this.ReadEnumAttribute(reader, "DerivationStorage", factTypeDerivationPath.DerivationStorage);
 
             this.UnknownContentHandler.HandleChildElements(reader);
         }

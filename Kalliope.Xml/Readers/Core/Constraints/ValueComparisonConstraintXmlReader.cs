@@ -56,9 +56,10 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(ValueComparisonConstraint valueComparisonConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(valueComparisonConstraint, reader, modelThings);
+            // the attributes are not available anymore after the base class has read the elements
+            valueComparisonConstraint.Operator = this.ReadEnumAttribute(reader, "Operator", valueComparisonConstraint.Operator);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            base.ReadXml(valueComparisonConstraint, reader, modelThings);
         }
     }
 }

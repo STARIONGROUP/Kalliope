@@ -57,6 +57,94 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(CardinalityConstraint cardinalityConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(cardinalityConstraint, reader, modelThings);
+
+            cardinalityConstraint.Modality = this.ReadEnumAttribute(reader, "Modality", cardinalityConstraint.Modality);
+
+            while (reader.Read())
+            {
+                if (reader.MoveToContent() == XmlNodeType.Element)
+                {
+                    this.ReadElement(cardinalityConstraint, reader, modelThings);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="CardinalityConstraint"/>
+        /// </summary>
+        /// <param name="cardinalityConstraint">
+        /// The <see cref="CardinalityConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(CardinalityConstraint cardinalityConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Definitions":
+                    cardinalityConstraint.Definition = this.ReadDefinitions(cardinalityConstraint, reader, modelThings);
+                    break;
+                case "Notes":
+                    cardinalityConstraint.Note = this.ReadNotes(cardinalityConstraint, reader, modelThings);
+                    break;
+                case "Ranges":
+                    this.ReadRanges(cardinalityConstraint, reader, modelThings);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(cardinalityConstraint, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the <see cref="CardinalityRange"/>s of the <see cref="CardinalityConstraint"/>
+        /// </summary>
+        /// <param name="cardinalityConstraint">
+        /// The <see cref="CardinalityConstraint"/> that contains the <see cref="CardinalityRange"/>s
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadRanges(CardinalityConstraint cardinalityConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
+                    {
+                        switch (subtree.LocalName)
+                        {
+                            case "CardinalityRange":
+                                using (var cardinalityRangeSubtree = subtree.ReadSubtree())
+                                {
+                                    cardinalityRangeSubtree.MoveToContent();
+                                    var cardinalityRange = new CardinalityRange();
+                                    var cardinalityRangeXmlReader = new CardinalityRangeXmlReader(this.UnknownContentHandler);
+                                    cardinalityRangeXmlReader.ReadXml(cardinalityRange, cardinalityRangeSubtree, modelThings);
+                                    cardinalityRange.Container = cardinalityConstraint.Id;
+                                    cardinalityConstraint.Ranges.Add(cardinalityRange.Id);
+                                }
+                                break;
+                            default:
+                                this.UnknownContentHandler.Handle(subtree);
+                                break;
+                        }
+                    }
+                }
+            }
         }
     }
 }

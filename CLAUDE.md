@@ -98,7 +98,9 @@ A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Na
 
 `OrmXmlReader` only accepts files with an `ORM2` root element and the 2006-04 namespaces. `OrmFormatVerifier` rejects other files with an `UnsupportedOrmFormatException`, whether or not the reader is strict.
 
-Every element that a reader does not support goes through `UnknownContentHandler`, which each reader gets in its constructor: it skips the element and logs a warning, or throws `NotSupportedException` when `OrmXmlReader.Strict` is set. Call `Handle` in the `default` branch of a `switch` on child elements, and `HandleChildElements` after reading the attributes of an element of which only the attributes are read. Read the text of an element with the `ReadElementText` extension; `ReadElementContentAsString` moves past the end of the element, so the reading loop would miss the next element. Do not write to the console or skip an element silently.
+The base readers of the constraints (`SetConstraintXmlReader`, `SetComparisonConstraintXmlReader`) also read the child elements, so a derived reader reads its own attributes before it calls `base.ReadXml`, and its own elements in an override of `ReadElement`.
+
+Every element that a reader does not support goes through `UnknownContentHandler`, which each reader gets in its constructor: it skips the element and logs a warning, or throws `NotSupportedException` when `OrmXmlReader.Strict` is set. Call `Handle` in the `default` branch of a `switch` on child elements, and `HandleChildElements` after reading the attributes of an element of which only the attributes are read. Read an attribute that contains an enumeration literal with `ReadEnumAttribute`, which applies the same policy to other values. Read the text of an element with the `ReadElementText` extension; `ReadElementContentAsString` moves past the end of the element, so the reading loop would miss the next element. Do not write to the console or skip an element silently. `OrmModelElementXmlReader` has the shared methods for `Definitions`, `Notes` and `Extensions`.
 
 ## Testing
 

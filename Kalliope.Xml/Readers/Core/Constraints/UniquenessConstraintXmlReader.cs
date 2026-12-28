@@ -26,7 +26,7 @@ namespace Kalliope.Xml.Readers
     using Kalliope.DTO;
 
     /// <summary>
-    /// The purpose of the <see cref="UniquenessConstraintXmlReader"/> is to deserialize a <see cref="UniquenessConstraint"/>
+    /// The purpose of the <see cref="UniquenessConstraintXmlReader"/> is to deserialize an <see cref="UniquenessConstraint"/>
     /// from an .orm XML file
     /// </summary>
     public class UniquenessConstraintXmlReader : SetConstraintXmlReader
@@ -56,52 +56,43 @@ namespace Kalliope.Xml.Readers
         /// </param>
         public void ReadXml(UniquenessConstraint uniquenessConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            base.ReadXml(uniquenessConstraint, reader, modelThings);
-
-            var isPreferred = reader.GetAttribute("IsPreferred");
-            if (isPreferred != null)
-            {
-                uniquenessConstraint.IsPreferred = XmlConvert.ToBoolean(isPreferred);
-            }
-
+            // the attributes are not available anymore after the base class has read the elements
             var isInternal = reader.GetAttribute("IsInternal");
             if (isInternal != null)
             {
                 uniquenessConstraint.IsInternal = XmlConvert.ToBoolean(isInternal);
             }
 
-            using (var constraintSubtree = reader.ReadSubtree())
+            base.ReadXml(uniquenessConstraint, reader, modelThings);
+
+            // the file contains the reference to the identified object type only
+            uniquenessConstraint.IsPreferred = !string.IsNullOrEmpty(uniquenessConstraint.PreferredIdentifierFor);
+        }
+
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="UniquenessConstraint"/>
+        /// </summary>
+        /// <param name="setConstraint">
+        /// The <see cref="UniquenessConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var uniquenessConstraint = (UniquenessConstraint)setConstraint;
+
+            switch (reader.LocalName)
             {
-                constraintSubtree.MoveToContent();
-
-                while (constraintSubtree.Read())
-                {
-                    if (constraintSubtree.MoveToContent() == XmlNodeType.Element)
-                    {
-                        var localName = reader.LocalName;
-
-                        switch (localName)
-                        {
-                            case "RoleSequence":
-                                using (var roleSequenceSubtree = constraintSubtree.ReadSubtree())
-                                {
-                                    roleSequenceSubtree.MoveToContent();
-                                    this.ReadRoleSequences(uniquenessConstraint, roleSequenceSubtree, modelThings);
-                                }
-                                break;
-                            case "PreferredIdentifierFor":
-                                var preferredIdentifierFor = reader.GetAttribute("ref");
-                                if (!string.IsNullOrEmpty(preferredIdentifierFor))
-                                {
-                                    uniquenessConstraint.PreferredIdentifierFor = preferredIdentifierFor;
-                                }
-                                break;
-                            default:
-                                this.UnknownContentHandler.Handle(reader);
-                                break;
-                        }
-                    }
-                }
+                case "PreferredIdentifierFor":
+                    uniquenessConstraint.PreferredIdentifierFor = reader.GetAttribute("ref");
+                    break;
+                default:
+                    base.ReadElement(setConstraint, reader, modelThings);
+                    break;
             }
         }
     }

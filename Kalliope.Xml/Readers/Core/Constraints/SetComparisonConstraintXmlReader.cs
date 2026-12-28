@@ -58,7 +58,93 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(setComparisonConstraint, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            setComparisonConstraint.Modality = this.ReadEnumAttribute(reader, "Modality", setComparisonConstraint.Modality);
+
+            while (reader.Read())
+            {
+                if (reader.MoveToContent() == XmlNodeType.Element)
+                {
+                    this.ReadElement(setComparisonConstraint, reader, modelThings);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="SetComparisonConstraint"/>
+        /// </summary>
+        /// <param name="setComparisonConstraint">
+        /// The <see cref="SetComparisonConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(SetComparisonConstraint setComparisonConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Definitions":
+                    setComparisonConstraint.Definition = this.ReadDefinitions(setComparisonConstraint, reader, modelThings);
+                    break;
+                case "Notes":
+                    setComparisonConstraint.Note = this.ReadNotes(setComparisonConstraint, reader, modelThings);
+                    break;
+                case "RoleSequences":
+                    this.ReadRoleSequences(setComparisonConstraint, reader, modelThings);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(setComparisonConstraint, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the role sequences that the <see cref="SetComparisonConstraint"/> compares
+        /// </summary>
+        /// <param name="setComparisonConstraint">
+        /// The <see cref="SetComparisonConstraint"/> that contains the role sequences
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadRoleSequences(SetComparisonConstraint setComparisonConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
+                    {
+                        switch (subtree.LocalName)
+                        {
+                            case "RoleSequence":
+                                using (var setComparisonConstraintRoleSequenceSubtree = subtree.ReadSubtree())
+                                {
+                                    setComparisonConstraintRoleSequenceSubtree.MoveToContent();
+                                    var setComparisonConstraintRoleSequence = new SetComparisonConstraintRoleSequence();
+                                    var setComparisonConstraintRoleSequenceXmlReader = new SetComparisonConstraintRoleSequenceXmlReader(this.UnknownContentHandler);
+                                    setComparisonConstraintRoleSequenceXmlReader.ReadXml(setComparisonConstraintRoleSequence, setComparisonConstraintRoleSequenceSubtree, modelThings);
+                                    setComparisonConstraintRoleSequence.Container = setComparisonConstraint.Id;
+                                    setComparisonConstraint.RoleSequences.Add(setComparisonConstraintRoleSequence.Id);
+                                }
+                                break;
+                            default:
+                                this.UnknownContentHandler.Handle(subtree);
+                                break;
+                        }
+                    }
+                }
+            }
         }
     }
 }

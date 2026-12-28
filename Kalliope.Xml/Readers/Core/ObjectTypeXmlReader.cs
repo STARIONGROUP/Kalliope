@@ -81,11 +81,7 @@ namespace Kalliope.Xml.Readers
                     switch (localName)
                     {
                         case "Definitions":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                this.ReadDefinitions(objectType, definitionSubtree, modelThings);
-                            }
+                            objectType.Definition = this.ReadDefinitions(objectType, reader, modelThings);
                             break;
                         case "Abbreviations":
 	                        using (var abbreviationsSubtree = reader.ReadSubtree())
@@ -94,12 +90,8 @@ namespace Kalliope.Xml.Readers
 		                        this.ReadAbbreviations(objectType, abbreviationsSubtree, modelThings);
 	                        }
 	                        break;
-						case "Notes":
-                            using (var notesSubtree = reader.ReadSubtree())
-                            {
-                                notesSubtree.MoveToContent();
-                                this.ReadNotes(objectType, notesSubtree, modelThings);
-                            }
+                        case "Notes":
+                            objectType.Note = this.ReadNotes(objectType, reader, modelThings);
                             break;
                         case "PlayedRoles":
                             using (var roleSubtree = reader.ReadSubtree())
@@ -150,11 +142,7 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         case "Extensions":
-                            using (var extensionsSubtree = reader.ReadSubtree())
-                            {
-                                extensionsSubtree.MoveToContent();
-                                this.ReadExtensions(objectType, extensionsSubtree, modelThings);
-                            }
+                            this.ReadExtensions(objectType, reader, modelThings);
                             break;
                         case "CardinalityRestriction":
 	                        using (var cardinalityRestrictionSubtree = reader.ReadSubtree())
@@ -209,47 +197,6 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
-        /// reads the contained <see cref="Definition"/>s
-        /// </summary>
-        /// <param name="objectType">
-        /// The container <see cref="ObjectType"/> of the <see cref="Definition"/>
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadDefinitions(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Definition":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
-                                definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
-                                definition.Container = objectType.Id;
-                                objectType.Definition = definition.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
         /// reads the contained <see cref="NameAlias"/>es
         /// </summary>
         /// <param name="objectType">
@@ -288,48 +235,6 @@ namespace Kalliope.Xml.Readers
 			        }
 		        }
 	        }
-        }
-
-		/// <summary>
-		/// reads the contained <see cref="Note"/>s
-		/// </summary>
-		/// <param name="objectType">
-		/// The container <see cref="ObjectType"/> of the <see cref="Definition"/>
-		/// </param>
-		/// <param name="reader">
-		/// an instance of <see cref="XmlReader"/> used to read the .orm file
-		/// </param>
-		/// <param name="modelThings">
-		/// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-		/// </param>
-		private void ReadNotes(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Note":
-
-                            using (var noteSubtree = reader.ReadSubtree())
-                            {
-                                noteSubtree.MoveToContent();
-                                var note = new Note();
-                                var noteXmlReader = new NoteXmlReader(this.UnknownContentHandler);
-                                noteXmlReader.ReadXml(note, noteSubtree, modelThings);
-                                note.Container = objectType.Id;
-                                objectType.Note = note.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
         }
 
         /// <summary>
@@ -411,48 +316,6 @@ namespace Kalliope.Xml.Readers
                                 valueTypeValueConstraintXmlReader.ReadXml(valueTypeValueConstraint, valueConstraintSubtree, modelThings);
                                 valueTypeValueConstraint.Container = objectType.Id;
                                 objectType.ValueConstraint = valueTypeValueConstraint.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// reads the <see cref="Extension"/>s
-        /// </summary>
-        /// <param name="objectType">
-        /// The <see cref="ObjectType"/> that contains the <see cref="Extension"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadExtensions(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "CustomProperty":
-
-                            using (var customPropertySubtree = reader.ReadSubtree())
-                            {
-                                customPropertySubtree.MoveToContent();
-                                var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
-                                customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
-                                customProperty.Container = objectType.Id;
-                                objectType.Extensions.Add(customProperty.Id);
                             }
                             break;
                         default:

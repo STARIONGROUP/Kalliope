@@ -58,5 +58,32 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(exclusionConstraint, reader, modelThings);
         }
+
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="ExclusionConstraint"/>
+        /// </summary>
+        /// <param name="setComparisonConstraint">
+        /// The <see cref="ExclusionConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(SetComparisonConstraint setComparisonConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            var exclusionConstraint = (ExclusionConstraint)setComparisonConstraint;
+
+            switch (reader.LocalName)
+            {
+                case "ExclusiveOrMandatoryConstraint":
+                    exclusionConstraint.ExclusiveOrMandatoryConstraint = reader.GetAttribute("ref");
+                    break;
+                default:
+                    base.ReadElement(setComparisonConstraint, reader, modelThings);
+                    break;
+            }
+        }
     }
 }

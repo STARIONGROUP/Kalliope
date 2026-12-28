@@ -94,6 +94,22 @@ namespace Kalliope.Xml.Tests.Corpus
         private readonly ConcurrentBag<string> unnoticedElements = new ConcurrentBag<string>();
 
         /// <summary>
+        /// The attribute values that the readers reported as ignored
+        /// </summary>
+        private readonly ConcurrentBag<string> ignoredValues = new ConcurrentBag<string>();
+
+        /// <summary>
+        /// Gets the attribute values that the readers reported as ignored, ordered
+        /// </summary>
+        public IReadOnlyList<string> IgnoredValues
+        {
+            get
+            {
+                return this.ignoredValues.OrderBy(x => x, StringComparer.Ordinal).ToList();
+            }
+        }
+
+        /// <summary>
         /// Gets the elements that were not inspected by any reader and not reported as skipped either, ordered.
         /// Elements inside a skipped or unnoticed element are not included
         /// </summary>
@@ -248,6 +264,11 @@ namespace Kalliope.Xml.Tests.Corpus
             using (var recordingXmlReader = new RecordingXmlReader(xmlReader, readAttributes, readElements, inspectedElements))
             {
                 ReadModelThings(recordingXmlReader, skippedElementLogger);
+            }
+
+            foreach (var (element, attribute, value) in skippedElementLogger.IgnoredValues)
+            {
+                this.ignoredValues.Add($"{relativePath} | {element} @{attribute} {value}");
             }
 
             var document = XDocument.Load(path, LoadOptions.SetLineInfo);

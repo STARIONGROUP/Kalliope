@@ -57,94 +57,75 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(setConstraint, reader, modelThings);
-        }
 
-        /// <summary>
-        /// Reads <see cref="Role"/> sequences from the .orm file
-        /// </summary>
-        /// <param name="setConstraint">
-        /// The <see cref="SetConstraint"/> that contains the <see cref="Role"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        protected void ReadRoleSequences(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
-        {
+            setConstraint.Modality = this.ReadEnumAttribute(reader, "Modality", setConstraint.Modality);
+
             while (reader.Read())
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)
                 {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Role":
-                            using (var roleProxySubTree = reader.ReadSubtree())
-                            {
-                                roleProxySubTree.MoveToContent();
-                                var roleProxy = new RoleProxy();
-                                var roleProxyXmlReader = new RoleProxyXmlReader(this.UnknownContentHandler);
-                                roleProxyXmlReader.ReadXml(roleProxy, roleProxySubTree, modelThings);
-                                roleProxy.Container = setConstraint.Id;
-
-                                // the id is optional in the ORM2 schema
-                                if (string.IsNullOrEmpty(roleProxy.Id))
-                                {
-                                    roleProxy.Id = $"{setConstraint.Id}:{setConstraint.Roles.Count}:{roleProxy.TargetRole}";
-                                }
-
-                                setConstraint.Roles.Add(roleProxy.Id);
-                            }
-                            break;
-                        case "JoinRule":
-                            using (var joinRuleSubtree = reader.ReadSubtree())
-                            {
-                                joinRuleSubtree.MoveToContent();
-                                this.ReadJoinRules(setConstraint, joinRuleSubtree, modelThings);
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-
+                    this.ReadElement(setConstraint, reader, modelThings);
                 }
             }
         }
 
-		/// <summary>
-		/// Reads <see cref="ConstraintRoleSequenceJoinPath"/> sequences from the .orm file
-		/// </summary>
-		/// <param name="setConstraint">
-		/// The <see cref="SetConstraint"/> that contains the <see cref="ConstraintRoleSequenceJoinPath"/>s
-		/// </param>
-		/// <param name="reader">
-		/// an instance of <see cref="XmlReader"/> used to read the .orm file
-		/// </param>
-		private void ReadJoinRules(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
+        /// <summary>
+        /// Reads an element that is contained by the <see cref="SetConstraint"/>
+        /// </summary>
+        /// <param name="setConstraint">
+        /// The <see cref="SetConstraint"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
         {
-            while (reader.Read())
+            switch (reader.LocalName)
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
+                case "Definitions":
+                    setConstraint.Definition = this.ReadDefinitions(setConstraint, reader, modelThings);
+                    break;
+                case "Notes":
+                    setConstraint.Note = this.ReadNotes(setConstraint, reader, modelThings);
+                    break;
+                case "RoleSequence":
+                    this.ReadRoleSequence(setConstraint, reader, modelThings);
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(setConstraint, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
 
-                    switch (localName)
+        /// <summary>
+        /// Reads the role sequence of the <see cref="SetConstraint"/>, which has no identifier of its own
+        /// </summary>
+        /// <param name="setConstraint">
+        /// The <see cref="SetConstraint"/> that contains the role sequence
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadRoleSequence(SetConstraint setConstraint, XmlReader reader, List<ModelThing> modelThings)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
                     {
-                        case "JoinPath":
-                            using (var joinPathSubTree = reader.ReadSubtree())
-                            {
-                                joinPathSubTree.MoveToContent();
-                                var constraintRoleSequenceJoinPath = new ConstraintRoleSequenceJoinPath();
-                                var constraintRoleSequenceJoinPathXmlReader = new ConstraintRoleSequenceJoinPathXmlReader(this.UnknownContentHandler);
-                                constraintRoleSequenceJoinPathXmlReader.ReadXml(constraintRoleSequenceJoinPath, joinPathSubTree, modelThings);
-                                constraintRoleSequenceJoinPath.Container = setConstraint.Id;
-                                setConstraint.JoinPath = constraintRoleSequenceJoinPath.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
+                        this.ReadRoleSequenceElement(setConstraint, subtree, modelThings);
                     }
                 }
             }

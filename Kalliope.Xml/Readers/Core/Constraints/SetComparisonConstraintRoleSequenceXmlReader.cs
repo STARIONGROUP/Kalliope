@@ -20,6 +20,9 @@
 
 namespace Kalliope.Xml.Readers
 {
+    using System.Collections.Generic;
+    using System.Xml;
+
     using Kalliope.DTO;
 
     /// <summary>
@@ -37,6 +40,31 @@ namespace Kalliope.Xml.Readers
         public SetComparisonConstraintRoleSequenceXmlReader(UnknownContentHandler unknownContentHandler)
             : base(unknownContentHandler)
         {
+        }
+
+        /// <summary>
+        /// Reads the properties of the provided <see cref="SetComparisonConstraintRoleSequence"/> from the <see cref="XmlReader"/>
+        /// </summary>
+        /// <param name="setComparisonConstraintRoleSequence">
+        /// The subject <see cref="SetComparisonConstraintRoleSequence"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        public void ReadXml(SetComparisonConstraintRoleSequence setComparisonConstraintRoleSequence, XmlReader reader, List<ModelThing> modelThings)
+        {
+            base.ReadXml(setComparisonConstraintRoleSequence, reader, modelThings);
+
+            while (reader.Read())
+            {
+                if (reader.MoveToContent() == XmlNodeType.Element)
+                {
+                    this.ReadRoleSequenceElement(setComparisonConstraintRoleSequence, reader, modelThings);
+                }
+            }
         }
     }
 }

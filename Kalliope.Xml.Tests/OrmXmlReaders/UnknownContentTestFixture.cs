@@ -27,6 +27,7 @@ namespace Kalliope.Xml.Tests
     using System.Text;
     using System.Xml;
 
+    using Kalliope.Common;
     using Kalliope.DTO;
     using Kalliope.Xml.Readers;
 
@@ -291,6 +292,56 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that a value that is not the name of an enumeration literal is logged and ignored, and that it causes an
+        /// exception when the reader is strict. Numbers, lists and names in another case are not valid in an .orm file either
+        /// </summary>
+        /// <param name="value">
+        /// The value that is not a literal
+        /// </param>
+        [TestCase("Unknown")]
+        [TestCase("acyclic")]
+        [TestCase("99")]
+        [TestCase("1")]
+        [TestCase("Reflexive,Irreflexive")]
+        [TestCase("")]
+        public void Verify_that_a_value_that_is_not_an_enumeration_literal_is_not_hidden(string value)
+        {
+            var content = $"<orm:Constraints>\n<orm:RingConstraint id=\"_R\" Name=\"RingConstraint1\" Type=\"{value}\"/></orm:Constraints>";
+
+            var ringConstraint = this.ReadModel(content).OfType<RingConstraint>().Single();
+
+            Assert.That(ringConstraint.RingType, Is.EqualTo(RingConstraintType.Undefined));
+            Assert.That(this.logger.IgnoredValues, Is.EqualTo(new[] { ("orm:RingConstraint", "Type", value) }));
+            Assert.That(this.logger.SkippedElements, Is.Empty);
+
+            this.ormXmlReader.Strict = true;
+
+            Assert.That(() => this.ReadModel(content), Throws.TypeOf<NotSupportedException>().With.Message.Contains($"'{value}'").And.Message.Contains("Type").And.Message.Contains("orm:RingConstraint").And.Message.Contains("line 4"));
+        }
+
+        /// <summary>
+        /// Verifies that the object types to which a custom property applies are read, and that a name that is not known is
+        /// logged and ignored without an effect on the others
+        /// </summary>
+        [Test]
+        public void Verify_that_an_unknown_name_in_a_list_of_enumeration_literals_is_logged()
+        {
+            const string file = "<ormRoot:ORM2 xmlns:ormRoot='http://schemas.neumont.edu/ORM/2006-04/ORMRoot' xmlns:orm='http://schemas.neumont.edu/ORM/2006-04/ORMCore' xmlns:cp='http://schemas.neumont.edu/ORM/2007-11/CustomProperties'>"
+                                + "<orm:ORMModel id='_M'/><cp:CustomPropertyGroup id='_G' name='Group' isDefault='false'><cp:PropertyDefinitions>"
+                                + "<cp:Definition id='_D' name='Property' category='Category' dataType='CustomEnumeration' ORMTypes='EntityType, Unknown, Role'/>"
+                                + "</cp:PropertyDefinitions></cp:CustomPropertyGroup></ormRoot:ORM2>";
+
+            using (var stream = new MemoryStream(Encoding.UTF8.GetBytes(file)))
+            {
+                var definition = this.ormXmlReader.Read(stream).OfType<CustomPropertyDefinition>().Single();
+
+                Assert.That(definition.DataType, Is.EqualTo(CustomPropertyDataType.CustomEnumeration));
+                Assert.That(definition.ORMTypes, Is.EqualTo(new[] { ORMType.EntityType, ORMType.Role }));
+                Assert.That(this.logger.IgnoredValues, Is.EqualTo(new[] { ("cp:Definition", "ORMTypes", "Unknown") }));
+            }
+        }
+
+        /// <summary>
         /// Verifies that a missing argument causes an <see cref="ArgumentNullException"/>
         /// </summary>
         [Test]
@@ -304,6 +355,7 @@ namespace Kalliope.Xml.Tests
 
             Assert.That(() => unknownContentHandler.Handle(null), Throws.ArgumentNullException);
             Assert.That(() => unknownContentHandler.HandleChildElements(null), Throws.ArgumentNullException);
+            Assert.That(() => unknownContentHandler.HandleAttributeValue(null, "Type", "Value"), Throws.ArgumentNullException);
         }
 
         /// <summary>

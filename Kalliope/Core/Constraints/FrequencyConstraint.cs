@@ -53,6 +53,7 @@ namespace Kalliope.Core
         /// </summary>
         /// <remarks>
         /// (DSL) The maximum number of occurrences for each instance that plays the restricted roles
+        /// The value is 0 when there is no maximum
         /// </remarks>
         [Description("The maximum number of occurrences for each instance that plays the restricted roles")]
         [Property(name: "MaxFrequency", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "2", typeName: "")]

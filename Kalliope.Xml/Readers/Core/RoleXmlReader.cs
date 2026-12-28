@@ -20,7 +20,6 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System;
     using System.Collections.Generic;
     using System.Xml;
 
@@ -66,11 +65,7 @@ namespace Kalliope.Xml.Readers
                 role.IsMandatory = XmlConvert.ToBoolean(isMandatory);
             }
 
-            var multiplicityAttribute = reader.GetAttribute("_Multiplicity");
-            if (Enum.TryParse(multiplicityAttribute, out Multiplicity multiplicity))
-            {
-                role.Multiplicity = multiplicity;
-            }
+            role.Multiplicity = this.ReadEnumAttribute(reader, "_Multiplicity", role.Multiplicity);
 
             using (var roleSubtree = reader.ReadSubtree())
             {
@@ -102,62 +97,17 @@ namespace Kalliope.Xml.Readers
 
                                 break;
 
+                            case "CardinalityRestriction":
+                                this.ReadCardinalityRestriction(role, reader, modelThings);
+                                break;
                             case "Extensions":
-                                using (var extensionsSubtree = reader.ReadSubtree())
-                                {
-                                    extensionsSubtree.MoveToContent();
-                                    this.ReadExtensions(role, extensionsSubtree, modelThings);
-                                }
+                                this.ReadExtensions(role, reader, modelThings);
                                 break;
 
                             default:
                                 this.UnknownContentHandler.Handle(roleSubtree);
                                 break;
                         }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// reads the <see cref="Extension"/>s
-        /// </summary>
-        /// <param name="role">
-        /// The <see cref="Role"/> that contains the <see cref="Extension"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadExtensions(Role role, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "CustomProperty":
-
-                            using (var customPropertySubtree = reader.ReadSubtree())
-                            {
-                                customPropertySubtree.MoveToContent();
-                                var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
-                                customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
-                                customProperty.Container = role.Id;
-                                role.Extensions.Add(customProperty.Id);
-                            }
-
-                            break;
-
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
                     }
                 }
             }
@@ -200,6 +150,50 @@ namespace Kalliope.Xml.Readers
                         default:
                             this.UnknownContentHandler.Handle(reader);
                             break;
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Reads the <see cref="UnaryRoleCardinalityConstraint"/> of the <see cref="Role"/>
+        /// </summary>
+        /// <param name="role">
+        /// The <see cref="Role"/> that contains the <see cref="UnaryRoleCardinalityConstraint"/>
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadCardinalityRestriction(Role role, XmlReader reader, List<ModelThing> modelThings)
+        {
+            using (var subtree = reader.ReadSubtree())
+            {
+                subtree.MoveToContent();
+
+                while (subtree.Read())
+                {
+                    if (subtree.MoveToContent() == XmlNodeType.Element)
+                    {
+                        switch (subtree.LocalName)
+                        {
+                            case "UnaryRoleCardinalityConstraint":
+                                using (var cardinalityConstraintSubtree = subtree.ReadSubtree())
+                                {
+                                    cardinalityConstraintSubtree.MoveToContent();
+                                    var cardinalityConstraint = new UnaryRoleCardinalityConstraint();
+                                    var cardinalityConstraintXmlReader = new UnaryRoleCardinalityConstraintXmlReader(this.UnknownContentHandler);
+                                    cardinalityConstraintXmlReader.ReadXml(cardinalityConstraint, cardinalityConstraintSubtree, modelThings);
+                                    cardinalityConstraint.Container = role.Id;
+                                    role.Cardinality = cardinalityConstraint.Id;
+                                }
+                                break;
+                            default:
+                                this.UnknownContentHandler.Handle(subtree);
+                                break;
+                        }
                     }
                 }
             }

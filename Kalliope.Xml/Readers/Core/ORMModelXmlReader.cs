@@ -66,18 +66,10 @@ namespace Kalliope.Xml.Readers
                     switch (localName)
                     {
                         case "Definitions":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                this.ReadDefinitions(ormModel, definitionSubtree, modelThings);
-                            }
+                            ormModel.Definition = this.ReadDefinitions(ormModel, reader, modelThings);
                             break;
                         case "Notes":
-                            using (var notesSubtree = reader.ReadSubtree())
-                            {
-                                notesSubtree.MoveToContent();
-                                this.ReadNotes(ormModel, notesSubtree, modelThings);
-                            }
+                            ormModel.Note = this.ReadNotes(ormModel, reader, modelThings);
                             break;
                         case "Objects":
                             using (var objectsSubtree = reader.ReadSubtree())
@@ -150,94 +142,7 @@ namespace Kalliope.Xml.Readers
 	                        }
 	                        break;
                         case "Extensions":
-                            using (var extensionsSubtree = reader.ReadSubtree())
-                            {
-                                extensionsSubtree.MoveToContent();
-                                this.ReadExtensions(ormModel, extensionsSubtree, modelThings);
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// reads the contained <see cref="Definition"/>s
-        /// </summary>
-        /// <param name="ormModel">
-        /// The container <see cref="OrmModel"/> of the <see cref="Definition"/>
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadDefinitions(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Definition":
-                            using (var definitionSubtree = reader.ReadSubtree())
-                            {
-                                definitionSubtree.MoveToContent();
-                                var definition = new Definition();
-                                var definitionXmlReader = new DefinitionXmlReader(this.UnknownContentHandler);
-                                definitionXmlReader.ReadXml(definition, definitionSubtree, modelThings);
-                                definition.Container = ormModel.Id;
-                                ormModel.Definition = definition.Id;
-                            }
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// reads the contained <see cref="Note"/>s
-        /// </summary>
-        /// <param name="ormModel">
-        /// The container <see cref="OrmModel"/> of the <see cref="Definition"/>
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadNotes(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "Note":
-
-                            using (var noteSubtree = reader.ReadSubtree())
-                            {
-                                noteSubtree.MoveToContent();
-                                var note = new Note();
-                                var noteXmlReader = new NoteXmlReader(this.UnknownContentHandler);
-                                noteXmlReader.ReadXml(note, noteSubtree, modelThings);
-                                note.Container = ormModel.Id;
-                                ormModel.Note = note.Id;
-                            }
+                            this.ReadExtensions(ormModel, reader, modelThings);
                             break;
                         default:
                             this.UnknownContentHandler.Handle(reader);
@@ -1070,50 +975,6 @@ namespace Kalliope.Xml.Readers
 			        }
                 }
 	        }
-        }
-
-        /// <summary>
-        /// reads the <see cref="Extension"/>s
-        /// </summary>
-        /// <param name="ormModel">
-        /// The <see cref="OrmModel"/> that contains the <see cref="Extension"/>s
-        /// </param>
-        /// <param name="reader">
-        /// an instance of <see cref="XmlReader"/> used to read the .orm file
-        /// </param>
-        /// <param name="modelThings">
-        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
-        /// </param>
-        private void ReadExtensions(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
-        {
-            while (reader.Read())
-            {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
-                    {
-                        case "CustomProperty":
-
-                            using (var customPropertySubtree = reader.ReadSubtree())
-                            {
-                                customPropertySubtree.MoveToContent();
-                                var customProperty = new CustomProperty();
-                                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
-                                customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
-                                customProperty.Container = ormModel.Id;
-                                ormModel.Extensions.Add(customProperty.Id);
-                            }
-
-                            break;
-
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
-            }
         }
 	}
 }
