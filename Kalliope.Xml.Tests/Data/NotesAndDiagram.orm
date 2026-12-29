@@ -376,6 +376,12 @@
 			</orm:ModelNote>
 		</orm:ModelNotes>
 	</orm:ORMModel>
+	<orm:DisplayState id="_DisplayState">
+		<orm:ORMModel ref="_Model"/>
+		<orm:GlobalDisplayOptions>
+			<ormDiagram:ORMDiagramDisplayOptions id="_DisplayOptions" DisplayRoleNames="Off"/>
+		</orm:GlobalDisplayOptions>
+	</orm:DisplayState>
 	<ormDiagram:ORMDiagram id="_Diagram" IsCompleteView="false" Name="Projects" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068" DisplayRoleNames="Off" DisplayReverseReadings="OnlyOneReading" DisplayReadingDirection="Rotated">
 		<ormDiagram:Shapes>
 			<ormDiagram:ObjectTypeShape id="_Employee.Shape" IsExpanded="true" AbsoluteBounds="1.2, 1.8205, 0.8, 0.359" DisplayRelatedTypes="AttachNoTypes">

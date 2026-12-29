@@ -92,6 +92,16 @@ namespace Kalliope.Xml.Readers
                                 this.ReadConstraints(ormModel, constraintsSubTree, modelThings);
                             }
                             break;
+                        case "GeneralRules":
+                            this.ReadContainedElements(reader, "DynamicRule", element =>
+                            {
+                                var dynamicRule = new DynamicRule();
+                                var dynamicRuleXmlReader = new DynamicRuleXmlReader(this.UnknownContentHandler);
+                                dynamicRuleXmlReader.ReadXml(dynamicRule, element, modelThings);
+                                dynamicRule.Container = ormModel.Id;
+                                ormModel.GeneralRules.Add(dynamicRule.Id);
+                            });
+                            break;
                         case "DataTypes":
                             using (var dataTypesSubtree = reader.ReadSubtree())
                             {

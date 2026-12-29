@@ -146,10 +146,30 @@ namespace Kalliope.Dal
 
             poco.Name = dto.Name;
 
+            if (poco.NegationExclusionConstraint != null && poco.NegationExclusionConstraint.Id != dto.NegationExclusionConstraint)
+            {
+                poco.NegationExclusionConstraint = null;
+            }
+
+            if (poco.NegationMandatoryConstraint != null && poco.NegationMandatoryConstraint.Id != dto.NegationMandatoryConstraint)
+            {
+                poco.NegationMandatoryConstraint = null;
+            }
+
+            if (poco.NegationUnaryFactType != null && poco.NegationUnaryFactType.Id != dto.NegationUnaryFactType)
+            {
+                poco.NegationUnaryFactType = null;
+            }
+
             if (poco.Note != null && poco.Note.Id != dto.Note)
             {
                 identifiersOfObjectsToDelete.Add(poco.Note.Id);
                 poco.Note = null;
+            }
+
+            if (poco.PositiveUnaryFactType != null && poco.PositiveUnaryFactType.Id != dto.PositiveUnaryFactType)
+            {
+                poco.PositiveUnaryFactType = null;
             }
 
             var readingOrdersToDelete = poco.ReadingOrders.Select(x => x.Id).Except(dto.ReadingOrders).ToList();
@@ -173,6 +193,8 @@ namespace Kalliope.Dal
                 var roleBase = poco.Roles.Single(x => x.Id == identifier);
                 poco.Roles.Remove(roleBase);
             }
+
+            poco.UnaryPattern = dto.UnaryPattern;
 
             return identifiersOfObjectsToDelete;
         }
@@ -286,9 +308,29 @@ namespace Kalliope.Dal
                 poco.InternalUniquenessConstraintRequiredError = (FactTypeRequiresInternalUniquenessConstraintError)lazyPoco.Value;
             }
 
+            if (poco.NegationExclusionConstraint == null && !string.IsNullOrEmpty(dto.NegationExclusionConstraint) && cache.TryGetValue(dto.NegationExclusionConstraint, out lazyPoco))
+            {
+                poco.NegationExclusionConstraint = (ExclusionConstraint)lazyPoco.Value;
+            }
+
+            if (poco.NegationMandatoryConstraint == null && !string.IsNullOrEmpty(dto.NegationMandatoryConstraint) && cache.TryGetValue(dto.NegationMandatoryConstraint, out lazyPoco))
+            {
+                poco.NegationMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
+            }
+
+            if (poco.NegationUnaryFactType == null && !string.IsNullOrEmpty(dto.NegationUnaryFactType) && cache.TryGetValue(dto.NegationUnaryFactType, out lazyPoco))
+            {
+                poco.NegationUnaryFactType = (FactType)lazyPoco.Value;
+            }
+
             if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
             {
                 poco.Note = (Note)lazyPoco.Value;
+            }
+
+            if (poco.PositiveUnaryFactType == null && !string.IsNullOrEmpty(dto.PositiveUnaryFactType) && cache.TryGetValue(dto.PositiveUnaryFactType, out lazyPoco))
+            {
+                poco.PositiveUnaryFactType = (FactType)lazyPoco.Value;
             }
 
             var readingOrdersToAdd = dto.ReadingOrders.Except(poco.ReadingOrders.Select(x => x.Id));

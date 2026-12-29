@@ -33,6 +33,7 @@ namespace Kalliope.Core
     [Description("A top level role path starting at a root object type. Provides a context for subpaths, functions, and constraints specific to this path")]
     [Domain(isAbstract: false, general: "RolePath")]
     [Container(typeName: "RolePathOwner", propertyName: "OwnedLeadRolePaths")]
+    [Container(typeName: "DynamicRule", propertyName: "LeadRolePath")]
     public class LeadRolePath : RolePath
     {
         /// <summary>

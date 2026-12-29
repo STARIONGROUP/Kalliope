@@ -65,6 +65,7 @@ namespace Kalliope.Dal
                 Name = dto.Name,
                 PreferredIdentificationPath = dto.PreferredIdentificationPath,
                 ProvidesPreferredIdentifier = dto.ProvidesPreferredIdentifier,
+                UnaryPattern = dto.UnaryPattern,
             };
 
             return subtypeFact;

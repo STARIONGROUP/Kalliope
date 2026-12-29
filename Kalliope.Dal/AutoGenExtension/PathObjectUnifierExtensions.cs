@@ -84,6 +84,12 @@ namespace Kalliope.Dal
                 poco.CompatibilityError = null;
             }
 
+            if (poco.DynamicObjectAddPartialIdentifierError != null && poco.DynamicObjectAddPartialIdentifierError.Id != dto.DynamicObjectAddPartialIdentifierError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DynamicObjectAddPartialIdentifierError.Id);
+                poco.DynamicObjectAddPartialIdentifierError = null;
+            }
+
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
@@ -97,6 +103,12 @@ namespace Kalliope.Dal
             {
                 var extension = poco.Extensions.Single(x => x.Id == identifier);
                 poco.Extensions.Remove(extension);
+            }
+
+            if (poco.MismatchedDynamicStateError != null && poco.MismatchedDynamicStateError.Id != dto.MismatchedDynamicStateError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.MismatchedDynamicStateError.Id);
+                poco.MismatchedDynamicStateError = null;
             }
 
             var pathedRolesToDelete = poco.PathedRoles.Select(x => x.Id).Except(dto.PathedRoles).ToList();
@@ -165,6 +177,11 @@ namespace Kalliope.Dal
                 poco.CompatibilityError = (PathObjectUnifierRequiresCompatibleObjectTypesError)lazyPoco.Value;
             }
 
+            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out lazyPoco))
+            {
+                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyPoco.Value;
+            }
+
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
             foreach (var identifier in extensionModelErrorsToAdd)
             {
@@ -183,6 +200,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.MismatchedDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedDynamicStateError) && cache.TryGetValue(dto.MismatchedDynamicStateError, out lazyPoco))
+            {
+                poco.MismatchedDynamicStateError = (ObjectUnifierMismatchedDynamicStateError)lazyPoco.Value;
             }
 
             var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));

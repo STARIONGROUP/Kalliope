@@ -57,7 +57,10 @@ namespace Kalliope.Dal
 
             var supertypeMetaRole = new Kalliope.Core.SupertypeMetaRole()
             {
+                DefaultState = dto.DefaultState,
+                DefaultValue = dto.DefaultValue,
                 Id = dto.Id,
+                InvariantDefaultValue = dto.InvariantDefaultValue,
                 IsMandatory = dto.IsMandatory,
                 MandatoryConstraintModality = dto.MandatoryConstraintModality,
                 MandatoryConstraintName = dto.MandatoryConstraintName,

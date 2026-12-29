@@ -191,6 +191,18 @@ namespace Kalliope.Dal
                     var decimalNumericDataType = dto as Kalliope.DTO.DecimalNumericDataType;
                     var decimalNumericDataTypeFactory = new DecimalNumericDataTypeFactory();
                     return decimalNumericDataTypeFactory.Create(decimalNumericDataType);
+                case "DefaultValueMismatchError":
+                    var defaultValueMismatchError = dto as Kalliope.DTO.DefaultValueMismatchError;
+                    var defaultValueMismatchErrorFactory = new DefaultValueMismatchErrorFactory();
+                    return defaultValueMismatchErrorFactory.Create(defaultValueMismatchError);
+                case "DefaultValueOutOfRangeError":
+                    var defaultValueOutOfRangeError = dto as Kalliope.DTO.DefaultValueOutOfRangeError;
+                    var defaultValueOutOfRangeErrorFactory = new DefaultValueOutOfRangeErrorFactory();
+                    return defaultValueOutOfRangeErrorFactory.Create(defaultValueOutOfRangeError);
+                case "DefaultValueValueTypeDetachedError":
+                    var defaultValueValueTypeDetachedError = dto as Kalliope.DTO.DefaultValueValueTypeDetachedError;
+                    var defaultValueValueTypeDetachedErrorFactory = new DefaultValueValueTypeDetachedErrorFactory();
+                    return defaultValueValueTypeDetachedErrorFactory.Create(defaultValueValueTypeDetachedError);
                 case "Definition":
                     var definition = dto as Kalliope.DTO.Definition;
                     var definitionFactory = new DefinitionFactory();
@@ -231,6 +243,38 @@ namespace Kalliope.Dal
                     var duplicateReadingSignatureError = dto as Kalliope.DTO.DuplicateReadingSignatureError;
                     var duplicateReadingSignatureErrorFactory = new DuplicateReadingSignatureErrorFactory();
                     return duplicateReadingSignatureErrorFactory.Create(duplicateReadingSignatureError);
+                case "DynamicActionRoleUndeclaredObjectError":
+                    var dynamicActionRoleUndeclaredObjectError = dto as Kalliope.DTO.DynamicActionRoleUndeclaredObjectError;
+                    var dynamicActionRoleUndeclaredObjectErrorFactory = new DynamicActionRoleUndeclaredObjectErrorFactory();
+                    return dynamicActionRoleUndeclaredObjectErrorFactory.Create(dynamicActionRoleUndeclaredObjectError);
+                case "DynamicAddFactTypeUnboundRolesError":
+                    var dynamicAddFactTypeUnboundRolesError = dto as Kalliope.DTO.DynamicAddFactTypeUnboundRolesError;
+                    var dynamicAddFactTypeUnboundRolesErrorFactory = new DynamicAddFactTypeUnboundRolesErrorFactory();
+                    return dynamicAddFactTypeUnboundRolesErrorFactory.Create(dynamicAddFactTypeUnboundRolesError);
+                case "DynamicObjectAddPartialIdentifierError":
+                    var dynamicObjectAddPartialIdentifierError = dto as Kalliope.DTO.DynamicObjectAddPartialIdentifierError;
+                    var dynamicObjectAddPartialIdentifierErrorFactory = new DynamicObjectAddPartialIdentifierErrorFactory();
+                    return dynamicObjectAddPartialIdentifierErrorFactory.Create(dynamicObjectAddPartialIdentifierError);
+                case "DynamicObjectificationAddRequiresLinkFactTypesError":
+                    var dynamicObjectificationAddRequiresLinkFactTypesError = dto as Kalliope.DTO.DynamicObjectificationAddRequiresLinkFactTypesError;
+                    var dynamicObjectificationAddRequiresLinkFactTypesErrorFactory = new DynamicObjectificationAddRequiresLinkFactTypesErrorFactory();
+                    return dynamicObjectificationAddRequiresLinkFactTypesErrorFactory.Create(dynamicObjectificationAddRequiresLinkFactTypesError);
+                case "DynamicRule":
+                    var dynamicRule = dto as Kalliope.DTO.DynamicRule;
+                    var dynamicRuleFactory = new DynamicRuleFactory();
+                    return dynamicRuleFactory.Create(dynamicRule);
+                case "DynamicRuleDisjunctionRequiresPositiveEventError":
+                    var dynamicRuleDisjunctionRequiresPositiveEventError = dto as Kalliope.DTO.DynamicRuleDisjunctionRequiresPositiveEventError;
+                    var dynamicRuleDisjunctionRequiresPositiveEventErrorFactory = new DynamicRuleDisjunctionRequiresPositiveEventErrorFactory();
+                    return dynamicRuleDisjunctionRequiresPositiveEventErrorFactory.Create(dynamicRuleDisjunctionRequiresPositiveEventError);
+                case "DynamicRuleNoDisjunctiveOrNegatedActionError":
+                    var dynamicRuleNoDisjunctiveOrNegatedActionError = dto as Kalliope.DTO.DynamicRuleNoDisjunctiveOrNegatedActionError;
+                    var dynamicRuleNoDisjunctiveOrNegatedActionErrorFactory = new DynamicRuleNoDisjunctiveOrNegatedActionErrorFactory();
+                    return dynamicRuleNoDisjunctiveOrNegatedActionErrorFactory.Create(dynamicRuleNoDisjunctiveOrNegatedActionError);
+                case "DynamicRuleRequiresEventAndActionError":
+                    var dynamicRuleRequiresEventAndActionError = dto as Kalliope.DTO.DynamicRuleRequiresEventAndActionError;
+                    var dynamicRuleRequiresEventAndActionErrorFactory = new DynamicRuleRequiresEventAndActionErrorFactory();
+                    return dynamicRuleRequiresEventAndActionErrorFactory.Create(dynamicRuleRequiresEventAndActionError);
                 case "ElementGrouping":
                     var elementGrouping = dto as Kalliope.DTO.ElementGrouping;
                     var elementGroupingFactory = new ElementGroupingFactory();
@@ -411,6 +455,10 @@ namespace Kalliope.Dal
                     var functionParameter = dto as Kalliope.DTO.FunctionParameter;
                     var functionParameterFactory = new FunctionParameterFactory();
                     return functionParameterFactory.Create(functionParameter);
+                case "GeneralRuleDuplicateNameError":
+                    var generalRuleDuplicateNameError = dto as Kalliope.DTO.GeneralRuleDuplicateNameError;
+                    var generalRuleDuplicateNameErrorFactory = new GeneralRuleDuplicateNameErrorFactory();
+                    return generalRuleDuplicateNameErrorFactory.Create(generalRuleDuplicateNameError);
                 case "GenerationState":
                     var generationState = dto as Kalliope.DTO.GenerationState;
                     var generationStateFactory = new GenerationStateFactory();
@@ -503,6 +551,14 @@ namespace Kalliope.Dal
                     var minValueMismatchError = dto as Kalliope.DTO.MinValueMismatchError;
                     var minValueMismatchErrorFactory = new MinValueMismatchErrorFactory();
                     return minValueMismatchErrorFactory.Create(minValueMismatchError);
+                case "MismatchedJoinDynamicStateError":
+                    var mismatchedJoinDynamicStateError = dto as Kalliope.DTO.MismatchedJoinDynamicStateError;
+                    var mismatchedJoinDynamicStateErrorFactory = new MismatchedJoinDynamicStateErrorFactory();
+                    return mismatchedJoinDynamicStateErrorFactory.Create(mismatchedJoinDynamicStateError);
+                case "MismatchedRolePlayerDynamicStateError":
+                    var mismatchedRolePlayerDynamicStateError = dto as Kalliope.DTO.MismatchedRolePlayerDynamicStateError;
+                    var mismatchedRolePlayerDynamicStateErrorFactory = new MismatchedRolePlayerDynamicStateErrorFactory();
+                    return mismatchedRolePlayerDynamicStateErrorFactory.Create(mismatchedRolePlayerDynamicStateError);
                 case "ModelBrowserColorGroupType":
                     var modelBrowserColorGroupType = dto as Kalliope.DTO.ModelBrowserColorGroupType;
                     var modelBrowserColorGroupTypeFactory = new ModelBrowserColorGroupTypeFactory();
@@ -587,6 +643,10 @@ namespace Kalliope.Dal
                     var objectTypeShape = dto as Kalliope.DTO.ObjectTypeShape;
                     var objectTypeShapeFactory = new ObjectTypeShapeFactory();
                     return objectTypeShapeFactory.Create(objectTypeShape);
+                case "ObjectUnifierMismatchedDynamicStateError":
+                    var objectUnifierMismatchedDynamicStateError = dto as Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError;
+                    var objectUnifierMismatchedDynamicStateErrorFactory = new ObjectUnifierMismatchedDynamicStateErrorFactory();
+                    return objectUnifierMismatchedDynamicStateErrorFactory.Create(objectUnifierMismatchedDynamicStateError);
                 case "ObjectUnifierRequiresCompatibleObjectTypesError":
                     var objectUnifierRequiresCompatibleObjectTypesError = dto as Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError;
                     var objectUnifierRequiresCompatibleObjectTypesErrorFactory = new ObjectUnifierRequiresCompatibleObjectTypesErrorFactory();
@@ -599,6 +659,10 @@ namespace Kalliope.Dal
                     var ormDiagram = dto as Kalliope.DTO.OrmDiagram;
                     var ormDiagramFactory = new OrmDiagramFactory();
                     return ormDiagramFactory.Create(ormDiagram);
+                case "OrmDiagramDisplayOptions":
+                    var ormDiagramDisplayOptions = dto as Kalliope.DTO.OrmDiagramDisplayOptions;
+                    var ormDiagramDisplayOptionsFactory = new OrmDiagramDisplayOptionsFactory();
+                    return ormDiagramDisplayOptionsFactory.Create(ormDiagramDisplayOptions);
                 case "OrmModel":
                     var ormModel = dto as Kalliope.DTO.OrmModel;
                     var ormModelFactory = new OrmModelFactory();
@@ -627,6 +691,10 @@ namespace Kalliope.Dal
                     var partialRoleSetDerivationProjectionError = dto as Kalliope.DTO.PartialRoleSetDerivationProjectionError;
                     var partialRoleSetDerivationProjectionErrorFactory = new PartialRoleSetDerivationProjectionErrorFactory();
                     return partialRoleSetDerivationProjectionErrorFactory.Create(partialRoleSetDerivationProjectionError);
+                case "PartialSubqueryParameterInputsError":
+                    var partialSubqueryParameterInputsError = dto as Kalliope.DTO.PartialSubqueryParameterInputsError;
+                    var partialSubqueryParameterInputsErrorFactory = new PartialSubqueryParameterInputsErrorFactory();
+                    return partialSubqueryParameterInputsErrorFactory.Create(partialSubqueryParameterInputsError);
                 case "PathConditionRoleValueConstraint":
                     var pathConditionRoleValueConstraint = dto as Kalliope.DTO.PathConditionRoleValueConstraint;
                     var pathConditionRoleValueConstraintFactory = new PathConditionRoleValueConstraintFactory();
@@ -831,6 +899,10 @@ namespace Kalliope.Dal
                     var subqueryParameterInput = dto as Kalliope.DTO.SubqueryParameterInput;
                     var subqueryParameterInputFactory = new SubqueryParameterInputFactory();
                     return subqueryParameterInputFactory.Create(subqueryParameterInput);
+                case "SubqueryParameterInputCompatibilityError":
+                    var subqueryParameterInputCompatibilityError = dto as Kalliope.DTO.SubqueryParameterInputCompatibilityError;
+                    var subqueryParameterInputCompatibilityErrorFactory = new SubqueryParameterInputCompatibilityErrorFactory();
+                    return subqueryParameterInputCompatibilityErrorFactory.Create(subqueryParameterInputCompatibilityError);
                 case "SubqueryParameterInputs":
                     var subqueryParameterInputs = dto as Kalliope.DTO.SubqueryParameterInputs;
                     var subqueryParameterInputsFactory = new SubqueryParameterInputsFactory();
@@ -903,6 +975,10 @@ namespace Kalliope.Dal
                     var tooManyRoleSequencesError = dto as Kalliope.DTO.TooManyRoleSequencesError;
                     var tooManyRoleSequencesErrorFactory = new TooManyRoleSequencesErrorFactory();
                     return tooManyRoleSequencesErrorFactory.Create(tooManyRoleSequencesError);
+                case "TrueLogicalDataType":
+                    var trueLogicalDataType = dto as Kalliope.DTO.TrueLogicalDataType;
+                    var trueLogicalDataTypeFactory = new TrueLogicalDataTypeFactory();
+                    return trueLogicalDataTypeFactory.Create(trueLogicalDataType);
                 case "TrueOrFalseLogicalDataType":
                     var trueOrFalseLogicalDataType = dto as Kalliope.DTO.TrueOrFalseLogicalDataType;
                     var trueOrFalseLogicalDataTypeFactory = new TrueOrFalseLogicalDataTypeFactory();
@@ -967,6 +1043,10 @@ namespace Kalliope.Dal
                     var valueRange = dto as Kalliope.DTO.ValueRange;
                     var valueRangeFactory = new ValueRangeFactory();
                     return valueRangeFactory.Create(valueRange);
+                case "ValueRangeOutOfRangeError":
+                    var valueRangeOutOfRangeError = dto as Kalliope.DTO.ValueRangeOutOfRangeError;
+                    var valueRangeOutOfRangeErrorFactory = new ValueRangeOutOfRangeErrorFactory();
+                    return valueRangeOutOfRangeErrorFactory.Create(valueRangeOutOfRangeError);
                 case "ValueRangeOverlapError":
                     var valueRangeOverlapError = dto as Kalliope.DTO.ValueRangeOverlapError;
                     var valueRangeOverlapErrorFactory = new ValueRangeOverlapErrorFactory();

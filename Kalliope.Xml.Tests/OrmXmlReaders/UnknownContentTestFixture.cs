@@ -235,7 +235,7 @@ namespace Kalliope.Xml.Tests
         /// The name of the element that is expected to be skipped
         /// </param>
         [TestCase("<orm:Grouping/>", "orm:Grouping")]
-        [TestCase("<orm:DisplayState id=\"_D\"><orm:GlobalDisplayOptions><orm:Deep/></orm:GlobalDisplayOptions></orm:DisplayState>", "orm:GlobalDisplayOptions")]
+        [TestCase("<orm:DisplayState id=\"_D\"><orm:GlobalDisplayOptions><orm:Deep/></orm:GlobalDisplayOptions></orm:DisplayState>", "orm:Deep")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:XmlSchemaCustomization/></orm:ElementOrganizations>", "orm:XmlSchemaCustomization")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:GlobalDefaultReferenceModeNaming/></orm:ElementOrganizations>", "orm:GlobalDefaultReferenceModeNaming")]
         [TestCase("<orm:ORMModel id=\"_M\"><orm:ModelErrors><orm:ORMElementsNotOnDiagramError id=\"_X\"><orm:Deep/></orm:ORMElementsNotOnDiagramError></orm:ModelErrors></orm:ORMModel>", "orm:ORMElementsNotOnDiagramError")]

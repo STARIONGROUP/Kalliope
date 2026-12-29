@@ -43,6 +43,7 @@ namespace Kalliope.DTO
         /// </summary>
         public PathedRole()
         {
+            this.DynamicRuleState = DynamicRuleNodeState.Current;
             this.Purpose = PathedRolePurpose.SameFactType;
         }
 
@@ -59,11 +60,67 @@ namespace Kalliope.DTO
         public string CorrelatingParent { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicActionRoleUndeclaredObjectError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicActionRoleUndeclaredObjectError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicActionRoleUndeclaredObjectError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicActionRoleUndeclaredObjectError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicAddFactTypeUnboundRolesError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicAddFactTypeUnboundRolesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicAddFactTypeUnboundRolesError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicAddFactTypeUnboundRolesError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicObjectAddPartialIdentifierError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicObjectificationAddRequiresLinkFactTypesError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectificationAddRequiresLinkFactTypesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectificationAddRequiresLinkFactTypesError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicObjectificationAddRequiresLinkFactTypesError { get; set; }
+
+        /// <summary>
+        /// Gets or sets a DynamicRuleState
+        /// </summary>
+        [Description("Specifies how the pathed role is used in a dynamic rule")]
+        [Property(name: "DynamicRuleState", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Current", typeName: "DynamicRuleNodeState", allowOverride: false, isOverride: false, isDerived: false)]
+        public DynamicRuleNodeState DynamicRuleState { get; set; }
+
+        /// <summary>
         /// Gets or sets a IsNegated
         /// </summary>
         [Description("A value indicating whether the path step is treated as a negation")]
         [Property(name: "IsNegated", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool IsNegated { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="MismatchedJoinDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedJoinDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MismatchedJoinDynamicStateError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string MismatchedJoinDynamicStateError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="MismatchedRolePlayerDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedRolePlayerDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MismatchedRolePlayerDynamicStateError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string MismatchedRolePlayerDynamicStateError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="PartialSubqueryParameterInputsError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "PartialSubqueryInputsError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PartialSubqueryParameterInputsError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string PartialSubqueryInputsError { get; set; }
 
         /// <summary>
         /// Gets or sets a Purpose

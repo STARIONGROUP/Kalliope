@@ -36,6 +36,7 @@ namespace Kalliope.Core
         public PathedRole()
         {
             this.Purpose = PathedRolePurpose.SameFactType;
+            this.DynamicRuleState = DynamicRuleNodeState.Current;
         }
 
         /// <summary>
@@ -72,5 +73,61 @@ namespace Kalliope.Core
         [Description("The pathed role that this pathed role is correlated with. Deprecated in the file format, replaced by the object unifiers of the lead role path")]
         [Property(name: "CorrelatingParent", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole")]
         public PathedRole CorrelatingParent { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value that specifies how the pathed role is used in a <see cref="DynamicRule"/>
+        /// </summary>
+        [Description("Specifies how the pathed role is used in a dynamic rule")]
+        [Property(name: "DynamicRuleState", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Current", typeName: "DynamicRuleNodeState")]
+        public DynamicRuleNodeState DynamicRuleState { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="PartialSubqueryParameterInputsError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "PartialSubqueryInputsError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PartialSubqueryParameterInputsError")]
+        public PartialSubqueryParameterInputsError PartialSubqueryInputsError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="MismatchedJoinDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedJoinDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MismatchedJoinDynamicStateError")]
+        public MismatchedJoinDynamicStateError MismatchedJoinDynamicStateError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="MismatchedRolePlayerDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedRolePlayerDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MismatchedRolePlayerDynamicStateError")]
+        public MismatchedRolePlayerDynamicStateError MismatchedRolePlayerDynamicStateError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicAddFactTypeUnboundRolesError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicAddFactTypeUnboundRolesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicAddFactTypeUnboundRolesError")]
+        public DynamicAddFactTypeUnboundRolesError DynamicAddFactTypeUnboundRolesError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicActionRoleUndeclaredObjectError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicActionRoleUndeclaredObjectError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicActionRoleUndeclaredObjectError")]
+        public DynamicActionRoleUndeclaredObjectError DynamicActionRoleUndeclaredObjectError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError")]
+        public DynamicObjectAddPartialIdentifierError DynamicObjectAddPartialIdentifierError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicObjectificationAddRequiresLinkFactTypesError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectificationAddRequiresLinkFactTypesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectificationAddRequiresLinkFactTypesError")]
+        public DynamicObjectificationAddRequiresLinkFactTypesError DynamicObjectificationAddRequiresLinkFactTypesError { get; set; }
     }
 }

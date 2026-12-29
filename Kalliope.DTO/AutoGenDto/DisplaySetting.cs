@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Base setting object for an individual model's global display options.
     /// </remarks>
+    [Container(typeName: "DisplayState", propertyName: "DisplaySettings")]
     public abstract partial class DisplaySetting : ModelThing
     {
         /// <summary>
@@ -43,7 +44,11 @@ namespace Kalliope.DTO
         protected DisplaySetting()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the container
+        /// </summary>
+        public string Container { get; set; }
     }
 }
 

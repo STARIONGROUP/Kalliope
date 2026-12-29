@@ -42,6 +42,7 @@ namespace Kalliope.Core
             this.Roles = new List<RoleBase>();
             this.FactTypeInstances = new List<FactTypeInstance>();
             this.InternalConstraints = new List<SetConstraint>();
+            this.UnaryPattern = UnaryValuePattern.NotUnary;
         }
         
         /// <summary>
@@ -151,5 +152,41 @@ namespace Kalliope.Core
         [Description("constraints that are internal to a fact type")]
         [Property(name: "InternalConstraints", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SetConstraint")]
         public List<SetConstraint> InternalConstraints { get; set; }
+
+        /// <summary>
+        /// Gets or sets the negation, constraint and default value pattern of a unary <see cref="FactType"/>
+        /// </summary>
+        [Description("The negation, constraint and default value pattern of a unary fact type")]
+        [Property(name: "UnaryPattern", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotUnary", typeName: "UnaryValuePattern")]
+        public UnaryValuePattern UnaryPattern { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unary <see cref="FactType"/> that is the negation of this unary <see cref="FactType"/>
+        /// </summary>
+        [Description("The unary fact type that is the negation of this unary fact type")]
+        [Property(name: "NegationUnaryFactType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
+        public FactType NegationUnaryFactType { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ExclusionConstraint"/> that assures that only one of this unary <see cref="FactType"/> and its negation is populated
+        /// </summary>
+        [Description("The exclusion constraint that assures that only one of this unary fact type and its negation is populated")]
+        [Property(name: "NegationExclusionConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ExclusionConstraint")]
+        public ExclusionConstraint NegationExclusionConstraint { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="MandatoryConstraint"/> that assures that this unary <see cref="FactType"/> or its negation is populated
+        /// </summary>
+        [Description("The mandatory constraint that assures that this unary fact type or its negation is populated")]
+        [Property(name: "NegationMandatoryConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint")]
+        public MandatoryConstraint NegationMandatoryConstraint { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unary <see cref="FactType"/> of which this unary <see cref="FactType"/> is the negation
+        /// </summary>
+        [Description("The unary fact type of which this unary fact type is the negation")]
+        [Property(name: "PositiveUnaryFactType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
+        [Calculated("The .orm file only contains the reference from the other side, in FactType.NegationUnaryFactType")]
+        public FactType PositiveUnaryFactType { get; set; }
     }
 }

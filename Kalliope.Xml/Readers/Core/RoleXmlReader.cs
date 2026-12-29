@@ -25,6 +25,7 @@ namespace Kalliope.Xml.Readers
 
     using Kalliope.Common;
     using Kalliope.DTO;
+    using Kalliope.Xml.Extensions;
 
     /// <summary>
     /// The purpose of the <see cref="RoleXmlReader"/> is to deserialize a <see cref="Role"/>
@@ -66,6 +67,7 @@ namespace Kalliope.Xml.Readers
             }
 
             role.Multiplicity = this.ReadEnumAttribute(reader, "_Multiplicity", role.Multiplicity);
+            role.DefaultState = this.ReadEnumAttribute(reader, "DefaultState", role.DefaultState);
 
             this.ReadChildElements(reader, element => this.ReadElement(role, element, modelThings));
         }
@@ -95,6 +97,12 @@ namespace Kalliope.Xml.Readers
                         valueRestrictionSubTree.MoveToContent();
                         this.ReadValueRestriction(role, valueRestrictionSubTree, modelThings);
                     }
+                    break;
+                case "DefaultValue":
+                    role.DefaultValue = reader.ReadElementText();
+                    break;
+                case "InvariantDefaultValue":
+                    role.InvariantDefaultValue = reader.ReadElementText();
                     break;
                 case "CardinalityRestriction":
                     this.ReadCardinalityRestriction(role, reader, modelThings);

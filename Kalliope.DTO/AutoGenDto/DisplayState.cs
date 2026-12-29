@@ -42,23 +42,22 @@ namespace Kalliope.DTO
         /// </summary>
         public DisplayState()
         {
+            this.DisplaySettings = new List<string>();
         }
- 
 
         /// <summary>
-        /// Gets or sets the unique identifier of the referenced <see cref="DisplaySetting"/>
+        /// Gets or sets a list unique identifiers of the contained <see cref="DisplaySetting"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "DisplaySetting", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DisplaySetting", allowOverride: false, isOverride: false, isDerived: false)]
-        public string DisplaySetting { get; set; }
- 
+        [Description("The display options for the model, such as the options for its ORM diagrams")]
+        [Property(name: "DisplaySettings", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DisplaySetting", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> DisplaySettings { get; set; }
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="OrmModel"/>
         /// </summary>
         [Description("")]
         [Property(name: "Model", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel", allowOverride: false, isOverride: false, isDerived: false)]
         public string Model { get; set; }
- 
     }
 }
 

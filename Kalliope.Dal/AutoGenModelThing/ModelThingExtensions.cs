@@ -170,6 +170,15 @@ namespace Kalliope.Dal
                 case "DecimalNumericDataType":
                     var decimalNumericDataType = poco as Kalliope.Core.DecimalNumericDataType;
                     return decimalNumericDataType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DecimalNumericDataType)dto);
+                case "DefaultValueMismatchError":
+                    var defaultValueMismatchError = poco as Kalliope.Core.DefaultValueMismatchError;
+                    return defaultValueMismatchError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DefaultValueMismatchError)dto);
+                case "DefaultValueOutOfRangeError":
+                    var defaultValueOutOfRangeError = poco as Kalliope.Core.DefaultValueOutOfRangeError;
+                    return defaultValueOutOfRangeError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DefaultValueOutOfRangeError)dto);
+                case "DefaultValueValueTypeDetachedError":
+                    var defaultValueValueTypeDetachedError = poco as Kalliope.Core.DefaultValueValueTypeDetachedError;
+                    return defaultValueValueTypeDetachedError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DefaultValueValueTypeDetachedError)dto);
                 case "Definition":
                     var definition = poco as Kalliope.Core.Definition;
                     return definition.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Definition)dto);
@@ -200,6 +209,30 @@ namespace Kalliope.Dal
                 case "DuplicateReadingSignatureError":
                     var duplicateReadingSignatureError = poco as Kalliope.Core.DuplicateReadingSignatureError;
                     return duplicateReadingSignatureError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DuplicateReadingSignatureError)dto);
+                case "DynamicActionRoleUndeclaredObjectError":
+                    var dynamicActionRoleUndeclaredObjectError = poco as Kalliope.Core.DynamicActionRoleUndeclaredObjectError;
+                    return dynamicActionRoleUndeclaredObjectError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicActionRoleUndeclaredObjectError)dto);
+                case "DynamicAddFactTypeUnboundRolesError":
+                    var dynamicAddFactTypeUnboundRolesError = poco as Kalliope.Core.DynamicAddFactTypeUnboundRolesError;
+                    return dynamicAddFactTypeUnboundRolesError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicAddFactTypeUnboundRolesError)dto);
+                case "DynamicObjectAddPartialIdentifierError":
+                    var dynamicObjectAddPartialIdentifierError = poco as Kalliope.Core.DynamicObjectAddPartialIdentifierError;
+                    return dynamicObjectAddPartialIdentifierError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicObjectAddPartialIdentifierError)dto);
+                case "DynamicObjectificationAddRequiresLinkFactTypesError":
+                    var dynamicObjectificationAddRequiresLinkFactTypesError = poco as Kalliope.Core.DynamicObjectificationAddRequiresLinkFactTypesError;
+                    return dynamicObjectificationAddRequiresLinkFactTypesError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicObjectificationAddRequiresLinkFactTypesError)dto);
+                case "DynamicRule":
+                    var dynamicRule = poco as Kalliope.Core.DynamicRule;
+                    return dynamicRule.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicRule)dto);
+                case "DynamicRuleDisjunctionRequiresPositiveEventError":
+                    var dynamicRuleDisjunctionRequiresPositiveEventError = poco as Kalliope.Core.DynamicRuleDisjunctionRequiresPositiveEventError;
+                    return dynamicRuleDisjunctionRequiresPositiveEventError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicRuleDisjunctionRequiresPositiveEventError)dto);
+                case "DynamicRuleNoDisjunctiveOrNegatedActionError":
+                    var dynamicRuleNoDisjunctiveOrNegatedActionError = poco as Kalliope.Core.DynamicRuleNoDisjunctiveOrNegatedActionError;
+                    return dynamicRuleNoDisjunctiveOrNegatedActionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicRuleNoDisjunctiveOrNegatedActionError)dto);
+                case "DynamicRuleRequiresEventAndActionError":
+                    var dynamicRuleRequiresEventAndActionError = poco as Kalliope.Core.DynamicRuleRequiresEventAndActionError;
+                    return dynamicRuleRequiresEventAndActionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DynamicRuleRequiresEventAndActionError)dto);
                 case "ElementGrouping":
                     var elementGrouping = poco as Kalliope.Core.ElementGrouping;
                     return elementGrouping.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ElementGrouping)dto);
@@ -335,6 +368,9 @@ namespace Kalliope.Dal
                 case "FunctionParameter":
                     var functionParameter = poco as Kalliope.Core.FunctionParameter;
                     return functionParameter.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FunctionParameter)dto);
+                case "GeneralRuleDuplicateNameError":
+                    var generalRuleDuplicateNameError = poco as Kalliope.Core.GeneralRuleDuplicateNameError;
+                    return generalRuleDuplicateNameError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GeneralRuleDuplicateNameError)dto);
                 case "GenerationState":
                     var generationState = poco as Kalliope.Core.GenerationState;
                     return generationState.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GenerationState)dto);
@@ -404,6 +440,12 @@ namespace Kalliope.Dal
                 case "MinValueMismatchError":
                     var minValueMismatchError = poco as Kalliope.Core.MinValueMismatchError;
                     return minValueMismatchError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.MinValueMismatchError)dto);
+                case "MismatchedJoinDynamicStateError":
+                    var mismatchedJoinDynamicStateError = poco as Kalliope.Core.MismatchedJoinDynamicStateError;
+                    return mismatchedJoinDynamicStateError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.MismatchedJoinDynamicStateError)dto);
+                case "MismatchedRolePlayerDynamicStateError":
+                    var mismatchedRolePlayerDynamicStateError = poco as Kalliope.Core.MismatchedRolePlayerDynamicStateError;
+                    return mismatchedRolePlayerDynamicStateError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.MismatchedRolePlayerDynamicStateError)dto);
                 case "ModelBrowserColorGroupType":
                     var modelBrowserColorGroupType = poco as Kalliope.ShapeGrouping.ModelBrowserColorGroupType;
                     return modelBrowserColorGroupType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ModelBrowserColorGroupType)dto);
@@ -467,6 +509,9 @@ namespace Kalliope.Dal
                 case "ObjectTypeShape":
                     var objectTypeShape = poco as Kalliope.Diagrams.ObjectTypeShape;
                     return objectTypeShape.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ObjectTypeShape)dto);
+                case "ObjectUnifierMismatchedDynamicStateError":
+                    var objectUnifierMismatchedDynamicStateError = poco as Kalliope.Core.ObjectUnifierMismatchedDynamicStateError;
+                    return objectUnifierMismatchedDynamicStateError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError)dto);
                 case "ObjectUnifierRequiresCompatibleObjectTypesError":
                     var objectUnifierRequiresCompatibleObjectTypesError = poco as Kalliope.Core.ObjectUnifierRequiresCompatibleObjectTypesError;
                     return objectUnifierRequiresCompatibleObjectTypesError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError)dto);
@@ -476,6 +521,9 @@ namespace Kalliope.Dal
                 case "OrmDiagram":
                     var ormDiagram = poco as Kalliope.Diagrams.OrmDiagram;
                     return ormDiagram.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.OrmDiagram)dto);
+                case "OrmDiagramDisplayOptions":
+                    var ormDiagramDisplayOptions = poco as Kalliope.Diagrams.OrmDiagramDisplayOptions;
+                    return ormDiagramDisplayOptions.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.OrmDiagramDisplayOptions)dto);
                 case "OrmModel":
                     var ormModel = poco as Kalliope.Core.OrmModel;
                     return ormModel.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.OrmModel)dto);
@@ -497,6 +545,9 @@ namespace Kalliope.Dal
                 case "PartialRoleSetDerivationProjectionError":
                     var partialRoleSetDerivationProjectionError = poco as Kalliope.Core.PartialRoleSetDerivationProjectionError;
                     return partialRoleSetDerivationProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialRoleSetDerivationProjectionError)dto);
+                case "PartialSubqueryParameterInputsError":
+                    var partialSubqueryParameterInputsError = poco as Kalliope.Core.PartialSubqueryParameterInputsError;
+                    return partialSubqueryParameterInputsError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialSubqueryParameterInputsError)dto);
                 case "PathConditionRoleValueConstraint":
                     var pathConditionRoleValueConstraint = poco as Kalliope.Core.PathConditionRoleValueConstraint;
                     return pathConditionRoleValueConstraint.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PathConditionRoleValueConstraint)dto);
@@ -650,6 +701,9 @@ namespace Kalliope.Dal
                 case "SubqueryParameterInput":
                     var subqueryParameterInput = poco as Kalliope.Core.SubqueryParameterInput;
                     return subqueryParameterInput.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubqueryParameterInput)dto);
+                case "SubqueryParameterInputCompatibilityError":
+                    var subqueryParameterInputCompatibilityError = poco as Kalliope.Core.SubqueryParameterInputCompatibilityError;
+                    return subqueryParameterInputCompatibilityError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubqueryParameterInputCompatibilityError)dto);
                 case "SubqueryParameterInputs":
                     var subqueryParameterInputs = poco as Kalliope.Core.SubqueryParameterInputs;
                     return subqueryParameterInputs.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubqueryParameterInputs)dto);
@@ -704,6 +758,9 @@ namespace Kalliope.Dal
                 case "TooManyRoleSequencesError":
                     var tooManyRoleSequencesError = poco as Kalliope.Core.TooManyRoleSequencesError;
                     return tooManyRoleSequencesError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.TooManyRoleSequencesError)dto);
+                case "TrueLogicalDataType":
+                    var trueLogicalDataType = poco as Kalliope.Core.TrueLogicalDataType;
+                    return trueLogicalDataType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.TrueLogicalDataType)dto);
                 case "TrueOrFalseLogicalDataType":
                     var trueOrFalseLogicalDataType = poco as Kalliope.Core.TrueOrFalseLogicalDataType;
                     return trueOrFalseLogicalDataType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.TrueOrFalseLogicalDataType)dto);
@@ -752,6 +809,9 @@ namespace Kalliope.Dal
                 case "ValueRange":
                     var valueRange = poco as Kalliope.Core.ValueRange;
                     return valueRange.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ValueRange)dto);
+                case "ValueRangeOutOfRangeError":
+                    var valueRangeOutOfRangeError = poco as Kalliope.Core.ValueRangeOutOfRangeError;
+                    return valueRangeOutOfRangeError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ValueRangeOutOfRangeError)dto);
                 case "ValueRangeOverlapError":
                     var valueRangeOverlapError = poco as Kalliope.Core.ValueRangeOverlapError;
                     return valueRangeOverlapError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ValueRangeOverlapError)dto);
@@ -950,6 +1010,18 @@ namespace Kalliope.Dal
                     var decimalNumericDataType = poco as Kalliope.Core.DecimalNumericDataType;
                     decimalNumericDataType.UpdateReferenceProperties((Kalliope.DTO.DecimalNumericDataType)dto, cache);
                     break;
+                case "DefaultValueMismatchError":
+                    var defaultValueMismatchError = poco as Kalliope.Core.DefaultValueMismatchError;
+                    defaultValueMismatchError.UpdateReferenceProperties((Kalliope.DTO.DefaultValueMismatchError)dto, cache);
+                    break;
+                case "DefaultValueOutOfRangeError":
+                    var defaultValueOutOfRangeError = poco as Kalliope.Core.DefaultValueOutOfRangeError;
+                    defaultValueOutOfRangeError.UpdateReferenceProperties((Kalliope.DTO.DefaultValueOutOfRangeError)dto, cache);
+                    break;
+                case "DefaultValueValueTypeDetachedError":
+                    var defaultValueValueTypeDetachedError = poco as Kalliope.Core.DefaultValueValueTypeDetachedError;
+                    defaultValueValueTypeDetachedError.UpdateReferenceProperties((Kalliope.DTO.DefaultValueValueTypeDetachedError)dto, cache);
+                    break;
                 case "Definition":
                     var definition = poco as Kalliope.Core.Definition;
                     definition.UpdateReferenceProperties((Kalliope.DTO.Definition)dto, cache);
@@ -989,6 +1061,38 @@ namespace Kalliope.Dal
                 case "DuplicateReadingSignatureError":
                     var duplicateReadingSignatureError = poco as Kalliope.Core.DuplicateReadingSignatureError;
                     duplicateReadingSignatureError.UpdateReferenceProperties((Kalliope.DTO.DuplicateReadingSignatureError)dto, cache);
+                    break;
+                case "DynamicActionRoleUndeclaredObjectError":
+                    var dynamicActionRoleUndeclaredObjectError = poco as Kalliope.Core.DynamicActionRoleUndeclaredObjectError;
+                    dynamicActionRoleUndeclaredObjectError.UpdateReferenceProperties((Kalliope.DTO.DynamicActionRoleUndeclaredObjectError)dto, cache);
+                    break;
+                case "DynamicAddFactTypeUnboundRolesError":
+                    var dynamicAddFactTypeUnboundRolesError = poco as Kalliope.Core.DynamicAddFactTypeUnboundRolesError;
+                    dynamicAddFactTypeUnboundRolesError.UpdateReferenceProperties((Kalliope.DTO.DynamicAddFactTypeUnboundRolesError)dto, cache);
+                    break;
+                case "DynamicObjectAddPartialIdentifierError":
+                    var dynamicObjectAddPartialIdentifierError = poco as Kalliope.Core.DynamicObjectAddPartialIdentifierError;
+                    dynamicObjectAddPartialIdentifierError.UpdateReferenceProperties((Kalliope.DTO.DynamicObjectAddPartialIdentifierError)dto, cache);
+                    break;
+                case "DynamicObjectificationAddRequiresLinkFactTypesError":
+                    var dynamicObjectificationAddRequiresLinkFactTypesError = poco as Kalliope.Core.DynamicObjectificationAddRequiresLinkFactTypesError;
+                    dynamicObjectificationAddRequiresLinkFactTypesError.UpdateReferenceProperties((Kalliope.DTO.DynamicObjectificationAddRequiresLinkFactTypesError)dto, cache);
+                    break;
+                case "DynamicRule":
+                    var dynamicRule = poco as Kalliope.Core.DynamicRule;
+                    dynamicRule.UpdateReferenceProperties((Kalliope.DTO.DynamicRule)dto, cache);
+                    break;
+                case "DynamicRuleDisjunctionRequiresPositiveEventError":
+                    var dynamicRuleDisjunctionRequiresPositiveEventError = poco as Kalliope.Core.DynamicRuleDisjunctionRequiresPositiveEventError;
+                    dynamicRuleDisjunctionRequiresPositiveEventError.UpdateReferenceProperties((Kalliope.DTO.DynamicRuleDisjunctionRequiresPositiveEventError)dto, cache);
+                    break;
+                case "DynamicRuleNoDisjunctiveOrNegatedActionError":
+                    var dynamicRuleNoDisjunctiveOrNegatedActionError = poco as Kalliope.Core.DynamicRuleNoDisjunctiveOrNegatedActionError;
+                    dynamicRuleNoDisjunctiveOrNegatedActionError.UpdateReferenceProperties((Kalliope.DTO.DynamicRuleNoDisjunctiveOrNegatedActionError)dto, cache);
+                    break;
+                case "DynamicRuleRequiresEventAndActionError":
+                    var dynamicRuleRequiresEventAndActionError = poco as Kalliope.Core.DynamicRuleRequiresEventAndActionError;
+                    dynamicRuleRequiresEventAndActionError.UpdateReferenceProperties((Kalliope.DTO.DynamicRuleRequiresEventAndActionError)dto, cache);
                     break;
                 case "ElementGrouping":
                     var elementGrouping = poco as Kalliope.Core.ElementGrouping;
@@ -1170,6 +1274,10 @@ namespace Kalliope.Dal
                     var functionParameter = poco as Kalliope.Core.FunctionParameter;
                     functionParameter.UpdateReferenceProperties((Kalliope.DTO.FunctionParameter)dto, cache);
                     break;
+                case "GeneralRuleDuplicateNameError":
+                    var generalRuleDuplicateNameError = poco as Kalliope.Core.GeneralRuleDuplicateNameError;
+                    generalRuleDuplicateNameError.UpdateReferenceProperties((Kalliope.DTO.GeneralRuleDuplicateNameError)dto, cache);
+                    break;
                 case "GenerationState":
                     var generationState = poco as Kalliope.Core.GenerationState;
                     generationState.UpdateReferenceProperties((Kalliope.DTO.GenerationState)dto, cache);
@@ -1262,6 +1370,14 @@ namespace Kalliope.Dal
                     var minValueMismatchError = poco as Kalliope.Core.MinValueMismatchError;
                     minValueMismatchError.UpdateReferenceProperties((Kalliope.DTO.MinValueMismatchError)dto, cache);
                     break;
+                case "MismatchedJoinDynamicStateError":
+                    var mismatchedJoinDynamicStateError = poco as Kalliope.Core.MismatchedJoinDynamicStateError;
+                    mismatchedJoinDynamicStateError.UpdateReferenceProperties((Kalliope.DTO.MismatchedJoinDynamicStateError)dto, cache);
+                    break;
+                case "MismatchedRolePlayerDynamicStateError":
+                    var mismatchedRolePlayerDynamicStateError = poco as Kalliope.Core.MismatchedRolePlayerDynamicStateError;
+                    mismatchedRolePlayerDynamicStateError.UpdateReferenceProperties((Kalliope.DTO.MismatchedRolePlayerDynamicStateError)dto, cache);
+                    break;
                 case "ModelBrowserColorGroupType":
                     var modelBrowserColorGroupType = poco as Kalliope.ShapeGrouping.ModelBrowserColorGroupType;
                     modelBrowserColorGroupType.UpdateReferenceProperties((Kalliope.DTO.ModelBrowserColorGroupType)dto, cache);
@@ -1346,6 +1462,10 @@ namespace Kalliope.Dal
                     var objectTypeShape = poco as Kalliope.Diagrams.ObjectTypeShape;
                     objectTypeShape.UpdateReferenceProperties((Kalliope.DTO.ObjectTypeShape)dto, cache);
                     break;
+                case "ObjectUnifierMismatchedDynamicStateError":
+                    var objectUnifierMismatchedDynamicStateError = poco as Kalliope.Core.ObjectUnifierMismatchedDynamicStateError;
+                    objectUnifierMismatchedDynamicStateError.UpdateReferenceProperties((Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError)dto, cache);
+                    break;
                 case "ObjectUnifierRequiresCompatibleObjectTypesError":
                     var objectUnifierRequiresCompatibleObjectTypesError = poco as Kalliope.Core.ObjectUnifierRequiresCompatibleObjectTypesError;
                     objectUnifierRequiresCompatibleObjectTypesError.UpdateReferenceProperties((Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError)dto, cache);
@@ -1357,6 +1477,10 @@ namespace Kalliope.Dal
                 case "OrmDiagram":
                     var ormDiagram = poco as Kalliope.Diagrams.OrmDiagram;
                     ormDiagram.UpdateReferenceProperties((Kalliope.DTO.OrmDiagram)dto, cache);
+                    break;
+                case "OrmDiagramDisplayOptions":
+                    var ormDiagramDisplayOptions = poco as Kalliope.Diagrams.OrmDiagramDisplayOptions;
+                    ormDiagramDisplayOptions.UpdateReferenceProperties((Kalliope.DTO.OrmDiagramDisplayOptions)dto, cache);
                     break;
                 case "OrmModel":
                     var ormModel = poco as Kalliope.Core.OrmModel;
@@ -1385,6 +1509,10 @@ namespace Kalliope.Dal
                 case "PartialRoleSetDerivationProjectionError":
                     var partialRoleSetDerivationProjectionError = poco as Kalliope.Core.PartialRoleSetDerivationProjectionError;
                     partialRoleSetDerivationProjectionError.UpdateReferenceProperties((Kalliope.DTO.PartialRoleSetDerivationProjectionError)dto, cache);
+                    break;
+                case "PartialSubqueryParameterInputsError":
+                    var partialSubqueryParameterInputsError = poco as Kalliope.Core.PartialSubqueryParameterInputsError;
+                    partialSubqueryParameterInputsError.UpdateReferenceProperties((Kalliope.DTO.PartialSubqueryParameterInputsError)dto, cache);
                     break;
                 case "PathConditionRoleValueConstraint":
                     var pathConditionRoleValueConstraint = poco as Kalliope.Core.PathConditionRoleValueConstraint;
@@ -1590,6 +1718,10 @@ namespace Kalliope.Dal
                     var subqueryParameterInput = poco as Kalliope.Core.SubqueryParameterInput;
                     subqueryParameterInput.UpdateReferenceProperties((Kalliope.DTO.SubqueryParameterInput)dto, cache);
                     break;
+                case "SubqueryParameterInputCompatibilityError":
+                    var subqueryParameterInputCompatibilityError = poco as Kalliope.Core.SubqueryParameterInputCompatibilityError;
+                    subqueryParameterInputCompatibilityError.UpdateReferenceProperties((Kalliope.DTO.SubqueryParameterInputCompatibilityError)dto, cache);
+                    break;
                 case "SubqueryParameterInputs":
                     var subqueryParameterInputs = poco as Kalliope.Core.SubqueryParameterInputs;
                     subqueryParameterInputs.UpdateReferenceProperties((Kalliope.DTO.SubqueryParameterInputs)dto, cache);
@@ -1662,6 +1794,10 @@ namespace Kalliope.Dal
                     var tooManyRoleSequencesError = poco as Kalliope.Core.TooManyRoleSequencesError;
                     tooManyRoleSequencesError.UpdateReferenceProperties((Kalliope.DTO.TooManyRoleSequencesError)dto, cache);
                     break;
+                case "TrueLogicalDataType":
+                    var trueLogicalDataType = poco as Kalliope.Core.TrueLogicalDataType;
+                    trueLogicalDataType.UpdateReferenceProperties((Kalliope.DTO.TrueLogicalDataType)dto, cache);
+                    break;
                 case "TrueOrFalseLogicalDataType":
                     var trueOrFalseLogicalDataType = poco as Kalliope.Core.TrueOrFalseLogicalDataType;
                     trueOrFalseLogicalDataType.UpdateReferenceProperties((Kalliope.DTO.TrueOrFalseLogicalDataType)dto, cache);
@@ -1725,6 +1861,10 @@ namespace Kalliope.Dal
                 case "ValueRange":
                     var valueRange = poco as Kalliope.Core.ValueRange;
                     valueRange.UpdateReferenceProperties((Kalliope.DTO.ValueRange)dto, cache);
+                    break;
+                case "ValueRangeOutOfRangeError":
+                    var valueRangeOutOfRangeError = poco as Kalliope.Core.ValueRangeOutOfRangeError;
+                    valueRangeOutOfRangeError.UpdateReferenceProperties((Kalliope.DTO.ValueRangeOutOfRangeError)dto, cache);
                     break;
                 case "ValueRangeOverlapError":
                     var valueRangeOverlapError = poco as Kalliope.Core.ValueRangeOverlapError;

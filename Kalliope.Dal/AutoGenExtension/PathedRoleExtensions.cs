@@ -83,6 +83,32 @@ namespace Kalliope.Dal
                 poco.CorrelatingParent = null;
             }
 
+            if (poco.DynamicActionRoleUndeclaredObjectError != null && poco.DynamicActionRoleUndeclaredObjectError.Id != dto.DynamicActionRoleUndeclaredObjectError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DynamicActionRoleUndeclaredObjectError.Id);
+                poco.DynamicActionRoleUndeclaredObjectError = null;
+            }
+
+            if (poco.DynamicAddFactTypeUnboundRolesError != null && poco.DynamicAddFactTypeUnboundRolesError.Id != dto.DynamicAddFactTypeUnboundRolesError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DynamicAddFactTypeUnboundRolesError.Id);
+                poco.DynamicAddFactTypeUnboundRolesError = null;
+            }
+
+            if (poco.DynamicObjectAddPartialIdentifierError != null && poco.DynamicObjectAddPartialIdentifierError.Id != dto.DynamicObjectAddPartialIdentifierError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DynamicObjectAddPartialIdentifierError.Id);
+                poco.DynamicObjectAddPartialIdentifierError = null;
+            }
+
+            if (poco.DynamicObjectificationAddRequiresLinkFactTypesError != null && poco.DynamicObjectificationAddRequiresLinkFactTypesError.Id != dto.DynamicObjectificationAddRequiresLinkFactTypesError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DynamicObjectificationAddRequiresLinkFactTypesError.Id);
+                poco.DynamicObjectificationAddRequiresLinkFactTypesError = null;
+            }
+
+            poco.DynamicRuleState = dto.DynamicRuleState;
+
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
             foreach (var identifier in extensionModelErrorsToDelete)
             {
@@ -99,6 +125,24 @@ namespace Kalliope.Dal
             }
 
             poco.IsNegated = dto.IsNegated;
+
+            if (poco.MismatchedJoinDynamicStateError != null && poco.MismatchedJoinDynamicStateError.Id != dto.MismatchedJoinDynamicStateError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.MismatchedJoinDynamicStateError.Id);
+                poco.MismatchedJoinDynamicStateError = null;
+            }
+
+            if (poco.MismatchedRolePlayerDynamicStateError != null && poco.MismatchedRolePlayerDynamicStateError.Id != dto.MismatchedRolePlayerDynamicStateError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.MismatchedRolePlayerDynamicStateError.Id);
+                poco.MismatchedRolePlayerDynamicStateError = null;
+            }
+
+            if (poco.PartialSubqueryInputsError != null && poco.PartialSubqueryInputsError.Id != dto.PartialSubqueryInputsError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.PartialSubqueryInputsError.Id);
+                poco.PartialSubqueryInputsError = null;
+            }
 
             poco.Purpose = dto.Purpose;
 
@@ -165,6 +209,26 @@ namespace Kalliope.Dal
                 poco.CorrelatingParent = (PathedRole)lazyPoco.Value;
             }
 
+            if (poco.DynamicActionRoleUndeclaredObjectError == null && !string.IsNullOrEmpty(dto.DynamicActionRoleUndeclaredObjectError) && cache.TryGetValue(dto.DynamicActionRoleUndeclaredObjectError, out lazyPoco))
+            {
+                poco.DynamicActionRoleUndeclaredObjectError = (DynamicActionRoleUndeclaredObjectError)lazyPoco.Value;
+            }
+
+            if (poco.DynamicAddFactTypeUnboundRolesError == null && !string.IsNullOrEmpty(dto.DynamicAddFactTypeUnboundRolesError) && cache.TryGetValue(dto.DynamicAddFactTypeUnboundRolesError, out lazyPoco))
+            {
+                poco.DynamicAddFactTypeUnboundRolesError = (DynamicAddFactTypeUnboundRolesError)lazyPoco.Value;
+            }
+
+            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out lazyPoco))
+            {
+                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyPoco.Value;
+            }
+
+            if (poco.DynamicObjectificationAddRequiresLinkFactTypesError == null && !string.IsNullOrEmpty(dto.DynamicObjectificationAddRequiresLinkFactTypesError) && cache.TryGetValue(dto.DynamicObjectificationAddRequiresLinkFactTypesError, out lazyPoco))
+            {
+                poco.DynamicObjectificationAddRequiresLinkFactTypesError = (DynamicObjectificationAddRequiresLinkFactTypesError)lazyPoco.Value;
+            }
+
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
             foreach (var identifier in extensionModelErrorsToAdd)
             {
@@ -183,6 +247,21 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.MismatchedJoinDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedJoinDynamicStateError) && cache.TryGetValue(dto.MismatchedJoinDynamicStateError, out lazyPoco))
+            {
+                poco.MismatchedJoinDynamicStateError = (MismatchedJoinDynamicStateError)lazyPoco.Value;
+            }
+
+            if (poco.MismatchedRolePlayerDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedRolePlayerDynamicStateError) && cache.TryGetValue(dto.MismatchedRolePlayerDynamicStateError, out lazyPoco))
+            {
+                poco.MismatchedRolePlayerDynamicStateError = (MismatchedRolePlayerDynamicStateError)lazyPoco.Value;
+            }
+
+            if (poco.PartialSubqueryInputsError == null && !string.IsNullOrEmpty(dto.PartialSubqueryInputsError) && cache.TryGetValue(dto.PartialSubqueryInputsError, out lazyPoco))
+            {
+                poco.PartialSubqueryInputsError = (PartialSubqueryParameterInputsError)lazyPoco.Value;
             }
 
             if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out lazyPoco))

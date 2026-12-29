@@ -84,6 +84,28 @@ namespace Kalliope.Dal
                 poco.Cardinality = null;
             }
 
+            poco.DefaultState = dto.DefaultState;
+
+            poco.DefaultValue = dto.DefaultValue;
+
+            if (poco.DefaultValueMismatchError != null && poco.DefaultValueMismatchError.Id != dto.DefaultValueMismatchError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DefaultValueMismatchError.Id);
+                poco.DefaultValueMismatchError = null;
+            }
+
+            if (poco.DefaultValueOutOfRangeError != null && poco.DefaultValueOutOfRangeError.Id != dto.DefaultValueOutOfRangeError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DefaultValueOutOfRangeError.Id);
+                poco.DefaultValueOutOfRangeError = null;
+            }
+
+            if (poco.DefaultValueValueTypeDetachedError != null && poco.DefaultValueValueTypeDetachedError.Id != dto.DefaultValueValueTypeDetachedError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DefaultValueValueTypeDetachedError.Id);
+                poco.DefaultValueValueTypeDetachedError = null;
+            }
+
             if (poco.DerivedFromCalculatedValue != null && poco.DerivedFromCalculatedValue.Id != dto.DerivedFromCalculatedValue)
             {
                 poco.DerivedFromCalculatedValue = null;
@@ -114,6 +136,8 @@ namespace Kalliope.Dal
                 var extension = poco.Extensions.Single(x => x.Id == identifier);
                 poco.Extensions.Remove(extension);
             }
+
+            poco.InvariantDefaultValue = dto.InvariantDefaultValue;
 
             poco.IsMandatory = dto.IsMandatory;
 
@@ -209,6 +233,21 @@ namespace Kalliope.Dal
             if (poco.Cardinality == null && !string.IsNullOrEmpty(dto.Cardinality) && cache.TryGetValue(dto.Cardinality, out lazyPoco))
             {
                 poco.Cardinality = (UnaryRoleCardinalityConstraint)lazyPoco.Value;
+            }
+
+            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out lazyPoco))
+            {
+                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyPoco.Value;
+            }
+
+            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out lazyPoco))
+            {
+                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyPoco.Value;
+            }
+
+            if (poco.DefaultValueValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.DefaultValueValueTypeDetachedError) && cache.TryGetValue(dto.DefaultValueValueTypeDetachedError, out lazyPoco))
+            {
+                poco.DefaultValueValueTypeDetachedError = (DefaultValueValueTypeDetachedError)lazyPoco.Value;
             }
 
             if (poco.DerivedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.DerivedFromCalculatedValue) && cache.TryGetValue(dto.DerivedFromCalculatedValue, out lazyPoco))

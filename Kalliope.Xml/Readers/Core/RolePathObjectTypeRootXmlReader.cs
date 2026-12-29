@@ -63,6 +63,7 @@ namespace Kalliope.Xml.Readers
 
             rolePathObjectTypeRoot.RootObjectType = reader.GetAttribute("ref");
             rolePathObjectTypeRoot.IsNegated = this.ReadBooleanAttribute(reader, "IsNegated", rolePathObjectTypeRoot.IsNegated);
+            rolePathObjectTypeRoot.DynamicRuleState = this.ReadEnumAttribute(reader, "DynamicState", rolePathObjectTypeRoot.DynamicRuleState);
 
             // the id is optional in the ORM2 schema
             if (string.IsNullOrEmpty(rolePathObjectTypeRoot.Id))

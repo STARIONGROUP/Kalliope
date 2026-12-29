@@ -45,6 +45,14 @@ namespace Kalliope.DTO
         }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="FactType"/>
+        /// </summary>
+        [Description("The unary fact type for which this constraint excludes the negation")]
+        [Property(name: "ControlledByUnaryFactType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType", allowOverride: false, isOverride: false, isDerived: false)]
+        [Calculated("The .orm file only contains the reference from the other side, in FactType.NegationExclusionConstraint")]
+        public string ControlledByUnaryFactType { get; set; }
+
+        /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ExclusionContradictsMandatoryError"/>
         /// </summary>
         [Description("")]

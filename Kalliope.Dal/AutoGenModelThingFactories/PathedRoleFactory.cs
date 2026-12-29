@@ -57,6 +57,7 @@ namespace Kalliope.Dal
 
             var pathedRole = new Kalliope.Core.PathedRole()
             {
+                DynamicRuleState = dto.DynamicRuleState,
                 Id = dto.Id,
                 IsNegated = dto.IsNegated,
                 Purpose = dto.Purpose,

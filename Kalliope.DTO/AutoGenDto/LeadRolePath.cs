@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A top level role path starting at a root object type. Provides a context for subpaths, functions, and constraints specific to this path
     /// </remarks>
+    [Container(typeName: "DynamicRule", propertyName: "LeadRolePath")]
     [Container(typeName: "RolePathOwner", propertyName: "OwnedLeadRolePaths")]
     public partial class LeadRolePath : RolePath
     {

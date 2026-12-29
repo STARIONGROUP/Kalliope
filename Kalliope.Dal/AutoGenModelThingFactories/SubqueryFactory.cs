@@ -62,6 +62,7 @@ namespace Kalliope.Dal
                 Id = dto.Id,
                 IsExternal = dto.IsExternal,
                 Name = dto.Name,
+                UnaryPattern = dto.UnaryPattern,
             };
 
             return subquery;

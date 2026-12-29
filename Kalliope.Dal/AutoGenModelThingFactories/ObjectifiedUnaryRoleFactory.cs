@@ -57,7 +57,10 @@ namespace Kalliope.Dal
 
             var objectifiedUnaryRole = new Kalliope.Core.ObjectifiedUnaryRole()
             {
+                DefaultState = dto.DefaultState,
+                DefaultValue = dto.DefaultValue,
                 Id = dto.Id,
+                InvariantDefaultValue = dto.InvariantDefaultValue,
                 IsMandatory = dto.IsMandatory,
                 MandatoryConstraintModality = dto.MandatoryConstraintModality,
                 MandatoryConstraintName = dto.MandatoryConstraintName,

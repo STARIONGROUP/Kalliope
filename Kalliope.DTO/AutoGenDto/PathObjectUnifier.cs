@@ -60,6 +60,20 @@ namespace Kalliope.DTO
         public string CompatibilityError { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicObjectAddPartialIdentifierError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="ObjectUnifierMismatchedDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectUnifierMismatchedDynamicStateError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string MismatchedDynamicStateError { get; set; }
+
+        /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="PathedRole"/> instances
         /// </summary>
         [Description("The pathed roles that are unified")]

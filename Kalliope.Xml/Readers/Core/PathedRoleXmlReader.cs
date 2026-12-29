@@ -60,6 +60,7 @@ namespace Kalliope.Xml.Readers
 
             pathedRole.Role = reader.GetAttribute("ref");
             pathedRole.IsNegated = this.ReadBooleanAttribute(reader, "IsNegated", pathedRole.IsNegated);
+            pathedRole.DynamicRuleState = this.ReadEnumAttribute(reader, "DynamicState", pathedRole.DynamicRuleState);
             pathedRole.Purpose = this.ReadEnumAttribute(reader, "Purpose", pathedRole.Purpose);
 
             this.ReadChildElements(reader, element => this.ReadElement(pathedRole, element, modelThings));

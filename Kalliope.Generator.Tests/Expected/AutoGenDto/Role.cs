@@ -42,6 +42,7 @@ namespace Kalliope.DTO
         /// </summary>
         public Role()
         {
+            this.DefaultState = DefaultValueState.UseValue;
             this.Multiplicity = Multiplicity.Unspecified;
             this.RoleInstances = new List<string>();
         }
@@ -52,6 +53,41 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "Cardinality", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "UnaryRoleCardinalityConstraint", allowOverride: false, isOverride: false, isDerived: false)]
         public string Cardinality { get; set; }
+
+        /// <summary>
+        /// Gets or sets a DefaultState
+        /// </summary>
+        [Description("Specifies how the DefaultValue of the role is used")]
+        [Property(name: "DefaultState", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "UseValue", typeName: "DefaultValueState", allowOverride: false, isOverride: false, isDerived: false)]
+        public DefaultValueState DefaultState { get; set; }
+
+        /// <summary>
+        /// Gets or sets a DefaultValue
+        /// </summary>
+        [Description("The default value of the role. It is not set when the default is an empty value, see DefaultState")]
+        [Property(name: "DefaultValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DefaultValue { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DefaultValueMismatchError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DefaultValueMismatchError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DefaultValueMismatchError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DefaultValueMismatchError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DefaultValueOutOfRangeError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DefaultValueOutOfRangeError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DefaultValueOutOfRangeError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DefaultValueOutOfRangeError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DefaultValueValueTypeDetachedError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DefaultValueValueTypeDetachedError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DefaultValueValueTypeDetachedError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DefaultValueValueTypeDetachedError { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="CalculatedPathValue"/>
@@ -73,6 +109,13 @@ namespace Kalliope.DTO
         [Description("The pathed role used to populate this role in the derived fact type. Deprecated in the file format, replaced by the projections of the derivation path")]
         [Property(name: "DerivedFromPathedRole", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathedRole", allowOverride: false, isOverride: false, isDerived: false)]
         public string DerivedFromPathedRole { get; set; }
+
+        /// <summary>
+        /// Gets or sets a InvariantDefaultValue
+        /// </summary>
+        [Description("The culture-invariant form of the DefaultValue. It is only set when the data type does not allow every value")]
+        [Property(name: "InvariantDefaultValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        public string InvariantDefaultValue { get; set; }
 
         /// <summary>
         /// Gets or sets a IsMandatory

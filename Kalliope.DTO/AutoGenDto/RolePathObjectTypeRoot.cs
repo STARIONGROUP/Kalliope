@@ -43,12 +43,27 @@ namespace Kalliope.DTO
         /// </summary>
         public RolePathObjectTypeRoot()
         {
+            this.DynamicRuleState = DynamicRuleNodeState.Current;
         }
 
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
         public string Container { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string DynamicObjectAddPartialIdentifierError { get; set; }
+
+        /// <summary>
+        /// Gets or sets a DynamicRuleState
+        /// </summary>
+        [Description("Specifies how the path root is used in a dynamic rule")]
+        [Property(name: "DynamicRuleState", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Current", typeName: "DynamicRuleNodeState", allowOverride: false, isOverride: false, isDerived: false)]
+        public DynamicRuleNodeState DynamicRuleState { get; set; }
 
         /// <summary>
         /// Gets or sets a IsNegated

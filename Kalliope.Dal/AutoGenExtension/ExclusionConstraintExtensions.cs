@@ -99,6 +99,11 @@ namespace Kalliope.Dal
                 poco.ContradictionError.Remove(contradictionError);
             }
 
+            if (poco.ControlledByUnaryFactType != null && poco.ControlledByUnaryFactType.Id != dto.ControlledByUnaryFactType)
+            {
+                poco.ControlledByUnaryFactType = null;
+            }
+
             if (poco.Definition != null && poco.Definition.Id != dto.Definition)
             {
                 identifiersOfObjectsToDelete.Add(poco.Definition.Id);
@@ -263,6 +268,11 @@ namespace Kalliope.Dal
                     var contradictionError = (ContradictionError)lazyPoco.Value;
                     poco.ContradictionError.Add(contradictionError);
                 }
+            }
+
+            if (poco.ControlledByUnaryFactType == null && !string.IsNullOrEmpty(dto.ControlledByUnaryFactType) && cache.TryGetValue(dto.ControlledByUnaryFactType, out lazyPoco))
+            {
+                poco.ControlledByUnaryFactType = (FactType)lazyPoco.Value;
             }
 
             if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))

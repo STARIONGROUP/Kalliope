@@ -117,6 +117,12 @@ namespace Kalliope.Dal
                 poco.MinValueMismatchError = null;
             }
 
+            if (poco.OutOfRangeError != null && poco.OutOfRangeError.Id != dto.OutOfRangeError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.OutOfRangeError.Id);
+                poco.OutOfRangeError = null;
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -192,6 +198,11 @@ namespace Kalliope.Dal
             if (poco.MinValueMismatchError == null && !string.IsNullOrEmpty(dto.MinValueMismatchError) && cache.TryGetValue(dto.MinValueMismatchError, out lazyPoco))
             {
                 poco.MinValueMismatchError = (MinValueMismatchError)lazyPoco.Value;
+            }
+
+            if (poco.OutOfRangeError == null && !string.IsNullOrEmpty(dto.OutOfRangeError) && cache.TryGetValue(dto.OutOfRangeError, out lazyPoco))
+            {
+                poco.OutOfRangeError = (ValueRangeOutOfRangeError)lazyPoco.Value;
             }
         }
     }

@@ -72,97 +72,106 @@ namespace Kalliope.Xml.Readers
 
             objectType.ReferenceMode = reader.GetAttribute("_ReferenceMode");
 
-            while (reader.Read())
+            this.ReadChildElements(reader, element => this.ReadElement(objectType, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of an <see cref="ObjectType"/>
+        /// </summary>
+        /// <param name="objectType">
+        /// The subject <see cref="ObjectType"/>
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(ObjectType objectType, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    var localName = reader.LocalName;
-
-                    switch (localName)
+                case "Definitions":
+                    objectType.Definition = this.ReadDefinitions(objectType, reader, modelThings);
+                    break;
+                case "Abbreviations":
+                    using (var abbreviationsSubtree = reader.ReadSubtree())
                     {
-                        case "Definitions":
-                            objectType.Definition = this.ReadDefinitions(objectType, reader, modelThings);
-                            break;
-                        case "Abbreviations":
-	                        using (var abbreviationsSubtree = reader.ReadSubtree())
-	                        {
-		                        abbreviationsSubtree.MoveToContent();
-		                        this.ReadAbbreviations(objectType, abbreviationsSubtree, modelThings);
-	                        }
-	                        break;
-                        case "Notes":
-                            objectType.Note = this.ReadNotes(objectType, reader, modelThings);
-                            break;
-                        case "PlayedRoles":
-                            using (var roleSubtree = reader.ReadSubtree())
-                            {
-                                roleSubtree.MoveToContent();
-                                this.ReadPlayedRoles(objectType, roleSubtree);
-                            }
-                            break;
-                        case "PreferredIdentifier":
-                            this.ReadPreferredIdentifier(reader, objectType);
-                            break;
-                        case "ConceptualDataType":
-                            using (var dataTypeUseSubtree = reader.ReadSubtree())
-                            {
-                                if (dataTypeUseSubtree.MoveToContent() == XmlNodeType.Element)
-                                {
-                                    var dataTypeRef = new DataTypeUse();
-                                    var dataTypeRefXmlReader = new DataTypeUseXmlReader(this.UnknownContentHandler);
-                                    dataTypeRefXmlReader.ReadXml(dataTypeRef, dataTypeUseSubtree, modelThings);
-                                    dataTypeRef.Container = objectType.Id;
-                                    objectType.ConceptualDataType = dataTypeRef.Id;
-                                }
-                            }
-                            break;
-                        case "NestedPredicate":
-                            using (var nestedPredicateSubtree = reader.ReadSubtree())
-                            {
-                                nestedPredicateSubtree.MoveToContent();
-                                this.ReadNestedPredicate(objectType, nestedPredicateSubtree, modelThings);
-                            }
-                            break;
-                        case "ValueRestriction":
-                            using (var valueRestrictionSubtree = reader.ReadSubtree())
-                            {
-                                valueRestrictionSubtree.MoveToContent();
-                                this.ReadValueRestriction(objectType, valueRestrictionSubtree, modelThings);
-                            }
-                            break;
-                        case "SubtypeDerivationRule":
-                            using (var subtypeDerivationRuleSubtree = reader.ReadSubtree())
-                            {
-                                subtypeDerivationRuleSubtree.MoveToContent();
-                                var subtypeDerivationRule = new SubtypeDerivationRule();
-                                var subtypeDerivationRuleXmlReader = new SubtypeDerivationRuleXmlReader(this.UnknownContentHandler);
-                                subtypeDerivationRuleXmlReader.ReadXml(subtypeDerivationRule, objectType, subtypeDerivationRuleSubtree, modelThings);
-                                objectType.DerivationRule = subtypeDerivationRule.Id;
-                            }
-                            break;
-                        case "Instances":
-                            this.ReadChildElements(reader, element => this.ReadInstance(objectType, element, modelThings));
-                            break;
-                        case "Extensions":
-                            this.ReadExtensions(objectType, reader, modelThings);
-                            break;
-                        case "CardinalityRestriction":
-	                        using (var cardinalityRestrictionSubtree = reader.ReadSubtree())
-	                        {
-		                        cardinalityRestrictionSubtree.MoveToContent();
-
-		                        // the id of the restriction and the container of its constraint are derived from the container
-		                        var objectTypeCardinalityRestriction = new ObjectTypeCardinalityRestriction { Container = objectType.Id };
-		                        var objectTypeCardinalityRestrictionXmlReader = new ObjectTypeCardinalityRestrictionXmlReader(this.UnknownContentHandler);
-		                        objectTypeCardinalityRestrictionXmlReader.ReadXml(objectTypeCardinalityRestriction, cardinalityRestrictionSubtree, modelThings);
-		                        objectType.Cardinality = objectTypeCardinalityRestriction.Id;
-	                        }
-	                        break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
+                        abbreviationsSubtree.MoveToContent();
+                        this.ReadAbbreviations(objectType, abbreviationsSubtree, modelThings);
                     }
-                }
+                    break;
+                case "Notes":
+                    objectType.Note = this.ReadNotes(objectType, reader, modelThings);
+                    break;
+                case "PlayedRoles":
+                    using (var roleSubtree = reader.ReadSubtree())
+                    {
+                        roleSubtree.MoveToContent();
+                        this.ReadPlayedRoles(objectType, roleSubtree);
+                    }
+                    break;
+                case "PreferredIdentifier":
+                    this.ReadPreferredIdentifier(reader, objectType);
+                    break;
+                case "ConceptualDataType":
+                    using (var dataTypeUseSubtree = reader.ReadSubtree())
+                    {
+                        if (dataTypeUseSubtree.MoveToContent() == XmlNodeType.Element)
+                        {
+                            var dataTypeRef = new DataTypeUse();
+                            var dataTypeRefXmlReader = new DataTypeUseXmlReader(this.UnknownContentHandler);
+                            dataTypeRefXmlReader.ReadXml(dataTypeRef, dataTypeUseSubtree, modelThings);
+                            dataTypeRef.Container = objectType.Id;
+                            objectType.ConceptualDataType = dataTypeRef.Id;
+                        }
+                    }
+                    break;
+                case "NestedPredicate":
+                    using (var nestedPredicateSubtree = reader.ReadSubtree())
+                    {
+                        nestedPredicateSubtree.MoveToContent();
+                        this.ReadNestedPredicate(objectType, nestedPredicateSubtree, modelThings);
+                    }
+                    break;
+                case "ValueRestriction":
+                    using (var valueRestrictionSubtree = reader.ReadSubtree())
+                    {
+                        valueRestrictionSubtree.MoveToContent();
+                        this.ReadValueRestriction(objectType, valueRestrictionSubtree, modelThings);
+                    }
+                    break;
+                case "SubtypeDerivationRule":
+                    using (var subtypeDerivationRuleSubtree = reader.ReadSubtree())
+                    {
+                        subtypeDerivationRuleSubtree.MoveToContent();
+                        var subtypeDerivationRule = new SubtypeDerivationRule();
+                        var subtypeDerivationRuleXmlReader = new SubtypeDerivationRuleXmlReader(this.UnknownContentHandler);
+                        subtypeDerivationRuleXmlReader.ReadXml(subtypeDerivationRule, objectType, subtypeDerivationRuleSubtree, modelThings);
+                        objectType.DerivationRule = subtypeDerivationRule.Id;
+                    }
+                    break;
+                case "Instances":
+                    this.ReadChildElements(reader, element => this.ReadInstance(objectType, element, modelThings));
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(objectType, reader, modelThings);
+                    break;
+                case "CardinalityRestriction":
+                    using (var cardinalityRestrictionSubtree = reader.ReadSubtree())
+                    {
+                        cardinalityRestrictionSubtree.MoveToContent();
+
+                        // the id of the restriction and the container of its constraint are derived from the container
+                        var objectTypeCardinalityRestriction = new ObjectTypeCardinalityRestriction { Container = objectType.Id };
+                        var objectTypeCardinalityRestrictionXmlReader = new ObjectTypeCardinalityRestrictionXmlReader(this.UnknownContentHandler);
+                        objectTypeCardinalityRestrictionXmlReader.ReadXml(objectTypeCardinalityRestriction, cardinalityRestrictionSubtree, modelThings);
+                        objectType.Cardinality = objectTypeCardinalityRestriction.Id;
+                    }
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
 

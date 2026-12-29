@@ -93,6 +93,12 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            if (poco.IncompatibleInputError != null && poco.IncompatibleInputError.Id != dto.IncompatibleInputError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.IncompatibleInputError.Id);
+                poco.IncompatibleInputError = null;
+            }
+
             if (poco.InputFromCalculatedValue != null && poco.InputFromCalculatedValue.Id != dto.InputFromCalculatedValue)
             {
                 poco.InputFromCalculatedValue = null;
@@ -184,6 +190,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.IncompatibleInputError == null && !string.IsNullOrEmpty(dto.IncompatibleInputError) && cache.TryGetValue(dto.IncompatibleInputError, out lazyPoco))
+            {
+                poco.IncompatibleInputError = (SubqueryParameterInputCompatibilityError)lazyPoco.Value;
             }
 
             if (poco.InputFromCalculatedValue == null && !string.IsNullOrEmpty(dto.InputFromCalculatedValue) && cache.TryGetValue(dto.InputFromCalculatedValue, out lazyPoco))

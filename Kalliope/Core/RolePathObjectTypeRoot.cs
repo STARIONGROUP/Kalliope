@@ -31,6 +31,14 @@ namespace Kalliope.Core
     public class RolePathObjectTypeRoot : OrmModelElement
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="RolePathObjectTypeRoot"/> class
+        /// </summary>
+        public RolePathObjectTypeRoot()
+        {
+            this.DynamicRuleState = DynamicRuleNodeState.Current;
+        }
+
+        /// <summary>
         /// Gets or sets a value indicating whether the path root is negated
         /// </summary>
         [Description("A value indicating whether the path root is negated")]
@@ -50,5 +58,19 @@ namespace Kalliope.Core
         [Description("The restriction on the values that the path root must have to satisfy the role path")]
         [Property(name: "ValueConstraint", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConditionRootValueConstraint")]
         public PathConditionRootValueConstraint ValueConstraint { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value that specifies how the path root is used in a <see cref="DynamicRule"/>
+        /// </summary>
+        [Description("Specifies how the path root is used in a dynamic rule")]
+        [Property(name: "DynamicRuleState", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Current", typeName: "DynamicRuleNodeState")]
+        public DynamicRuleNodeState DynamicRuleState { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError")]
+        public DynamicObjectAddPartialIdentifierError DynamicObjectAddPartialIdentifierError { get; set; }
     }
 }

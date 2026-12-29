@@ -45,7 +45,14 @@ namespace Kalliope.DTO
         {
             this.PopulationMandatoryErrors = new List<string>();
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="FactType"/>
+        /// </summary>
+        [Description("The unary fact type for which this constraint requires that it or its negation is populated")]
+        [Property(name: "ClosesUnaryFactType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType", allowOverride: false, isOverride: false, isDerived: false)]
+        [Calculated("The .orm file only contains the reference from the other side, in FactType.NegationMandatoryConstraint")]
+        public string ClosesUnaryFactType { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ExclusionContradictsMandatoryError"/>
@@ -53,56 +60,55 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "ExclusionContradictsMandatoryError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ExclusionContradictsMandatoryError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ExclusionContradictsMandatoryError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ExclusionConstraint"/>
         /// </summary>
         [Description("")]
         [Property(name: "ExclusiveOrExclusionConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ExclusionConstraint", allowOverride: false, isOverride: false, isDerived: false)]
         public string ExclusiveOrExclusionConstraint { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>
         /// </summary>
         [Description("The object type with an explicit mandatory constraint pattern that implies this constraint")]
         [Property(name: "ImpliedByObjectType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public string ImpliedByObjectType { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>
         /// </summary>
         [Description("The object type that would implicitly recreate this constraint if it were not explicit in the model")]
         [Property(name: "InherentForObjectType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public string InherentForObjectType { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a IsImplied
         /// </summary>
         [Description("")]
         [Property(name: "IsImplied", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool IsImplied { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a IsSimple
         /// </summary>
         [Description("")]
         [Property(name: "IsSimple", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool IsSimple { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="NotWellModeledSubsetAndMandatoryError"/>
         /// </summary>
         [Description("")]
         [Property(name: "NotWellModeledSubsetAndMandatoryError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "NotWellModeledSubsetAndMandatoryError", allowOverride: false, isOverride: false, isDerived: false)]
         public string NotWellModeledSubsetAndMandatoryError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="PopulationMandatoryError"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "PopulationMandatoryErrors", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "PopulationMandatoryError", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> PopulationMandatoryErrors { get; set; }
- 
     }
 }
 

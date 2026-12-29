@@ -97,5 +97,13 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "ExclusionContradictsMandatoryError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ExclusionContradictsMandatoryError")]
         public ExclusionContradictsMandatoryError ExclusionContradictsMandatoryError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unary <see cref="FactType"/> for which this constraint requires that it or its negation is populated
+        /// </summary>
+        [Description("The unary fact type for which this constraint requires that it or its negation is populated")]
+        [Property(name: "ClosesUnaryFactType", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
+        [Calculated("The .orm file only contains the reference from the other side, in FactType.NegationMandatoryConstraint")]
+        public FactType ClosesUnaryFactType { get; set; }
     }
 }

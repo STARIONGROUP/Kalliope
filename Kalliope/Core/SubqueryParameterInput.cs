@@ -64,5 +64,12 @@ namespace Kalliope.Core
         [Description("The constant value that provides the input")]
         [Property(name: "InputFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant")]
         public PathConstant InputFromConstant { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="SubqueryParameterInputCompatibilityError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "IncompatibleInputError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "SubqueryParameterInputCompatibilityError")]
+        public SubqueryParameterInputCompatibilityError IncompatibleInputError { get; set; }
     }
 }
