@@ -46,12 +46,11 @@ namespace Kalliope.DTO
             this.MaxInclusion = RangeInclusion.NotSet;
             this.MinInclusion = RangeInclusion.NotSet;
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a InvariantMaxValue
@@ -59,56 +58,62 @@ namespace Kalliope.DTO
         [Description("The culture-invariant form of the MaxValue property")]
         [Property(name: "InvariantMaxValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string InvariantMaxValue { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a InvariantMinValue
         /// </summary>
         [Description("The culture-invariant form of the MinValue property")]
         [Property(name: "InvariantMinValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string InvariantMinValue { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a MaxInclusion
         /// </summary>
         [Description("")]
         [Property(name: "MaxInclusion", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotSet", typeName: "RangeInclusion", allowOverride: false, isOverride: false, isDerived: false)]
         public RangeInclusion MaxInclusion { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a MaxValue
         /// </summary>
         [Description("The upper bound for the range. An equivalent MinValue indicates that the range represents a single value")]
         [Property(name: "MaxValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string MaxValue { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="MaxValueMismatchError"/>
         /// </summary>
         [Description("")]
         [Property(name: "MaxValueMismatchError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MaxValueMismatchError", allowOverride: false, isOverride: false, isDerived: false)]
         public string MaxValueMismatchError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a MinInclusion
         /// </summary>
         [Description("")]
         [Property(name: "MinInclusion", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotSet", typeName: "RangeInclusion", allowOverride: false, isOverride: false, isDerived: false)]
         public RangeInclusion MinInclusion { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a MinValue
         /// </summary>
         [Description("The lower bound for the range. An equivalent MaxValue indicates that the range represents a single value")]
         [Property(name: "MinValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public string MinValue { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="MinValueMismatchError"/>
         /// </summary>
         [Description("")]
         [Property(name: "MinValueMismatchError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MinValueMismatchError", allowOverride: false, isOverride: false, isDerived: false)]
         public string MinValueMismatchError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="ValueRangeOutOfRangeError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "OutOfRangeError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ValueRangeOutOfRangeError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string OutOfRangeError { get; set; }
     }
 }
 

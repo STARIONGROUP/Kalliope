@@ -57,6 +57,7 @@ namespace Kalliope.Dal
 
             var rolePathObjectTypeRoot = new Kalliope.Core.RolePathObjectTypeRoot()
             {
+                DynamicRuleState = dto.DynamicRuleState,
                 Id = dto.Id,
                 IsNegated = dto.IsNegated,
             };

@@ -440,6 +440,7 @@ namespace Kalliope.Xml.Tests
         {
             return type.GetProperties()
                 .Where(x => GetPropertyAttribute(x)?.TypeKind == TypeKind.Object)
+                .Where(x => x.GetCustomAttribute<CalculatedAttribute>() == null)
                 .Where(x => !UnsupportedReferences.Contains($"{type.Name}.{x.Name}"));
         }
 

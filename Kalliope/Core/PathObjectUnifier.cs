@@ -61,5 +61,19 @@ namespace Kalliope.Core
         [Description("The path roots that are unified")]
         [Property(name: "PathRoots", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RolePathObjectTypeRoot")]
         public List<RolePathObjectTypeRoot> PathRoots { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="ObjectUnifierMismatchedDynamicStateError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "MismatchedDynamicStateError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectUnifierMismatchedDynamicStateError")]
+        public ObjectUnifierMismatchedDynamicStateError MismatchedDynamicStateError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DynamicObjectAddPartialIdentifierError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "DynamicObjectAddPartialIdentifierError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectAddPartialIdentifierError")]
+        public DynamicObjectAddPartialIdentifierError DynamicObjectAddPartialIdentifierError { get; set; }
     }
 }

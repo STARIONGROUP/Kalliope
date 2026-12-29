@@ -78,6 +78,11 @@ namespace Kalliope.Dal
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
+            if (poco.ClosesUnaryFactType != null && poco.ClosesUnaryFactType.Id != dto.ClosesUnaryFactType)
+            {
+                poco.ClosesUnaryFactType = null;
+            }
+
             if (poco.CompatibleRolePlayerTypeError != null && poco.CompatibleRolePlayerTypeError.Id != dto.CompatibleRolePlayerTypeError)
             {
                 identifiersOfObjectsToDelete.Add(poco.CompatibleRolePlayerTypeError.Id);
@@ -248,6 +253,11 @@ namespace Kalliope.Dal
                     var modelError = (ModelError)lazyPoco.Value;
                     poco.AssociatedModelErrors.Add(modelError);
                 }
+            }
+
+            if (poco.ClosesUnaryFactType == null && !string.IsNullOrEmpty(dto.ClosesUnaryFactType) && cache.TryGetValue(dto.ClosesUnaryFactType, out lazyPoco))
+            {
+                poco.ClosesUnaryFactType = (FactType)lazyPoco.Value;
             }
 
             if (poco.CompatibleRolePlayerTypeError == null && !string.IsNullOrEmpty(dto.CompatibleRolePlayerTypeError) && cache.TryGetValue(dto.CompatibleRolePlayerTypeError, out lazyPoco))

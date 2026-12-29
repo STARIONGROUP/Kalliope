@@ -23,6 +23,7 @@ namespace Kalliope.Xml.Readers
     using System.Collections.Generic;
     using System.Xml;
 
+    using Kalliope.Common;
     using Kalliope.DTO;
 
     /// <summary>
@@ -59,6 +60,7 @@ namespace Kalliope.Xml.Readers
             base.ReadXml(factType, reader, modelThings);
 
             factType.Name = reader.GetAttribute("_Name");
+            factType.UnaryPattern = this.ReadEnumAttribute(reader, "UnaryPattern", factType.UnaryPattern);
 
             while (reader.Read())
             {
@@ -66,6 +68,13 @@ namespace Kalliope.Xml.Readers
                 {
                     this.ReadElement(factType, reader, modelThings);
                 }
+            }
+
+            // a file of an older version of NORMA does not have the pattern of a unary fact type. NORMA corrects it in the same way
+            // when it loads the file, and does not use the pattern for subtype facts and queries
+            if (factType.UnaryPattern == UnaryValuePattern.NotUnary && factType.Roles.Count == 1 && !(factType is SubtypeFact || factType is QueryBase))
+            {
+                factType.UnaryPattern = UnaryValuePattern.OptionalWithoutNegation;
             }
         }
 
@@ -111,6 +120,15 @@ namespace Kalliope.Xml.Readers
                         internalConstraintsSubtree.MoveToContent();
                         this.ReadInternalConstraints(factType, internalConstraintsSubtree);
                     }
+                    break;
+                case "NegatedByUnaryFactType":
+                    factType.NegationUnaryFactType = this.ReadReference(reader);
+                    break;
+                case "UnaryNegationExclusionConstraint":
+                    factType.NegationExclusionConstraint = this.ReadReference(reader);
+                    break;
+                case "UnaryNegationMandatoryConstraint":
+                    factType.NegationMandatoryConstraint = this.ReadReference(reader);
                     break;
                 case "DerivationRule":
                     using (var derivationRuleSubtree = reader.ReadSubtree())

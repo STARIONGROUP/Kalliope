@@ -71,9 +71,12 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-            if (poco.DisplaySetting != null && poco.DisplaySetting.Id != dto.DisplaySetting)
+            var displaySettingsToDelete = poco.DisplaySettings.Select(x => x.Id).Except(dto.DisplaySettings).ToList();
+            identifiersOfObjectsToDelete.AddRange(displaySettingsToDelete);
+            foreach (var identifier in displaySettingsToDelete)
             {
-                poco.DisplaySetting = null;
+                var displaySetting = poco.DisplaySettings.Single(x => x.Id == identifier);
+                poco.DisplaySettings.Remove(displaySetting);
             }
 
             if (poco.Model != null && poco.Model.Id != dto.Model)
@@ -118,9 +121,14 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            if (poco.DisplaySetting == null && !string.IsNullOrEmpty(dto.DisplaySetting) && cache.TryGetValue(dto.DisplaySetting, out lazyPoco))
+            var displaySettingsToAdd = dto.DisplaySettings.Except(poco.DisplaySettings.Select(x => x.Id));
+            foreach (var identifier in displaySettingsToAdd)
             {
-                poco.DisplaySetting = (DisplaySetting)lazyPoco.Value;
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var displaySetting = (DisplaySetting)lazyPoco.Value;
+                    poco.DisplaySettings.Add(displaySetting);
+                }
             }
 
             if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out lazyPoco))

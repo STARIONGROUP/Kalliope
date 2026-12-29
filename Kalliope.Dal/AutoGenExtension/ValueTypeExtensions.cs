@@ -115,6 +115,22 @@ namespace Kalliope.Dal
 
             poco.DataTypeScale = dto.DataTypeScale;
 
+            poco.DefaultState = dto.DefaultState;
+
+            poco.DefaultValue = dto.DefaultValue;
+
+            if (poco.DefaultValueMismatchError != null && poco.DefaultValueMismatchError.Id != dto.DefaultValueMismatchError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DefaultValueMismatchError.Id);
+                poco.DefaultValueMismatchError = null;
+            }
+
+            if (poco.DefaultValueOutOfRangeError != null && poco.DefaultValueOutOfRangeError.Id != dto.DefaultValueOutOfRangeError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.DefaultValueOutOfRangeError.Id);
+                poco.DefaultValueOutOfRangeError = null;
+            }
+
             if (poco.Definition != null && poco.Definition.Id != dto.Definition)
             {
                 identifiersOfObjectsToDelete.Add(poco.Definition.Id);
@@ -188,6 +204,8 @@ namespace Kalliope.Dal
             {
                 poco.InherentMandatoryConstraint = null;
             }
+
+            poco.InvariantDefaultValue = dto.InvariantDefaultValue;
 
             poco.IsExternal = dto.IsExternal;
 
@@ -325,6 +343,16 @@ namespace Kalliope.Dal
             if (poco.DataType == null && !string.IsNullOrEmpty(dto.DataType) && cache.TryGetValue(dto.DataType, out lazyPoco))
             {
                 poco.DataType = (DataType)lazyPoco.Value;
+            }
+
+            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out lazyPoco))
+            {
+                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyPoco.Value;
+            }
+
+            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out lazyPoco))
+            {
+                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyPoco.Value;
             }
 
             if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))

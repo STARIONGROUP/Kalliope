@@ -131,6 +131,14 @@ namespace Kalliope.Dal
                 poco.Functions.Remove(function);
             }
 
+            var generalRulesToDelete = poco.GeneralRules.Select(x => x.Id).Except(dto.GeneralRules).ToList();
+            identifiersOfObjectsToDelete.AddRange(generalRulesToDelete);
+            foreach (var identifier in generalRulesToDelete)
+            {
+                var generalRule = poco.GeneralRules.Single(x => x.Id == identifier);
+                poco.GeneralRules.Remove(generalRule);
+            }
+
             poco.Name = dto.Name;
 
             if (poco.Note != null && poco.Note.Id != dto.Note)
@@ -304,6 +312,16 @@ namespace Kalliope.Dal
                 {
                     var function = (Function)lazyPoco.Value;
                     poco.Functions.Add(function);
+                }
+            }
+
+            var generalRulesToAdd = dto.GeneralRules.Except(poco.GeneralRules.Select(x => x.Id));
+            foreach (var identifier in generalRulesToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var generalRule = (GeneralRule)lazyPoco.Value;
+                    poco.GeneralRules.Add(generalRule);
                 }
             }
 

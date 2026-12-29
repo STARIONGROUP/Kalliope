@@ -51,6 +51,13 @@ namespace Kalliope.DTO
         public string Container { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="SubqueryParameterInputCompatibilityError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "IncompatibleInputError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "SubqueryParameterInputCompatibilityError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string IncompatibleInputError { get; set; }
+
+        /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="CalculatedPathValue"/>
         /// </summary>
         [Description("The calculated value that provides the input")]

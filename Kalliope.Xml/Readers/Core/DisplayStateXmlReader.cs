@@ -71,6 +71,16 @@ namespace Kalliope.Xml.Readers
                         case "ORMModel":
                             displayState.Model = reader.GetAttribute("ref");
                             break;
+                        case "GlobalDisplayOptions":
+                            this.ReadContainedElements(reader, "ORMDiagramDisplayOptions", element =>
+                            {
+                                var ormDiagramDisplayOptions = new OrmDiagramDisplayOptions();
+                                var ormDiagramDisplayOptionsXmlReader = new OrmDiagramDisplayOptionsXmlReader(this.UnknownContentHandler);
+                                ormDiagramDisplayOptionsXmlReader.ReadXml(ormDiagramDisplayOptions, element, modelThings);
+                                ormDiagramDisplayOptions.Container = displayState.Id;
+                                displayState.DisplaySettings.Add(ormDiagramDisplayOptions.Id);
+                            });
+                            break;
                         default:
                             this.UnknownContentHandler.Handle(reader);
                             break;

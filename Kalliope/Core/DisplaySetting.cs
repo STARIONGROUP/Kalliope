@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Base setting object for an individual model's global display options.")]
     [Domain(isAbstract: true, general: "ModelThing")]
+    [Container(typeName: "DisplayState", propertyName: "DisplaySettings")]
     public abstract class DisplaySetting : ModelThing
     {
     }

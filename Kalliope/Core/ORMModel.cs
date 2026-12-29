@@ -47,6 +47,7 @@ namespace Kalliope.Core
             this.RecognizedPhrases = new List<RecognizedPhrase>();
             this.SetConstraints = new List<SetConstraint>();
             this.SetComparisonConstraints = new List<SetComparisonConstraint>();
+            this.GeneralRules = new List<GeneralRule>();
         }
         
         /// <summary>
@@ -150,5 +151,12 @@ namespace Kalliope.Core
         [Property(name: "ModelErrorDisplayFilter", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelErrorDisplayFilter")]
         [Ignore(description: "The ModelErrorDisplayFilter class does not have an Id property. This class is most likely tool specific (display oriented) and is therefore ignored")]
         public ModelErrorDisplayFilter ModelErrorDisplayFilter { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="GeneralRule"/>s that act on <see cref="FactType"/>s and <see cref="ObjectType"/>s but are not owned by them
+        /// </summary>
+        [Description("The rules that act on fact types and object types but are not owned by them, such as dynamic rules")]
+        [Property(name: "GeneralRules", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "GeneralRule")]
+        public List<GeneralRule> GeneralRules { get; set; }
     }
 }

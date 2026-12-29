@@ -102,5 +102,12 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "MinValueMismatchError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MinValueMismatchError")]
         public MinValueMismatchError MinValueMismatchError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="ValueRangeOutOfRangeError"/>
+        /// </summary>
+        [Description("")]
+        [Property(name: "OutOfRangeError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ValueRangeOutOfRangeError")]
+        public ValueRangeOutOfRangeError OutOfRangeError { get; set; }
     }
 }

@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of the content that was added to NORMA between 2022 and 2024: dynamic rules, default values, the negation of unary fact
+     types and the display options of the model. The sample models of NORMA do not have these -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="DynamicRulesAndDefaults">
+		<orm:Objects>
+			<orm:EntityType id="_Ticket" Name="Ticket" _ReferenceMode="nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_TicketHasNr.Ticket"/>
+					<orm:Role ref="_TicketHasPriority.Ticket"/>
+					<orm:Role ref="_TicketHasComment.Ticket"/>
+					<orm:Role ref="_TicketHasResolution.Ticket"/>
+					<orm:Role ref="_EmployeeHandlesTicket.Ticket"/>
+					<orm:Role ref="_TicketIsOpen.Ticket"/>
+					<orm:Role ref="_TicketIsNotOpen.Ticket"/>
+					<orm:Role ref="_TicketIsUrgent.Ticket"/>
+					<orm:Role ref="_TicketIsNotUrgent.Ticket"/>
+					<orm:Role ref="_TicketIsArchived.Ticket"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Ticket"/>
+			</orm:EntityType>
+			<orm:ValueType id="_TicketNr" Name="Ticket_nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_TicketHasNr.TicketNr"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_TicketNr.DataType" ref="_Integer" Scale="0" Length="0"/>
+			</orm:ValueType>
+			<orm:ValueType id="_Priority" Name="Priority">
+				<orm:PlayedRoles>
+					<orm:Role ref="_TicketHasPriority.Priority"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Priority.DataType" ref="_Integer" Scale="0" Length="0"/>
+				<orm:DefaultValue>3</orm:DefaultValue>
+				<orm:InvariantDefaultValue>3</orm:InvariantDefaultValue>
+			</orm:ValueType>
+			<orm:ValueType id="_Comment" Name="Comment" DefaultState="EmptyValue">
+				<orm:PlayedRoles>
+					<orm:Role ref="_TicketHasComment.Comment"/>
+					<orm:Role ref="_TicketHasResolution.Comment"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Comment.DataType" ref="_Text" Scale="0" Length="0"/>
+			</orm:ValueType>
+			<orm:EntityType id="_Employee" Name="Employee" _ReferenceMode="name">
+				<orm:PlayedRoles>
+					<orm:Role ref="_EmployeeHasName.Employee"/>
+					<orm:Role ref="_EmployeeHandlesTicket.Employee"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Employee"/>
+			</orm:EntityType>
+			<orm:ValueType id="_EmployeeName" Name="Employee_name">
+				<orm:PlayedRoles>
+					<orm:Role ref="_EmployeeHasName.EmployeeName"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_EmployeeName.DataType" ref="_Text" Scale="0" Length="0"/>
+			</orm:ValueType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_TicketHasNr" _Name="TicketHasNr">
+				<orm:FactRoles>
+					<orm:Role id="_TicketHasNr.Ticket" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+					<orm:Role id="_TicketHasNr.TicketNr" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_TicketNr"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketHasNr.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketHasNr.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketHasNr.Ticket"/>
+							<orm:Role ref="_TicketHasNr.TicketNr"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Ticket"/>
+					<orm:UniquenessConstraint ref="_UC_TicketNr"/>
+					<orm:MandatoryConstraint ref="_MC_TicketNr"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketHasPriority" _Name="TicketHasPriority">
+				<orm:FactRoles>
+					<orm:Role id="_TicketHasPriority.Ticket" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+					<orm:Role id="_TicketHasPriority.Priority" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Priority"/>
+						<orm:DefaultValue>1</orm:DefaultValue>
+						<orm:InvariantDefaultValue>1</orm:InvariantDefaultValue>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketHasPriority.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketHasPriority.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketHasPriority.Ticket"/>
+							<orm:Role ref="_TicketHasPriority.Priority"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Priority"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketHasComment" _Name="TicketHasComment">
+				<orm:FactRoles>
+					<orm:Role id="_TicketHasComment.Ticket" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+					<orm:Role id="_TicketHasComment.Comment" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Comment"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketHasComment.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketHasComment.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketHasComment.Ticket"/>
+							<orm:Role ref="_TicketHasComment.Comment"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Comment"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketHasResolution" _Name="TicketHasResolution">
+				<orm:FactRoles>
+					<orm:Role id="_TicketHasResolution.Ticket" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+					<orm:Role id="_TicketHasResolution.Comment" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne" DefaultState="IgnoreContext">
+						<orm:RolePlayer ref="_Comment"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketHasResolution.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketHasResolution.Reading">
+								<orm:Data>{0} is resolved with {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is resolved with "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketHasResolution.Ticket"/>
+							<orm:Role ref="_TicketHasResolution.Comment"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Resolution"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_EmployeeHasName" _Name="EmployeeHasName">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeHasName.Employee" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeHasName.EmployeeName" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_EmployeeName"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeHasName.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeHasName.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeHasName.Employee"/>
+							<orm:Role ref="_EmployeeHasName.EmployeeName"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Employee"/>
+					<orm:UniquenessConstraint ref="_UC_EmployeeName"/>
+					<orm:MandatoryConstraint ref="_MC_EmployeeName"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_EmployeeHandlesTicket" _Name="EmployeeHandlesTicket">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeHandlesTicket.Employee" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeHandlesTicket.Ticket" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeHandlesTicket.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeHandlesTicket.Reading">
+								<orm:Data>{0} handles {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" handles "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeHandlesTicket.Employee"/>
+							<orm:Role ref="_EmployeeHandlesTicket.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Handles"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketIsOpen" _Name="TicketIsOpen" UnaryPattern="RequiredWithNegationDefaultTrue">
+				<orm:FactRoles>
+					<orm:Role id="_TicketIsOpen.Ticket" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Ticket"/>
+						<orm:DefaultValue>True</orm:DefaultValue>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketIsOpen.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketIsOpen.Reading">
+								<orm:Data>{0} is open</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is open"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketIsOpen.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Open"/>
+				</orm:InternalConstraints>
+				<orm:NegatedByUnaryFactType ref="_TicketIsNotOpen"/>
+				<orm:UnaryNegationExclusionConstraint ref="_OpenExclusion"/>
+				<orm:UnaryNegationMandatoryConstraint ref="_OpenMandatory"/>
+			</orm:Fact>
+			<orm:Fact id="_TicketIsNotOpen" _Name="TicketIsNotOpen" UnaryPattern="Negation">
+				<orm:FactRoles>
+					<orm:Role id="_TicketIsNotOpen.Ticket" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketIsNotOpen.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketIsNotOpen.Reading">
+								<orm:Data>{0} is not open</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is not open"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketIsNotOpen.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_NotOpen"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketIsUrgent" _Name="TicketIsUrgent" UnaryPattern="OptionalWithNegationDefaultFalse">
+				<orm:FactRoles>
+					<orm:Role id="_TicketIsUrgent.Ticket" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketIsUrgent.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketIsUrgent.Reading">
+								<orm:Data>{0} is urgent</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is urgent"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketIsUrgent.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Urgent"/>
+				</orm:InternalConstraints>
+				<orm:NegatedByUnaryFactType ref="_TicketIsNotUrgent"/>
+				<orm:UnaryNegationExclusionConstraint ref="_UrgentExclusion"/>
+			</orm:Fact>
+			<orm:Fact id="_TicketIsNotUrgent" _Name="TicketIsNotUrgent" UnaryPattern="Negation">
+				<orm:FactRoles>
+					<orm:Role id="_TicketIsNotUrgent.Ticket" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Ticket"/>
+						<orm:DefaultValue>True</orm:DefaultValue>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketIsNotUrgent.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketIsNotUrgent.Reading">
+								<orm:Data>{0} is not urgent</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is not urgent"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketIsNotUrgent.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_NotUrgent"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_TicketIsArchived" _Name="TicketIsArchived" UnaryPattern="OptionalWithoutNegation">
+				<orm:FactRoles>
+					<orm:Role id="_TicketIsArchived.Ticket" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Ticket"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_TicketIsArchived.Order">
+						<orm:Readings>
+							<orm:Reading id="_TicketIsArchived.Reading">
+								<orm:Data>{0} is archived</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is archived"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_TicketIsArchived.Ticket"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Archived"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_UC_Ticket" Name="InternalUniquenessConstraint1" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasNr.TicketNr"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Ticket"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_TicketNr" Name="InternalUniquenessConstraint2" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasNr.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Priority" Name="InternalUniquenessConstraint3" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasPriority.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Comment" Name="InternalUniquenessConstraint4" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasComment.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Resolution" Name="InternalUniquenessConstraint5" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasResolution.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Employee" Name="InternalUniquenessConstraint6" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasName.EmployeeName"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Employee"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_EmployeeName" Name="InternalUniquenessConstraint7" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasName.Employee"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Handles" Name="InternalUniquenessConstraint8" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHandlesTicket.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Open" Name="InternalUniquenessConstraint9" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsOpen.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_NotOpen" Name="InternalUniquenessConstraint10" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsNotOpen.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Urgent" Name="InternalUniquenessConstraint11" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsUrgent.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_NotUrgent" Name="InternalUniquenessConstraint12" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsNotUrgent.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Archived" Name="InternalUniquenessConstraint13" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsArchived.Ticket"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:ExclusionConstraint id="_OpenExclusion" Name="ExclusionConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_OpenExclusion.TicketIsOpen">
+						<orm:Role ref="_TicketIsOpen.Ticket"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_OpenExclusion.TicketIsNotOpen">
+						<orm:Role ref="_TicketIsNotOpen.Ticket"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+				<orm:ExclusiveOrMandatoryConstraint ref="_OpenMandatory"/>
+			</orm:ExclusionConstraint>
+			<orm:ExclusionConstraint id="_UrgentExclusion" Name="ExclusionConstraint2">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_UrgentExclusion.TicketIsUrgent">
+						<orm:Role ref="_TicketIsUrgent.Ticket"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_UrgentExclusion.TicketIsNotUrgent">
+						<orm:Role ref="_TicketIsNotUrgent.Ticket"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:ExclusionConstraint>
+			<orm:MandatoryConstraint id="_MC_TicketNr" Name="SimpleMandatoryConstraint1" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketHasNr.Ticket"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:MandatoryConstraint id="_MC_EmployeeName" Name="SimpleMandatoryConstraint2" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasName.Employee"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:MandatoryConstraint id="_OpenMandatory" Name="InclusiveOrConstraint1">
+				<orm:RoleSequence>
+					<orm:Role ref="_TicketIsOpen.Ticket"/>
+					<orm:Role ref="_TicketIsNotOpen.Ticket"/>
+				</orm:RoleSequence>
+				<orm:ExclusiveOrExclusionConstraint ref="_OpenExclusion"/>
+			</orm:MandatoryConstraint>
+		</orm:Constraints>
+		<orm:GeneralRules>
+			<orm:DynamicRule id="_CloseTicket" Name="CloseTicket">
+				<orm:RuleDefinition>
+					<orm:RolePath id="_CloseTicket.Path">
+						<orm:RootObjectType id="_CloseTicket.Ticket" ref="_Ticket"/>
+						<orm:SubPaths>
+							<orm:SubPath id="_CloseTicket.Closed">
+								<orm:PathedRoles>
+									<orm:PathedRole id="_CloseTicket.Closed.Ticket" ref="_TicketIsOpen.Ticket" Purpose="PostInnerJoin" DynamicState="Deleted"/>
+								</orm:PathedRoles>
+							</orm:SubPath>
+							<orm:SubPath id="_CloseTicket.WasUrgent">
+								<orm:PathedRoles>
+									<orm:PathedRole id="_CloseTicket.WasUrgent.Ticket" ref="_TicketIsUrgent.Ticket" Purpose="PostInnerJoin" DynamicState="Initial"/>
+								</orm:PathedRoles>
+							</orm:SubPath>
+							<orm:SubPath id="_CloseTicket.Archive">
+								<orm:PathedRoles>
+									<orm:PathedRole id="_CloseTicket.Archive.Ticket" ref="_TicketIsArchived.Ticket" Purpose="PostInnerJoin" DynamicState="Add"/>
+								</orm:PathedRoles>
+							</orm:SubPath>
+							<orm:SubPath id="_CloseTicket.Release">
+								<orm:PathedRoles>
+									<orm:PathedRole id="_CloseTicket.Release.Ticket" ref="_EmployeeHandlesTicket.Ticket" Purpose="PostInnerJoin" DynamicState="Delete"/>
+									<orm:PathedRole id="_CloseTicket.Release.Employee" ref="_EmployeeHandlesTicket.Employee" Purpose="SameFactType"/>
+								</orm:PathedRoles>
+							</orm:SubPath>
+						</orm:SubPaths>
+					</orm:RolePath>
+				</orm:RuleDefinition>
+			</orm:DynamicRule>
+			<orm:DynamicRule id="_OpenNewTicket" Name="OpenNewTicket">
+				<orm:RuleDefinition>
+					<orm:RolePath id="_OpenNewTicket.Path">
+						<orm:RootObjectType id="_OpenNewTicket.Ticket" ref="_Ticket" DynamicState="Added"/>
+						<orm:PathedRoles>
+							<orm:PathedRole id="_OpenNewTicket.Open" ref="_TicketIsOpen.Ticket" Purpose="PostInnerJoin" DynamicState="Add"/>
+						</orm:PathedRoles>
+					</orm:RolePath>
+				</orm:RuleDefinition>
+			</orm:DynamicRule>
+			<orm:DynamicRule id="_UndefinedRule" Name="UndefinedRule"/>
+		</orm:GeneralRules>
+		<orm:DataTypes>
+			<orm:SignedIntegerNumericDataType id="_Integer"/>
+			<orm:VariableLengthTextDataType id="_Text"/>
+		</orm:DataTypes>
+	</orm:ORMModel>
+	<orm:DisplayState id="_DisplayState">
+		<orm:ORMModel ref="_Model"/>
+		<orm:GlobalDisplayOptions>
+			<ormDiagram:ORMDiagramDisplayOptions id="_DisplayOptions" DisplayRoleNames="Off" DisplayReverseReadings="OnlyOneReading" DisplayReadingDirection="Always" HideNewShapeRefMode="true"/>
+		</orm:GlobalDisplayOptions>
+	</orm:DisplayState>
+	<ormDiagram:ORMDiagram id="_Diagram" IsCompleteView="false" Name="Tickets" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068">
+		<ormDiagram:Shapes>
+			<ormDiagram:ObjectTypeShape id="_Ticket.Shape" IsExpanded="true" AbsoluteBounds="3.0, 1.8205, 0.8, 0.359">
+				<ormDiagram:Subject ref="_Ticket"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Employee.Shape" IsExpanded="true" AbsoluteBounds="0.5, 1.8205, 0.8, 0.359">
+				<ormDiagram:Subject ref="_Employee"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Priority.Shape" IsExpanded="true" AbsoluteBounds="5.5, 1.0, 0.7, 0.2295">
+				<ormDiagram:Subject ref="_Priority"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Comment.Shape" IsExpanded="true" AbsoluteBounds="5.5, 1.8853, 0.7, 0.2295">
+				<ormDiagram:Subject ref="_Comment"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketHasPriority.Shape" IsExpanded="true" AbsoluteBounds="4.4, 1.0, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketHasPriority.ReadingShape" IsExpanded="true" AbsoluteBounds="4.4, 1.28, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketHasPriority.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketHasPriority"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketHasComment.Shape" IsExpanded="true" AbsoluteBounds="4.4, 1.7, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketHasComment.ReadingShape" IsExpanded="true" AbsoluteBounds="4.4, 1.98, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketHasComment.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketHasComment"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketHasResolution.Shape" IsExpanded="true" AbsoluteBounds="4.4, 2.3, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketHasResolution.ReadingShape" IsExpanded="true" AbsoluteBounds="4.4, 2.58, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketHasResolution.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketHasResolution"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_EmployeeHandlesTicket.Shape" IsExpanded="true" AbsoluteBounds="1.9, 1.878, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_EmployeeHandlesTicket.ReadingShape" IsExpanded="true" AbsoluteBounds="1.9, 2.158, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_EmployeeHandlesTicket.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_EmployeeHandlesTicket"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketIsOpen.Shape" IsExpanded="true" AbsoluteBounds="2.0, 3.0, 0.2239, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketIsOpen.ReadingShape" IsExpanded="true" AbsoluteBounds="2.0, 3.28, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketIsOpen.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketIsOpen"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketIsNotOpen.Shape" IsExpanded="true" AbsoluteBounds="2.0, 3.7, 0.2239, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketIsNotOpen.ReadingShape" IsExpanded="true" AbsoluteBounds="2.0, 3.98, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketIsNotOpen.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketIsNotOpen"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketIsUrgent.Shape" IsExpanded="true" AbsoluteBounds="3.3, 3.0, 0.2239, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketIsUrgent.ReadingShape" IsExpanded="true" AbsoluteBounds="3.3, 3.28, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketIsUrgent.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketIsUrgent"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketIsNotUrgent.Shape" IsExpanded="true" AbsoluteBounds="3.3, 3.7, 0.2239, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketIsNotUrgent.ReadingShape" IsExpanded="true" AbsoluteBounds="3.3, 3.98, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketIsNotUrgent.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketIsNotUrgent"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_TicketIsArchived.Shape" IsExpanded="true" AbsoluteBounds="4.6, 3.0, 0.2239, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_TicketIsArchived.ReadingShape" IsExpanded="true" AbsoluteBounds="4.6, 3.28, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_TicketIsArchived.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_TicketIsArchived"/>
+			</ormDiagram:FactTypeShape>
+		</ormDiagram:Shapes>
+		<ormDiagram:Subject ref="_Model"/>
+	</ormDiagram:ORMDiagram>
+</ormRoot:ORM2>

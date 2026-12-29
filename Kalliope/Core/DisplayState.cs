@@ -20,6 +20,8 @@
 
 namespace Kalliope.Core
 {
+    using System.Collections.Generic;
+
     using Kalliope.Common;
 
     /// <summary>
@@ -30,6 +32,14 @@ namespace Kalliope.Core
     public class DisplayState : ModelThing
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="DisplayState"/> class
+        /// </summary>
+        public DisplayState()
+        {
+            this.DisplaySettings = new List<DisplaySetting>();
+        }
+
+        /// <summary>
         /// Gets or sets the referenced Model
         /// </summary>
         [Description("")]
@@ -37,10 +47,10 @@ namespace Kalliope.Core
         public OrmModel Model { get; set; }
 
         /// <summary>
-        /// Gets or sets the referenced DisplaySetting
+        /// Gets or sets the <see cref="DisplaySetting"/>s that contain the display options for the model
         /// </summary>
-        [Description("")]
-        [Property(name: "DisplaySetting", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DisplaySetting")]
-        public DisplaySetting DisplaySetting { get; set; }
+        [Description("The display options for the model, such as the options for its ORM diagrams")]
+        [Property(name: "DisplaySettings", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DisplaySetting")]
+        public List<DisplaySetting> DisplaySettings { get; set; }
     }
 }
