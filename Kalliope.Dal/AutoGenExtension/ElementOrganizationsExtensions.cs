@@ -140,23 +140,53 @@ namespace Kalliope.Dal
                 poco.ActiveOrganization = (Hierarchy)lazyPoco.Value;
             }
 
-            var hierarchiesToAdd = dto.Hierarchies.Except(poco.Hierarchies.Select(x => x.Id));
-            foreach (var identifier in hierarchiesToAdd)
+            var hierarchiesIndex = 0;
+            foreach (var identifier in dto.Hierarchies)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (hierarchiesIndex < poco.Hierarchies.Count && poco.Hierarchies[hierarchiesIndex].Id == identifier)
+                {
+                    hierarchiesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Hierarchies.FindIndex(hierarchiesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var hierarchy = poco.Hierarchies[existingIndex];
+                    poco.Hierarchies.RemoveAt(existingIndex);
+                    poco.Hierarchies.Insert(hierarchiesIndex, hierarchy);
+                    hierarchiesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.Hierarchies.Add(hierarchy);
+                    poco.Hierarchies.Insert(hierarchiesIndex, hierarchy);
+                    hierarchiesIndex++;
                 }
             }
 
-            var hierarchyColorSchemesToAdd = dto.HierarchyColorSchemes.Except(poco.HierarchyColorSchemes.Select(x => x.Id));
-            foreach (var identifier in hierarchyColorSchemesToAdd)
+            var hierarchyColorSchemesIndex = 0;
+            foreach (var identifier in dto.HierarchyColorSchemes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (hierarchyColorSchemesIndex < poco.HierarchyColorSchemes.Count && poco.HierarchyColorSchemes[hierarchyColorSchemesIndex].Id == identifier)
+                {
+                    hierarchyColorSchemesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.HierarchyColorSchemes.FindIndex(hierarchyColorSchemesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var hierarchyColorScheme = poco.HierarchyColorSchemes[existingIndex];
+                    poco.HierarchyColorSchemes.RemoveAt(existingIndex);
+                    poco.HierarchyColorSchemes.Insert(hierarchyColorSchemesIndex, hierarchyColorScheme);
+                    hierarchyColorSchemesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var hierarchyColorScheme = (HierarchyColorScheme)lazyPoco.Value;
-                    poco.HierarchyColorSchemes.Add(hierarchyColorScheme);
+                    poco.HierarchyColorSchemes.Insert(hierarchyColorSchemesIndex, hierarchyColorScheme);
+                    hierarchyColorSchemesIndex++;
                 }
             }
 

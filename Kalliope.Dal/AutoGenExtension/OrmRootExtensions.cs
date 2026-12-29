@@ -154,23 +154,53 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var customPropertyGroupsToAdd = dto.CustomPropertyGroups.Except(poco.CustomPropertyGroups.Select(x => x.Id));
-            foreach (var identifier in customPropertyGroupsToAdd)
+            var customPropertyGroupsIndex = 0;
+            foreach (var identifier in dto.CustomPropertyGroups)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (customPropertyGroupsIndex < poco.CustomPropertyGroups.Count && poco.CustomPropertyGroups[customPropertyGroupsIndex].Id == identifier)
+                {
+                    customPropertyGroupsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.CustomPropertyGroups.FindIndex(customPropertyGroupsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var customPropertyGroup = poco.CustomPropertyGroups[existingIndex];
+                    poco.CustomPropertyGroups.RemoveAt(existingIndex);
+                    poco.CustomPropertyGroups.Insert(customPropertyGroupsIndex, customPropertyGroup);
+                    customPropertyGroupsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var customPropertyGroup = (CustomPropertyGroup)lazyPoco.Value;
-                    poco.CustomPropertyGroups.Add(customPropertyGroup);
+                    poco.CustomPropertyGroups.Insert(customPropertyGroupsIndex, customPropertyGroup);
+                    customPropertyGroupsIndex++;
                 }
             }
 
-            var diagramsToAdd = dto.Diagrams.Except(poco.Diagrams.Select(x => x.Id));
-            foreach (var identifier in diagramsToAdd)
+            var diagramsIndex = 0;
+            foreach (var identifier in dto.Diagrams)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (diagramsIndex < poco.Diagrams.Count && poco.Diagrams[diagramsIndex].Id == identifier)
+                {
+                    diagramsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Diagrams.FindIndex(diagramsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var ormDiagram = poco.Diagrams[existingIndex];
+                    poco.Diagrams.RemoveAt(existingIndex);
+                    poco.Diagrams.Insert(diagramsIndex, ormDiagram);
+                    diagramsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var ormDiagram = (OrmDiagram)lazyPoco.Value;
-                    poco.Diagrams.Add(ormDiagram);
+                    poco.Diagrams.Insert(diagramsIndex, ormDiagram);
+                    diagramsIndex++;
                 }
             }
 

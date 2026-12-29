@@ -1,4 +1,4 @@
-﻿// -------------------------------------------------------------------------------------------------
+// -------------------------------------------------------------------------------------------------
 // <copyright file="AssemblerTestFixture.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
@@ -314,6 +314,38 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that reordering items in a list and inserting an item at the start updates the order of the list in the object graph
+        /// </summary>
+        [Test]
+        public void Verify_that_reordering_and_inserting_at_the_start_updates_list_order()
+        {
+            var subsetSequence1 = new DTO.SetComparisonConstraintRoleSequence { Id = "_SEQ_1" };
+            var subsetSequence2 = new DTO.SetComparisonConstraintRoleSequence { Id = "_SEQ_2" };
+            var subsetSequence0 = new DTO.SetComparisonConstraintRoleSequence { Id = "_SEQ_0" };
+            var subsetConstraint = new DTO.SubsetConstraint
+            {
+                Id = "_SUBSET",
+                RoleSequences = new List<string> { subsetSequence1.Id, subsetSequence2.Id }
+            };
+
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(new DTO.ModelThing[] { subsetConstraint, subsetSequence1, subsetSequence2 });
+
+            var poco = (Core.SubsetConstraint)modelAssembler.Cache[subsetConstraint.Id].Value;
+            Assert.That(poco.RoleSequences.Select(x => x.Id), Is.EqualTo(new[] { "_SEQ_1", "_SEQ_2" }));
+
+            subsetConstraint.RoleSequences = new List<string> { subsetSequence2.Id, subsetSequence1.Id };
+            modelAssembler.Synchronize(new DTO.ModelThing[] { subsetConstraint, subsetSequence1, subsetSequence2 });
+
+            Assert.That(poco.RoleSequences.Select(x => x.Id), Is.EqualTo(new[] { "_SEQ_2", "_SEQ_1" }));
+
+            subsetConstraint.RoleSequences = new List<string> { subsetSequence0.Id, subsetSequence2.Id, subsetSequence1.Id };
+            modelAssembler.Synchronize(new DTO.ModelThing[] { subsetConstraint, subsetSequence0, subsetSequence1, subsetSequence2 });
+
+            Assert.That(poco.RoleSequences.Select(x => x.Id), Is.EqualTo(new[] { "_SEQ_0", "_SEQ_2", "_SEQ_1" }));
+        }
+
+        /// <summary>
         /// Verifies that the objects of a model are the same when it is synchronized over another version of that model as when it
         /// is synchronized in an empty cache. The NORMA test suites contain the model before and after a change
         /// </summary>
@@ -593,7 +625,7 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Formats the value of a property, with the identifiers of the objects that it refers to and regardless of their order
+        /// Formats the value of a property, with the identifiers of the objects that it refers to in their order
         /// </summary>
         /// <param name="value">
         /// The value of the property
@@ -610,7 +642,7 @@ namespace Kalliope.Xml.Tests
 
             if (value is IEnumerable enumerable && !(value is string))
             {
-                return string.Join(",", enumerable.Cast<object>().Select(Format).OrderBy(x => x, StringComparer.Ordinal));
+                return string.Join(",", enumerable.Cast<object>().Select(Format));
             }
 
             return Convert.ToString(value);

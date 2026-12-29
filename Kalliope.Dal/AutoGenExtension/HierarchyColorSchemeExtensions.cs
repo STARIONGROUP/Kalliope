@@ -164,73 +164,178 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var absorbedToAdd = dto.Absorbed.Except(poco.Absorbed.Select(x => x.Id));
-            foreach (var identifier in absorbedToAdd)
+            var absorbedIndex = 0;
+            foreach (var identifier in dto.Absorbed)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (absorbedIndex < poco.Absorbed.Count && poco.Absorbed[absorbedIndex].Id == identifier)
+                {
+                    absorbedIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Absorbed.FindIndex(absorbedIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.Absorbed[existingIndex];
+                    poco.Absorbed.RemoveAt(existingIndex);
+                    poco.Absorbed.Insert(absorbedIndex, diagramDynamicColor);
+                    absorbedIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.Absorbed.Add(diagramDynamicColor);
+                    poco.Absorbed.Insert(absorbedIndex, diagramDynamicColor);
+                    absorbedIndex++;
                 }
             }
 
-            var absorptionAttachPointToAdd = dto.AbsorptionAttachPoint.Except(poco.AbsorptionAttachPoint.Select(x => x.Id));
-            foreach (var identifier in absorptionAttachPointToAdd)
+            var absorptionAttachPointIndex = 0;
+            foreach (var identifier in dto.AbsorptionAttachPoint)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (absorptionAttachPointIndex < poco.AbsorptionAttachPoint.Count && poco.AbsorptionAttachPoint[absorptionAttachPointIndex].Id == identifier)
+                {
+                    absorptionAttachPointIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.AbsorptionAttachPoint.FindIndex(absorptionAttachPointIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.AbsorptionAttachPoint[existingIndex];
+                    poco.AbsorptionAttachPoint.RemoveAt(existingIndex);
+                    poco.AbsorptionAttachPoint.Insert(absorptionAttachPointIndex, diagramDynamicColor);
+                    absorptionAttachPointIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.AbsorptionAttachPoint.Add(diagramDynamicColor);
+                    poco.AbsorptionAttachPoint.Insert(absorptionAttachPointIndex, diagramDynamicColor);
+                    absorptionAttachPointIndex++;
                 }
             }
 
-            var displayedHierarchiesToAdd = dto.DisplayedHierarchies.Except(poco.DisplayedHierarchies.Select(x => x.Id));
-            foreach (var identifier in displayedHierarchiesToAdd)
+            var displayedHierarchiesIndex = 0;
+            foreach (var identifier in dto.DisplayedHierarchies)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (displayedHierarchiesIndex < poco.DisplayedHierarchies.Count && poco.DisplayedHierarchies[displayedHierarchiesIndex].Id == identifier)
+                {
+                    displayedHierarchiesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.DisplayedHierarchies.FindIndex(displayedHierarchiesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var hierarchy = poco.DisplayedHierarchies[existingIndex];
+                    poco.DisplayedHierarchies.RemoveAt(existingIndex);
+                    poco.DisplayedHierarchies.Insert(displayedHierarchiesIndex, hierarchy);
+                    displayedHierarchiesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.DisplayedHierarchies.Add(hierarchy);
+                    poco.DisplayedHierarchies.Insert(displayedHierarchiesIndex, hierarchy);
+                    displayedHierarchiesIndex++;
                 }
             }
 
-            var notIncludedToAdd = dto.NotIncluded.Except(poco.NotIncluded.Select(x => x.Id));
-            foreach (var identifier in notIncludedToAdd)
+            var notIncludedIndex = 0;
+            foreach (var identifier in dto.NotIncluded)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (notIncludedIndex < poco.NotIncluded.Count && poco.NotIncluded[notIncludedIndex].Id == identifier)
+                {
+                    notIncludedIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.NotIncluded.FindIndex(notIncludedIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.NotIncluded[existingIndex];
+                    poco.NotIncluded.RemoveAt(existingIndex);
+                    poco.NotIncluded.Insert(notIncludedIndex, diagramDynamicColor);
+                    notIncludedIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.NotIncluded.Add(diagramDynamicColor);
+                    poco.NotIncluded.Insert(notIncludedIndex, diagramDynamicColor);
+                    notIncludedIndex++;
                 }
             }
 
-            var primaryLocationToAdd = dto.PrimaryLocation.Except(poco.PrimaryLocation.Select(x => x.Id));
-            foreach (var identifier in primaryLocationToAdd)
+            var primaryLocationIndex = 0;
+            foreach (var identifier in dto.PrimaryLocation)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (primaryLocationIndex < poco.PrimaryLocation.Count && poco.PrimaryLocation[primaryLocationIndex].Id == identifier)
+                {
+                    primaryLocationIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.PrimaryLocation.FindIndex(primaryLocationIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.PrimaryLocation[existingIndex];
+                    poco.PrimaryLocation.RemoveAt(existingIndex);
+                    poco.PrimaryLocation.Insert(primaryLocationIndex, diagramDynamicColor);
+                    primaryLocationIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.PrimaryLocation.Add(diagramDynamicColor);
+                    poco.PrimaryLocation.Insert(primaryLocationIndex, diagramDynamicColor);
+                    primaryLocationIndex++;
                 }
             }
 
-            var referenceLocationToAdd = dto.ReferenceLocation.Except(poco.ReferenceLocation.Select(x => x.Id));
-            foreach (var identifier in referenceLocationToAdd)
+            var referenceLocationIndex = 0;
+            foreach (var identifier in dto.ReferenceLocation)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (referenceLocationIndex < poco.ReferenceLocation.Count && poco.ReferenceLocation[referenceLocationIndex].Id == identifier)
+                {
+                    referenceLocationIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ReferenceLocation.FindIndex(referenceLocationIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.ReferenceLocation[existingIndex];
+                    poco.ReferenceLocation.RemoveAt(existingIndex);
+                    poco.ReferenceLocation.Insert(referenceLocationIndex, diagramDynamicColor);
+                    referenceLocationIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.ReferenceLocation.Add(diagramDynamicColor);
+                    poco.ReferenceLocation.Insert(referenceLocationIndex, diagramDynamicColor);
+                    referenceLocationIndex++;
                 }
             }
 
-            var topLevelToAdd = dto.TopLevel.Except(poco.TopLevel.Select(x => x.Id));
-            foreach (var identifier in topLevelToAdd)
+            var topLevelIndex = 0;
+            foreach (var identifier in dto.TopLevel)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (topLevelIndex < poco.TopLevel.Count && poco.TopLevel[topLevelIndex].Id == identifier)
+                {
+                    topLevelIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.TopLevel.FindIndex(topLevelIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var diagramDynamicColor = poco.TopLevel[existingIndex];
+                    poco.TopLevel.RemoveAt(existingIndex);
+                    poco.TopLevel.Insert(topLevelIndex, diagramDynamicColor);
+                    topLevelIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.TopLevel.Add(diagramDynamicColor);
+                    poco.TopLevel.Insert(topLevelIndex, diagramDynamicColor);
+                    topLevelIndex++;
                 }
             }
         }

@@ -1,4 +1,4 @@
-﻿// -------------------------------------------------------------------------------------------------
+// -------------------------------------------------------------------------------------------------
 // <copyright file="{{ TypeDrop.Name }}Extensions.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
@@ -142,13 +142,28 @@ namespace Kalliope.Dal
 			{% for property in TypeDrop.AllProperties %}
 			{% if property.IsReferenceType %}
 			{% if property.IsEnumerable == true %}
-            var {{ property.Name | LowerCaseFirstLetter }}ToAdd = dto.{{ property.Name }}.Except(poco.{{ property.Name }}.Select(x => x.Id));
-            foreach (var identifier in {{ property.Name | LowerCaseFirstLetter }}ToAdd)
+            var {{ property.Name | LowerCaseFirstLetter }}Index = 0;
+            foreach (var identifier in dto.{{ property.Name }})
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if ({{ property.Name | LowerCaseFirstLetter }}Index < poco.{{ property.Name }}.Count && poco.{{ property.Name }}[{{ property.Name | LowerCaseFirstLetter }}Index].Id == identifier)
+                {
+                    {{ property.Name | LowerCaseFirstLetter }}Index++;
+                    continue;
+                }
+
+                var existingIndex = poco.{{ property.Name }}.FindIndex({{ property.Name | LowerCaseFirstLetter }}Index, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var {{ property.TypeName | LowerCaseFirstLetter }} = poco.{{ property.Name }}[existingIndex];
+                    poco.{{ property.Name }}.RemoveAt(existingIndex);
+                    poco.{{ property.Name }}.Insert({{ property.Name | LowerCaseFirstLetter }}Index, {{ property.TypeName | LowerCaseFirstLetter }});
+                    {{ property.Name | LowerCaseFirstLetter }}Index++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var {{ property.TypeName | LowerCaseFirstLetter }} = ({{ property.TypeName }})lazyPoco.Value;
-                    poco.{{ property.Name }}.Add({{ property.TypeName | LowerCaseFirstLetter }});
+                    poco.{{ property.Name }}.Insert({{ property.Name | LowerCaseFirstLetter }}Index, {{ property.TypeName | LowerCaseFirstLetter }});
+                    {{ property.Name | LowerCaseFirstLetter }}Index++;
                 }
             }
 

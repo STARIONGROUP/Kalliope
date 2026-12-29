@@ -122,13 +122,28 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var propertyDefinitionsToAdd = dto.PropertyDefinitions.Except(poco.PropertyDefinitions.Select(x => x.Id));
-            foreach (var identifier in propertyDefinitionsToAdd)
+            var propertyDefinitionsIndex = 0;
+            foreach (var identifier in dto.PropertyDefinitions)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (propertyDefinitionsIndex < poco.PropertyDefinitions.Count && poco.PropertyDefinitions[propertyDefinitionsIndex].Id == identifier)
+                {
+                    propertyDefinitionsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.PropertyDefinitions.FindIndex(propertyDefinitionsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var customPropertyDefinition = poco.PropertyDefinitions[existingIndex];
+                    poco.PropertyDefinitions.RemoveAt(existingIndex);
+                    poco.PropertyDefinitions.Insert(propertyDefinitionsIndex, customPropertyDefinition);
+                    propertyDefinitionsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var customPropertyDefinition = (CustomPropertyDefinition)lazyPoco.Value;
-                    poco.PropertyDefinitions.Add(customPropertyDefinition);
+                    poco.PropertyDefinitions.Insert(propertyDefinitionsIndex, customPropertyDefinition);
+                    propertyDefinitionsIndex++;
                 }
             }
         }

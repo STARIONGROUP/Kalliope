@@ -137,13 +137,28 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var cardinalityConstraintShapesToAdd = dto.CardinalityConstraintShapes.Except(poco.CardinalityConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in cardinalityConstraintShapesToAdd)
+            var cardinalityConstraintShapesIndex = 0;
+            foreach (var identifier in dto.CardinalityConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (cardinalityConstraintShapesIndex < poco.CardinalityConstraintShapes.Count && poco.CardinalityConstraintShapes[cardinalityConstraintShapesIndex].Id == identifier)
+                {
+                    cardinalityConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.CardinalityConstraintShapes.FindIndex(cardinalityConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var cardinalityConstraintShape = poco.CardinalityConstraintShapes[existingIndex];
+                    poco.CardinalityConstraintShapes.RemoveAt(existingIndex);
+                    poco.CardinalityConstraintShapes.Insert(cardinalityConstraintShapesIndex, cardinalityConstraintShape);
+                    cardinalityConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var cardinalityConstraintShape = (CardinalityConstraintShape)lazyPoco.Value;
-                    poco.CardinalityConstraintShapes.Add(cardinalityConstraintShape);
+                    poco.CardinalityConstraintShapes.Insert(cardinalityConstraintShapesIndex, cardinalityConstraintShape);
+                    cardinalityConstraintShapesIndex++;
                 }
             }
 
@@ -152,13 +167,28 @@ namespace Kalliope.Dal
                 poco.Subject = (ObjectType)lazyPoco.Value;
             }
 
-            var valueConstraintShapesToAdd = dto.ValueConstraintShapes.Except(poco.ValueConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueConstraintShapesToAdd)
+            var valueConstraintShapesIndex = 0;
+            foreach (var identifier in dto.ValueConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (valueConstraintShapesIndex < poco.ValueConstraintShapes.Count && poco.ValueConstraintShapes[valueConstraintShapesIndex].Id == identifier)
+                {
+                    valueConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ValueConstraintShapes.FindIndex(valueConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var valueConstraintShape = poco.ValueConstraintShapes[existingIndex];
+                    poco.ValueConstraintShapes.RemoveAt(existingIndex);
+                    poco.ValueConstraintShapes.Insert(valueConstraintShapesIndex, valueConstraintShape);
+                    valueConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var valueConstraintShape = (ValueConstraintShape)lazyPoco.Value;
-                    poco.ValueConstraintShapes.Add(valueConstraintShape);
+                    poco.ValueConstraintShapes.Insert(valueConstraintShapesIndex, valueConstraintShape);
+                    valueConstraintShapesIndex++;
                 }
             }
         }

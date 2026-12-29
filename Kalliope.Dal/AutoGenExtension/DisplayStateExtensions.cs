@@ -121,13 +121,28 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var displaySettingsToAdd = dto.DisplaySettings.Except(poco.DisplaySettings.Select(x => x.Id));
-            foreach (var identifier in displaySettingsToAdd)
+            var displaySettingsIndex = 0;
+            foreach (var identifier in dto.DisplaySettings)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (displaySettingsIndex < poco.DisplaySettings.Count && poco.DisplaySettings[displaySettingsIndex].Id == identifier)
+                {
+                    displaySettingsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.DisplaySettings.FindIndex(displaySettingsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var displaySetting = poco.DisplaySettings[existingIndex];
+                    poco.DisplaySettings.RemoveAt(existingIndex);
+                    poco.DisplaySettings.Insert(displaySettingsIndex, displaySetting);
+                    displaySettingsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var displaySetting = (DisplaySetting)lazyPoco.Value;
-                    poco.DisplaySettings.Add(displaySetting);
+                    poco.DisplaySettings.Insert(displaySettingsIndex, displaySetting);
+                    displaySettingsIndex++;
                 }
             }
 

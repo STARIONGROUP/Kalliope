@@ -116,13 +116,28 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var generationSettingsToAdd = dto.GenerationSettings.Except(poco.GenerationSettings.Select(x => x.Id));
-            foreach (var identifier in generationSettingsToAdd)
+            var generationSettingsIndex = 0;
+            foreach (var identifier in dto.GenerationSettings)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (generationSettingsIndex < poco.GenerationSettings.Count && poco.GenerationSettings[generationSettingsIndex].Id == identifier)
+                {
+                    generationSettingsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.GenerationSettings.FindIndex(generationSettingsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var generationSetting = poco.GenerationSettings[existingIndex];
+                    poco.GenerationSettings.RemoveAt(existingIndex);
+                    poco.GenerationSettings.Insert(generationSettingsIndex, generationSetting);
+                    generationSettingsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var generationSetting = (GenerationSetting)lazyPoco.Value;
-                    poco.GenerationSettings.Add(generationSetting);
+                    poco.GenerationSettings.Insert(generationSettingsIndex, generationSetting);
+                    generationSettingsIndex++;
                 }
             }
         }

@@ -151,23 +151,53 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var absorbedRolesToAdd = dto.AbsorbedRoles.Except(poco.AbsorbedRoles.Select(x => x.Id));
-            foreach (var identifier in absorbedRolesToAdd)
+            var absorbedRolesIndex = 0;
+            foreach (var identifier in dto.AbsorbedRoles)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (absorbedRolesIndex < poco.AbsorbedRoles.Count && poco.AbsorbedRoles[absorbedRolesIndex].Id == identifier)
+                {
+                    absorbedRolesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.AbsorbedRoles.FindIndex(absorbedRolesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var absorbedRole = poco.AbsorbedRoles[existingIndex];
+                    poco.AbsorbedRoles.RemoveAt(existingIndex);
+                    poco.AbsorbedRoles.Insert(absorbedRolesIndex, absorbedRole);
+                    absorbedRolesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var absorbedRole = (AbsorbedRole)lazyPoco.Value;
-                    poco.AbsorbedRoles.Add(absorbedRole);
+                    poco.AbsorbedRoles.Insert(absorbedRolesIndex, absorbedRole);
+                    absorbedRolesIndex++;
                 }
             }
 
-            var hierarchyChildrenToAdd = dto.HierarchyChildren.Except(poco.HierarchyChildren.Select(x => x.Id));
-            foreach (var identifier in hierarchyChildrenToAdd)
+            var hierarchyChildrenIndex = 0;
+            foreach (var identifier in dto.HierarchyChildren)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (hierarchyChildrenIndex < poco.HierarchyChildren.Count && poco.HierarchyChildren[hierarchyChildrenIndex].Id == identifier)
+                {
+                    hierarchyChildrenIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.HierarchyChildren.FindIndex(hierarchyChildrenIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var hierarchyChild = poco.HierarchyChildren[existingIndex];
+                    poco.HierarchyChildren.RemoveAt(existingIndex);
+                    poco.HierarchyChildren.Insert(hierarchyChildrenIndex, hierarchyChild);
+                    hierarchyChildrenIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var hierarchyChild = (HierarchyChild)lazyPoco.Value;
-                    poco.HierarchyChildren.Add(hierarchyChild);
+                    poco.HierarchyChildren.Insert(hierarchyChildrenIndex, hierarchyChild);
+                    hierarchyChildrenIndex++;
                 }
             }
 
@@ -176,13 +206,28 @@ namespace Kalliope.Dal
                 poco.ObjectType = (ObjectType)lazyPoco.Value;
             }
 
-            var possibleChildRolesToAdd = dto.PossibleChildRoles.Except(poco.PossibleChildRoles.Select(x => x.Id));
-            foreach (var identifier in possibleChildRolesToAdd)
+            var possibleChildRolesIndex = 0;
+            foreach (var identifier in dto.PossibleChildRoles)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (possibleChildRolesIndex < poco.PossibleChildRoles.Count && poco.PossibleChildRoles[possibleChildRolesIndex].Id == identifier)
+                {
+                    possibleChildRolesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.PossibleChildRoles.FindIndex(possibleChildRolesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var childRole = poco.PossibleChildRoles[existingIndex];
+                    poco.PossibleChildRoles.RemoveAt(existingIndex);
+                    poco.PossibleChildRoles.Insert(possibleChildRolesIndex, childRole);
+                    possibleChildRolesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var childRole = (ChildRole)lazyPoco.Value;
-                    poco.PossibleChildRoles.Add(childRole);
+                    poco.PossibleChildRoles.Insert(possibleChildRolesIndex, childRole);
+                    possibleChildRolesIndex++;
                 }
             }
         }

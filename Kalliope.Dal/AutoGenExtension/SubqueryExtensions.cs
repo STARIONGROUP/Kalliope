@@ -247,13 +247,28 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            var associatedModelErrorsIndex = 0;
+            foreach (var identifier in dto.AssociatedModelErrors)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (associatedModelErrorsIndex < poco.AssociatedModelErrors.Count && poco.AssociatedModelErrors[associatedModelErrorsIndex].Id == identifier)
+                {
+                    associatedModelErrorsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.AssociatedModelErrors.FindIndex(associatedModelErrorsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var modelError = poco.AssociatedModelErrors[existingIndex];
+                    poco.AssociatedModelErrors.RemoveAt(existingIndex);
+                    poco.AssociatedModelErrors.Insert(associatedModelErrorsIndex, modelError);
+                    associatedModelErrorsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
+                    poco.AssociatedModelErrors.Insert(associatedModelErrorsIndex, modelError);
+                    associatedModelErrorsIndex++;
                 }
             }
 
@@ -272,33 +287,78 @@ namespace Kalliope.Dal
                 poco.DerivationRule = (FactTypeDerivationRule)lazyPoco.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            var extensionModelErrorsIndex = 0;
+            foreach (var identifier in dto.ExtensionModelErrors)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (extensionModelErrorsIndex < poco.ExtensionModelErrors.Count && poco.ExtensionModelErrors[extensionModelErrorsIndex].Id == identifier)
+                {
+                    extensionModelErrorsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ExtensionModelErrors.FindIndex(extensionModelErrorsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var modelError = poco.ExtensionModelErrors[existingIndex];
+                    poco.ExtensionModelErrors.RemoveAt(existingIndex);
+                    poco.ExtensionModelErrors.Insert(extensionModelErrorsIndex, modelError);
+                    extensionModelErrorsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
+                    poco.ExtensionModelErrors.Insert(extensionModelErrorsIndex, modelError);
+                    extensionModelErrorsIndex++;
                 }
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            var extensionsIndex = 0;
+            foreach (var identifier in dto.Extensions)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (extensionsIndex < poco.Extensions.Count && poco.Extensions[extensionsIndex].Id == identifier)
+                {
+                    extensionsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Extensions.FindIndex(extensionsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var extension = poco.Extensions[existingIndex];
+                    poco.Extensions.RemoveAt(existingIndex);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
                 }
             }
 
-            var factTypeInstancesToAdd = dto.FactTypeInstances.Except(poco.FactTypeInstances.Select(x => x.Id));
-            foreach (var identifier in factTypeInstancesToAdd)
+            var factTypeInstancesIndex = 0;
+            foreach (var identifier in dto.FactTypeInstances)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (factTypeInstancesIndex < poco.FactTypeInstances.Count && poco.FactTypeInstances[factTypeInstancesIndex].Id == identifier)
+                {
+                    factTypeInstancesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.FactTypeInstances.FindIndex(factTypeInstancesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var factTypeInstance = poco.FactTypeInstances[existingIndex];
+                    poco.FactTypeInstances.RemoveAt(existingIndex);
+                    poco.FactTypeInstances.Insert(factTypeInstancesIndex, factTypeInstance);
+                    factTypeInstancesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var factTypeInstance = (FactTypeInstance)lazyPoco.Value;
-                    poco.FactTypeInstances.Add(factTypeInstance);
+                    poco.FactTypeInstances.Insert(factTypeInstancesIndex, factTypeInstance);
+                    factTypeInstancesIndex++;
                 }
             }
 
@@ -307,13 +367,28 @@ namespace Kalliope.Dal
                 poco.ImpliedInternalUniquenessConstraintError = (ImpliedInternalUniquenessConstraintError)lazyPoco.Value;
             }
 
-            var internalConstraintsToAdd = dto.InternalConstraints.Except(poco.InternalConstraints.Select(x => x.Id));
-            foreach (var identifier in internalConstraintsToAdd)
+            var internalConstraintsIndex = 0;
+            foreach (var identifier in dto.InternalConstraints)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (internalConstraintsIndex < poco.InternalConstraints.Count && poco.InternalConstraints[internalConstraintsIndex].Id == identifier)
+                {
+                    internalConstraintsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.InternalConstraints.FindIndex(internalConstraintsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var setConstraint = poco.InternalConstraints[existingIndex];
+                    poco.InternalConstraints.RemoveAt(existingIndex);
+                    poco.InternalConstraints.Insert(internalConstraintsIndex, setConstraint);
+                    internalConstraintsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var setConstraint = (SetConstraint)lazyPoco.Value;
-                    poco.InternalConstraints.Add(setConstraint);
+                    poco.InternalConstraints.Insert(internalConstraintsIndex, setConstraint);
+                    internalConstraintsIndex++;
                 }
             }
 
@@ -342,13 +417,28 @@ namespace Kalliope.Dal
                 poco.Note = (Note)lazyPoco.Value;
             }
 
-            var parametersToAdd = dto.Parameters.Except(poco.Parameters.Select(x => x.Id));
-            foreach (var identifier in parametersToAdd)
+            var parametersIndex = 0;
+            foreach (var identifier in dto.Parameters)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (parametersIndex < poco.Parameters.Count && poco.Parameters[parametersIndex].Id == identifier)
+                {
+                    parametersIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Parameters.FindIndex(parametersIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var queryParameter = poco.Parameters[existingIndex];
+                    poco.Parameters.RemoveAt(existingIndex);
+                    poco.Parameters.Insert(parametersIndex, queryParameter);
+                    parametersIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var queryParameter = (QueryParameter)lazyPoco.Value;
-                    poco.Parameters.Add(queryParameter);
+                    poco.Parameters.Insert(parametersIndex, queryParameter);
+                    parametersIndex++;
                 }
             }
 
@@ -362,13 +452,28 @@ namespace Kalliope.Dal
                 poco.QueryDerivationRule = (QueryDerivationRule)lazyPoco.Value;
             }
 
-            var readingOrdersToAdd = dto.ReadingOrders.Except(poco.ReadingOrders.Select(x => x.Id));
-            foreach (var identifier in readingOrdersToAdd)
+            var readingOrdersIndex = 0;
+            foreach (var identifier in dto.ReadingOrders)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (readingOrdersIndex < poco.ReadingOrders.Count && poco.ReadingOrders[readingOrdersIndex].Id == identifier)
+                {
+                    readingOrdersIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ReadingOrders.FindIndex(readingOrdersIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var readingOrder = poco.ReadingOrders[existingIndex];
+                    poco.ReadingOrders.RemoveAt(existingIndex);
+                    poco.ReadingOrders.Insert(readingOrdersIndex, readingOrder);
+                    readingOrdersIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var readingOrder = (ReadingOrder)lazyPoco.Value;
-                    poco.ReadingOrders.Add(readingOrder);
+                    poco.ReadingOrders.Insert(readingOrdersIndex, readingOrder);
+                    readingOrdersIndex++;
                 }
             }
 
@@ -377,13 +482,28 @@ namespace Kalliope.Dal
                 poco.ReadingRequiredError = (FactTypeRequiresReadingError)lazyPoco.Value;
             }
 
-            var rolesToAdd = dto.Roles.Except(poco.Roles.Select(x => x.Id));
-            foreach (var identifier in rolesToAdd)
+            var rolesIndex = 0;
+            foreach (var identifier in dto.Roles)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (rolesIndex < poco.Roles.Count && poco.Roles[rolesIndex].Id == identifier)
+                {
+                    rolesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Roles.FindIndex(rolesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var roleBase = poco.Roles[existingIndex];
+                    poco.Roles.RemoveAt(existingIndex);
+                    poco.Roles.Insert(rolesIndex, roleBase);
+                    rolesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var roleBase = (RoleBase)lazyPoco.Value;
-                    poco.Roles.Add(roleBase);
+                    poco.Roles.Insert(rolesIndex, roleBase);
+                    rolesIndex++;
                 }
             }
         }

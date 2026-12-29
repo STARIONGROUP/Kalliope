@@ -193,73 +193,178 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            var extensionsIndex = 0;
+            foreach (var identifier in dto.Extensions)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (extensionsIndex < poco.Extensions.Count && poco.Extensions[extensionsIndex].Id == identifier)
+                {
+                    extensionsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Extensions.FindIndex(extensionsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var extension = poco.Extensions[existingIndex];
+                    poco.Extensions.RemoveAt(existingIndex);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
                 }
             }
 
-            var externalConstraintShapesToAdd = dto.ExternalConstraintShapes.Except(poco.ExternalConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in externalConstraintShapesToAdd)
+            var externalConstraintShapesIndex = 0;
+            foreach (var identifier in dto.ExternalConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (externalConstraintShapesIndex < poco.ExternalConstraintShapes.Count && poco.ExternalConstraintShapes[externalConstraintShapesIndex].Id == identifier)
+                {
+                    externalConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ExternalConstraintShapes.FindIndex(externalConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var externalConstraintShape = poco.ExternalConstraintShapes[existingIndex];
+                    poco.ExternalConstraintShapes.RemoveAt(existingIndex);
+                    poco.ExternalConstraintShapes.Insert(externalConstraintShapesIndex, externalConstraintShape);
+                    externalConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var externalConstraintShape = (ExternalConstraintShape)lazyPoco.Value;
-                    poco.ExternalConstraintShapes.Add(externalConstraintShape);
+                    poco.ExternalConstraintShapes.Insert(externalConstraintShapesIndex, externalConstraintShape);
+                    externalConstraintShapesIndex++;
                 }
             }
 
-            var factTypeShapesToAdd = dto.FactTypeShapes.Except(poco.FactTypeShapes.Select(x => x.Id));
-            foreach (var identifier in factTypeShapesToAdd)
+            var factTypeShapesIndex = 0;
+            foreach (var identifier in dto.FactTypeShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (factTypeShapesIndex < poco.FactTypeShapes.Count && poco.FactTypeShapes[factTypeShapesIndex].Id == identifier)
+                {
+                    factTypeShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.FactTypeShapes.FindIndex(factTypeShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var factTypeShape = poco.FactTypeShapes[existingIndex];
+                    poco.FactTypeShapes.RemoveAt(existingIndex);
+                    poco.FactTypeShapes.Insert(factTypeShapesIndex, factTypeShape);
+                    factTypeShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var factTypeShape = (FactTypeShape)lazyPoco.Value;
-                    poco.FactTypeShapes.Add(factTypeShape);
+                    poco.FactTypeShapes.Insert(factTypeShapesIndex, factTypeShape);
+                    factTypeShapesIndex++;
                 }
             }
 
-            var frequencyConstraintShapesToAdd = dto.FrequencyConstraintShapes.Except(poco.FrequencyConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in frequencyConstraintShapesToAdd)
+            var frequencyConstraintShapesIndex = 0;
+            foreach (var identifier in dto.FrequencyConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (frequencyConstraintShapesIndex < poco.FrequencyConstraintShapes.Count && poco.FrequencyConstraintShapes[frequencyConstraintShapesIndex].Id == identifier)
+                {
+                    frequencyConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.FrequencyConstraintShapes.FindIndex(frequencyConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var frequencyConstraintShape = poco.FrequencyConstraintShapes[existingIndex];
+                    poco.FrequencyConstraintShapes.RemoveAt(existingIndex);
+                    poco.FrequencyConstraintShapes.Insert(frequencyConstraintShapesIndex, frequencyConstraintShape);
+                    frequencyConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var frequencyConstraintShape = (FrequencyConstraintShape)lazyPoco.Value;
-                    poco.FrequencyConstraintShapes.Add(frequencyConstraintShape);
+                    poco.FrequencyConstraintShapes.Insert(frequencyConstraintShapesIndex, frequencyConstraintShape);
+                    frequencyConstraintShapesIndex++;
                 }
             }
 
-            var modelNoteShapesToAdd = dto.ModelNoteShapes.Except(poco.ModelNoteShapes.Select(x => x.Id));
-            foreach (var identifier in modelNoteShapesToAdd)
+            var modelNoteShapesIndex = 0;
+            foreach (var identifier in dto.ModelNoteShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (modelNoteShapesIndex < poco.ModelNoteShapes.Count && poco.ModelNoteShapes[modelNoteShapesIndex].Id == identifier)
+                {
+                    modelNoteShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ModelNoteShapes.FindIndex(modelNoteShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var modelNoteShape = poco.ModelNoteShapes[existingIndex];
+                    poco.ModelNoteShapes.RemoveAt(existingIndex);
+                    poco.ModelNoteShapes.Insert(modelNoteShapesIndex, modelNoteShape);
+                    modelNoteShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var modelNoteShape = (ModelNoteShape)lazyPoco.Value;
-                    poco.ModelNoteShapes.Add(modelNoteShape);
+                    poco.ModelNoteShapes.Insert(modelNoteShapesIndex, modelNoteShape);
+                    modelNoteShapesIndex++;
                 }
             }
 
-            var objectTypeShapesToAdd = dto.ObjectTypeShapes.Except(poco.ObjectTypeShapes.Select(x => x.Id));
-            foreach (var identifier in objectTypeShapesToAdd)
+            var objectTypeShapesIndex = 0;
+            foreach (var identifier in dto.ObjectTypeShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (objectTypeShapesIndex < poco.ObjectTypeShapes.Count && poco.ObjectTypeShapes[objectTypeShapesIndex].Id == identifier)
+                {
+                    objectTypeShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ObjectTypeShapes.FindIndex(objectTypeShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var objectTypeShape = poco.ObjectTypeShapes[existingIndex];
+                    poco.ObjectTypeShapes.RemoveAt(existingIndex);
+                    poco.ObjectTypeShapes.Insert(objectTypeShapesIndex, objectTypeShape);
+                    objectTypeShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var objectTypeShape = (ObjectTypeShape)lazyPoco.Value;
-                    poco.ObjectTypeShapes.Add(objectTypeShape);
+                    poco.ObjectTypeShapes.Insert(objectTypeShapesIndex, objectTypeShape);
+                    objectTypeShapesIndex++;
                 }
             }
 
-            var ringConstraintShapesToAdd = dto.RingConstraintShapes.Except(poco.RingConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in ringConstraintShapesToAdd)
+            var ringConstraintShapesIndex = 0;
+            foreach (var identifier in dto.RingConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (ringConstraintShapesIndex < poco.RingConstraintShapes.Count && poco.RingConstraintShapes[ringConstraintShapesIndex].Id == identifier)
+                {
+                    ringConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.RingConstraintShapes.FindIndex(ringConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var ringConstraintShape = poco.RingConstraintShapes[existingIndex];
+                    poco.RingConstraintShapes.RemoveAt(existingIndex);
+                    poco.RingConstraintShapes.Insert(ringConstraintShapesIndex, ringConstraintShape);
+                    ringConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var ringConstraintShape = (RingConstraintShape)lazyPoco.Value;
-                    poco.RingConstraintShapes.Add(ringConstraintShape);
+                    poco.RingConstraintShapes.Insert(ringConstraintShapesIndex, ringConstraintShape);
+                    ringConstraintShapesIndex++;
                 }
             }
 
@@ -268,13 +373,28 @@ namespace Kalliope.Dal
                 poco.Subject = (OrmModel)lazyPoco.Value;
             }
 
-            var valueComparisonConstraintShapesToAdd = dto.ValueComparisonConstraintShapes.Except(poco.ValueComparisonConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueComparisonConstraintShapesToAdd)
+            var valueComparisonConstraintShapesIndex = 0;
+            foreach (var identifier in dto.ValueComparisonConstraintShapes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (valueComparisonConstraintShapesIndex < poco.ValueComparisonConstraintShapes.Count && poco.ValueComparisonConstraintShapes[valueComparisonConstraintShapesIndex].Id == identifier)
+                {
+                    valueComparisonConstraintShapesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ValueComparisonConstraintShapes.FindIndex(valueComparisonConstraintShapesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var valueComparisonConstraintShape = poco.ValueComparisonConstraintShapes[existingIndex];
+                    poco.ValueComparisonConstraintShapes.RemoveAt(existingIndex);
+                    poco.ValueComparisonConstraintShapes.Insert(valueComparisonConstraintShapesIndex, valueComparisonConstraintShape);
+                    valueComparisonConstraintShapesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var valueComparisonConstraintShape = (ValueComparisonConstraintShape)lazyPoco.Value;
-                    poco.ValueComparisonConstraintShapes.Add(valueComparisonConstraintShape);
+                    poco.ValueComparisonConstraintShapes.Insert(valueComparisonConstraintShapesIndex, valueComparisonConstraintShape);
+                    valueComparisonConstraintShapesIndex++;
                 }
             }
         }

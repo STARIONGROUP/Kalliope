@@ -128,23 +128,53 @@ namespace Kalliope.Dal
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
 
-            var elementsToAdd = dto.Elements.Except(poco.Elements.Select(x => x.Id));
-            foreach (var identifier in elementsToAdd)
+            var elementsIndex = 0;
+            foreach (var identifier in dto.Elements)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (elementsIndex < poco.Elements.Count && poco.Elements[elementsIndex].Id == identifier)
+                {
+                    elementsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Elements.FindIndex(elementsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var ormModelElement = poco.Elements[existingIndex];
+                    poco.Elements.RemoveAt(existingIndex);
+                    poco.Elements.Insert(elementsIndex, ormModelElement);
+                    elementsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var ormModelElement = (OrmModelElement)lazyPoco.Value;
-                    poco.Elements.Add(ormModelElement);
+                    poco.Elements.Insert(elementsIndex, ormModelElement);
+                    elementsIndex++;
                 }
             }
 
-            var groupingsToAdd = dto.Groupings.Except(poco.Groupings.Select(x => x.Id));
-            foreach (var identifier in groupingsToAdd)
+            var groupingsIndex = 0;
+            foreach (var identifier in dto.Groupings)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (groupingsIndex < poco.Groupings.Count && poco.Groupings[groupingsIndex].Id == identifier)
+                {
+                    groupingsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Groupings.FindIndex(groupingsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var elementGrouping = poco.Groupings[existingIndex];
+                    poco.Groupings.RemoveAt(existingIndex);
+                    poco.Groupings.Insert(groupingsIndex, elementGrouping);
+                    groupingsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var elementGrouping = (ElementGrouping)lazyPoco.Value;
-                    poco.Groupings.Add(elementGrouping);
+                    poco.Groupings.Insert(groupingsIndex, elementGrouping);
+                    groupingsIndex++;
                 }
             }
 

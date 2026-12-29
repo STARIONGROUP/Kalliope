@@ -240,33 +240,78 @@ namespace Kalliope.Dal
                 poco.ArityMismatchError = (ExternalConstraintRoleSequenceArityMismatchError)lazyPoco.Value;
             }
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            var associatedModelErrorsIndex = 0;
+            foreach (var identifier in dto.AssociatedModelErrors)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (associatedModelErrorsIndex < poco.AssociatedModelErrors.Count && poco.AssociatedModelErrors[associatedModelErrorsIndex].Id == identifier)
+                {
+                    associatedModelErrorsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.AssociatedModelErrors.FindIndex(associatedModelErrorsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var modelError = poco.AssociatedModelErrors[existingIndex];
+                    poco.AssociatedModelErrors.RemoveAt(existingIndex);
+                    poco.AssociatedModelErrors.Insert(associatedModelErrorsIndex, modelError);
+                    associatedModelErrorsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
+                    poco.AssociatedModelErrors.Insert(associatedModelErrorsIndex, modelError);
+                    associatedModelErrorsIndex++;
                 }
             }
 
-            var compatibleRolePlayerTypeErrorsToAdd = dto.CompatibleRolePlayerTypeErrors.Except(poco.CompatibleRolePlayerTypeErrors.Select(x => x.Id));
-            foreach (var identifier in compatibleRolePlayerTypeErrorsToAdd)
+            var compatibleRolePlayerTypeErrorsIndex = 0;
+            foreach (var identifier in dto.CompatibleRolePlayerTypeErrors)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (compatibleRolePlayerTypeErrorsIndex < poco.CompatibleRolePlayerTypeErrors.Count && poco.CompatibleRolePlayerTypeErrors[compatibleRolePlayerTypeErrorsIndex].Id == identifier)
+                {
+                    compatibleRolePlayerTypeErrorsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.CompatibleRolePlayerTypeErrors.FindIndex(compatibleRolePlayerTypeErrorsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var compatibleRolePlayerTypeError = poco.CompatibleRolePlayerTypeErrors[existingIndex];
+                    poco.CompatibleRolePlayerTypeErrors.RemoveAt(existingIndex);
+                    poco.CompatibleRolePlayerTypeErrors.Insert(compatibleRolePlayerTypeErrorsIndex, compatibleRolePlayerTypeError);
+                    compatibleRolePlayerTypeErrorsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var compatibleRolePlayerTypeError = (CompatibleRolePlayerTypeError)lazyPoco.Value;
-                    poco.CompatibleRolePlayerTypeErrors.Add(compatibleRolePlayerTypeError);
+                    poco.CompatibleRolePlayerTypeErrors.Insert(compatibleRolePlayerTypeErrorsIndex, compatibleRolePlayerTypeError);
+                    compatibleRolePlayerTypeErrorsIndex++;
                 }
             }
 
-            var contradictionErrorToAdd = dto.ContradictionError.Except(poco.ContradictionError.Select(x => x.Id));
-            foreach (var identifier in contradictionErrorToAdd)
+            var contradictionErrorIndex = 0;
+            foreach (var identifier in dto.ContradictionError)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (contradictionErrorIndex < poco.ContradictionError.Count && poco.ContradictionError[contradictionErrorIndex].Id == identifier)
+                {
+                    contradictionErrorIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ContradictionError.FindIndex(contradictionErrorIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var contradictionError = poco.ContradictionError[existingIndex];
+                    poco.ContradictionError.RemoveAt(existingIndex);
+                    poco.ContradictionError.Insert(contradictionErrorIndex, contradictionError);
+                    contradictionErrorIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var contradictionError = (ContradictionError)lazyPoco.Value;
-                    poco.ContradictionError.Add(contradictionError);
+                    poco.ContradictionError.Insert(contradictionErrorIndex, contradictionError);
+                    contradictionErrorIndex++;
                 }
             }
 
@@ -310,33 +355,78 @@ namespace Kalliope.Dal
                 poco.ExclusiveOrMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            var extensionModelErrorsIndex = 0;
+            foreach (var identifier in dto.ExtensionModelErrors)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (extensionModelErrorsIndex < poco.ExtensionModelErrors.Count && poco.ExtensionModelErrors[extensionModelErrorsIndex].Id == identifier)
+                {
+                    extensionModelErrorsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.ExtensionModelErrors.FindIndex(extensionModelErrorsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var modelError = poco.ExtensionModelErrors[existingIndex];
+                    poco.ExtensionModelErrors.RemoveAt(existingIndex);
+                    poco.ExtensionModelErrors.Insert(extensionModelErrorsIndex, modelError);
+                    extensionModelErrorsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
+                    poco.ExtensionModelErrors.Insert(extensionModelErrorsIndex, modelError);
+                    extensionModelErrorsIndex++;
                 }
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            var extensionsIndex = 0;
+            foreach (var identifier in dto.Extensions)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (extensionsIndex < poco.Extensions.Count && poco.Extensions[extensionsIndex].Id == identifier)
+                {
+                    extensionsIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.Extensions.FindIndex(extensionsIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var extension = poco.Extensions[existingIndex];
+                    poco.Extensions.RemoveAt(existingIndex);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
+                    poco.Extensions.Insert(extensionsIndex, extension);
+                    extensionsIndex++;
                 }
             }
 
-            var factTypesToAdd = dto.FactTypes.Except(poco.FactTypes.Select(x => x.Id));
-            foreach (var identifier in factTypesToAdd)
+            var factTypesIndex = 0;
+            foreach (var identifier in dto.FactTypes)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (factTypesIndex < poco.FactTypes.Count && poco.FactTypes[factTypesIndex].Id == identifier)
+                {
+                    factTypesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.FactTypes.FindIndex(factTypesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var factType = poco.FactTypes[existingIndex];
+                    poco.FactTypes.RemoveAt(existingIndex);
+                    poco.FactTypes.Insert(factTypesIndex, factType);
+                    factTypesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var factType = (FactType)lazyPoco.Value;
-                    poco.FactTypes.Add(factType);
+                    poco.FactTypes.Insert(factTypesIndex, factType);
+                    factTypesIndex++;
                 }
             }
 
@@ -350,13 +440,28 @@ namespace Kalliope.Dal
                 poco.Note = (Note)lazyPoco.Value;
             }
 
-            var roleSequencesToAdd = dto.RoleSequences.Except(poco.RoleSequences.Select(x => x.Id));
-            foreach (var identifier in roleSequencesToAdd)
+            var roleSequencesIndex = 0;
+            foreach (var identifier in dto.RoleSequences)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
+                if (roleSequencesIndex < poco.RoleSequences.Count && poco.RoleSequences[roleSequencesIndex].Id == identifier)
+                {
+                    roleSequencesIndex++;
+                    continue;
+                }
+
+                var existingIndex = poco.RoleSequences.FindIndex(roleSequencesIndex, x => x.Id == identifier);
+                if (existingIndex >= 0)
+                {
+                    var setComparisonConstraintRoleSequence = poco.RoleSequences[existingIndex];
+                    poco.RoleSequences.RemoveAt(existingIndex);
+                    poco.RoleSequences.Insert(roleSequencesIndex, setComparisonConstraintRoleSequence);
+                    roleSequencesIndex++;
+                }
+                else if (cache.TryGetValue(identifier, out lazyPoco))
                 {
                     var setComparisonConstraintRoleSequence = (SetComparisonConstraintRoleSequence)lazyPoco.Value;
-                    poco.RoleSequences.Add(setComparisonConstraintRoleSequence);
+                    poco.RoleSequences.Insert(roleSequencesIndex, setComparisonConstraintRoleSequence);
+                    roleSequencesIndex++;
                 }
             }
 
