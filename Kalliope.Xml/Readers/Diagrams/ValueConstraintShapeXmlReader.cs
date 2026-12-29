@@ -58,6 +58,9 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(valueConstraintShape, reader, modelThings);
 
+            valueConstraintShape.MaximumDisplayedValues = this.ReadIntegerAttribute(reader, "MaximumDisplayedValues", valueConstraintShape.MaximumDisplayedValues);
+            valueConstraintShape.MaximumDisplayedColumns = this.ReadIntegerAttribute(reader, "MaximumDisplayedColumns", valueConstraintShape.MaximumDisplayedColumns);
+
             while (reader.Read())
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)

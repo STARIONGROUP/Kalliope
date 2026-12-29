@@ -62,7 +62,7 @@ namespace Kalliope.DTO
         /// <summary>
         /// Gets or sets a CustomEnumValue
         /// </summary>
-        [Description("Gets or sets the custom Enum value.")]
+        [Description("The text that defines the values of a custom enumeration, as it is in the file.")]
         [Property(name: "CustomEnumValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.String, defaultValue: "", typeName: "CustomEnumValue", allowOverride: false, isOverride: false, isDerived: false)]
         public string CustomEnumValue { get; set; }
 
@@ -104,7 +104,7 @@ namespace Kalliope.DTO
         /// <summary>
         /// Gets or sets a VerbalizeDefaultValue
         /// </summary>
-        [Description("")]
+        [Description("Verbalize a custom property that matches the specified default value.")]
         [Property(name: "VerbalizeDefaultValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool VerbalizeDefaultValue { get; set; }
     }

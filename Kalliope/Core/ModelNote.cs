@@ -44,23 +44,38 @@ namespace Kalliope.Core
             this.SetComparisonConstraints = new List<SetComparisonConstraint>();
         }
 
-        [Description("")]
+        /// <summary>
+        /// All elements that are discussed by the note. The other lists of this class contain the same elements by kind
+        /// </summary>
+        [Description("All elements that are discussed by the note. The other lists of this class contain the same elements by kind")]
         [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
         public List<OrmModelElement> Elements { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// The <see cref="FactType"/>s that are discussed by the note
+        /// </summary>
+        [Description("The fact types that are discussed by the note")]
         [Property(name: "FactTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
         public List<FactType> FactTypes { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// The <see cref="ObjectType"/>s that are discussed by the note
+        /// </summary>
+        [Description("The object types that are discussed by the note")]
         [Property(name: "ObjectTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType")]
         public List<ObjectType> ObjectTypes { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// The <see cref="SetConstraint"/>s that are discussed by the note
+        /// </summary>
+        [Description("The set constraints that are discussed by the note")]
         [Property(name: "SetConstraints", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SetConstraint")]
         public List<SetConstraint> SetConstraints { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// The <see cref="SetComparisonConstraint"/>s that are discussed by the note
+        /// </summary>
+        [Description("The set comparison constraints that are discussed by the note")]
         [Property(name: "SetComparisonConstraints", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SetComparisonConstraint")]
         public List<SetComparisonConstraint> SetComparisonConstraints { get; set; }
     }

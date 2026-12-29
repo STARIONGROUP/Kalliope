@@ -21,17 +21,17 @@
 namespace Kalliope.Common
 {
     /// <summary>
-    /// Determines whether RoleNameShapes will be drawn for the Roles in the <see cref="FactType"/> represented by the
-    /// <see cref="FactTypeShape"/> using this enumeration, overriding the global setting
+    /// Determines whether RoleNameShapes will be drawn for the Roles in the <see cref="FactType"/>s on the <see cref="OrmDiagram"/>, or in the
+    /// <see cref="FactType"/> represented by the <see cref="FactTypeShape"/>, using this enumeration, overriding the context setting
     /// </summary>
-    [Description("Determines whether RoleNameShapes will be drawn for the Roles in the FactType represented by the FactTypeShape using this enumeration, overriding the global setting")]
+    [Description("Determines whether RoleNameShapes will be drawn for the Roles in the FactTypes on the diagram, or in the FactType represented by the FactTypeShape, using this enumeration, overriding the context setting")]
     public enum DisplayRoleNames
     {
         /// <summary>
-        /// Use the global setting
+        /// Use the context setting, either the global setting for a diagram or the setting of the diagram for a shape
         /// </summary>
-        [Description("Use the global setting")]
-        UserDefault = 0,
+        [Description("Use the context setting, either the global setting for a diagram or the setting of the diagram for a shape")]
+        Default = 0,
 
         /// <summary>
         /// Always draw the RoleNameShapes

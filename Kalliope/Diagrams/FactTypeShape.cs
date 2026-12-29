@@ -39,7 +39,9 @@ namespace Kalliope.Diagrams
         public FactTypeShape()
         {
             this.ConstraintDisplayPosition = ConstraintDisplayPosition.Top;
-            this.DisplayRoleNames = DisplayRoleNames.UserDefault;
+            this.DisplayRoleNames = DisplayRoleNames.Default;
+            this.DisplayReverseReading = CustomBinaryFactTypeReadingDisplay.Default;
+            this.DisplayReadingDirection = CustomReadingDirectionIndicatorDisplay.Default;
             this.DisplayOrientation = DisplayOrientation.Horizontal;
             this.DisplayRelatedTypes = RelatedTypesDisplay.AttachAllTypes;
 
@@ -66,11 +68,25 @@ namespace Kalliope.Diagrams
         public ConstraintDisplayPosition ConstraintDisplayPosition { get; set; }
 
         /// <summary>
-        /// Determines whether RoleNameShapes will be drawn for the Roles in the FactType represented by this FactTypeShape, overriding the global setting
+        /// Determines whether RoleNameShapes will be drawn for the Roles in the <see cref="FactType"/> represented by this <see cref="FactTypeShape"/>, overriding the setting of the diagram
         /// </summary>
-        [Description("Determines whether RoleNameShapes will be drawn for the Roles in the FactType represented by this FactTypeShape, overriding the global setting")]
-        [Property(name: "DisplayRoleNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "UserDefault", typeName: "DisplayRoleNames")]
+        [Description("Determines whether RoleNameShapes will be drawn for the Roles in the FactType represented by this FactTypeShape, overriding the setting of the diagram")]
+        [Property(name: "DisplayRoleNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "DisplayRoleNames")]
         public DisplayRoleNames DisplayRoleNames { get; set; }
+
+        /// <summary>
+        /// Determines whether an available reverse reading is shown for a binary <see cref="FactType"/>, overriding the setting of the diagram
+        /// </summary>
+        [Description("Determines whether an available reverse reading is shown for a binary fact type, overriding the setting of the diagram")]
+        [Property(name: "DisplayReverseReading", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "CustomBinaryFactTypeReadingDisplay")]
+        public CustomBinaryFactTypeReadingDisplay DisplayReverseReading { get; set; }
+
+        /// <summary>
+        /// Determines when a direction indicator is displayed with the reading, overriding the setting of the diagram
+        /// </summary>
+        [Description("Determines when a direction indicator is displayed with the reading, overriding the setting of the diagram")]
+        [Property(name: "DisplayReadingDirection", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "CustomReadingDirectionIndicatorDisplay")]
+        public CustomReadingDirectionIndicatorDisplay DisplayReadingDirection { get; set; }
 
         /// <summary>
         /// Determines if the <see cref="FactType"/> is shown horizontally or vertically

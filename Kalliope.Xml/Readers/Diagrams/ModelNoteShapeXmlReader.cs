@@ -58,7 +58,7 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(modelNoteShape, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadContainedElements(reader, "Subject", element => modelNoteShape.Subject = this.ReadReference(element));
         }
     }
 }

@@ -49,43 +49,41 @@ namespace Kalliope.DTO
             this.SetComparisonConstraints = new List<string>();
             this.SetConstraints = new List<string>();
         }
- 
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="OrmModelElement"/> instances
         /// </summary>
-        [Description("")]
+        [Description("All elements that are discussed by the note. The other lists of this class contain the same elements by kind")]
         [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> Elements { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="FactType"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The fact types that are discussed by the note")]
         [Property(name: "FactTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> FactTypes { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="ObjectType"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The object types that are discussed by the note")]
         [Property(name: "ObjectTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ObjectTypes { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="SetComparisonConstraint"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The set comparison constraints that are discussed by the note")]
         [Property(name: "SetComparisonConstraints", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SetComparisonConstraint", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> SetComparisonConstraints { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="SetConstraint"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The set constraints that are discussed by the note")]
         [Property(name: "SetConstraints", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "SetConstraint", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> SetConstraints { get; set; }
- 
     }
 }
 

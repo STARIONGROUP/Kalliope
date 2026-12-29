@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of model notes, diagrams and custom property definitions. It has references of a note to constraints, shapes with a
+     maximum number of values, a cardinality constraint on a unary fact type, display settings of diagrams and shapes, a diagram with a custom property and a diagram that is populated by NORMA. The sample models of NORMA do not have these -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:cp="http://schemas.neumont.edu/ORM/2007-11/CustomProperties" xmlns:ormDiagram="http://schemas.neumont.edu/ORM/2006-04/ORMDiagram" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="NotesAndDiagram">
+		<orm:Objects>
+			<orm:EntityType id="_Employee" Name="Employee" _ReferenceMode="nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_EmployeeHasNr.Employee"/>
+					<orm:Role ref="_EmployeeHasStatus.Employee"/>
+					<orm:Role ref="_EmployeeWorksOnProject.Employee"/>
+					<orm:Role ref="_EmployeeReviewsProject.Employee"/>
+					<orm:SupertypeMetaRole ref="_ManagerIsEmployee.Employee"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Employee"/>
+			</orm:EntityType>
+			<orm:ValueType id="_EmployeeNr" Name="Employee_nr">
+				<orm:PlayedRoles>
+					<orm:Role ref="_EmployeeHasNr.EmployeeNr"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_EmployeeNr.DataType" ref="_Text" Scale="0" Length="0"/>
+			</orm:ValueType>
+			<orm:ValueType id="_Status" Name="Status">
+				<orm:PlayedRoles>
+					<orm:Role ref="_EmployeeHasStatus.Status"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Status.DataType" ref="_Text" Scale="0" Length="0"/>
+				<orm:ValueRestriction>
+					<orm:ValueConstraint id="_StatusValues" Name="ValueTypeValueConstraint1">
+						<orm:ValueRanges>
+							<orm:ValueRange id="_Active" MinValue="active" MaxValue="active" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+							<orm:ValueRange id="_OnLeave" MinValue="on leave" MaxValue="on leave" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+							<orm:ValueRange id="_Retired" MinValue="retired" MaxValue="retired" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+						</orm:ValueRanges>
+					</orm:ValueConstraint>
+				</orm:ValueRestriction>
+			</orm:ValueType>
+			<orm:EntityType id="_Manager" Name="Manager">
+				<orm:PlayedRoles>
+					<orm:SubtypeMetaRole ref="_ManagerIsEmployee.Manager"/>
+					<orm:Role ref="_ManagerLeadsProject.Manager"/>
+				</orm:PlayedRoles>
+			</orm:EntityType>
+			<orm:EntityType id="_Project" Name="Project" _ReferenceMode="code">
+				<orm:CardinalityRestriction>
+					<orm:CardinalityConstraint id="_ProjectCardinality" Name="ObjectTypeCardinalityConstraint1">
+						<orm:Ranges>
+							<orm:CardinalityRange id="_ProjectCardinality.Range" From="0" To="10"/>
+						</orm:Ranges>
+					</orm:CardinalityConstraint>
+				</orm:CardinalityRestriction>
+				<orm:PlayedRoles>
+					<orm:Role ref="_ProjectHasCode.Project"/>
+					<orm:Role ref="_EmployeeWorksOnProject.Project"/>
+					<orm:Role ref="_EmployeeReviewsProject.Project"/>
+					<orm:Role ref="_ManagerLeadsProject.Project"/>
+					<orm:Role ref="_ProjectIsCancelled.Project"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Project"/>
+			</orm:EntityType>
+			<orm:ValueType id="_ProjectCode" Name="Project_code">
+				<orm:PlayedRoles>
+					<orm:Role ref="_ProjectHasCode.ProjectCode"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_ProjectCode.DataType" ref="_Text" Scale="0" Length="0"/>
+			</orm:ValueType>
+			<orm:ObjectifiedType id="_Assignment" Name="Assignment">
+				<orm:PreferredIdentifier ref="_UC_Assignment"/>
+				<orm:NestedPredicate id="_Assignment.Objectification" ref="_EmployeeWorksOnProject"/>
+			</orm:ObjectifiedType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_EmployeeHasNr" _Name="EmployeeHasNr">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeHasNr.Employee" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeHasNr.EmployeeNr" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_EmployeeNr"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeHasNr.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeHasNr.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeHasNr.Employee"/>
+							<orm:Role ref="_EmployeeHasNr.EmployeeNr"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Employee"/>
+					<orm:UniquenessConstraint ref="_UC_EmployeeNr"/>
+					<orm:MandatoryConstraint ref="_MC_EmployeeNr"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_EmployeeHasStatus" _Name="EmployeeHasStatus">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeHasStatus.Employee" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeHasStatus.Status" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Status"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeHasStatus.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeHasStatus.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeHasStatus.Employee"/>
+							<orm:Role ref="_EmployeeHasStatus.Status"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Status"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_EmployeeWorksOnProject" _Name="EmployeeWorksOnProject">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeWorksOnProject.Employee" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeWorksOnProject.Project" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Project"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeWorksOnProject.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeWorksOnProject.Reading">
+								<orm:Data>{0} works on {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" works on "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeWorksOnProject.Employee"/>
+							<orm:Role ref="_EmployeeWorksOnProject.Project"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Assignment"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_EmployeeReviewsProject" _Name="EmployeeReviewsProject">
+				<orm:FactRoles>
+					<orm:Role id="_EmployeeReviewsProject.Employee" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:Role>
+					<orm:Role id="_EmployeeReviewsProject.Project" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Project"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_EmployeeReviewsProject.Order">
+						<orm:Readings>
+							<orm:Reading id="_EmployeeReviewsProject.Reading">
+								<orm:Data>{0} reviews {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" reviews "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_EmployeeReviewsProject.Employee"/>
+							<orm:Role ref="_EmployeeReviewsProject.Project"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Review"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_ManagerLeadsProject" _Name="ManagerLeadsProject">
+				<orm:FactRoles>
+					<orm:Role id="_ManagerLeadsProject.Manager" Name="" _IsMandatory="false" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Manager"/>
+					</orm:Role>
+					<orm:Role id="_ManagerLeadsProject.Project" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Project"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_ManagerLeadsProject.Order">
+						<orm:Readings>
+							<orm:Reading id="_ManagerLeadsProject.Reading">
+								<orm:Data>{0} leads {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" leads "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_ManagerLeadsProject.Manager"/>
+							<orm:Role ref="_ManagerLeadsProject.Project"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Lead"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_ProjectHasCode" _Name="ProjectHasCode">
+				<orm:FactRoles>
+					<orm:Role id="_ProjectHasCode.Project" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Project"/>
+					</orm:Role>
+					<orm:Role id="_ProjectHasCode.ProjectCode" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_ProjectCode"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_ProjectHasCode.Order">
+						<orm:Readings>
+							<orm:Reading id="_ProjectHasCode.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_ProjectHasCode.Project"/>
+							<orm:Role ref="_ProjectHasCode.ProjectCode"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Project"/>
+					<orm:UniquenessConstraint ref="_UC_ProjectCode"/>
+					<orm:MandatoryConstraint ref="_MC_ProjectCode"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_ProjectIsCancelled" _Name="ProjectIsCancelled">
+				<orm:FactRoles>
+					<orm:Role id="_ProjectIsCancelled.Project" Name="" _IsMandatory="false" _Multiplicity="Unspecified">
+						<orm:RolePlayer ref="_Project"/>
+						<orm:CardinalityRestriction>
+							<orm:UnaryRoleCardinalityConstraint id="_CancelledCardinality" Name="RoleCardinalityConstraint1">
+								<orm:Ranges>
+									<orm:CardinalityRange id="_CancelledCardinality.Range" From="0" To="3"/>
+								</orm:Ranges>
+							</orm:UnaryRoleCardinalityConstraint>
+						</orm:CardinalityRestriction>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_ProjectIsCancelled.Order">
+						<orm:Readings>
+							<orm:Reading id="_ProjectIsCancelled.Reading">
+								<orm:Data>{0} is cancelled</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" is cancelled"/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_ProjectIsCancelled.Project"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+			</orm:Fact>
+			<orm:SubtypeFact id="_ManagerIsEmployee" _Name="ManagerIsASubtypeOfEmployee" PreferredIdentificationPath="true">
+				<orm:FactRoles>
+					<orm:SubtypeMetaRole id="_ManagerIsEmployee.Manager" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Manager"/>
+					</orm:SubtypeMetaRole>
+					<orm:SupertypeMetaRole id="_ManagerIsEmployee.Employee" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_Employee"/>
+					</orm:SupertypeMetaRole>
+				</orm:FactRoles>
+			</orm:SubtypeFact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_UC_Employee" Name="InternalUniquenessConstraint1" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasNr.EmployeeNr"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Employee"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_EmployeeNr" Name="InternalUniquenessConstraint2" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasNr.Employee"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Status" Name="InternalUniquenessConstraint3" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasStatus.Employee"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Assignment" Name="InternalUniquenessConstraint4" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeWorksOnProject.Employee"/>
+					<orm:Role ref="_EmployeeWorksOnProject.Project"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Assignment"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Review" Name="InternalUniquenessConstraint5" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeReviewsProject.Employee"/>
+					<orm:Role ref="_EmployeeReviewsProject.Project"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Lead" Name="InternalUniquenessConstraint6" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_ManagerLeadsProject.Project"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Project" Name="InternalUniquenessConstraint7" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_ProjectHasCode.ProjectCode"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Project"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_ProjectCode" Name="InternalUniquenessConstraint8" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_ProjectHasCode.Project"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:ExclusionConstraint id="_NoOwnReview" Name="ExclusionConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_NoOwnReview.EmployeeWorksOnProject">
+						<orm:Role ref="_EmployeeWorksOnProject.Employee"/>
+						<orm:Role ref="_EmployeeWorksOnProject.Project"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_NoOwnReview.EmployeeReviewsProject">
+						<orm:Role ref="_EmployeeReviewsProject.Employee"/>
+						<orm:Role ref="_EmployeeReviewsProject.Project"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:ExclusionConstraint>
+			<orm:MandatoryConstraint id="_MC_EmployeeNr" Name="SimpleMandatoryConstraint1" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_EmployeeHasNr.Employee"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:MandatoryConstraint id="_MC_ProjectCode" Name="SimpleMandatoryConstraint2" IsSimple="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_ProjectHasCode.Project"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+		</orm:Constraints>
+		<orm:DataTypes>
+			<orm:VariableLengthTextDataType id="_Text"/>
+		</orm:DataTypes>
+		<orm:ModelNotes>
+			<orm:ModelNote id="_ReviewNote">
+				<orm:Text>An employee does not review a project that the employee works on</orm:Text>
+				<orm:ReferencedBy>
+					<orm:FactType ref="_EmployeeReviewsProject"/>
+					<orm:ObjectType ref="_Project"/>
+					<orm:SetComparisonConstraint ref="_NoOwnReview"/>
+					<orm:ObjectType ref="_Employee"/>
+					<orm:SetConstraint ref="_UC_Review"/>
+				</orm:ReferencedBy>
+			</orm:ModelNote>
+			<orm:ModelNote id="_GeneralNote">
+				<orm:Text>The model does not cover external employees</orm:Text>
+			</orm:ModelNote>
+		</orm:ModelNotes>
+	</orm:ORMModel>
+	<ormDiagram:ORMDiagram id="_Diagram" IsCompleteView="false" Name="Projects" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068" DisplayRoleNames="Off" DisplayReverseReadings="OnlyOneReading" DisplayReadingDirection="Rotated">
+		<ormDiagram:Shapes>
+			<ormDiagram:ObjectTypeShape id="_Employee.Shape" IsExpanded="true" AbsoluteBounds="1.2, 1.8205, 0.8, 0.359" DisplayRelatedTypes="AttachNoTypes">
+				<ormDiagram:Subject ref="_Employee"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Manager.Shape" IsExpanded="true" AbsoluteBounds="1.25, 3.2853, 0.7, 0.2295">
+				<ormDiagram:Subject ref="_Manager"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Project.Shape" IsExpanded="true" AbsoluteBounds="5.0, 1.8205, 0.6, 0.359" ExpandRefMode="false">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:CardinalityConstraintShape id="_ProjectCardinality.Shape" IsExpanded="true" AbsoluteBounds="5.65, 1.65, 0.35, 0.1295">
+						<ormDiagram:Subject ref="_ProjectCardinality"/>
+					</ormDiagram:CardinalityConstraintShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_Project"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:ObjectTypeShape id="_Status.Shape" IsExpanded="true" AbsoluteBounds="4.95, 0.5853, 0.7, 0.2295">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ValueConstraintShape id="_StatusValues.Shape" IsExpanded="true" AbsoluteBounds="5.7, 0.45, 0.9, 0.259" MaximumDisplayedValues="2" MaximumDisplayedColumns="1">
+						<ormDiagram:Subject ref="_StatusValues"/>
+					</ormDiagram:ValueConstraintShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_Status"/>
+			</ormDiagram:ObjectTypeShape>
+			<ormDiagram:FactTypeShape id="_EmployeeHasStatus.Shape" IsExpanded="true" AbsoluteBounds="3.3, 0.5781, 0.3839, 0.2439">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_EmployeeHasStatus.ReadingShape" IsExpanded="true" AbsoluteBounds="3.3, 0.8581, 0.5, 0.1295">
+						<ormDiagram:Subject ref="_EmployeeHasStatus.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_EmployeeHasStatus"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_EmployeeReviewsProject.Shape" IsExpanded="true" AbsoluteBounds="3.3, 2.5, 0.3839, 0.2439" DisplayRoleNames="On" DisplayReverseReading="ShowReverseReading" DisplayReadingDirection="Always">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_EmployeeReviewsProject.ReadingShape" IsExpanded="true" AbsoluteBounds="3.3, 2.78, 0.5, 0.1295">
+						<ormDiagram:Subject ref="_EmployeeReviewsProject.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_EmployeeReviewsProject"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_ManagerLeadsProject.Shape" IsExpanded="true" AbsoluteBounds="3.3, 3.278, 0.3839, 0.2439" DisplayRoleNames="Default" DisplayReverseReading="Default" DisplayReadingDirection="Default">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_ManagerLeadsProject.ReadingShape" IsExpanded="true" AbsoluteBounds="3.3, 3.558, 0.5, 0.1295">
+						<ormDiagram:Subject ref="_ManagerLeadsProject.Order"/>
+					</ormDiagram:ReadingShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_ManagerLeadsProject"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_ProjectIsCancelled.Shape" IsExpanded="true" AbsoluteBounds="5.1881, 2.8, 0.2239, 0.1739">
+				<ormDiagram:RelativeShapes>
+					<ormDiagram:ReadingShape id="_ProjectIsCancelled.ReadingShape" IsExpanded="true" AbsoluteBounds="5.0, 3.01, 0.6, 0.1295">
+						<ormDiagram:Subject ref="_ProjectIsCancelled.Order"/>
+					</ormDiagram:ReadingShape>
+					<ormDiagram:CardinalityConstraintShape id="_CancelledCardinality.Shape" IsExpanded="true" AbsoluteBounds="5.5, 2.65, 0.3, 0.1295">
+						<ormDiagram:Subject ref="_CancelledCardinality"/>
+					</ormDiagram:CardinalityConstraintShape>
+				</ormDiagram:RelativeShapes>
+				<ormDiagram:Subject ref="_ProjectIsCancelled"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:FactTypeShape id="_Assignment.Shape" IsExpanded="true" AbsoluteBounds="3.0, 1.8, 0.9, 0.359" DisplayRelatedTypes="AttachSubtypes" ExpandRefMode="true" DisplayAsObjectType="true">
+				<ormDiagram:Subject ref="_EmployeeWorksOnProject"/>
+			</ormDiagram:FactTypeShape>
+			<ormDiagram:ExternalConstraintShape id="_NoOwnReview.Shape" IsExpanded="true" AbsoluteBounds="3.41, 2.25, 0.16, 0.16">
+				<ormDiagram:Subject ref="_NoOwnReview"/>
+			</ormDiagram:ExternalConstraintShape>
+			<ormDiagram:ModelNoteShape id="_ReviewNote.Shape" IsExpanded="true" AbsoluteBounds="2.4, 4.0, 3.2, 0.1295">
+				<ormDiagram:Subject ref="_ReviewNote"/>
+			</ormDiagram:ModelNoteShape>
+		</ormDiagram:Shapes>
+		<ormDiagram:Subject ref="_Model"/>
+		<ormDiagram:Extensions>
+			<cp:CustomProperty id="_Diagram.ReviewState" value="approved">
+				<cp:Definition ref="_ReviewState"/>
+			</cp:CustomProperty>
+		</ormDiagram:Extensions>
+	</ormDiagram:ORMDiagram>
+	<ormDiagram:ORMDiagram id="_CompleteDiagram" IsCompleteView="false" AutoPopulateShapes="true" Name="Complete" BaseFontName="Tahoma" BaseFontSize="0.0972222238779068">
+		<ormDiagram:Shapes/>
+		<ormDiagram:Subject ref="_Model"/>
+	</ormDiagram:ORMDiagram>
+	<cp:CustomPropertyGroup id="_Review" name="Review">
+		<cp:PropertyDefinitions>
+			<cp:Definition id="_ReviewState" name="ReviewState" dataType="String" defaultValue="draft" verbalizeDefaultValue="false" customEnumValues="draft" ORMTypes="ORMDiagram"/>
+			<cp:Definition id="_ReviewCount" name="ReviewCount" dataType="Integer" defaultValue="0" ORMTypes="FactType"/>
+			<cp:Definition id="_Reviewer" name="Reviewer" dataType="String" ORMTypes="EntityType, ORMDiagram"/>
+			<cp:Definition id="_ReviewComment" name="ReviewComment" dataType="String" defaultValue="" ORMTypes="FactType"/>
+		</cp:PropertyDefinitions>
+	</cp:CustomPropertyGroup>
+</ormRoot:ORM2>

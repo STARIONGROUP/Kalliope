@@ -59,7 +59,35 @@ namespace Kalliope.Dal
         /// </exception>
         public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this Kalliope.CustomProperties.CustomPropertyDefinition poco, Kalliope.DTO.CustomPropertyDefinition dto)
         {
-            return new List<string>();
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (dto == null)
+            {
+                throw new ArgumentNullException(nameof(dto), $"the {nameof(dto)} may not be null");
+            }
+
+            var identifiersOfObjectsToDelete = new List<string>();
+
+            poco.Category = dto.Category;
+
+            poco.CustomEnumValue = dto.CustomEnumValue;
+
+            poco.DataType = dto.DataType;
+
+            poco.DefaultValue = dto.DefaultValue;
+
+            poco.Description = dto.Description;
+
+            poco.Name = dto.Name;
+
+            poco.ORMTypes = dto.ORMTypes;
+
+            poco.VerbalizeDefaultValue = dto.VerbalizeDefaultValue;
+
+            return identifiersOfObjectsToDelete;
         }
 
         /// <summary>

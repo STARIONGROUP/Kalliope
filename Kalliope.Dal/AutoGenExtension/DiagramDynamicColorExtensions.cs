@@ -59,7 +59,23 @@ namespace Kalliope.Dal
         /// </exception>
         public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this Kalliope.Diagrams.DiagramDynamicColor poco, Kalliope.DTO.DiagramDynamicColor dto)
         {
-            return new List<string>();
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (dto == null)
+            {
+                throw new ArgumentNullException(nameof(dto), $"the {nameof(dto)} may not be null");
+            }
+
+            var identifiersOfObjectsToDelete = new List<string>();
+
+            poco.ColorRole = dto.ColorRole;
+
+            poco.ColorValue = dto.ColorValue;
+
+            return identifiersOfObjectsToDelete;
         }
 
         /// <summary>

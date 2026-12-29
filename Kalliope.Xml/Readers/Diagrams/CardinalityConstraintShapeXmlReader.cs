@@ -58,7 +58,7 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(cardinalityConstraintShape, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadContainedElements(reader, "Subject", element => cardinalityConstraintShape.Subject = this.ReadReference(element));
         }
     }
 }

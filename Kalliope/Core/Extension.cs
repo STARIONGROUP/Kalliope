@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Extension data related to the containing element")]
     [Domain(isAbstract: true, general: "ModelThing")]
     [Container(typeName: "OrmModelElement", propertyName: "Extensions")]
+    [Container(typeName: "OrmDiagram", propertyName: "Extensions")]
     public abstract class Extension : ModelThing
     {
     }

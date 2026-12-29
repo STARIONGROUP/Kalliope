@@ -59,7 +59,27 @@ namespace Kalliope.Dal
         /// </exception>
         public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this Kalliope.Core.RoleText poco, Kalliope.DTO.RoleText dto)
         {
-            return new List<string>();
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (dto == null)
+            {
+                throw new ArgumentNullException(nameof(dto), $"the {nameof(dto)} may not be null");
+            }
+
+            var identifiersOfObjectsToDelete = new List<string>();
+
+            poco.FollowingText = dto.FollowingText;
+
+            poco.PostBoundText = dto.PostBoundText;
+
+            poco.PreBoundText = dto.PreBoundText;
+
+            poco.RoleIndex = dto.RoleIndex;
+
+            return identifiersOfObjectsToDelete;
         }
 
         /// <summary>

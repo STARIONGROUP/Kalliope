@@ -216,7 +216,7 @@ namespace Kalliope.Xml.Tests
             Assert.That(factTypeShape.IsExpanded, Is.True);
             Assert.That(factTypeShape.AbsoluteBounds, Is.EqualTo("3.1808333532015478, 1.8949999999999998, 0.24388888899236916, 0.38388888899236917"));
             Assert.That(factTypeShape.ConstraintDisplayPosition, Is.EqualTo(ConstraintDisplayPosition.Top));
-            Assert.That(factTypeShape.DisplayRoleNames, Is.EqualTo(DisplayRoleNames.UserDefault));
+            Assert.That(factTypeShape.DisplayRoleNames, Is.EqualTo(DisplayRoleNames.Default));
             Assert.That(factTypeShape.DisplayOrientation, Is.EqualTo(DisplayOrientation.VerticalRotatedLeft));
             Assert.That(factTypeShape.DisplayRelatedTypes, Is.EqualTo(RelatedTypesDisplay.AttachAllTypes));
             Assert.That(factTypeShape.Container, Is.EqualTo("_019FB281-3506-4C64-9A83-7A64F7A01D55"));

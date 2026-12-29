@@ -59,20 +59,31 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(note, reader, modelThings);
 
-            while (reader.Read())
+            this.ReadChildElements(reader, element => this.ReadElement(note, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="Note"/>
+        /// </summary>
+        /// <param name="note">
+        /// The <see cref="Note"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected virtual void ReadElement(Note note, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
             {
-                if (reader.MoveToContent() == XmlNodeType.Element)
-                {
-                    switch (reader.LocalName)
-                    {
-                        case "Text":
-                            note.Text = reader.ReadElementText();
-                            break;
-                        default:
-                            this.UnknownContentHandler.Handle(reader);
-                            break;
-                    }
-                }
+                case "Text":
+                    note.Text = reader.ReadElementText();
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
             }
         }
     }

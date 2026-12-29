@@ -38,6 +38,10 @@ namespace Kalliope.Diagrams
         /// </summary>
         public OrmDiagram()
         {
+            this.DisplayRoleNames = DisplayRoleNames.Default;
+            this.DisplayReverseReadings = CustomBinaryFactTypeReadingDisplay.Default;
+            this.DisplayReadingDirection = CustomReadingDirectionIndicatorDisplay.Default;
+
             this.ObjectTypeShapes = new List<ObjectTypeShape>();
             this.FactTypeShapes = new List<FactTypeShape>();
             this.ExternalConstraintShapes = new List<ExternalConstraintShape>();
@@ -45,6 +49,7 @@ namespace Kalliope.Diagrams
             this.RingConstraintShapes = new List<RingConstraintShape>();
             this.ValueComparisonConstraintShapes = new List<ValueComparisonConstraintShape>();
             this.ModelNoteShapes = new List<ModelNoteShape>();
+            this.Extensions = new List<Extension>();
         }
 
         /// <summary>
@@ -94,6 +99,27 @@ namespace Kalliope.Diagrams
         public bool AutoPopulateShapes { get; set; }
 
         /// <summary>
+        /// Determines whether RoleNameShapes will be drawn by default on this <see cref="OrmDiagram"/>, overriding the global setting
+        /// </summary>
+        [Description("Determines whether RoleNameShapes will be drawn by default on this diagram, overriding the global setting")]
+        [Property(name: "DisplayRoleNames", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "DisplayRoleNames")]
+        public DisplayRoleNames DisplayRoleNames { get; set; }
+
+        /// <summary>
+        /// Determines whether available reverse readings are shown for binary <see cref="FactType"/>s on this <see cref="OrmDiagram"/>, overriding the global setting
+        /// </summary>
+        [Description("Determines whether available reverse readings are shown for binary fact types on this diagram, overriding the global setting")]
+        [Property(name: "DisplayReverseReadings", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "CustomBinaryFactTypeReadingDisplay")]
+        public CustomBinaryFactTypeReadingDisplay DisplayReverseReadings { get; set; }
+
+        /// <summary>
+        /// Determines when a direction indicator is displayed with readings on this <see cref="OrmDiagram"/>, overriding the global setting
+        /// </summary>
+        [Description("Determines when a direction indicator is displayed with readings on this diagram, overriding the global setting")]
+        [Property(name: "DisplayReadingDirection", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Default", typeName: "CustomReadingDirectionIndicatorDisplay")]
+        public CustomReadingDirectionIndicatorDisplay DisplayReadingDirection { get; set; }
+
+        /// <summary>
         /// Gets or sets the contained <see cref="ObjectTypeShape"/>
         /// </summary>
         [Description("")]
@@ -141,5 +167,12 @@ namespace Kalliope.Diagrams
         [Description("")]
         [Property(name: "ModelNoteShapes", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelNoteShape")]
         public List<ModelNoteShape> ModelNoteShapes { get; set; }
+
+        /// <summary>
+        /// Gets or sets the contained <see cref="Extension"/>s, such as the custom properties of the diagram
+        /// </summary>
+        [Description("Extension data related to the diagram, such as its custom properties")]
+        [Property(name: "Extensions", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Extension")]
+        public List<Extension> Extensions { get; set; }
     }
 }

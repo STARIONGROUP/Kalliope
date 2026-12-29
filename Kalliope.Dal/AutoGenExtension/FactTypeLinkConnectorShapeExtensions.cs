@@ -59,7 +59,19 @@ namespace Kalliope.Dal
         /// </exception>
         public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this Kalliope.Diagrams.FactTypeLinkConnectorShape poco, Kalliope.DTO.FactTypeLinkConnectorShape dto)
         {
-            return new List<string>();
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (dto == null)
+            {
+                throw new ArgumentNullException(nameof(dto), $"the {nameof(dto)} may not be null");
+            }
+
+            var identifiersOfObjectsToDelete = new List<string>();
+
+            return identifiersOfObjectsToDelete;
         }
 
         /// <summary>

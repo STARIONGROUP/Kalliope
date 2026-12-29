@@ -77,6 +77,20 @@ namespace Kalliope.Dal
 
             poco.BaseFontSize = dto.BaseFontSize;
 
+            poco.DisplayReadingDirection = dto.DisplayReadingDirection;
+
+            poco.DisplayReverseReadings = dto.DisplayReverseReadings;
+
+            poco.DisplayRoleNames = dto.DisplayRoleNames;
+
+            var extensionsToDelete = poco.Extensions.Select(x => x.Id).Except(dto.Extensions).ToList();
+            identifiersOfObjectsToDelete.AddRange(extensionsToDelete);
+            foreach (var identifier in extensionsToDelete)
+            {
+                var extension = poco.Extensions.Single(x => x.Id == identifier);
+                poco.Extensions.Remove(extension);
+            }
+
             var externalConstraintShapesToDelete = poco.ExternalConstraintShapes.Select(x => x.Id).Except(dto.ExternalConstraintShapes).ToList();
             identifiersOfObjectsToDelete.AddRange(externalConstraintShapesToDelete);
             foreach (var identifier in externalConstraintShapesToDelete)
@@ -178,6 +192,16 @@ namespace Kalliope.Dal
             }
 
             Lazy<Kalliope.Core.ModelThing> lazyPoco;
+
+            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
+            foreach (var identifier in extensionsToAdd)
+            {
+                if (cache.TryGetValue(identifier, out lazyPoco))
+                {
+                    var extension = (Extension)lazyPoco.Value;
+                    poco.Extensions.Add(extension);
+                }
+            }
 
             var externalConstraintShapesToAdd = dto.ExternalConstraintShapes.Except(poco.ExternalConstraintShapes.Select(x => x.Id));
             foreach (var identifier in externalConstraintShapesToAdd)

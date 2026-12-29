@@ -176,34 +176,7 @@ namespace Kalliope.Xml.Readers
         /// </param>
         protected void ReadExtensions(OrmModelElement ormModelElement, XmlReader reader, List<ModelThing> modelThings)
         {
-            using (var subtree = reader.ReadSubtree())
-            {
-                subtree.MoveToContent();
-
-                while (subtree.Read())
-                {
-                    if (subtree.MoveToContent() == XmlNodeType.Element)
-                    {
-                        switch (subtree.LocalName)
-                        {
-                            case "CustomProperty":
-                                using (var customPropertySubtree = subtree.ReadSubtree())
-                                {
-                                    customPropertySubtree.MoveToContent();
-                                    var customProperty = new CustomProperty();
-                                    var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
-                                    customPropertyXmlReader.ReadXml(customProperty, customPropertySubtree, modelThings);
-                                    customProperty.Container = ormModelElement.Id;
-                                    ormModelElement.Extensions.Add(customProperty.Id);
-                                }
-                                break;
-                            default:
-                                this.UnknownContentHandler.Handle(subtree);
-                                break;
-                        }
-                    }
-                }
-            }
+            this.ReadExtensions(ormModelElement.Id, ormModelElement.Extensions, reader, modelThings);
         }
     }
 }

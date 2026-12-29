@@ -77,7 +77,10 @@ namespace Kalliope.CustomProperties
         [Property(name: "DefaultValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Obj, defaultValue: "", typeName: "object")]
         public object DefaultValue { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets a value indicating whether a custom property that has the default value is verbalized
+        /// </summary>
+        [Description("Verbalize a custom property that matches the specified default value.")]
         [Property(name: "VerbalizeDefaultValue", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "true", typeName: "")]
         public bool VerbalizeDefaultValue { get; set; }
 
@@ -89,9 +92,9 @@ namespace Kalliope.CustomProperties
         public List<ORMType> ORMTypes { get; set; }
 
         /// <summary>
-        /// Gets or sets the custom Enum value
+        /// Gets or sets the text that defines the values of a <see cref="CustomPropertyDataType.CustomEnumeration"/>, as it is in the file
         /// </summary>
-        [Description("Gets or sets the custom Enum value.")]
+        [Description("The text that defines the values of a custom enumeration, as it is in the file.")]
         [Property(name: "CustomEnumValue", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.String, defaultValue: "", typeName: "CustomEnumValue")]
         public string CustomEnumValue { get; set; }
     }
