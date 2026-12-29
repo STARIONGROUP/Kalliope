@@ -265,6 +265,55 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies for each class of the model that the values of an object that is already in the cache are updated
+        /// </summary>
+        /// <param name="type">
+        /// The type of the DTO
+        /// </param>
+        [TestCaseSource(nameof(GetConcreteModelThingTypes))]
+        public void Verify_that_values_are_updated(Type type)
+        {
+            var modelThing = CreateModelThing(type, "_SUBJECT");
+
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(new[] { modelThing });
+
+            var poco = modelAssembler.Cache[modelThing.Id].Value;
+            var properties = GetValueProperties(type).ToList();
+
+            foreach (var property in properties)
+            {
+                property.SetValue(modelThing, CreateOtherValue(property.PropertyType, property.GetValue(modelThing)));
+            }
+
+            modelAssembler.Synchronize(new[] { modelThing });
+
+            Assert.That(modelAssembler.Cache[modelThing.Id].Value, Is.SameAs(poco));
+
+            foreach (var property in properties)
+            {
+                Assert.That(poco.GetType().GetProperty(property.Name).GetValue(poco), Is.EqualTo(property.GetValue(modelThing)), property.Name);
+            }
+        }
+
+        /// <summary>
+        /// Verifies for each class of the model that an object cannot be updated without the object itself or the DTO
+        /// </summary>
+        /// <param name="type">
+        /// The type of the DTO
+        /// </param>
+        [TestCaseSource(nameof(GetConcreteModelThingTypes))]
+        public void Verify_that_an_object_is_not_updated_when_an_argument_is_null(Type type)
+        {
+            var modelThing = CreateModelThing(type, "_SUBJECT");
+            var poco = new ModelThingFactory().Create(modelThing);
+            var method = typeof(Assembler).Assembly.GetType($"Kalliope.Dal.{type.Name}Extensions").GetMethod("UpdateValueAndRemoveDeletedReferenceProperties");
+
+            Assert.That(() => method.Invoke(null, new object[] { null, modelThing }), Throws.InnerException.TypeOf<ArgumentNullException>());
+            Assert.That(() => method.Invoke(null, new object[] { poco, null }), Throws.InnerException.TypeOf<ArgumentNullException>());
+        }
+
+        /// <summary>
         /// Verifies that the objects of a model are the same when it is synchronized over another version of that model as when it
         /// is synchronized in an empty cache. The NORMA test suites contain the model before and after a change
         /// </summary>
@@ -310,10 +359,72 @@ namespace Kalliope.Xml.Tests
         /// </returns>
         private static IEnumerable<Type> GetModelThingTypes()
         {
+            return GetConcreteModelThingTypes().Where(x => GetReferenceProperties(x).Any());
+        }
+
+        /// <summary>
+        /// Gets the types of the DTOs that are not abstract
+        /// </summary>
+        /// <returns>
+        /// The types of the DTOs
+        /// </returns>
+        private static IEnumerable<Type> GetConcreteModelThingTypes()
+        {
             return typeof(DTO.ModelThing).Assembly.GetTypes()
                 .Where(x => typeof(DTO.ModelThing).IsAssignableFrom(x) && !x.IsAbstract)
-                .Where(x => GetReferenceProperties(x).Any())
                 .OrderBy(x => x.Name, StringComparer.Ordinal);
+        }
+
+        /// <summary>
+        /// Gets the properties of a DTO that contain a value, without the identifier and the properties on which it is based
+        /// </summary>
+        /// <param name="type">
+        /// The type of the DTO
+        /// </param>
+        /// <returns>
+        /// The properties
+        /// </returns>
+        private static IEnumerable<PropertyInfo> GetValueProperties(Type type)
+        {
+            return type.GetProperties()
+                .Where(x => x.CanWrite && x.Name != nameof(DTO.ModelThing.Id))
+                .Where(x => type != typeof(DTO.RoleText) || x.Name != nameof(DTO.RoleText.RoleIndex))
+                .Where(x => GetPropertyAttribute(x) != null && GetPropertyAttribute(x).TypeKind != TypeKind.Object);
+        }
+
+        /// <summary>
+        /// Creates a value that differs from the current value of a property
+        /// </summary>
+        /// <param name="type">
+        /// The type of the property
+        /// </param>
+        /// <param name="value">
+        /// The current value of the property
+        /// </param>
+        /// <returns>
+        /// The other value
+        /// </returns>
+        private static object CreateOtherValue(Type type, object value)
+        {
+            if (type.IsGenericType)
+            {
+                var list = (IList)Activator.CreateInstance(type);
+                list.Add(CreateOtherValue(type.GetGenericArguments().Single(), null));
+
+                return list;
+            }
+
+            if (type.IsEnum)
+            {
+                return Enum.GetValues(type).Cast<object>().First(x => !x.Equals(value));
+            }
+
+            if (type == typeof(bool))
+            {
+                return !(bool)value;
+            }
+
+            return type.IsPrimitive ? Convert.ChangeType(Convert.ToInt32(value) + 1, type) : "_OTHER";
         }
 
         /// <summary>

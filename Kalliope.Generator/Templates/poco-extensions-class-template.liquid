@@ -60,7 +60,6 @@ namespace Kalliope.Dal
         /// </exception>
         public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }} poco, Kalliope.DTO.{{ TypeDrop.Name }} dto)
         {
-			{% if TypeDrop.AllReferencePropertiesCount != 0 %}
             if (poco == null)
             {
                 throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
@@ -101,9 +100,6 @@ namespace Kalliope.Dal
 			{% endfor %}
 
             return identifiersOfObjectsToDelete;
-			{% else %}
-            return new List<string>();
-			{% endif %}
         }
 		{% endif %}
 

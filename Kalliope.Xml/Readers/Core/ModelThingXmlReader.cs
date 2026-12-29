@@ -151,6 +151,55 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
+        /// Reads an XML attribute that contains an integer
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// </param>
+        /// <param name="name">
+        /// The name of the XML attribute
+        /// </param>
+        /// <param name="defaultValue">
+        /// The value to use when the element does not have the attribute
+        /// </param>
+        /// <returns>
+        /// The value of the XML attribute, or the default value
+        /// </returns>
+        protected int ReadIntegerAttribute(XmlReader reader, string name, int defaultValue)
+        {
+            var value = reader.GetAttribute(name);
+
+            return string.IsNullOrEmpty(value) ? defaultValue : XmlConvert.ToInt32(value);
+        }
+
+        /// <summary>
+        /// Reads the <see cref="CustomProperty"/>s in the XML element that contains the extensions of an element
+        /// </summary>
+        /// <param name="container">
+        /// The identifier of the element that contains the extensions
+        /// </param>
+        /// <param name="extensions">
+        /// The list to which the identifiers of the <see cref="CustomProperty"/>s are added
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected void ReadExtensions(string container, List<string> extensions, XmlReader reader, List<ModelThing> modelThings)
+        {
+            this.ReadContainedElements(reader, "CustomProperty", element =>
+            {
+                var customProperty = new CustomProperty();
+                var customPropertyXmlReader = new CustomPropertyXmlReader(this.UnknownContentHandler);
+                customPropertyXmlReader.ReadXml(customProperty, element, modelThings);
+                customProperty.Container = container;
+                extensions.Add(customProperty.Id);
+            });
+        }
+
+        /// <summary>
         /// Reads an XML element that only refers to another element
         /// </summary>
         /// <param name="reader">

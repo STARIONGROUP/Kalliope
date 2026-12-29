@@ -188,6 +188,8 @@ namespace Kalliope.Xml.Tests.OrmFileReaders
             Assert.That(constraintShape.Id, Is.EqualTo("_03A3C5F1-A42A-4B68-A877-EE514FD2D03F"));
             Assert.That(constraintShape.IsExpanded, Is.True);
             Assert.That(constraintShape.AbsoluteBounds, Is.EqualTo("2.0143245685100544, 2.7697733173953991, 0.35341161489486694, 0.12950302660465241"));
+            Assert.That(constraintShape.MaximumDisplayedValues, Is.EqualTo(0));
+            Assert.That(constraintShape.MaximumDisplayedColumns, Is.EqualTo(0));
 
             // FactTypeShapes
             Assert.That(diagram.FactTypeShapes.Count, Is.EqualTo(10));
@@ -196,7 +198,7 @@ namespace Kalliope.Xml.Tests.OrmFileReaders
             Assert.That(factTypeShape.IsExpanded, Is.True);
             Assert.That(factTypeShape.AbsoluteBounds, Is.EqualTo("3.1808333532015478, 1.8949999999999998, 0.24388888899236916, 0.38388888899236917"));
             Assert.That(factTypeShape.ConstraintDisplayPosition, Is.EqualTo(ConstraintDisplayPosition.Top));
-            Assert.That(factTypeShape.DisplayRoleNames, Is.EqualTo(DisplayRoleNames.UserDefault));
+            Assert.That(factTypeShape.DisplayRoleNames, Is.EqualTo(DisplayRoleNames.Default));
             Assert.That(factTypeShape.DisplayOrientation, Is.EqualTo(DisplayOrientation.VerticalRotatedLeft));
             Assert.That(factTypeShape.DisplayRelatedTypes, Is.EqualTo(RelatedTypesDisplay.AttachAllTypes));
 

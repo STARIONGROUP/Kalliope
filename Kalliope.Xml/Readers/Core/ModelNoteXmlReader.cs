@@ -57,8 +57,68 @@ namespace Kalliope.Xml.Readers
         public void ReadXml(ModelNote modelNote, XmlReader reader, List<ModelThing> modelThings)
         {
             base.ReadXml(modelNote, reader, modelThings);
+        }
 
-            //TODO: GH43 => Add support for ModelNote.ReferencedBy
+        /// <summary>
+        /// Reads a child element of a <see cref="ModelNote"/>
+        /// </summary>
+        /// <param name="note">
+        /// The <see cref="ModelNote"/> that contains the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        protected override void ReadElement(Note note, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "ReferencedBy":
+                    this.ReadChildElements(reader, element => this.ReadReferencedElement((ModelNote)note, element));
+                    break;
+                default:
+                    base.ReadElement(note, reader, modelThings);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the reference to an element that is discussed by a <see cref="ModelNote"/>
+        /// </summary>
+        /// <param name="modelNote">
+        /// The <see cref="ModelNote"/> that discusses the element
+        /// </param>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the reference
+        /// </param>
+        private void ReadReferencedElement(ModelNote modelNote, XmlReader reader)
+        {
+            List<string> references;
+
+            switch (reader.LocalName)
+            {
+                case "FactType":
+                    references = modelNote.FactTypes;
+                    break;
+                case "ObjectType":
+                    references = modelNote.ObjectTypes;
+                    break;
+                case "SetConstraint":
+                    references = modelNote.SetConstraints;
+                    break;
+                case "SetComparisonConstraint":
+                    references = modelNote.SetComparisonConstraints;
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    return;
+            }
+
+            var reference = this.ReadReference(reader);
+            AddReference(references, reference);
+            AddReference(modelNote.Elements, reference);
         }
     }
 }

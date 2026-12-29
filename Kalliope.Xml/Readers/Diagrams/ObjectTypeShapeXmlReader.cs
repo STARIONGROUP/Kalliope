@@ -58,11 +58,8 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(objectTypeShape, reader, modelThings);
 
-            var expandRefMode = reader.GetAttribute("ExpandRefMode");
-            if (!string.IsNullOrEmpty(expandRefMode))
-            {
-                objectTypeShape.ExpandRefMode = XmlConvert.ToBoolean(expandRefMode);
-            }
+            objectTypeShape.ExpandRefMode = this.ReadBooleanAttribute(reader, "ExpandRefMode", objectTypeShape.ExpandRefMode);
+            objectTypeShape.DisplayRelatedTypes = this.ReadEnumAttribute(reader, "DisplayRelatedTypes", objectTypeShape.DisplayRelatedTypes);
 
             while (reader.Read())
             {

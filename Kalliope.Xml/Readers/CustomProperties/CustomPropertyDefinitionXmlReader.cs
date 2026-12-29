@@ -64,6 +64,8 @@ namespace Kalliope.Xml.Readers
             customPropertyDefinition.Name = reader.GetAttribute("name");
             customPropertyDefinition.Description = reader.GetAttribute("description");
             customPropertyDefinition.Category = reader.GetAttribute("category");
+            customPropertyDefinition.DefaultValue = reader.GetAttribute("defaultValue");
+            customPropertyDefinition.CustomEnumValue = reader.GetAttribute("customEnumValues");
 
             customPropertyDefinition.DataType = this.ReadEnumAttribute(reader, "dataType", customPropertyDefinition.DataType);
 

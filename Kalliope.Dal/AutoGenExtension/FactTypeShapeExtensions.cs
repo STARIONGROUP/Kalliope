@@ -87,7 +87,11 @@ namespace Kalliope.Dal
 
             poco.DisplayOrientation = dto.DisplayOrientation;
 
+            poco.DisplayReadingDirection = dto.DisplayReadingDirection;
+
             poco.DisplayRelatedTypes = dto.DisplayRelatedTypes;
+
+            poco.DisplayReverseReading = dto.DisplayReverseReading;
 
             poco.DisplayRoleNames = dto.DisplayRoleNames;
 

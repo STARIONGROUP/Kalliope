@@ -14,10 +14,7 @@
 2006-04/ORMCore | ModelErrors/NMinusOneError | skipped 6
 2006-04/ORMCore | ModelErrors/RolePlayerRequiredError | skipped 2
 2006-04/ORMCore | ModelErrors/ValueTypeDetachedError | skipped 3
-2006-04/ORMCore | ModelNote/ReferencedBy | skipped 81
 2006-04/ORMCore | NameGenerator/Refinements | skipped 37
-2006-04/ORMDiagram | CardinalityConstraintShape/Subject | skipped 1
-2006-04/ORMDiagram | ModelNoteShape/Subject | skipped 130
 2006-04/ORMDiagram | ORMDiagram/Unknown | skipped 1
 2007-11/RelationalView | (root)/RelationalDiagram | skipped 10
 2008-11/DiagramDisplay | (root)/DiagramDisplay | skipped 5

@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Extension data related to the containing element
     /// </remarks>
+    [Container(typeName: "OrmDiagram", propertyName: "Extensions")]
     [Container(typeName: "OrmModelElement", propertyName: "Extensions")]
     public abstract partial class Extension : ModelThing
     {
@@ -44,12 +45,11 @@ namespace Kalliope.DTO
         protected Extension()
         {
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
     }
 }
 

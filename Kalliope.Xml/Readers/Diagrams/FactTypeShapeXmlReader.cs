@@ -62,10 +62,14 @@ namespace Kalliope.Xml.Readers
             factTypeShape.ConstraintDisplayPosition = this.ReadEnumAttribute(reader, "ConstraintDisplayPosition", factTypeShape.ConstraintDisplayPosition);
 
             factTypeShape.DisplayRoleNames = this.ReadEnumAttribute(reader, "DisplayRoleNames", factTypeShape.DisplayRoleNames);
+            factTypeShape.DisplayReverseReading = this.ReadEnumAttribute(reader, "DisplayReverseReading", factTypeShape.DisplayReverseReading);
+            factTypeShape.DisplayReadingDirection = this.ReadEnumAttribute(reader, "DisplayReadingDirection", factTypeShape.DisplayReadingDirection);
 
             factTypeShape.DisplayOrientation = this.ReadEnumAttribute(reader, "DisplayOrientation", factTypeShape.DisplayOrientation);
 
             factTypeShape.DisplayRelatedTypes = this.ReadEnumAttribute(reader, "DisplayRelatedTypes", factTypeShape.DisplayRelatedTypes);
+            factTypeShape.DisplayAsObjectType = this.ReadBooleanAttribute(reader, "DisplayAsObjectType", factTypeShape.DisplayAsObjectType);
+            factTypeShape.ExpandRefMode = this.ReadBooleanAttribute(reader, "ExpandRefMode", factTypeShape.ExpandRefMode);
 
             while (reader.Read())
             {

@@ -68,11 +68,11 @@ namespace Kalliope.Xml.Readers
                 ormDiagram.BaseFontSize = XmlConvert.ToDouble(baseFontSize);
             }
 
-            var isCompleteView = reader.GetAttribute("IsCompleteView");
-            if (!string.IsNullOrEmpty(isCompleteView))
-            {
-                ormDiagram.IsCompleteView = XmlConvert.ToBoolean(isCompleteView);
-            }
+            ormDiagram.IsCompleteView = this.ReadBooleanAttribute(reader, "IsCompleteView", ormDiagram.IsCompleteView);
+            ormDiagram.AutoPopulateShapes = this.ReadBooleanAttribute(reader, "AutoPopulateShapes", ormDiagram.AutoPopulateShapes);
+            ormDiagram.DisplayRoleNames = this.ReadEnumAttribute(reader, "DisplayRoleNames", ormDiagram.DisplayRoleNames);
+            ormDiagram.DisplayReverseReadings = this.ReadEnumAttribute(reader, "DisplayReverseReadings", ormDiagram.DisplayReverseReadings);
+            ormDiagram.DisplayReadingDirection = this.ReadEnumAttribute(reader, "DisplayReadingDirection", ormDiagram.DisplayReadingDirection);
 
             while (reader.Read())
             {
@@ -91,6 +91,9 @@ namespace Kalliope.Xml.Readers
                             break;
                         case "Subject":
                             ormDiagram.Subject = reader.GetAttribute("ref");
+                            break;
+                        case "Extensions":
+                            this.ReadExtensions(ormDiagram.Id, ormDiagram.Extensions, reader, modelThings);
                             break;
                         default:
                             this.UnknownContentHandler.Handle(reader);

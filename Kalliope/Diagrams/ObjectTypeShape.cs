@@ -63,8 +63,8 @@ namespace Kalliope.Diagrams
         /// <summary>
         /// Get or sets whether links to subtypes and supertypes should be attached to this shape
         /// </summary>
-        [Description("hould links to subtypes and supertypes be attached to this shape")]
-        [Property(name: "DisplayRelatedTypes", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "", typeName: "RelatedTypesDisplay")]
+        [Description("Should links to subtypes and supertypes be attached to this shape")]
+        [Property(name: "DisplayRelatedTypes", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "AttachAllTypes", typeName: "RelatedTypesDisplay")]
         public RelatedTypesDisplay DisplayRelatedTypes { get; set; }
 
         /// <summary>

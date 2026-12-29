@@ -118,6 +118,7 @@ NORMA/XML/GenerationSamples/PersonCountryDemo.CoRef.orm | Reader: UnsupportedOrm
 NORMA/XML/GenerationSamples/PersonCountryDemo.orm | Ok
 NORMA/XML/GenerationSamples/SampleModel.CoRef.orm | Reader: UnsupportedOrmFormatException: The file has an ORMModel as root element, with namespace 'http://schemas.neumont.edu/ORM/2006-04/ORMCore'. Only files with an ORM2 root element are supported.
 NORMA/XML/GenerationSamples/SampleModel.orm | Ok
+NotesAndDiagram.orm | Ok
 ORM_Lab1.orm | Ok
 ORM_Lab2.orm | Ok
 ORM_Lab3.orm | Ok

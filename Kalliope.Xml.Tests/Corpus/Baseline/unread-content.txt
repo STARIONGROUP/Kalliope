@@ -31,14 +31,8 @@
 2006-04/ORMCore | NMinusOneError/UniquenessConstraint | unread 6 of 6
 2006-04/ORMCore | Objects/EntityType @InvalidAfterExtensions | unread 1 of 1
 2006-04/ORMCore | Objects/EntityType @InvalidAfterOther | unread 1 of 1
-2006-04/ORMCore | ReferencedBy/FactType | unread 10 of 10
-2006-04/ORMCore | ReferencedBy/ObjectType | unread 74 of 74
 2006-04/ORMCore | RolePlayerRequiredError/Role | unread 2 of 2
 2006-04/ORMCore | ValueTypeDetachedError/ValueConstraint | unread 3 of 3
-2006-04/ORMDiagram | CardinalityConstraintShape/Subject | unread 1 of 1
-2006-04/ORMDiagram | ModelNoteShape/Subject | unread 130 of 130
-2006-04/ORMDiagram | Shapes/FactTypeShape @DisplayAsObjectType | unread 2 of 2
-2007-11/CustomProperties | PropertyDefinitions/Definition @defaultValue | unread 6 of 6
 2007-11/RelationalView | (root)/RelationalDiagram | unread 10 of 10
 2007-11/RelationalView | RelationalDiagram/TableShape | unread 119 of 119
 2008-11/DiagramDisplay | (root)/DiagramDisplay | unread 5 of 5

@@ -44,14 +44,14 @@ namespace Kalliope.DTO
         public ObjectTypeShape()
         {
             this.CardinalityConstraintShapes = new List<string>();
+            this.DisplayRelatedTypes = RelatedTypesDisplay.AttachAllTypes;
             this.ValueConstraintShapes = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="CardinalityConstraintShape"/> instances
@@ -59,35 +59,34 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "CardinalityConstraintShapes", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "CardinalityConstraintShape", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> CardinalityConstraintShapes { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a DisplayRelatedTypes
         /// </summary>
-        [Description("hould links to subtypes and supertypes be attached to this shape")]
-        [Property(name: "DisplayRelatedTypes", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "", typeName: "RelatedTypesDisplay", allowOverride: false, isOverride: false, isDerived: false)]
+        [Description("Should links to subtypes and supertypes be attached to this shape")]
+        [Property(name: "DisplayRelatedTypes", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "AttachAllTypes", typeName: "RelatedTypesDisplay", allowOverride: false, isOverride: false, isDerived: false)]
         public RelatedTypesDisplay DisplayRelatedTypes { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a ExpandRefMode
         /// </summary>
         [Description("Should shapes for the FactType and ValueType corresponding to this ReferenceMode pattern be displayed on the diagram")]
         [Property(name: "ExpandRefMode", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool ExpandRefMode { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ObjectType"/>
         /// </summary>
         [Description("The subject ObjectType that is represented by this shape")]
         [Property(name: "Subject", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectType", allowOverride: false, isOverride: false, isDerived: false)]
         public string Subject { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="ValueConstraintShape"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "ValueConstraintShapes", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ValueConstraintShape", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ValueConstraintShapes { get; set; }
- 
     }
 }
 
