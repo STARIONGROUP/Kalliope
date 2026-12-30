@@ -21,13 +21,12 @@
 namespace Kalliope.Xml
 {
     using System;
-    using System.Threading.Tasks;
     using System.Xml.Schema;
 
     using Kalliope.Dal;
     
     /// <summary>
-    /// The purpose of the <see cref="OrmFileReader"/> is to read and write the contents of an XML based ORM2 file
+    /// The purpose of the <see cref="OrmFileReader"/> is to read the contents of an XML based ORM2 file
     /// </summary>
     public class OrmFileReader
     {
@@ -74,19 +73,6 @@ namespace Kalliope.Xml
 
             this.Assembler = new Assembler();
             this.Assembler.Synchronize(dtos);
-        }
-
-        public async Task Write()
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// Closes the file
-        /// </summary>
-        public void Close()
-        {
-            throw new NotImplementedException();
         }
     }
 }

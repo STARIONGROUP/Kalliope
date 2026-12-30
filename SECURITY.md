@@ -22,7 +22,7 @@ We acknowledge the report in the advisory, keep you informed while we fix it, an
 
 ## What a release contains
 
-This applies to the releases after `0.18.0`.
+This applies to version `1.0.0` and later.
 
 - Each `.nupkg` contains an SPDX SBOM of the package (`_manifest/spdx_2.2/manifest.spdx.json`), so it is also there for a package downloaded from nuget.org. It does not list the other Kalliope packages that the package depends on, or their dependencies.
 - The GitHub release has the packages (`.nupkg`), the symbol packages (`.snupkg`) and a CycloneDX SBOM (`Kalliope.<version>.cdx.json`) with all NuGet packages that the Kalliope packages depend on.

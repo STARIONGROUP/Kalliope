@@ -44,6 +44,11 @@ namespace Kalliope.Xml
     public class OrmXmlReader : IOrmXmlReader
     {
         /// <summary>
+        /// The size of the buffer, in bytes, that is used to load the content asynchronously
+        /// </summary>
+        private const int BufferSize = 81920;
+
+        /// <summary>
         /// The names of the embedded resources that contain the schemas of the supported ORM format
         /// </summary>
         private static readonly string[] SchemaResourceNames = { "ORM2Root.xsd", "ORM2Core.xsd", "ORM2Diagram.xsd", "CustomProperties.xsd" };
@@ -198,6 +203,26 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <remarks>
+        /// The content is loaded into memory asynchronously. The model is then read from memory, which is not asynchronous and cannot be
+        /// cancelled
+        /// </remarks>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// path is null or empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// thrown when the <paramref name="token"/> is cancelled before the content is loaded
+        /// </exception>
         public async Task<IEnumerable<DTO.ModelThing>> ReadAsync(string xmlFilePath, CancellationToken token, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
             if (string.IsNullOrEmpty(xmlFilePath))
@@ -205,18 +230,17 @@ namespace Kalliope.Xml
                 throw new ArgumentException("The xml file path may not be null or empty");
             }
 
-            using (var fileStream = File.OpenRead(xmlFilePath))
+            using (var fileStream = new FileStream(xmlFilePath, FileMode.Open, FileAccess.Read, FileShare.Read, BufferSize, true))
             {
                 var sw = Stopwatch.StartNew();
 
                 this.logger.LogTrace("start reading from {path}", xmlFilePath);
 
-                byte[] result = new byte[fileStream.Length];
-                await fileStream.ReadAsync(result, 0, (int)fileStream.Length, token);
+                var result = await this.ReadAsync(fileStream, token, validate, validationEventHandler).ConfigureAwait(false);
 
                 this.logger.LogTrace("File {path} read in {time} [ms]", xmlFilePath, sw.ElapsedMilliseconds);
 
-                return await this.ReadAsync(fileStream, token, validate, validationEventHandler);
+                return result;
             }
         }
 
@@ -225,6 +249,9 @@ namespace Kalliope.Xml
         /// </summary>
         /// <param name="stream">
         /// The <see cref="Stream"/> that contains the .orm file to read
+        /// </param>
+        /// <param name="token">
+        /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
         /// </param>
         /// <param name="validate">
         /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
@@ -237,6 +264,29 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <remarks>
+        /// The content is loaded into memory asynchronously. The model is then read from memory, which is not asynchronous and cannot be
+        /// cancelled
+        /// </remarks>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="ArgumentNullException">
+        /// thrown when the <paramref name="stream"/> is null
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// <paramref name="stream"/> is empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// thrown when the <paramref name="token"/> is cancelled before the content is loaded
+        /// </exception>
         public async Task<IEnumerable<DTO.ModelThing>> ReadAsync(Stream stream, CancellationToken token, bool validate = false, ValidationEventHandler validationEventHandler = null)
         {
             if (!validate && validationEventHandler != null)
@@ -249,12 +299,20 @@ namespace Kalliope.Xml
                 throw new ArgumentNullException(nameof(stream), $"The {nameof(stream)} may not be null");
             }
 
-            if (stream.Length == 0)
+            using (var content = new MemoryStream())
             {
-                throw new ArgumentException($"The {nameof(stream)} may not be empty", nameof(stream));
-            }
+                await stream.CopyToAsync(content, BufferSize, token).ConfigureAwait(false);
 
-            return await this.ReadOrmAsync(stream, token, validate, validationEventHandler);
+                // the length of a stream that comes from a network is not known before it is loaded
+                if (content.Length == 0)
+                {
+                    throw new ArgumentException($"The {nameof(stream)} may not be empty", nameof(stream));
+                }
+
+                content.Position = 0;
+
+                return this.ReadOrmRoot(content, validate, validationEventHandler);
+            }
         }
 
         /// <summary>
@@ -307,31 +365,6 @@ namespace Kalliope.Xml
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Asynchronously read the provided <see cref="Stream"/> to <see cref="ORMModel"/>
-        /// </summary>
-        /// <param name="stream">
-        /// The <see cref="Stream"/> that contains the .orm file to deserialize
-        /// </param>
-        /// <param name="token">
-        /// A cancellation token that can be used by other objects or threads to receive notice of cancellation.
-        /// </param>
-        /// <param name="validate">
-        /// a value indicating whether the XML document needs to be validated or not. The extensions of which the schema is
-        /// not included in Kalliope are not validated
-        /// </param>
-        /// <param name="validationEventHandler">
-        /// The <see cref="ValidationEventHandler"/> that processes the problems that are found by the validation. When it is null, an
-        /// invalid file causes an exception and warnings are ignored
-        /// </param>
-        /// <returns>
-        /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
-        /// </returns>
-        private Task<IEnumerable<DTO.ModelThing>> ReadOrmAsync(Stream stream, CancellationToken token, bool validate = false, ValidationEventHandler validationEventHandler = null)
-        {
-            throw new NotImplementedException();
         }
 
         /// <summary>
