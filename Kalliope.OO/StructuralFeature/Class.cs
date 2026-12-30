@@ -177,7 +177,10 @@ namespace Kalliope.OO.StructuralFeature
 
             if (includeSuperTypeProperties)
             {
-                foreach (var superClass in this.SuperClasses)
+                // the supertypes that identify this class come first
+                var identifyingSuperTypes = this.ObjectType.QueryIdentifyingSuperTypes(this.OrmModel);
+
+                foreach (var superClass in this.SuperClasses.OrderByDescending(x => identifyingSuperTypes.Contains(x.ObjectType)))
                 {
                     properties = superClass.IdentifierPropertiesIncludingSuperTypes;
 
@@ -271,22 +274,9 @@ namespace Kalliope.OO.StructuralFeature
         /// </summary>
         private Class CalculateMainSuperType()
         {
-            if (this.IsSubType)
-            {
-                foreach (var subTypeMetaRole in this.ObjectType.PlayedRoles.OfType<SubtypeMetaRole>())
-                {
-                    var inheritanceFactType = this.OrmModel.FactTypes.OfType<SubtypeFact>().SingleOrDefault(x => x.Roles.Contains(subTypeMetaRole) && (x.PreferredIdentificationPath || x.ProvidesPreferredIdentifier));
-
-                    var superTypeMetaRole = inheritanceFactType?.Roles.OfType<SupertypeMetaRole>().FirstOrDefault();
-
-                    if (superTypeMetaRole != null)
-                    {
-                        return this.SuperClasses.Single(x => x.ObjectType == superTypeMetaRole.RolePlayer);
-                    }
-                }
-            }
-
-            return null;
+            return this.ObjectType.QueryIdentifyingSuperTypes(this.OrmModel)
+                .Select(superType => this.SuperClasses.SingleOrDefault(x => x.ObjectType == superType))
+                .FirstOrDefault(x => x != null);
         }
 
         /// <summary>

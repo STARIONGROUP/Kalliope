@@ -46,10 +46,12 @@ namespace Kalliope.Dal.CalculatedProperties
         }
 
         /// <summary>
-        /// Gets the <see cref="ICalculationModule"/>s, in the order in which they are executed
+        /// Gets the <see cref="ICalculationModule"/>s, in the order in which they are executed. The <see cref="ConstraintCalculationModule"/>
+        /// uses the result of the <see cref="SubtypeFactCalculationModule"/>
         /// </summary>
         public IReadOnlyList<ICalculationModule> CalculationModules { get; } = new ICalculationModule[]
         {
+            new SubtypeFactCalculationModule(),
             new ConstraintCalculationModule(),
             new FactTypeCalculationModule(),
             new FactTypeInstanceCalculationModule(),

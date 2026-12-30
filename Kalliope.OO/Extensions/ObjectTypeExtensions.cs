@@ -20,6 +20,7 @@
 
 namespace Kalliope.OO.Extensions
 {
+    using System.Collections.Generic;
     using System.Linq;
 
     using Kalliope.Core;
@@ -53,6 +54,53 @@ namespace Kalliope.OO.Extensions
             }
 
             return false;
+        }
+
+        /// <summary>
+        /// Queries the direct supertypes that identify an <see cref="ObjectType"/>
+        /// </summary>
+        /// <param name="objectType">
+        /// The <see cref="ObjectType"/>
+        /// </param>
+        /// <param name="model">
+        /// The <see cref="OrmModel"/> that contains the <see cref="SubtypeFact"/>s
+        /// </param>
+        /// <returns>
+        /// The supertypes, which are none when the <see cref="ObjectType"/> has its own identifier
+        /// </returns>
+        public static List<ObjectType> QueryIdentifyingSuperTypes(this ObjectType objectType, OrmModel model)
+        {
+            var subtypeRoles = objectType.PlayedRoles.OfType<SubtypeMetaRole>().ToList();
+
+            return subtypeRoles
+                .SelectMany(role => model.FactTypes.OfType<SubtypeFact>().Where(x => x.ProvidesPreferredIdentifier && x.Roles.Contains(role)))
+                .SelectMany(x => x.Roles.OfType<SupertypeMetaRole>())
+                .Select(x => x.RolePlayer)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Queries the <see cref="ObjectType"/> that has the identifier of an <see cref="ObjectType"/>, which can be an indirect supertype
+        /// </summary>
+        /// <param name="objectType">
+        /// The <see cref="ObjectType"/>
+        /// </param>
+        /// <param name="model">
+        /// The <see cref="OrmModel"/> that contains the <see cref="SubtypeFact"/>s
+        /// </param>
+        /// <returns>
+        /// The <see cref="ObjectType"/> itself, or the supertype that identifies it
+        /// </returns>
+        public static ObjectType QueryIdentifyingType(this ObjectType objectType, OrmModel model)
+        {
+            var visitedObjectTypes = new HashSet<ObjectType>();
+
+            while (visitedObjectTypes.Add(objectType))
+            {
+                objectType = objectType.QueryIdentifyingSuperTypes(model).FirstOrDefault() ?? objectType;
+            }
+
+            return objectType;
         }
     }
 }

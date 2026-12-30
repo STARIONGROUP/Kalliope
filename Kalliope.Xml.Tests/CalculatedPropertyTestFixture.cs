@@ -230,26 +230,19 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Verifies that a subtype is identified by the identifier of its supertype when one of the properties of the subtype fact
-        /// says so, of which two are deprecated and only used in older files
+        /// Verifies that the data type of a subtype is found through the identifier of its only supertype, whether or not the file says
+        /// that the supertype identifies it
         /// </summary>
-        /// <param name="providesPreferredIdentifier">
-        /// The value of <see cref="SubtypeFact.ProvidesPreferredIdentifier"/>
-        /// </param>
         /// <param name="preferredIdentificationPath">
-        /// The value of the deprecated PreferredIdentificationPath
+        /// The value of <see cref="SubtypeFact.PreferredIdentificationPath"/>
         /// </param>
         /// <param name="isPrimary">
-        /// The value of the deprecated IsPrimary
+        /// The value of <see cref="SubtypeFact.IsPrimary"/>, which older files have
         /// </param>
-        /// <param name="expected">
-        /// The expected text, in which a text value has quotes
-        /// </param>
-        [TestCase(true, false, false, "{'a'}")]
-        [TestCase(false, true, false, "{'a'}")]
-        [TestCase(false, false, true, "{'a'}")]
-        [TestCase(false, false, false, "{a}")]
-        public void Verify_that_a_subtype_uses_the_identifier_of_its_supertype(bool providesPreferredIdentifier, bool preferredIdentificationPath, bool isPrimary, string expected)
+        [TestCase(true, false)]
+        [TestCase(false, true)]
+        [TestCase(false, false)]
+        public void Verify_that_a_subtype_uses_the_identifier_of_its_supertype(bool preferredIdentificationPath, bool isPrimary)
         {
             var subtype = new EntityType { Id = "_Subtype" };
             var supertype = new EntityType { Id = "_Supertype" };
@@ -257,13 +250,12 @@ namespace Kalliope.Xml.Tests
             supertype.PreferredIdentifier = identifier;
 
             var subtypeFact = CreateSubtypeFact(subtype, supertype);
-            subtypeFact.ProvidesPreferredIdentifier = providesPreferredIdentifier;
 #pragma warning disable CS0618 // the deprecated properties are used in older files
             subtypeFact.PreferredIdentificationPath = preferredIdentificationPath;
             subtypeFact.IsPrimary = isPrimary;
 #pragma warning restore CS0618
 
-            Assert.That(CalculateText(subtype, factTypes.Append(subtypeFact)), Is.EqualTo(expected));
+            Assert.That(CalculateText(subtype, factTypes.Append(subtypeFact)), Is.EqualTo("{'a'}"));
         }
 
         /// <summary>
@@ -468,13 +460,15 @@ namespace Kalliope.Xml.Tests
             var role = new Role { RolePlayer = objectType, ValueConstraint = CreateValueConstraint(new RoleValueConstraint()) };
             var modelThings = factTypes.Concat(new ModelThing[] { new VariableLengthTextDataType { Id = "_Text" }, new FactType { Roles = { role } }, role, role.ValueConstraint });
 
-            new ConstraintCalculationModule().CalculateProperties(CreateCache(modelThings.ToArray()));
+            var cache = CreateCache(modelThings.ToArray());
+            new SubtypeFactCalculationModule().CalculateProperties(cache);
+            new ConstraintCalculationModule().CalculateProperties(cache);
 
             return role.ValueConstraint.Text;
         }
 
         /// <summary>
-        /// Creates a <see cref="SubtypeFact"/> of which the supertype provides the preferred identifier
+        /// Creates a <see cref="SubtypeFact"/>
         /// </summary>
         /// <param name="subtype">
         /// The subtype
@@ -490,7 +484,7 @@ namespace Kalliope.Xml.Tests
             var subtypeRole = new SubtypeMetaRole { RolePlayer = subtype };
             subtype.PlayedRoles.Add(subtypeRole);
 
-            return new SubtypeFact { Id = $"{subtype.Id}{supertype.Id}", ProvidesPreferredIdentifier = true, Roles = { subtypeRole, new SupertypeMetaRole { RolePlayer = supertype } } };
+            return new SubtypeFact { Id = $"{subtype.Id}{supertype.Id}", Roles = { subtypeRole, new SupertypeMetaRole { RolePlayer = supertype } } };
         }
 
         /// <summary>

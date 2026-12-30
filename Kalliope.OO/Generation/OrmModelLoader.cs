@@ -83,9 +83,7 @@ namespace Kalliope.OO.Generation
 
             var cache = fileReader.Assembler.Cache;
 
-            var lazyPoco = cache.SingleOrDefault(x => x.Key.StartsWith("root:_")).Value;
-
-            var ormRoot = lazyPoco?.Value as OrmRoot;
+            var ormRoot = cache.Values.Select(x => x.Value).OfType<OrmRoot>().SingleOrDefault();
 
             return ormRoot;
         }

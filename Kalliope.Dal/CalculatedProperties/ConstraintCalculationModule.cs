@@ -395,26 +395,10 @@ namespace Kalliope.Dal.CalculatedProperties
                 .OfType<SubtypeMetaRole>()
                 .Select(x => QueryFactType(x, factTypes))
                 .OfType<SubtypeFact>()
-                .Where(ProvidesPreferredIdentifier)
+                .Where(x => x.ProvidesPreferredIdentifier)
                 .SelectMany(x => x.Roles.OfType<SupertypeMetaRole>())
                 .Select(x => QueryPreferredIdentifier(x.RolePlayer, factTypes, visitedObjectTypes))
                 .FirstOrDefault(x => x != null);
-        }
-
-        /// <summary>
-        /// Queries whether the supertype of a <see cref="SubtypeFact"/> provides the preferred identifier of the subtype
-        /// </summary>
-        /// <param name="subtypeFact">
-        /// The <see cref="SubtypeFact"/>
-        /// </param>
-        /// <returns>
-        /// true when the supertype provides the preferred identifier
-        /// </returns>
-        private static bool ProvidesPreferredIdentifier(SubtypeFact subtypeFact)
-        {
-#pragma warning disable CS0618 // files of older versions of NORMA only have a deprecated property
-            return subtypeFact.ProvidesPreferredIdentifier || subtypeFact.PreferredIdentificationPath || subtypeFact.IsPrimary;
-#pragma warning restore CS0618
         }
 
         /// <summary>

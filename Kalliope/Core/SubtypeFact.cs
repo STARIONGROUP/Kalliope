@@ -34,7 +34,7 @@ namespace Kalliope.Core
         /// <summary>
         /// Deprecated property, use PreferredIdentificationPath instead
         /// </summary>
-        [Obsolete("use PreferredIdentificationPath instead")]
+        [Obsolete("use ProvidesPreferredIdentifier instead")]
         [Description("")]
         [Property(name: "IsPrimary", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false")]
         public bool IsPrimary { get; set; }
@@ -43,14 +43,16 @@ namespace Kalliope.Core
         /// The subtype fact is a possible path through the subtype graph for retrieving the identifying supertype for the subtype.
         /// The identifying supertype can be a direct or indirect supertype
         /// </summary>
-        [Obsolete("use PreferredIdentificationPath instead")]
+        [Obsolete("use ProvidesPreferredIdentifier instead")]
         [Description("The subtype fact is a possible path through the subtype graph for retrieving the identifying supertype for the subtype.")]
         [Property(name: "PreferredIdentificationPath", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false")]
         public bool PreferredIdentificationPath { get; set; }
 
         /// <summary>
-        /// The preferred identification scheme for the subtype is provided by a supertype reached through this path
+        /// The preferred identification scheme for the subtype is provided by a supertype reached through this path. It is calculated
+        /// from the properties in the file and the identifiers of the subtype and its supertypes
         /// </summary>
+        [Calculated("The .orm file contains the PreferredIdentificationPath, or the IsPrimary of older versions, which are not always complete")]
         [Description("The preferred identification scheme for the subtype is provided by a supertype reached through this path")]
         [Property(name: "ProvidesPreferredIdentifier", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false")]
         public bool ProvidesPreferredIdentifier { get; set; }

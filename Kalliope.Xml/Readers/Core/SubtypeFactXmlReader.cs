@@ -68,12 +68,6 @@ namespace Kalliope.Xml.Readers
                 subtypeFact.PreferredIdentificationPath = XmlConvert.ToBoolean(preferredIdentificationPath);
             }
 
-            var providesPreferredIdentifier = reader.GetAttribute("ProvidesPreferredIdentifier");
-            if (!string.IsNullOrEmpty(providesPreferredIdentifier))
-            {
-                subtypeFact.ProvidesPreferredIdentifier = XmlConvert.ToBoolean(providesPreferredIdentifier);
-            }
-
             base.ReadXml(subtypeFact, reader, modelThings);
         }
 
