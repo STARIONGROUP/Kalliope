@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="{{ ModelError.TypeDrop.Name }}XmlReader.cs" company="Starion Group S.A.">
+// <copyright file="{{this.Name}}XmlReader.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -29,42 +29,42 @@ namespace Kalliope.Xml.Readers
     using Kalliope.DTO;
 
     /// <summary>
-    /// The purpose of the <see cref="{{ ModelError.TypeDrop.Name }}XmlReader"/> is to deserialize a <see cref="{{ ModelError.TypeDrop.Name }}"/>
+    /// The purpose of the <see cref="{{this.Name}}XmlReader"/> is to deserialize a <see cref="{{this.Name}}"/>
     /// from an .orm XML file
     /// </summary>
-    public class {{ ModelError.TypeDrop.Name }}XmlReader : ModelErrorXmlReader
+    public class {{this.Name}}XmlReader : ModelErrorXmlReader
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="{{ ModelError.TypeDrop.Name }}XmlReader"/> class
+        /// Initializes a new instance of the <see cref="{{this.Name}}XmlReader"/> class
         /// </summary>
         /// <param name="unknownContentHandler">
         /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
         /// </param>
-        public {{ ModelError.TypeDrop.Name }}XmlReader(UnknownContentHandler unknownContentHandler)
+        public {{this.Name}}XmlReader(UnknownContentHandler unknownContentHandler)
             : base(unknownContentHandler)
         {
         }
 
         /// <summary>
-        /// Creates the <see cref="{{ ModelError.TypeDrop.Name }}"/> and reads its own XML attributes
+        /// Creates the <see cref="{{this.Name}}"/> and reads its own XML attributes
         /// </summary>
         /// <param name="reader">
         /// The <see cref="XmlReader"/> that is positioned on the start of the element
         /// </param>
         /// <returns>
-        /// The <see cref="{{ ModelError.TypeDrop.Name }}"/>
+        /// The <see cref="{{this.Name}}"/>
         /// </returns>
         protected override ModelError CreateModelError(XmlReader reader)
         {
-            var modelError = new {{ ModelError.TypeDrop.Name }}();
-			{% for property in ModelError.IntegerProperties %}
-            modelError.{{ property.Name }} = this.ReadIntegerAttribute(reader, "{{ property.Name }}", modelError.{{ property.Name }});
-			{% endfor %}
+            var modelError = new {{this.Name}}();
+            {{#each (ModelError.QueryIntegerProperties this) as |property|}}
+            modelError.{{Property.QueryName property}} = this.ReadIntegerAttribute(reader, "{{Property.QueryName property}}", modelError.{{Property.QueryName property}});
+            {{/each}}
 
             return modelError;
         }
 
-		{% if ModelError.ContainerElementNames != empty %}
+        {{#if (ModelError.QueryContainerElementNames this)}}
         /// <summary>
         /// Queries whether an XML element contains a list of references
         /// </summary>
@@ -78,16 +78,16 @@ namespace Kalliope.Xml.Readers
         {
             switch (elementName)
             {
-				{% for elementName in ModelError.ContainerElementNames %}
-                case "{{ elementName }}":
-				{% endfor %}
+                {{#each (ModelError.QueryContainerElementNames this) as |elementName|}}
+                case "{{elementName}}":
+                {{/each}}
                     return true;
                 default:
                     return false;
             }
         }
 
-		{% endif %}
+        {{/if}}
         /// <summary>
         /// Queries whether an XML element refers to an element that has the error
         /// </summary>
@@ -101,16 +101,16 @@ namespace Kalliope.Xml.Readers
         {
             switch (elementName)
             {
-				{% for reference in ModelError.References %}
-                case "{{ reference.ElementName }}":
-				{% endfor %}
+                {{#each (ModelError.QueryReferences this) as |reference|}}
+                case "{{reference.ElementName}}":
+                {{/each}}
                     return true;
                 default:
                     return false;
             }
         }
 
-		{% if ModelError.ReferenceProperties != empty %}
+        {{#if (ModelError.QueryReferenceProperties this)}}
         /// <summary>
         /// Sets a reference of the error itself, which is read from an XML element in the reference to the element that has the error
         /// </summary>
@@ -130,17 +130,17 @@ namespace Kalliope.Xml.Readers
         {
             switch (elementName)
             {
-				{% for property in ModelError.ReferenceProperties %}
-                case "{{ property.Name }}":
-                    (({{ ModelError.TypeDrop.Name }})modelError).{{ property.Name }} = reference;
+                {{#each (ModelError.QueryReferenceProperties this) as |property|}}
+                case "{{Property.QueryName property}}":
+                    (({{@root.Name}})modelError).{{Property.QueryName property}} = reference;
                     return true;
-				{% endfor %}
+                {{/each}}
                 default:
                     return false;
             }
         }
 
-		{% endif %}
+        {{/if}}
         /// <summary>
         /// Registers the error on an element that has the error
         /// </summary>
@@ -160,25 +160,25 @@ namespace Kalliope.Xml.Readers
         {
             switch (elementName)
             {
-				{% for reference in ModelError.References %}
-                case "{{ reference.ElementName }}":
-					{% if reference.HasProperties == false %}
-                    return owner is Kalliope.DTO.{{ reference.TypeName }};
-					{% else %}
-                    if (owner is Kalliope.DTO.{{ reference.TypeName }} {{ reference.ElementName | LowerCaseFirstLetter }}Owner)
+                {{#each (ModelError.QueryReferences this) as |reference|}}
+                case "{{reference.ElementName}}":
+                    {{#if reference.HasProperties}}
+                    if (owner is Kalliope.DTO.{{reference.TypeName}} {{String.LowerCaseFirstLetter reference.ElementName}}Owner)
                     {
-						{% for property in reference.SingleProperties %}
-                        {{ reference.ElementName | LowerCaseFirstLetter }}Owner.{{ property }} = modelError.Id;
-						{% endfor %}
-						{% for property in reference.ListProperties %}
-                        {{ reference.ElementName | LowerCaseFirstLetter }}Owner.{{ property }}.Add(modelError.Id);
-						{% endfor %}
+                        {{#each reference.SingleProperties as |property|}}
+                        {{String.LowerCaseFirstLetter reference.ElementName}}Owner.{{property}} = modelError.Id;
+                        {{/each}}
+                        {{#each reference.ListProperties as |property|}}
+                        {{String.LowerCaseFirstLetter reference.ElementName}}Owner.{{property}}.Add(modelError.Id);
+                        {{/each}}
                         return true;
                     }
 
                     return false;
-					{% endif %}
-				{% endfor %}
+                    {{else}}
+                    return owner is Kalliope.DTO.{{reference.TypeName}};
+                    {{/if}}
+                {{/each}}
                 default:
                     return false;
             }

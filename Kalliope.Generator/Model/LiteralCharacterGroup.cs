@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="EnumLiteralDrop.cs" company="Starion Group S.A.">
+// <copyright file="LiteralCharacterGroup.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -20,35 +20,36 @@
 
 namespace Kalliope.Generator
 {
-    using DotLiquid;
-
-    using Microsoft.CodeAnalysis.CSharp;
+    using System.Collections.Generic;
 
     /// <summary>
-    /// The purpose of the <see cref="EnumLiteralDrop"/> is to provide the name of an enumeration literal
+    /// The names of the literals of an enumeration that have the same length and the same character at a position
     /// </summary>
-    public class EnumLiteralDrop : Drop
+    public class LiteralCharacterGroup
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="EnumLiteralDrop"/> class
+        /// Initializes a new instance of the <see cref="LiteralCharacterGroup"/> class
         /// </summary>
-        /// <param name="name">
-        /// The name of the literal
+        /// <param name="character">
+        /// The character that the names have in common
         /// </param>
-        public EnumLiteralDrop(string name)
+        /// <param name="names">
+        /// The names of the literals
+        /// </param>
+        public LiteralCharacterGroup(char character, IReadOnlyList<string> names)
         {
-            this.Name = name;
-            this.Identifier = SyntaxFacts.GetKeywordKind(name) == SyntaxKind.None ? name : $"@{name}";
+            this.Character = character;
+            this.Names = names;
         }
 
         /// <summary>
-        /// Gets the name of the literal, which is the text in the .orm file
+        /// Gets the character that the names have in common
         /// </summary>
-        public string Name { get; }
+        public char Character { get; }
 
         /// <summary>
-        /// Gets the C# identifier of the literal, which starts with an @ when the name is a keyword, such as true
+        /// Gets the names of the literals
         /// </summary>
-        public string Identifier { get; }
+        public IReadOnlyList<string> Names { get; }
     }
 }

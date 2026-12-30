@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Code generator">
-    <PackageVersion Include="DotLiquid" Version="2.3.260" />
+    <PackageVersion Include="Handlebars.Net" Version="2.5.0" />
     <PackageVersion Include="Microsoft.CodeAnalysis" Version="5.13.0" />
   </ItemGroup>
 

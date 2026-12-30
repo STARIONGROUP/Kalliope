@@ -52,10 +52,22 @@ namespace Kalliope.Generator.Tests.Generators
             Assert.DoesNotThrow(() => this.dtoGenerator.Generate(this.autogenDtoDirectoryInfo));
         }
 
+        /// <summary>
+        /// Verifies that the generator reports that its templates have not been loaded
+        /// </summary>
+        [Test]
+        public void Verify_that_templates_that_are_not_loaded_are_reported()
+        {
+            var generator = new DtoGenerator();
+
+            Assert.That(() => generator.Generate(this.autogenDtoDirectoryInfo), Throws.InvalidOperationException);
+            Assert.That(() => generator.GenerateType(typeof(Kalliope.Core.EntityType)), Throws.TypeOf<System.Collections.Generic.KeyNotFoundException>());
+        }
+
         [Test]
         public void Verify_That_Generate_Class_For_ModelThing_Returns_Expected_Result()
         {
-            var entityType = this.dtoGenerator.TypeDrops.Single(x => x.Name == "ModelThing");
+            var entityType = DomainModel.QueryClasses().Single(x => x.Name == "ModelThing");
 
             var dto = this.dtoGenerator.GenerateType(entityType);
 
@@ -71,7 +83,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_EntityType_Returns_Expected_Result()
         {
-            var entityType = this.dtoGenerator.TypeDrops.Single(x => x.Name == "EntityType");
+            var entityType = DomainModel.QueryClasses().Single(x => x.Name == "EntityType");
             
             var dto = this.dtoGenerator.GenerateType(entityType);
 
@@ -87,7 +99,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_ObjectType_Returns_Expected_Result()
         {
-            var objectType = this.dtoGenerator.TypeDrops.Single(x => x.Name == "ObjectType");
+            var objectType = DomainModel.QueryClasses().Single(x => x.Name == "ObjectType");
 
             var dto = this.dtoGenerator.GenerateType(objectType);
 
@@ -103,7 +115,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_RoleIndex_Returns_Expected_Result()
         {
-            var roleText = this.dtoGenerator.TypeDrops.Single(x => x.Name == "RoleText");
+            var roleText = DomainModel.QueryClasses().Single(x => x.Name == "RoleText");
 
             var dto = this.dtoGenerator.GenerateType(roleText);
 
@@ -119,7 +131,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_CustomPropertyDefinition_Returns_Expected_Result()
         {
-            var customPropertyDefinition = this.dtoGenerator.TypeDrops.Single(x => x.Name == "CustomPropertyDefinition");
+            var customPropertyDefinition = DomainModel.QueryClasses().Single(x => x.Name == "CustomPropertyDefinition");
 
             var dto = this.dtoGenerator.GenerateType(customPropertyDefinition);
 
@@ -135,7 +147,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_Role_Returns_Expected_Result()
         {
-            var customPropertyDefinition = this.dtoGenerator.TypeDrops.Single(x => x.Name == "Role");
+            var customPropertyDefinition = DomainModel.QueryClasses().Single(x => x.Name == "Role");
 
             var dto = this.dtoGenerator.GenerateType(customPropertyDefinition);
 

@@ -64,7 +64,7 @@ namespace Kalliope.Generator.Tests.Generators
         {
             this.generator.Generate(this.outputDirectory);
 
-            Assert.That(this.outputDirectory.EnumerateFiles("*.cs").Count(), Is.EqualTo(this.generator.CreateEnumDrops().Count + 1));
+            Assert.That(this.outputDirectory.EnumerateFiles("*.cs").Count(), Is.EqualTo(DomainModel.QueryEnumerations().Count + 1));
         }
 
         /// <summary>
@@ -79,11 +79,22 @@ namespace Kalliope.Generator.Tests.Generators
         [TestCase("RingConstraintType")]
         public void Verify_that_a_generated_parser_is_as_expected(string name)
         {
-            var drop = this.generator.CreateEnumDrops().Single(x => x.Name == name);
+            var enumeration = DomainModel.QueryEnumerations().Single(x => x.Name == name);
 
             var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenEnumParsers", $"{name}Parser.cs"));
 
-            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateParser(drop)), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
+            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateParser(enumeration)), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
+        }
+
+        /// <summary>
+        /// Verifies that the generated methods of the XML readers are as expected
+        /// </summary>
+        [Test]
+        public void Verify_that_the_generated_methods_of_the_readers_are_as_expected()
+        {
+            var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenEnumParsers", "ModelThingXmlReader.cs"));
+
+            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateReader(DomainModel.QueryEnumerations())), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
     }
 }

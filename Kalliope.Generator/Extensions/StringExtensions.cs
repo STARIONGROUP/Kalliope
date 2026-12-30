@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="GenericFilter.cs" company="Starion Group S.A.">
+// <copyright file="StringExtensions.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -21,49 +21,48 @@
 namespace Kalliope.Generator
 {
     using System;
-    using System.Linq;
+
+    using Microsoft.CodeAnalysis.CSharp;
 
     /// <summary>
-    /// DotLiquid filter for generic Code Generation Features
+    /// Extension methods for a <see cref="string"/> that is used as a name in the generated code
     /// </summary>
-    public static class GenericFilter
+    public static class StringExtensions
     {
         /// <summary>
-        /// Capitalize the first letter of a string
+        /// Converts the first letter to lower case
         /// </summary>
-        /// <param name="input">
-        /// The subject input string
+        /// <param name="value">
+        /// The text
         /// </param>
         /// <returns>
-        /// Returns a string
+        /// The text with a first letter in lower case
         /// </returns>
-        public static string CapitalizeFirstLetter(string input)
+        /// <exception cref="ArgumentException">
+        /// Thrown when the text is null or empty
+        /// </exception>
+        public static string LowerCaseFirstLetter(this string value)
         {
-            if (string.IsNullOrEmpty(input))
+            if (string.IsNullOrEmpty(value))
             {
-                throw new ArgumentException("string can't be empty!");
+                throw new ArgumentException("The text may not be empty", nameof(value));
             }
 
-            return input.First().ToString().ToUpper() + input.Substring(1);
+            return char.ToLowerInvariant(value[0]) + value.Substring(1);
         }
 
         /// <summary>
-        /// Lower case the first letter of a string
+        /// Adds an @ to a name that is a keyword of C#
         /// </summary>
-        /// <param name="input">
-        /// The subject input string
+        /// <param name="value">
+        /// The text
         /// </param>
         /// <returns>
-        /// Returns a string
+        /// The name as it can be used in C#
         /// </returns>
-        public static string LowerCaseFirstLetter(string input)
+        public static string EscapeCSharpKeyword(this string value)
         {
-            if (string.IsNullOrEmpty(input))
-            {
-                throw new ArgumentException("string can't be empty!");
-            }
-
-            return input.First().ToString().ToLower() + input.Substring(1);
+            return SyntaxFacts.GetKeywordKind(value) == SyntaxKind.None ? value : $"@{value}";
         }
     }
 }

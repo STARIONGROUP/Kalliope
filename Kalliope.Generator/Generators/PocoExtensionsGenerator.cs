@@ -20,75 +20,55 @@
 
 namespace Kalliope.Generator.Generators
 {
-    using System.Collections.Generic;
+    using System;
     using System.IO;
-    using System.Linq;
-    using System.Text;
 
-    using DotLiquid;
-    
     /// <summary>
-    /// The purpose of the <see cref="PocoExtensionsGenerator"/> is to generate Kalliope POCO Extension classes
+    /// The purpose of the <see cref="PocoExtensionsGenerator"/> is to generate the classes with the extension methods of the POCO classes
     /// </summary>
     public class PocoExtensionsGenerator : Generator
     {
         /// <summary>
-        /// name of the DTO Template
+        /// The name of the template of a class with extension methods
         /// </summary>
         private const string PocoExtensionsTemplate = "poco-extensions-class-template";
 
         /// <summary>
-        /// Loads the liquid templates used for the generator
+        /// Loads the templates used by the generator
         /// </summary>
         public override void LoadTemplates()
         {
-            this.LiquidTemplates.Add(PocoExtensionsTemplate, this.LoadTemplate(PocoExtensionsTemplate));
+            this.LoadTemplate(PocoExtensionsTemplate);
         }
 
         /// <summary>
-        /// Generate the Extension class files 
+        /// Generates a class with extension methods for each concrete class of the model
         /// </summary>
         /// <param name="outputDirectory">
-        /// The output Directory where the extension classes will be generated.
+        /// The directory in which the files are created
         /// </param>
         public override void Generate(DirectoryInfo outputDirectory)
         {
             base.Generate(outputDirectory);
-            
-            foreach (var drop in this.TypeDrops.Where(x => !x.IsAbstract))
+
+            foreach (var type in DomainModel.QueryConcreteClasses())
             {
-                var generatedExtensionClass = this.GenerateType(drop);
-
-                var fileName = $"{drop.Name}Extensions.cs";
-                var filePath = Path.Combine(outputDirectory.FullName, fileName);
-
-                File.WriteAllText(filePath, generatedExtensionClass, Encoding.UTF8);
+                Write(outputDirectory, $"{type.Name}Extensions.cs", this.GenerateType(type));
             }
         }
 
         /// <summary>
-        /// Generate the code for a <see cref="TypeDrop"/>
+        /// Generates the class with the extension methods of a class of the model
         /// </summary>
-        /// <param name="drop">
-        /// The subject <see cref="TypeDrop"/>
+        /// <param name="type">
+        /// The class of the model
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateType(TypeDrop drop)
+        public string GenerateType(Type type)
         {
-            string pocoExtensionsTemplate;
-            if (!this.LiquidTemplates.TryGetValue(PocoExtensionsTemplate, out pocoExtensionsTemplate))
-            {
-                throw new KeyNotFoundException("Could not load the POCO Extensions Template");
-            }
-
-            var template = Template.Parse(pocoExtensionsTemplate);
-
-            var code = template.Render(Hash.FromAnonymousObject(new { TypeDrop = drop }));
-
-            code = RemoveRedundantLines(code);
-            return this.CodeCleanup(code);
+            return this.Render(PocoExtensionsTemplate, type);
         }
     }
 }

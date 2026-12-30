@@ -54,7 +54,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_EntityType_Returns_Expected_Result()
         {
-            var entityType = this.pocoExtensionsGenerator.TypeDrops.Single(x => x.Name == "EntityType");
+            var entityType = DomainModel.QueryClasses().Single(x => x.Name == "EntityType");
 
             var dto = this.pocoExtensionsGenerator.GenerateType(entityType);
 
@@ -70,7 +70,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_ObjectType_Returns_Expected_Result()
         {
-            var objectType = this.pocoExtensionsGenerator.TypeDrops.Single(x => x.Name == "ObjectType");
+            var objectType = DomainModel.QueryClasses().Single(x => x.Name == "ObjectType");
 
             var dto = this.pocoExtensionsGenerator.GenerateType(objectType);
 
@@ -86,7 +86,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_FactTypeShape_Returns_Expected_Result()
         {
-            var factTypeShape = this.pocoExtensionsGenerator.TypeDrops.Single(x => x.Name == "FactTypeShape");
+            var factTypeShape = DomainModel.QueryClasses().Single(x => x.Name == "FactTypeShape");
 
             var dto = this.pocoExtensionsGenerator.GenerateType(factTypeShape);
 
@@ -97,6 +97,17 @@ namespace Kalliope.Generator.Tests.Generators
             var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected/AutoGenExtension/FactTypeShapeExtensions.cs"));
 
             Assert.That(StringNormalization.NormalizeLineEndings(dto), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
+        }
+
+        /// <summary>
+        /// Verifies that the generated extension methods are as expected for a class that does not refer to other objects
+        /// </summary>
+        [Test]
+        public void Verify_that_the_extension_methods_of_a_class_without_references_are_as_expected()
+        {
+            var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenExtension", "RoleTextExtensions.cs"));
+
+            Assert.That(StringNormalization.NormalizeLineEndings(this.pocoExtensionsGenerator.GenerateType(typeof(Kalliope.Core.RoleText))), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
     }
 }

@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="ModelThingXmlReader.cs" company="Starion Group S.A.">
+// <copyright file="ModelErrorXmlReaderFactory.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -24,56 +24,40 @@
 
 namespace Kalliope.Xml.Readers
 {
-    using System.Xml;
-
-    using Kalliope.Common;
-
     /// <summary>
-    /// The part of the <see cref="ModelThingXmlReader"/> that reads the XML attributes that contain the name of an enumeration literal
+    /// The purpose of the <see cref="ModelErrorXmlReaderFactory"/> is to create the reader for the XML element of a model error
     /// </summary>
-    public abstract partial class ModelThingXmlReader
+    public static class ModelErrorXmlReaderFactory
     {
-		{% for enum in Enums %}
         /// <summary>
-        /// Reads an XML attribute that contains the name of a <see cref="{{ enum.Name }}"/>
+        /// Creates the reader for the XML element of a model error
         /// </summary>
-        /// <param name="reader">
-        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// <param name="elementName">
+        /// The local name of the XML element
         /// </param>
-        /// <param name="name">
-        /// The name of the XML attribute
-        /// </param>
-        /// <param name="defaultValue">
-        /// The value to use when the element does not have the attribute, or when the value is not a literal of the enumeration
-        /// and the <see cref="UnknownContentHandler"/> is not strict
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
         /// </param>
         /// <returns>
-        /// The value of the XML attribute, or the default value
+        /// The <see cref="ModelErrorXmlReader"/>, or null when the element is not supported
         /// </returns>
-        protected {{ enum.Name }} ReadEnumAttribute(XmlReader reader, string name, {{ enum.Name }} defaultValue)
+        public static ModelErrorXmlReader Create(string elementName, UnknownContentHandler unknownContentHandler)
         {
-            var value = reader.GetAttribute(name);
-
-            if (value == null)
+            switch (elementName)
             {
-                return defaultValue;
+                {{#each this as |modelError|}}
+                {{#each (ModelError.QueryElementNames modelError) as |elementName|}}
+                case "{{elementName}}":
+                {{/each}}
+                    return new {{modelError.Name}}XmlReader(unknownContentHandler);
+                {{/each}}
+                default:
+                    return null;
             }
-
-            if ({{ enum.Name }}Parser.TryParse(value, out var literal))
-            {
-                return literal;
-            }
-
-            this.UnknownContentHandler.HandleAttributeValue(reader, name, value);
-
-            return defaultValue;
         }
-
-		{% endfor %}
     }
 }
 
 // ------------------------------------------------------------------------------------------------
 // --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
 // ------------------------------------------------------------------------------------------------
- 

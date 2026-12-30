@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="{{ TypeDrop.Name }}Extensions.cs" company="Starion Group S.A.">
+// <copyright file="{{this.Name}}Extensions.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -36,21 +36,21 @@ namespace Kalliope.Dal
     using Kalliope.Diagrams;
 
     /// <summary>
-    /// A static class that provides extension methods for the <see cref="{{TypeDrop.Name}}"/> class
+    /// A static class that provides extension methods for the <see cref="{{this.Name}}"/> class
     /// </summary>
-    public static class {{TypeDrop.Name}}Extensions
+    public static class {{this.Name}}Extensions
     {
-		{% if TypeDrop.IsAbstract == false %}
+        {{#unless (Class.QueryIsAbstract this)}}
         /// <summary>
-        /// Updates the value properties of the <see cref="{{ TypeDrop.Name }}"/> by setting the value equal to that of the dto
+        /// Updates the value properties of the <see cref="{{this.Name}}"/> by setting the value equal to that of the dto
         /// Removes deleted objects from the reference properties and returns the unique identifiers
         /// of the objects that have been removed from <see cref="AggregationKind.Composite"/> properties
         /// </summary>
         /// <param name="poco">
-        /// The <see cref="{{ TypeDrop.Name }}"/> that is to be updated
+        /// The <see cref="{{this.Name}}"/> that is to be updated
         /// </param>
         /// <param name="dto">
-        /// The DTO that is used to update the <see cref="{{ TypeDrop.Name }}"/> with
+        /// The DTO that is used to update the <see cref="{{this.Name}}"/> with
         /// </param>
         /// <returns>
         /// The unique identifiers of the objects that have been removed from <see cref="AggregationKind.Composite"/> properties
@@ -58,7 +58,7 @@ namespace Kalliope.Dal
         /// <exception cref="ArgumentNullException">
         /// Thrown when the <paramref name="poco"/> or <paramref name="dto"/> is null
         /// </exception>
-        public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }} poco, Kalliope.DTO.{{ TypeDrop.Name }} dto)
+        public static IEnumerable<string> UpdateValueAndRemoveDeletedReferenceProperties(this {{this.Namespace}}.{{this.Name}} poco, Kalliope.DTO.{{this.Name}} dto)
         {
             if (poco == null)
             {
@@ -72,56 +72,58 @@ namespace Kalliope.Dal
 
             var identifiersOfObjectsToDelete = new List<string>();
 
-			{% for property in TypeDrop.AllProperties %}
-			{% if property.IsValueType and property.Name != "Id" %}
-            poco.{{ property.Name }} = dto.{{ property.Name }};
-
-			{% elseif property.IsReferenceType and property.IsEnumerable == true %}
-            var {{ property.Name | LowerCaseFirstLetter}}ToDelete = poco.{{ property.Name }}.Select(x => x.Id).Except(dto.{{ property.Name }}).ToList();
-			{% if property.IsComposite %}
-            identifiersOfObjectsToDelete.AddRange({{ property.Name | LowerCaseFirstLetter}}ToDelete);
-			{% endif %}
-            foreach (var identifier in {{ property.Name | LowerCaseFirstLetter}}ToDelete)
+            {{#each (Class.QueryAllProperties this) as |property|}}
+            {{#if (Property.QueryIsReference property)}}
+            {{#if (Property.QueryIsEnumerable property)}}
+            var {{String.LowerCaseFirstLetter (Property.QueryName property)}}ToDelete = poco.{{Property.QueryName property}}.Select(x => x.Id).Except(dto.{{Property.QueryName property}}).ToList();
+            {{#if (Property.QueryIsComposite property)}}
+            identifiersOfObjectsToDelete.AddRange({{String.LowerCaseFirstLetter (Property.QueryName property)}}ToDelete);
+            {{/if}}
+            foreach (var identifier in {{String.LowerCaseFirstLetter (Property.QueryName property)}}ToDelete)
             {
-                var {{ property.TypeName | LowerCaseFirstLetter}} = poco.{{ property.Name }}.Single(x => x.Id == identifier);
-                poco.{{ property.Name }}.Remove({{ property.TypeName | LowerCaseFirstLetter}});
+                var {{String.LowerCaseFirstLetter (Property.QueryTypeName property)}} = poco.{{Property.QueryName property}}.Single(x => x.Id == identifier);
+                poco.{{Property.QueryName property}}.Remove({{String.LowerCaseFirstLetter (Property.QueryTypeName property)}});
             }
 
-			{% elseif property.IsReferenceType and property.IsEnumerable == false %}
-            if (poco.{{ property.Name }} != null && poco.{{ property.Name }}.Id != dto.{{ property.Name }})
+            {{else}}
+            if (poco.{{Property.QueryName property}} != null && poco.{{Property.QueryName property}}.Id != dto.{{Property.QueryName property}})
             {
-				{% if property.IsComposite %}
-                identifiersOfObjectsToDelete.Add(poco.{{ property.Name }}.Id);
-				{% endif %}
-                poco.{{ property.Name }} = null;
+                {{#if (Property.QueryIsComposite property)}}
+                identifiersOfObjectsToDelete.Add(poco.{{Property.QueryName property}}.Id);
+                {{/if}}
+                poco.{{Property.QueryName property}} = null;
             }
 
-			{% endif %}
-			{% endfor %}
+            {{/if}}
+            {{else}}
+            {{#unless (Property.QueryIsIdentifier property)}}
+            poco.{{Property.QueryName property}} = dto.{{Property.QueryName property}};
+
+            {{/unless}}
+            {{/if}}
+            {{/each}}
 
             return identifiersOfObjectsToDelete;
         }
-		{% endif %}
 
-		{% if TypeDrop.IsAbstract == false %}
         /// <summary>
-        /// Updates the Reference properties of the <see cref="{{TypeDrop.Name}}"/> using the data (identifiers) encapsulated in the DTO
+        /// Updates the Reference properties of the <see cref="{{this.Name}}"/> using the data (identifiers) encapsulated in the DTO
         /// and the provided cache to find the referenced object.
         /// </summary>
         /// <param name="poco">
-        /// The <see cref="{{TypeDrop.Name}}"/> that is to be updated
+        /// The <see cref="{{this.Name}}"/> that is to be updated
         /// </param>
         /// <param name="dto">
-        /// The DTO that is used to update the <see cref="{{TypeDrop.Name}}"/> with
+        /// The DTO that is used to update the <see cref="{{this.Name}}"/> with
         /// </param>
         /// <param name="cache">
         /// The <see cref="ConcurrentDictionary{String, Lazy{Kalliope.Core.ModelThing}}"/> that contains the
         /// <see cref="ModelThing"/>s that are know and cached.
         /// </param>
         /// <exception cref="ArgumentNullException"></exception>
-        public static void UpdateReferenceProperties(this {{ TypeDrop.Namespace }}.{{TypeDrop.Name}} poco, Kalliope.DTO.{{TypeDrop.Name}} dto, ConcurrentDictionary<string, Lazy<Kalliope.Core.ModelThing>> cache)
+        public static void UpdateReferenceProperties(this {{this.Namespace}}.{{this.Name}} poco, Kalliope.DTO.{{this.Name}} dto, ConcurrentDictionary<string, Lazy<Kalliope.Core.ModelThing>> cache)
         {
-			{% if TypeDrop.AllReferencePropertiesCount != 0 %}
+            {{#if (Class.QueryAllReferenceProperties this)}}
             if (poco == null)
             {
                 throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
@@ -137,31 +139,29 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-			{% for property in TypeDrop.AllProperties %}
-			{% if property.IsReferenceType %}
-			{% if property.IsEnumerable == true %}
-            poco.{{ property.Name }}.UpdateReferences(dto.{{ property.Name }}, cache);
+            {{#each (Class.QueryAllReferenceProperties this) as |property|}}
+            {{#if (Property.QueryIsEnumerable property)}}
+            poco.{{Property.QueryName property}}.UpdateReferences(dto.{{Property.QueryName property}}, cache);
 
-			{% elseif property.IsEnumerable == false %}
-            if (poco.{{ property.Name }} == null && !string.IsNullOrEmpty(dto.{{ property.Name }}) && cache.TryGetValue(dto.{{ property.Name }}, out var lazy{{ property.Name }}))
+            {{else}}
+            if (poco.{{Property.QueryName property}} == null && !string.IsNullOrEmpty(dto.{{Property.QueryName property}}) && cache.TryGetValue(dto.{{Property.QueryName property}}, out var lazy{{Property.QueryName property}}))
             {
-                poco.{{ property.Name }} = ({{ property.TypeName }})lazy{{ property.Name }}.Value;
+                poco.{{Property.QueryName property}} = ({{Property.QueryTypeName property}})lazy{{Property.QueryName property}}.Value;
             }
 
-			{% endif %}
-			{% endif %}
-			{% endfor %}
-			{% else %}
-            // do nothing - The {{TypeDrop.Name}} class does not have any reference properties to update
-			{% endif %}
+            {{/if}}
+            {{/each}}
+            {{else}}
+            // do nothing - The {{this.Name}} class does not have any reference properties to update
+            {{/if}}
         }
 
         /// <summary>
-        /// Queries the objects that are contained by the <see cref="{{ TypeDrop.Name }}"/>, which are the values of its
+        /// Queries the objects that are contained by the <see cref="{{this.Name}}"/>, which are the values of its
         /// <see cref="AggregationKind.Composite"/> properties
         /// </summary>
         /// <param name="poco">
-        /// The <see cref="{{ TypeDrop.Name }}"/> that is the container
+        /// The <see cref="{{this.Name}}"/> that is the container
         /// </param>
         /// <returns>
         /// The contained objects
@@ -169,7 +169,7 @@ namespace Kalliope.Dal
         /// <exception cref="ArgumentNullException">
         /// Thrown when the <paramref name="poco"/> is null
         /// </exception>
-        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }} poco)
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this {{this.Namespace}}.{{this.Name}} poco)
         {
             if (poco == null)
             {
@@ -178,29 +178,27 @@ namespace Kalliope.Dal
 
             var modelThings = new List<Kalliope.Core.ModelThing>();
 
-			{% for property in TypeDrop.AllProperties %}
-			{% if property.IsReferenceType and property.IsComposite %}
-			{% if property.IsEnumerable %}
-            modelThings.AddRange(poco.{{ property.Name }});
+            {{#each (Class.QueryAllCompositeProperties this) as |property|}}
+            {{#if (Property.QueryIsEnumerable property)}}
+            modelThings.AddRange(poco.{{Property.QueryName property}});
 
-			{% else %}
-            if (poco.{{ property.Name }} != null)
+            {{else}}
+            if (poco.{{Property.QueryName property}} != null)
             {
-                modelThings.Add(poco.{{ property.Name }});
+                modelThings.Add(poco.{{Property.QueryName property}});
             }
 
-			{% endif %}
-			{% endif %}
-			{% endfor %}
+            {{/if}}
+            {{/each}}
             return modelThings;
         }
 
         /// <summary>
-        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="{{ TypeDrop.Name }}"/>, because they
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="{{this.Name}}"/>, because they
         /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
         /// </summary>
         /// <param name="poco">
-        /// The <see cref="{{ TypeDrop.Name }}"/> that is the previous container
+        /// The <see cref="{{this.Name}}"/> that is the previous container
         /// </param>
         /// <param name="identifiers">
         /// The unique identifiers of the objects that have been moved
@@ -208,7 +206,7 @@ namespace Kalliope.Dal
         /// <exception cref="ArgumentNullException">
         /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
         /// </exception>
-        public static void RemoveContainedModelThings(this {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }} poco, HashSet<string> identifiers)
+        public static void RemoveContainedModelThings(this {{this.Namespace}}.{{this.Name}} poco, HashSet<string> identifiers)
         {
             if (poco == null)
             {
@@ -220,26 +218,25 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-			{% for property in TypeDrop.AllProperties %}
-			{% if property.IsReferenceType and property.IsComposite and property.IsModelError == false %}
-			{% if property.IsEnumerable %}
-            poco.{{ property.Name }}.RemoveAll(x => identifiers.Contains(x.Id));
+            {{#each (Class.QueryAllCompositeProperties this) as |property|}}
+            {{#unless (Property.QueryIsModelError property)}}
+            {{#if (Property.QueryIsEnumerable property)}}
+            poco.{{Property.QueryName property}}.RemoveAll(x => identifiers.Contains(x.Id));
 
-			{% else %}
-            if (poco.{{ property.Name }} != null && identifiers.Contains(poco.{{ property.Name }}.Id))
+            {{else}}
+            if (poco.{{Property.QueryName property}} != null && identifiers.Contains(poco.{{Property.QueryName property}}.Id))
             {
-                poco.{{ property.Name }} = null;
+                poco.{{Property.QueryName property}} = null;
             }
 
-			{% endif %}
-			{% endif %}
-			{% endfor %}
+            {{/if}}
+            {{/unless}}
+            {{/each}}
         }
-		{% endif %}
+        {{/unless}}
     }
 }
 
 // ------------------------------------------------------------------------------------------------
 // --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
 // ------------------------------------------------------------------------------------------------
- 

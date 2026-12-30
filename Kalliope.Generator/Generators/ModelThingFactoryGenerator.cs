@@ -20,73 +20,53 @@
 
 namespace Kalliope.Generator.Generators
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
-    using System.Text;
-
-    using DotLiquid;
 
     /// <summary>
-    /// The purpose of the <see cref="ModelThingFactoryGenerator"/> is to generate Kalliope ModelThing Extension class
+    /// The purpose of the <see cref="ModelThingFactoryGenerator"/> is to generate the factory that calls the factory of the concrete class of an object
     /// </summary>
     public class ModelThingFactoryGenerator : Generator
     {
         /// <summary>
-        /// name of the DTO Template
+        /// The name of the template of the factory
         /// </summary>
         private const string ModelThingFactoryTemplate = "modelthingfactory-template";
 
         /// <summary>
-        /// Loads the liquid templates used for the generator
+        /// Loads the templates used by the generator
         /// </summary>
         public override void LoadTemplates()
         {
-            this.LiquidTemplates.Add(ModelThingFactoryTemplate, this.LoadTemplate(ModelThingFactoryTemplate));
+            this.LoadTemplate(ModelThingFactoryTemplate);
         }
 
         /// <summary>
-        /// Generate the Extension class files 
+        /// Generates the factory that calls the factory of the concrete class of an object
         /// </summary>
         /// <param name="outputDirectory">
-        /// The output Directory where the extension classes will be generated.
+        /// The directory in which the files are created
         /// </param>
         public override void Generate(DirectoryInfo outputDirectory)
         {
             base.Generate(outputDirectory);
 
-            var drops = this.TypeDrops.Where(x => !x.IsAbstract).ToList();
-
-            var generatedExtensionClass = this.GenerateType(drops);
-
-            var filePath = Path.Combine(outputDirectory.FullName, "ModelThingFactory.cs");
-
-            File.WriteAllText(filePath, generatedExtensionClass, Encoding.UTF8);
+            Write(outputDirectory, "ModelThingFactory.cs", this.GenerateType(DomainModel.QueryConcreteClasses()));
         }
 
         /// <summary>
-        /// Generate the code for a <see cref="TypeDrop"/>
+        /// Generates the factory that calls the factory of the concrete class of an object
         /// </summary>
-        /// <param name="drops">
-        /// The subject <see cref="IEnumerable{TypeDrop}"/>
+        /// <param name="types">
+        /// The concrete classes of the model
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateType(List<TypeDrop> drops)
+        public string GenerateType(IReadOnlyList<Type> types)
         {
-            string modelThingFactoryTemplate;
-            if (!this.LiquidTemplates.TryGetValue(ModelThingFactoryTemplate, out modelThingFactoryTemplate))
-            {
-                throw new KeyNotFoundException("Could not load the ModelThing Extensions Template");
-            }
-
-            var template = Template.Parse(modelThingFactoryTemplate);
-
-            var code = template.Render(Hash.FromAnonymousObject(new { TypeDrops = drops }));
-
-            code = RemoveRedundantLines(code);
-            return this.CodeCleanup(code);
+            return this.Render(ModelThingFactoryTemplate, types);
         }
     }
 }

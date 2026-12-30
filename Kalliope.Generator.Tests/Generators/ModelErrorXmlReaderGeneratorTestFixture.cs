@@ -67,7 +67,7 @@ namespace Kalliope.Generator.Tests.Generators
         {
             this.generator.Generate(this.outputDirectory);
 
-            Assert.That(this.outputDirectory.EnumerateFiles("*.cs").Count(), Is.EqualTo(this.generator.CreateModelErrorDrops().Count + 1));
+            Assert.That(this.outputDirectory.EnumerateFiles("*.cs").Count(), Is.EqualTo(DomainModel.QueryModelErrors().Count + 1));
         }
 
         /// <summary>
@@ -82,11 +82,11 @@ namespace Kalliope.Generator.Tests.Generators
         [TestCase("FrequencyConstraintContradictsInternalUniquenessConstraintError")]
         public void Verify_that_a_generated_reader_is_as_expected(string name)
         {
-            var drop = this.generator.CreateModelErrorDrops().Single(x => x.TypeDrop.Name == name);
+            var modelError = DomainModel.QueryModelErrors().Single(x => x.Name == name);
 
             var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenModelErrorReaders", $"{name}XmlReader.cs"));
 
-            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateReader(drop)), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
+            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateReader(modelError)), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
 
         /// <summary>
@@ -106,7 +106,7 @@ namespace Kalliope.Generator.Tests.Generators
         {
             var attribute = new ModelErrorReferenceAttribute("Fact", typeName, propertyName);
 
-            Assert.That(() => new ModelErrorReferenceDrop(typeof(FactTypeRequiresReadingError), attribute), Throws.TypeOf<InvalidOperationException>());
+            Assert.That(() => new ModelErrorReference(typeof(FactTypeRequiresReadingError), attribute), Throws.TypeOf<InvalidOperationException>());
         }
 
         /// <summary>
@@ -115,9 +115,18 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_that_a_property_that_cannot_be_read_is_reported()
         {
-            var drop = this.generator.TypeDrops.Single(x => x.Name == nameof(ModelError));
+            Assert.That(() => this.generator.GenerateReader(typeof(ModelError)), Throws.TypeOf<NotSupportedException>());
+        }
 
-            Assert.That(() => new ModelErrorDrop(drop), Throws.TypeOf<NotSupportedException>());
+        /// <summary>
+        /// Verifies that the generated factory is as expected
+        /// </summary>
+        [Test]
+        public void Verify_that_the_generated_factory_is_as_expected()
+        {
+            var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenModelErrorReaders", "ModelErrorXmlReaderFactory.cs"));
+
+            Assert.That(StringNormalization.NormalizeLineEndings(this.generator.GenerateFactory(DomainModel.QueryModelErrors())), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
     }
 }

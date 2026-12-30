@@ -55,12 +55,12 @@ namespace Kalliope.Dal
 
             switch (typeName)
             {
-				{% for typeDrop in TypeDrops %}
-                case "{{ typeDrop.Name }}":
-                    var {{ typeDrop.Name | LowerCaseFirstLetter }} = dto as Kalliope.DTO.{{ typeDrop.Name }};
-                    var {{ typeDrop.Name | LowerCaseFirstLetter }}Factory = new {{ typeDrop.Name }}Factory();
-                    return {{ typeDrop.Name | LowerCaseFirstLetter }}Factory.Create({{ typeDrop.Name | LowerCaseFirstLetter }});
-				{% endfor %}
+                {{#each this as |type|}}
+                case "{{type.Name}}":
+                    var {{String.LowerCaseFirstLetter type.Name}} = dto as Kalliope.DTO.{{type.Name}};
+                    var {{String.LowerCaseFirstLetter type.Name}}Factory = new {{type.Name}}Factory();
+                    return {{String.LowerCaseFirstLetter type.Name}}Factory.Create({{String.LowerCaseFirstLetter type.Name}});
+                {{/each}}
                 default:
                     throw new System.NotSupportedException($"{typeName} not yet supported");
             }
