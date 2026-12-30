@@ -9,6 +9,7 @@
     <File Path="NOTICE" />
     <File Path="Nuget.Config" />
     <File Path="README.md" />
+    <File Path="SECURITY.md" />
     <File Path=".config/dotnet-tools.json" />
   </Folder>
   <Folder Name="/Solution Items/workflows/">
