@@ -64,7 +64,7 @@ Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kallio
 - **Kalliope.Dal** — `Assembler` is hand-coded; all `AutoGen*` folders are generated.
 - **Kalliope.Generator** — Handlebars templates (Handlebars.Net) plus Roslyn for formatting.
 - **Kalliope.Xml** — XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. They are hand-written, except the readers of the model errors in `AutoGenModelErrorReaders/` and the parsers of the enumerations in `AutoGenEnumParsers/`. Not every model class has one. The ORM2 `.xsd` files used for optional validation are in `Resources/`.
-- **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`). `Documentation/html` is Doxygen output.
+- **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`).
 
 ## Code Generation
 
