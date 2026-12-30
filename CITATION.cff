@@ -3,8 +3,8 @@ message: "If you use this software, please cite it as below."
 
 title: "Kalliope: a set of C# libraries used to read ORM2 files"
 abstract: "Kalliope is a set of C# libraries used to read ORM2 files. Kalliope is used in Starion Group products and projects to perform code generation."
-version: "0.18.0"
-date-released: "2026-03-02"
+version: "1.0.0"
+date-released: "2026-12-30"
 url: "https://github.com/STARIONGROUP/Kalliope.git"
 
 authors:
@@ -43,6 +43,6 @@ preferred-citation:
       family-names: Van Delft
       affiliation: "Starion Group S.A."
     - name: "Starion Group S.A."
-  version: "0.18.0"
+  version: "1.0.0"
   url: "https://github.com/STARIONGROUP/Kalliope.git"
-  date-released: "2026-03-02"
+  date-released: "2026-12-30"
