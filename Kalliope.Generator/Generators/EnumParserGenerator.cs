@@ -20,14 +20,9 @@
 
 namespace Kalliope.Generator.Generators
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
-    using System.Text;
-
-    using DotLiquid;
-
-    using Kalliope.Common;
 
     /// <summary>
     /// The purpose of the <see cref="EnumParserGenerator"/> is to generate a parser for each enumeration of the model, and the methods
@@ -36,86 +31,70 @@ namespace Kalliope.Generator.Generators
     public class EnumParserGenerator : Generator
     {
         /// <summary>
-        /// name of the template of a parser
+        /// The name of the template of a parser
         /// </summary>
         private const string ParserTemplate = "enum-parser-template";
 
         /// <summary>
-        /// name of the template of the methods of the XML readers
+        /// The name of the template of the methods of the XML readers
         /// </summary>
         private const string ReaderTemplate = "enum-xmlreader-template";
 
         /// <summary>
-        /// Loads the liquid templates used for the generator
+        /// Loads the templates used by the generator
         /// </summary>
         public override void LoadTemplates()
         {
-            this.LiquidTemplates.Add(ParserTemplate, this.LoadTemplate(ParserTemplate));
-            this.LiquidTemplates.Add(ReaderTemplate, this.LoadTemplate(ReaderTemplate));
+            this.LoadTemplate(ParserTemplate);
+            this.LoadTemplate(ReaderTemplate);
         }
 
         /// <summary>
-        /// Creates the <see cref="EnumDrop"/>s of the enumerations in Kalliope.Common
-        /// </summary>
-        /// <returns>
-        /// The <see cref="EnumDrop"/>s, ordered by name
-        /// </returns>
-        public List<EnumDrop> CreateEnumDrops()
-        {
-            return typeof(ConstraintModality).Assembly.GetTypes()
-                .Where(x => x.IsEnum && x.IsPublic)
-                .Where(x => x != typeof(AggregationKind) && x != typeof(TypeKind))
-                .OrderBy(x => x.Name, System.StringComparer.Ordinal)
-                .Select(x => new EnumDrop(x))
-                .ToList();
-        }
-
-        /// <summary>
-        /// Generate the class files
+        /// Generates the parsers and the methods of the XML readers
         /// </summary>
         /// <param name="outputDirectory">
-        /// The output Directory where the classes will be generated.
+        /// The directory in which the files are created
         /// </param>
         public override void Generate(DirectoryInfo outputDirectory)
         {
             base.Generate(outputDirectory);
 
-            var drops = this.CreateEnumDrops();
+            var enumerations = DomainModel.QueryEnumerations();
 
-            foreach (var drop in drops)
+            foreach (var enumeration in enumerations)
             {
-                File.WriteAllText(Path.Combine(outputDirectory.FullName, $"{drop.Name}Parser.cs"), this.GenerateParser(drop), Encoding.UTF8);
+                Write(outputDirectory, $"{enumeration.Name}Parser.cs", this.GenerateParser(enumeration));
             }
 
-            File.WriteAllText(Path.Combine(outputDirectory.FullName, "ModelThingXmlReader.cs"), this.GenerateReader(drops), Encoding.UTF8);
+            Write(outputDirectory, "ModelThingXmlReader.cs", this.GenerateReader(enumerations));
         }
 
         /// <summary>
         /// Generates the parser of an enumeration
         /// </summary>
-        /// <param name="drop">
-        /// The subject <see cref="EnumDrop"/>
+        /// <param name="enumeration">
+        /// The enumeration
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateParser(EnumDrop drop)
+        public string GenerateParser(Type enumeration)
         {
-            return this.Render(ParserTemplate, Hash.FromAnonymousObject(new { Enum = drop }));
+            return this.Render(ParserTemplate, enumeration);
         }
 
         /// <summary>
         /// Generates the part of the ModelThingXmlReader with a method for each enumeration
         /// </summary>
-        /// <param name="drops">
-        /// The <see cref="EnumDrop"/>s of all enumerations
+        /// <param name="enumerations">
+        /// The enumerations
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateReader(List<EnumDrop> drops)
+        public string GenerateReader(IReadOnlyList<Type> enumerations)
         {
-            return this.Render(ReaderTemplate, Hash.FromAnonymousObject(new { Enums = drops }));
+            return this.Render(ReaderTemplate, enumerations);
         }
     }
 }

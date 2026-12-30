@@ -20,73 +20,53 @@
 
 namespace Kalliope.Generator.Generators
 {
+    using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
-    using System.Text;
 
-    using DotLiquid;
-    
     /// <summary>
-    /// The purpose of the <see cref="ModelThingExtensionsGenerator"/> is to generate Kalliope ModelThing Extension class
+    /// The purpose of the <see cref="ModelThingExtensionsGenerator"/> is to generate the class with the extension methods that call those of the concrete class of an object
     /// </summary>
     public class ModelThingExtensionsGenerator : Generator
     {
         /// <summary>
-        /// name of the DTO Template
+        /// The name of the template of the class
         /// </summary>
         private const string ModelThingExtensionsTemplate = "modelthing-extensions-template";
 
         /// <summary>
-        /// Loads the liquid templates used for the generator
+        /// Loads the templates used by the generator
         /// </summary>
         public override void LoadTemplates()
         {
-            this.LiquidTemplates.Add(ModelThingExtensionsTemplate, this.LoadTemplate(ModelThingExtensionsTemplate));
+            this.LoadTemplate(ModelThingExtensionsTemplate);
         }
 
         /// <summary>
-        /// Generate the Extension class files 
+        /// Generates the class with the extension methods that call those of the concrete class of an object
         /// </summary>
         /// <param name="outputDirectory">
-        /// The output Directory where the extension classes will be generated.
+        /// The directory in which the files are created
         /// </param>
         public override void Generate(DirectoryInfo outputDirectory)
         {
             base.Generate(outputDirectory);
 
-            var drops = this.TypeDrops.Where(x => !x.IsAbstract).ToList();
-            
-            var generatedExtensionClass = this.GenerateType(drops);
-            
-            var filePath = Path.Combine(outputDirectory.FullName, "ModelThingExtensions.cs");
-
-            File.WriteAllText(filePath, generatedExtensionClass, Encoding.UTF8);
+            Write(outputDirectory, "ModelThingExtensions.cs", this.GenerateType(DomainModel.QueryConcreteClasses()));
         }
 
         /// <summary>
-        /// Generate the code for a <see cref="TypeDrop"/>
+        /// Generates the class with the extension methods that call those of the concrete class of an object
         /// </summary>
-        /// <param name="drop">
-        /// The subject <see cref="TypeDrop"/>
+        /// <param name="types">
+        /// The concrete classes of the model
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateType(List<TypeDrop> drops)
+        public string GenerateType(IReadOnlyList<Type> types)
         {
-            string modelThingExtensionsTemplate;
-            if (!this.LiquidTemplates.TryGetValue(ModelThingExtensionsTemplate, out modelThingExtensionsTemplate))
-            {
-                throw new KeyNotFoundException("Could not load the ModelThing Extensions Template");
-            }
-
-            var template = Template.Parse(modelThingExtensionsTemplate);
-
-            var code = template.Render(Hash.FromAnonymousObject(new { TypeDrops = drops }));
-
-            code = RemoveRedundantLines(code);
-            return this.CodeCleanup(code);
+            return this.Render(ModelThingExtensionsTemplate, types);
         }
     }
 }

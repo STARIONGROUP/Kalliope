@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="DotLiquid" />
+    <PackageReference Include="Handlebars.Net" />
     <PackageReference Include="Microsoft.CodeAnalysis" />
   </ItemGroup>
 
@@ -16,31 +16,31 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Templates\dto-class-template.liquid">
+    <None Update="Templates\dto-class-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\enum-parser-template.liquid">
+    <None Update="Templates\enum-parser-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\enum-xmlreader-template.liquid">
+    <None Update="Templates\enum-xmlreader-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\modelerror-xmlreader-template.liquid">
+    <None Update="Templates\modelerror-xmlreader-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\modelerror-xmlreaderfactory-template.liquid">
+    <None Update="Templates\modelerror-xmlreaderfactory-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\modelthing-extensions-template.liquid">
+    <None Update="Templates\modelthing-extensions-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\modelthingfactory-template.liquid">
+    <None Update="Templates\modelthingfactory-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\poco-extensions-class-template.liquid">
+    <None Update="Templates\poco-extensions-class-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Templates\poco-factory-class-template.liquid">
+    <None Update="Templates\poco-factory-class-template.hbs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

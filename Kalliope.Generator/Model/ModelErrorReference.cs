@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="ModelErrorReferenceDrop.cs" company="Starion Group S.A.">
+// <copyright file="ModelErrorReference.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -24,17 +24,15 @@ namespace Kalliope.Generator
     using System.Collections.Generic;
     using System.Linq;
 
-    using DotLiquid;
-
     using Kalliope.Common;
 
     /// <summary>
-    /// The <see cref="ModelErrorReferenceDrop"/> represents an XML element with which a model error refers to an element that has the error
+    /// The <see cref="ModelErrorReference"/> represents an XML element with which a model error refers to an element that has the error
     /// </summary>
-    public class ModelErrorReferenceDrop : Drop
+    public class ModelErrorReference
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ModelErrorReferenceDrop"/> class
+        /// Initializes a new instance of the <see cref="ModelErrorReference"/> class
         /// </summary>
         /// <param name="errorType">
         /// The <see cref="Type"/> of the model error
@@ -45,7 +43,7 @@ namespace Kalliope.Generator
         /// <exception cref="InvalidOperationException">
         /// thrown when the type or a property that is named by the <paramref name="attribute"/> does not exist
         /// </exception>
-        public ModelErrorReferenceDrop(Type errorType, ModelErrorReferenceAttribute attribute)
+        public ModelErrorReference(Type errorType, ModelErrorReferenceAttribute attribute)
         {
             this.ElementName = attribute.ElementName;
             this.TypeName = attribute.TypeName;
@@ -105,6 +103,6 @@ namespace Kalliope.Generator
         /// <summary>
         /// Gets a value indicating whether the type has a property that refers to the error
         /// </summary>
-        public bool HasProperties => this.SingleProperties.Any() || this.ListProperties.Any();
+        public bool HasProperties => this.SingleProperties.Count > 0 || this.ListProperties.Count > 0;
     }
 }

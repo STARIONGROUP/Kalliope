@@ -24,6 +24,11 @@
     <Compile Remove="Expected\AutoGenModelErrorReaders\FrequencyConstraintContradictsInternalUniquenessConstraintErrorXmlReader.cs" />
     <Compile Remove="Expected\AutoGenModelThingFactories\EntityTypeFactory.cs" />
     <Compile Remove="Expected\AutoGenModelThingFactories\FactTypeShapeFactory.cs" />
+    <Compile Remove="Expected\AutoGenEnumParsers\ModelThingXmlReader.cs" />
+    <Compile Remove="Expected\AutoGenExtension\RoleTextExtensions.cs" />
+    <Compile Remove="Expected\AutoGenModelErrorReaders\ModelErrorXmlReaderFactory.cs" />
+    <Compile Remove="Expected\AutoGenModelThing\ModelThingExtensions.cs" />
+    <Compile Remove="Expected\AutoGenModelThingFactory\ModelThingFactory.cs" />
   </ItemGroup>
 
   <ItemGroup>
@@ -84,10 +89,26 @@
     <None Include="Expected\AutoGenModelThingFactories\FactTypeShapeFactory.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="Expected\AutoGenEnumParsers\ModelThingXmlReader.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenExtension\RoleTextExtensions.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelErrorReaders\ModelErrorXmlReaderFactory.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelThing\ModelThingExtensions.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelThingFactory\ModelThingFactory.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
 
     <ItemGroup>
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
+        <PackageReference Include="Moq" />
         <PackageReference Include="NUnit" />
         <PackageReference Include="NUnit.Console" />
         <PackageReference Include="NUnit3TestAdapter" />
@@ -103,10 +124,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\Kalliope.Generator\Kalliope.Generator.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Expected\AutoGenModelThingFactory\" />
     </ItemGroup>
 
     <ItemGroup>

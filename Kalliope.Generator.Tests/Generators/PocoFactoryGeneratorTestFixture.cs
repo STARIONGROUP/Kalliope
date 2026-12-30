@@ -54,7 +54,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_EntityType_Returns_Expected_Result()
         {
-            var entityType = this.pocoFactoryGenerator.TypeDrops.Single(x => x.Name == "EntityType");
+            var entityType = DomainModel.QueryClasses().Single(x => x.Name == "EntityType");
 
             var entityTypeFactory = this.pocoFactoryGenerator.GenerateType(entityType);
 
@@ -70,7 +70,7 @@ namespace Kalliope.Generator.Tests.Generators
         [Test]
         public void Verify_That_Generate_Class_For_FactTypeShape_Returns_Expected_Result()
         {
-            var factTypeShape = this.pocoFactoryGenerator.TypeDrops.Single(x => x.Name == "FactTypeShape");
+            var factTypeShape = DomainModel.QueryClasses().Single(x => x.Name == "FactTypeShape");
 
             var factTypeShapeFactory = this.pocoFactoryGenerator.GenerateType(factTypeShape);
 

@@ -62,7 +62,7 @@ Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kallio
 - **Kalliope.Common** — Attributes (`Domain`, `Property`, `Container`, `Description`, `Calculated`, `Ignore`) and enums that drive code generation via reflection.
 - **Kalliope.DTO** — `AutoGenDto/` is generated; the partial classes in `Dto/` are hand-coded.
 - **Kalliope.Dal** — `Assembler` is hand-coded; all `AutoGen*` folders are generated.
-- **Kalliope.Generator** — DotLiquid templates plus Roslyn for formatting.
+- **Kalliope.Generator** — Handlebars templates (Handlebars.Net) plus Roslyn for formatting.
 - **Kalliope.Xml** — XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. They are hand-written, except the readers of the model errors in `AutoGenModelErrorReaders/` and the parsers of the enumerations in `AutoGenEnumParsers/`. Not every model class has one. The ORM2 `.xsd` files used for optional validation are in `Resources/`.
 - **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`). `Documentation/html` is Doxygen output.
 
@@ -70,7 +70,7 @@ Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kallio
 
 Never hand-edit files in an `AutoGen*` folder. Change the POCO attributes or the template, then regenerate.
 
-`DropGenerator` reflects over the `Kalliope` assembly and turns every class with a `[Domain]` attribute (and without `[Ignore]`) into a `TypeDrop`, which the templates in `Kalliope.Generator/Templates/` render:
+`DomainModel` queries the classes of the `Kalliope` assembly with a `[Domain]` attribute (and without `[Ignore]`). The generators pass the `Type` itself to the templates in `Kalliope.Generator/Templates/`:
 
 | Generator | Template | Output folder |
 |---|---|---|
@@ -92,7 +92,12 @@ There is no command that regenerates in place. Running the `Kalliope.Generator.T
 - Some committed files are named `ORM*.cs` (for example `ORMModel.cs`) while the generator writes `Orm*.cs`. Keep the committed name, otherwise a case-sensitive file system ends up with both.
 - Passing tests do not prove the committed files are up to date: the tests compare only a few classes, and against `Kalliope.Generator.Tests/Expected/`, not against the `AutoGen*` folders. Update `Expected/` as well when the output of those classes changes.
 
-In the templates, a rendered line that starts with a tab is removed from the output. Indent Liquid control tags with tabs and lines that must be emitted with spaces.
+What a class or property means is defined by its attributes. The extension methods in `Kalliope.Generator/Extensions/` query them, and `HandlebarsHelpers` registers a helper for each query with the same name, such as `Class.QueryAllProperties` and `Property.QueryIsComposite`. Put logic in an extension method, not in a template or a helper, and register it. In the templates:
+
+- Use `Property.QueryName`, not `property.Name`: the name in the attribute can differ from the C# name.
+- Give the items of an `#each` a name (`as |property|`). Inside it `this` is the item, so use `@root` for the class.
+- A line with only a block tag is not in the output. Empty lines before another empty line or a line with a closing brace are removed after rendering.
+- Values are not escaped, and a name that does not exist causes an exception.
 
 A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Name>()`, so it needs a hand-coded partial class in `Kalliope.DTO/Dto/`. This is how elements that have no id in the XML, such as `RoleText`, get their `Id`.
 

@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="EnumDrop.cs" company="Starion Group S.A.">
+// <copyright file="EnumerationExtensions.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -24,38 +24,27 @@ namespace Kalliope.Generator
     using System.Collections.Generic;
     using System.Linq;
 
-    using DotLiquid;
-
     /// <summary>
-    /// The purpose of the <see cref="EnumDrop"/> is to provide the data of an enumeration to the templates of its parser
+    /// Extension methods for a <see cref="Type"/> that is an enumeration of the model
     /// </summary>
-    public class EnumDrop : Drop
+    public static class EnumerationExtensions
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="EnumDrop"/> class
+        /// Queries the names of the literals, grouped by their length
         /// </summary>
         /// <param name="type">
-        /// The <see cref="Type"/> of the enumeration
+        /// The enumeration
         /// </param>
-        public EnumDrop(Type type)
+        /// <returns>
+        /// The groups, ordered by length
+        /// </returns>
+        public static IReadOnlyList<LiteralLengthGroup> QueryLiteralLengthGroups(this Type type)
         {
-            this.Name = type.Name;
-
-            this.Lengths = Enum.GetNames(type)
+            return Enum.GetNames(type)
                 .GroupBy(x => x.Length)
                 .OrderBy(x => x.Key)
-                .Select(x => new EnumLengthDrop(x.Key, x.ToList()))
+                .Select(x => new LiteralLengthGroup(x.Key, x.ToList()))
                 .ToList();
         }
-
-        /// <summary>
-        /// Gets the name of the enumeration
-        /// </summary>
-        public string Name { get; }
-
-        /// <summary>
-        /// Gets the literals of the enumeration, grouped by the length of their name
-        /// </summary>
-        public List<EnumLengthDrop> Lengths { get; }
     }
 }

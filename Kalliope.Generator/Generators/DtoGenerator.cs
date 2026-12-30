@@ -20,74 +20,55 @@
 
 namespace Kalliope.Generator.Generators
 {
-    using System.Collections.Generic;
+    using System;
     using System.IO;
-    using System.Text;
 
-    using DotLiquid;
-    
     /// <summary>
-    /// The purpose of the <see cref="DtoGenerator"/> is to generate Kalliope DTO
+    /// The purpose of the <see cref="DtoGenerator"/> is to generate the DTO classes
     /// </summary>
     public class DtoGenerator : Generator
     {
         /// <summary>
-        /// name of the DTO Template
+        /// The name of the template of a DTO class
         /// </summary>
-        private const string Dtotemplate = "dto-class-template";
+        private const string DtoTemplate = "dto-class-template";
 
         /// <summary>
-        /// Loads the liquid templates used for the generator
+        /// Loads the templates used by the generator
         /// </summary>
         public override void LoadTemplates()
         {
-            this.LiquidTemplates.Add(Dtotemplate, this.LoadTemplate(Dtotemplate));
+            this.LoadTemplate(DtoTemplate);
         }
 
         /// <summary>
-        /// Generate the DTO class files
+        /// Generates a DTO class for each class of the model
         /// </summary>
         /// <param name="outputDirectory">
-        /// The output Directory where the DTO's will be generated.
+        /// The directory in which the files are created
         /// </param>
         public override void Generate(DirectoryInfo outputDirectory)
         {
             base.Generate(outputDirectory);
-            
-            foreach (var drop in this.TypeDrops)
+
+            foreach (var type in DomainModel.QueryClasses())
             {
-                var generatedType = this.GenerateType(drop);
-
-                var fileName = $"{drop.Name}.cs";
-                var filePath = Path.Combine(outputDirectory.FullName, fileName);
-
-                File.WriteAllText(filePath, generatedType, Encoding.UTF8);
+                Write(outputDirectory, $"{type.Name}.cs", this.GenerateType(type));
             }
         }
 
         /// <summary>
-        /// Generate the code for a <see cref="TypeDrop"/>
+        /// Generates the DTO class of a class of the model
         /// </summary>
-        /// <param name="drop">
-        /// The subject <see cref="TypeDrop"/>
+        /// <param name="type">
+        /// The class of the model
         /// </param>
         /// <returns>
-        /// returns the generated code
+        /// The generated code
         /// </returns>
-        public string GenerateType(TypeDrop drop)
+        public string GenerateType(Type type)
         {
-            string dtoTemplate;
-            if (!this.LiquidTemplates.TryGetValue(Dtotemplate, out dtoTemplate))
-            {
-                throw new KeyNotFoundException("Could not load the DTO Template");
-            }
-
-            var template = Template.Parse(dtoTemplate);
-
-            var code = template.Render(Hash.FromAnonymousObject(new { TypeDrop = drop }));
-
-            code = RemoveRedundantLines(code);
-            return this.CodeCleanup(code);
+            return this.Render(DtoTemplate, type);
         }
     }
 }

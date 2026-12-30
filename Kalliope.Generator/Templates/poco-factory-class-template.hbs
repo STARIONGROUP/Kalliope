@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="{{ TypeDrop.Name }}Factory.cs" company="Starion Group S.A.">
+// <copyright file="{{this.Name}}Factory.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -30,41 +30,39 @@ namespace Kalliope.Dal
     using Kalliope.Diagrams;
 
     /// <summary>
-    /// The purpose of the <see cref="{{ TypeDrop.Name }}Factory"/> is to create a new instance of a
-    /// <see cref="{{ TypeDrop.Namespace }}.{{ TypeDrop.Name }}"/> based on a <see cref="Kalliope.DTO.{{ TypeDrop.Name }}"/>
+    /// The purpose of the <see cref="{{this.Name}}Factory"/> is to create a new instance of a
+    /// <see cref="{{this.Namespace}}.{{this.Name}}"/> based on a <see cref="Kalliope.DTO.{{this.Name}}"/>
     /// </summary>
-    public class {{ TypeDrop.Name }}Factory
+    public class {{this.Name}}Factory
     {
         /// <summary>
-        /// Creates an instance of the <see cref="{{ TypeDrop.Name }}"/> and sets the value properties
+        /// Creates an instance of the <see cref="{{this.Name}}"/> and sets the value properties
         /// based on the DTO
         /// </summary>
         /// <param name="dto">
-        /// The instance of the <see cref="Kalliope.DTO.{{ TypeDrop.Name }}"/>
+        /// The instance of the <see cref="Kalliope.DTO.{{this.Name}}"/>
         /// </param>
         /// <returns>
-        /// an instance of <see cref="{{ TypeDrop.Namespace }}.{{ TypeDrop.Name }}"/>
+        /// an instance of <see cref="{{this.Namespace}}.{{this.Name}}"/>
         /// </returns>
         /// <exception cref="ArgumentNullException">
         /// thrown when <paramref name="dto"/> is null
         /// </exception>
-        public {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }} Create(Kalliope.DTO.{{ TypeDrop.Name }} dto)
+        public {{this.Namespace}}.{{this.Name}} Create(Kalliope.DTO.{{this.Name}} dto)
         {
             if (dto == null)
             {
                 throw new ArgumentNullException(nameof(dto), $"the {nameof(dto)} may not be null");
             }
 
-            var {{ TypeDrop.Name | LowerCaseFirstLetter }} = new {{ TypeDrop.Namespace }}.{{ TypeDrop.Name }}()
+            var {{String.LowerCaseFirstLetter this.Name}} = new {{this.Namespace}}.{{this.Name}}()
             {
-			{% for property in TypeDrop.AllProperties %}
-				{% if property.IsValueType == true %}
-                {{ property.Name }} = dto.{{ property.Name }},
-				{% endif %}
-			{% endfor %}
+                {{#each (Class.QueryAllValueProperties this) as |property|}}
+                {{Property.QueryName property}} = dto.{{Property.QueryName property}},
+                {{/each}}
             };
 
-            return {{ TypeDrop.Name | LowerCaseFirstLetter }};
+            return {{String.LowerCaseFirstLetter this.Name}};
         }
     }
 }

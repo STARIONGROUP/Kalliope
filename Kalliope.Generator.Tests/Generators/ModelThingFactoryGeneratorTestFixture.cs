@@ -23,6 +23,7 @@ namespace Kalliope.Generator.Tests.Generators
     using System.IO;
     
     using Kalliope.Generator.Generators;
+    using Kalliope.Generator.Helpers;
 
     using NUnit.Framework;
 
@@ -47,6 +48,17 @@ namespace Kalliope.Generator.Tests.Generators
         public void Verify_that_DTOs_are_generated()
         {
             Assert.DoesNotThrow(() => this.modelThingFactoryGenerator.Generate(this.modelThingFactoryDirectoryInfo));
+        }
+
+        /// <summary>
+        /// Verifies that the generated factory is as expected
+        /// </summary>
+        [Test]
+        public void Verify_that_the_generated_factory_is_as_expected()
+        {
+            var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenModelThingFactory", "ModelThingFactory.cs"));
+
+            Assert.That(StringNormalization.NormalizeLineEndings(this.modelThingFactoryGenerator.GenerateType(DomainModel.QueryConcreteClasses())), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
     }
 }

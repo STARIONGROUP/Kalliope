@@ -1,5 +1,5 @@
 ﻿// -------------------------------------------------------------------------------------------------
-// <copyright file="{{ Enum.Name }}Parser.cs" company="Starion Group S.A.">
+// <copyright file="{{this.Name}}Parser.cs" company="Starion Group S.A.">
 //
 //   Copyright 2022-2026 Starion Group S.A.
 //
@@ -27,62 +27,60 @@ namespace Kalliope.Xml.Readers
     using Kalliope.Common;
 
     /// <summary>
-    /// The purpose of the <see cref="{{ Enum.Name }}Parser"/> is to convert the text of an .orm file to a <see cref="{{ Enum.Name }}"/>
+    /// The purpose of the <see cref="{{this.Name}}Parser"/> is to convert the text of an .orm file to a <see cref="{{this.Name}}"/>
     /// </summary>
-    public static class {{ Enum.Name }}Parser
+    public static class {{this.Name}}Parser
     {
         /// <summary>
-        /// Converts the name of a literal to a <see cref="{{ Enum.Name }}"/>. The length and one character of the text select the
+        /// Converts the name of a literal to a <see cref="{{this.Name}}"/>. The length and one character of the text select the
         /// literal, so that the text is compared with as few names as possible
         /// </summary>
         /// <param name="value">
         /// The text to convert, which is case-sensitive
         /// </param>
         /// <param name="literal">
-        /// The <see cref="{{ Enum.Name }}"/>, or the default value when the text is not the name of a literal
+        /// The <see cref="{{this.Name}}"/>, or the default value when the text is not the name of a literal
         /// </param>
         /// <returns>
         /// true when the text is the name of a literal
         /// </returns>
-        public static bool TryParse(string value, out {{ Enum.Name }} literal)
+        public static bool TryParse(string value, out {{this.Name}} literal)
         {
             if (value != null)
             {
                 switch (value.Length)
                 {
-					{% for length in Enum.Lengths %}
-                    case {{ length.Length }}:
-					{% if length.HasDifferentCharacters %}
-                        switch (value[{{ length.Position }}])
+                    {{#each (Enumeration.QueryLiteralLengthGroups this) as |lengthGroup|}}
+                    case {{lengthGroup.Length}}:
+                        {{#if lengthGroup.HasDifferentCharacters}}
+                        switch (value[{{lengthGroup.Position}}])
                         {
-							{% for character in length.Characters %}
-                            case '{{ character.Character }}':
-							{% for item in character.Literals %}
-                                if (value == "{{ item.Name }}")
+                            {{#each lengthGroup.CharacterGroups as |characterGroup|}}
+                            case '{{characterGroup.Character}}':
+                                {{#each characterGroup.Names as |name|}}
+                                if (value == "{{name}}")
                                 {
-                                    literal = {{ Enum.Name }}.{{ item.Identifier }};
+                                    literal = {{@root.Name}}.{{String.EscapeCSharpKeyword name}};
                                     return true;
                                 }
 
-							{% endfor %}
+                                {{/each}}
                                 break;
-							{% endfor %}
+                            {{/each}}
                         }
 
-					{% else %}
-						{% for character in length.Characters %}
-						{% for item in character.Literals %}
-                        if (value == "{{ item.Name }}")
+                        {{else}}
+                        {{#each lengthGroup.Names as |name|}}
+                        if (value == "{{name}}")
                         {
-                            literal = {{ Enum.Name }}.{{ item.Identifier }};
+                            literal = {{@root.Name}}.{{String.EscapeCSharpKeyword name}};
                             return true;
                         }
 
-						{% endfor %}
-						{% endfor %}
-					{% endif %}
+                        {{/each}}
+                        {{/if}}
                         break;
-					{% endfor %}
+                    {{/each}}
                 }
             }
 
@@ -95,4 +93,3 @@ namespace Kalliope.Xml.Readers
 // ------------------------------------------------------------------------------------------------
 // --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
 // ------------------------------------------------------------------------------------------------
- 

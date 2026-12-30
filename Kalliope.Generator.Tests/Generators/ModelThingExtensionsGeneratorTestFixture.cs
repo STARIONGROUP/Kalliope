@@ -24,6 +24,7 @@ namespace Kalliope.Generator.Tests.Generators
     using System.Linq;
 
     using Kalliope.Generator.Generators;
+    using Kalliope.Generator.Helpers;
 
     using NUnit.Framework;
 
@@ -48,6 +49,17 @@ namespace Kalliope.Generator.Tests.Generators
         public void Verify_that_DTOs_are_generated()
         {
             Assert.DoesNotThrow(() => this.modelThingExtensionsGenerator.Generate(this.autoGenModelThingDirectoryInfo));
+        }
+
+        /// <summary>
+        /// Verifies that the generated class is as expected
+        /// </summary>
+        [Test]
+        public void Verify_that_the_generated_class_is_as_expected()
+        {
+            var expected = File.ReadAllText(Path.Combine(TestContext.CurrentContext.TestDirectory, "Expected", "AutoGenModelThing", "ModelThingExtensions.cs"));
+
+            Assert.That(StringNormalization.NormalizeLineEndings(this.modelThingExtensionsGenerator.GenerateType(DomainModel.QueryConcreteClasses())), Is.EqualTo(StringNormalization.NormalizeLineEndings(expected)));
         }
     }
 }
