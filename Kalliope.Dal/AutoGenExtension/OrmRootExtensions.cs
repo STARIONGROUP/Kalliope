@@ -192,6 +192,125 @@ namespace Kalliope.Dal
                 poco.NameGenerator = (NameGenerator)lazyNameGenerator.Value;
             }
         }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="OrmRoot"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmRoot"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.OrmRoot poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.CustomPropertyGroups);
+
+            modelThings.AddRange(poco.Diagrams);
+
+            if (poco.DisplayState != null)
+            {
+                modelThings.Add(poco.DisplayState);
+            }
+
+            if (poco.ElementOrganizations != null)
+            {
+                modelThings.Add(poco.ElementOrganizations);
+            }
+
+            if (poco.GenerationState != null)
+            {
+                modelThings.Add(poco.GenerationState);
+            }
+
+            if (poco.GroupingSet != null)
+            {
+                modelThings.Add(poco.GroupingSet);
+            }
+
+            if (poco.Model != null)
+            {
+                modelThings.Add(poco.Model);
+            }
+
+            if (poco.NameGenerator != null)
+            {
+                modelThings.Add(poco.NameGenerator);
+            }
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="OrmRoot"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmRoot"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.OrmRoot poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.CustomPropertyGroups.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Diagrams.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.DisplayState != null && identifiers.Contains(poco.DisplayState.Id))
+            {
+                poco.DisplayState = null;
+            }
+
+            if (poco.ElementOrganizations != null && identifiers.Contains(poco.ElementOrganizations.Id))
+            {
+                poco.ElementOrganizations = null;
+            }
+
+            if (poco.GenerationState != null && identifiers.Contains(poco.GenerationState.Id))
+            {
+                poco.GenerationState = null;
+            }
+
+            if (poco.GroupingSet != null && identifiers.Contains(poco.GroupingSet.Id))
+            {
+                poco.GroupingSet = null;
+            }
+
+            if (poco.Model != null && identifiers.Contains(poco.Model.Id))
+            {
+                poco.Model = null;
+            }
+
+            if (poco.NameGenerator != null && identifiers.Contains(poco.NameGenerator.Id))
+            {
+                poco.NameGenerator = null;
+            }
+        }
     }
 }
 

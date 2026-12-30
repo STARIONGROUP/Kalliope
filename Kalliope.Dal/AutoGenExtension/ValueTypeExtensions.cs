@@ -404,6 +404,182 @@ namespace Kalliope.Dal
 
             poco.ValueTypeInstances.UpdateReferences(dto.ValueTypeInstances, cache);
         }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ValueType"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueType"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ValueType poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Abbreviations);
+
+            if (poco.Cardinality != null)
+            {
+                modelThings.Add(poco.Cardinality);
+            }
+
+            if (poco.CompatibleSupertypesError != null)
+            {
+                modelThings.Add(poco.CompatibleSupertypesError);
+            }
+
+            if (poco.ConceptualDataType != null)
+            {
+                modelThings.Add(poco.ConceptualDataType);
+            }
+
+            if (poco.DefaultValueMismatchError != null)
+            {
+                modelThings.Add(poco.DefaultValueMismatchError);
+            }
+
+            if (poco.DefaultValueOutOfRangeError != null)
+            {
+                modelThings.Add(poco.DefaultValueOutOfRangeError);
+            }
+
+            if (poco.Definition != null)
+            {
+                modelThings.Add(poco.Definition);
+            }
+
+            if (poco.DerivationExpression != null)
+            {
+                modelThings.Add(poco.DerivationExpression);
+            }
+
+            if (poco.DerivationRule != null)
+            {
+                modelThings.Add(poco.DerivationRule);
+            }
+
+            modelThings.AddRange(poco.EntityTypeInstances);
+
+            modelThings.AddRange(poco.EntityTypeSubtypeInstances);
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.ImpliedMandatoryConstraint != null)
+            {
+                modelThings.Add(poco.ImpliedMandatoryConstraint);
+            }
+
+            if (poco.Note != null)
+            {
+                modelThings.Add(poco.Note);
+            }
+
+            if (poco.PreferredIdentifierRequiresMandatoryError != null)
+            {
+                modelThings.Add(poco.PreferredIdentifierRequiresMandatoryError);
+            }
+
+            if (poco.ReferenceSchemeError != null)
+            {
+                modelThings.Add(poco.ReferenceSchemeError);
+            }
+
+            if (poco.ValueConstraint != null)
+            {
+                modelThings.Add(poco.ValueConstraint);
+            }
+
+            modelThings.AddRange(poco.ValueTypeInstances);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ValueType"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueType"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ValueType poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Abbreviations.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Cardinality != null && identifiers.Contains(poco.Cardinality.Id))
+            {
+                poco.Cardinality = null;
+            }
+
+            if (poco.ConceptualDataType != null && identifiers.Contains(poco.ConceptualDataType.Id))
+            {
+                poco.ConceptualDataType = null;
+            }
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
+            {
+                poco.Definition = null;
+            }
+
+            if (poco.DerivationExpression != null && identifiers.Contains(poco.DerivationExpression.Id))
+            {
+                poco.DerivationExpression = null;
+            }
+
+            if (poco.DerivationRule != null && identifiers.Contains(poco.DerivationRule.Id))
+            {
+                poco.DerivationRule = null;
+            }
+
+            poco.EntityTypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.EntityTypeSubtypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.ImpliedMandatoryConstraint != null && identifiers.Contains(poco.ImpliedMandatoryConstraint.Id))
+            {
+                poco.ImpliedMandatoryConstraint = null;
+            }
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
+            {
+                poco.Note = null;
+            }
+
+            if (poco.ValueConstraint != null && identifiers.Contains(poco.ValueConstraint.Id))
+            {
+                poco.ValueConstraint = null;
+            }
+
+            poco.ValueTypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
+        }
     }
 }
 

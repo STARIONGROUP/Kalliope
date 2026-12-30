@@ -240,12 +240,9 @@ namespace Kalliope.OO.StructuralFeature
                            && x.CustomPropertyDefinition.Name == "RelationshipType")?
                        .Value.ToString();
 
-            if (modelRelationType == null || !Enum.TryParse<RelationType>(modelRelationType, true, out var relationType))
-            {
-                return RelationType.Aggregation;
-            }
-
-            return relationType;
+            return string.Equals(modelRelationType?.Trim(), nameof(RelationType.Composite), StringComparison.OrdinalIgnoreCase)
+                ? RelationType.Composite
+                : RelationType.Aggregation;
         }
 
         /// <summary>

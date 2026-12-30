@@ -23,7 +23,6 @@ namespace Kalliope.Dal.CalculatedProperties
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
-    using System.Linq;
 
     /// <summary>
     /// Handles the calculation of calculated properties after the model has been completely assembled as POCO's
@@ -31,14 +30,9 @@ namespace Kalliope.Dal.CalculatedProperties
     public class CalculatedPocoPropertyHandler
     {
         /// <summary>
-        /// Gets the Cache that contains all the <see cref="Core.ModelThing"/>s
+        /// The Cache that contains all the <see cref="Core.ModelThing"/>s
         /// </summary>
-        private ConcurrentDictionary<string, Lazy<Core.ModelThing>> Cache { get; set; }
-
-        /// <summary>
-        /// Gets all or sets a collection of <see cref="Type"/>s that can be used for property calculation purposes
-        /// </summary>
-        private IEnumerable<Type> AllCalculationModuleTypes { get; set; }
+        private readonly ConcurrentDictionary<string, Lazy<Core.ModelThing>> cache;
 
         /// <summary>
         /// Creates a new instance of the CalculatedPocoPropertyHandler class
@@ -48,37 +42,30 @@ namespace Kalliope.Dal.CalculatedProperties
         /// </param>
         public CalculatedPocoPropertyHandler(ConcurrentDictionary<string, Lazy<Core.ModelThing>> cache)
         {
-            this.Cache = cache;
-            this.RegisterAllCalculationModules();
+            this.cache = cache;
         }
 
         /// <summary>
-        /// Clalculates all the properties that have to be calculated
+        /// Gets the <see cref="ICalculationModule"/>s, in the order in which they are executed
+        /// </summary>
+        public IReadOnlyList<ICalculationModule> CalculationModules { get; } = new ICalculationModule[]
+        {
+            new ConstraintCalculationModule(),
+            new FactTypeCalculationModule(),
+            new FactTypeInstanceCalculationModule(),
+            new ParentCalculationModule(),
+            new RoleCalculationModule()
+        };
+
+        /// <summary>
+        /// Calculates all the properties that have to be calculated
         /// </summary>
         public void CalculateProperties()
         {
-            foreach (var calculationType in this.AllCalculationModuleTypes)
+            foreach (var calculationModule in this.CalculationModules)
             {
-                if (Activator.CreateInstance(calculationType) is ICalculationModule calculationModule)
-                {
-                    calculationModule.CalculateProperties(this.Cache);
-                }
+                calculationModule.CalculateProperties(this.cache);
             }
-        }
-
-        /// <summary>
-        /// Finds all classes that implement <see cref="ICalculationModule"/> in all assemblies
-        /// </summary>
-        /// <exception cref="NotImplementedException"></exception>
-        private void RegisterAllCalculationModules()
-        {
-            var type = typeof(ICalculationModule);
-
-            var types = AppDomain.CurrentDomain.GetAssemblies()
-                .SelectMany(s => s.GetTypes())
-                .Where(p => type.IsAssignableFrom(p) && p.IsClass);
-
-            this.AllCalculationModuleTypes = types;
         }
     }
 }

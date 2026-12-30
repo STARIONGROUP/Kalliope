@@ -1,0 +1,79 @@
+﻿// -------------------------------------------------------------------------------------------------
+// <copyright file="ModelThingXmlReader.cs" company="Starion Group S.A.">
+//
+//   Copyright 2022-2026 Starion Group S.A.
+//
+//   Licensed under the Apache License, Version 2.0 (the "License");
+//   you may not use this file except in compliance with the License.
+//   You may obtain a copy of the License at
+//
+//       http://www.apache.org/licenses/LICENSE-2.0
+//
+//   Unless required by applicable law or agreed to in writing, software
+//   distributed under the License is distributed on an "AS IS" BASIS,
+//   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//   See the License for the specific language governing permissions and
+//   limitations under the License.
+//
+// </copyright>
+// ------------------------------------------------------------------------------------------------
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------
+
+namespace Kalliope.Xml.Readers
+{
+    using System.Xml;
+
+    using Kalliope.Common;
+
+    /// <summary>
+    /// The part of the <see cref="ModelThingXmlReader"/> that reads the XML attributes that contain the name of an enumeration literal
+    /// </summary>
+    public abstract partial class ModelThingXmlReader
+    {
+		{% for enum in Enums %}
+        /// <summary>
+        /// Reads an XML attribute that contains the name of a <see cref="{{ enum.Name }}"/>
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element that has the attribute
+        /// </param>
+        /// <param name="name">
+        /// The name of the XML attribute
+        /// </param>
+        /// <param name="defaultValue">
+        /// The value to use when the element does not have the attribute, or when the value is not a literal of the enumeration
+        /// and the <see cref="UnknownContentHandler"/> is not strict
+        /// </param>
+        /// <returns>
+        /// The value of the XML attribute, or the default value
+        /// </returns>
+        protected {{ enum.Name }} ReadEnumAttribute(XmlReader reader, string name, {{ enum.Name }} defaultValue)
+        {
+            var value = reader.GetAttribute(name);
+
+            if (value == null)
+            {
+                return defaultValue;
+            }
+
+            if ({{ enum.Name }}Parser.TryParse(value, out var literal))
+            {
+                return literal;
+            }
+
+            this.UnknownContentHandler.HandleAttributeValue(reader, name, value);
+
+            return defaultValue;
+        }
+
+		{% endfor %}
+    }
+}
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------
+ 

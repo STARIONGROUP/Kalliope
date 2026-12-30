@@ -278,6 +278,127 @@ namespace Kalliope.Dal
 
             poco.SetConstraints.UpdateReferences(dto.SetConstraints, cache);
         }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="OrmModel"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmModel"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.OrmModel poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.DataTypes);
+
+            if (poco.Definition != null)
+            {
+                modelThings.Add(poco.Definition);
+            }
+
+            modelThings.AddRange(poco.Errors);
+
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.FactTypes);
+
+            modelThings.AddRange(poco.Functions);
+
+            modelThings.AddRange(poco.GeneralRules);
+
+            if (poco.Note != null)
+            {
+                modelThings.Add(poco.Note);
+            }
+
+            modelThings.AddRange(poco.Notes);
+
+            modelThings.AddRange(poco.ObjectTypes);
+
+            modelThings.AddRange(poco.RecognizedPhrases);
+
+            modelThings.AddRange(poco.ReferenceModeKinds);
+
+            modelThings.AddRange(poco.ReferenceModes);
+
+            modelThings.AddRange(poco.SetComparisonConstraints);
+
+            modelThings.AddRange(poco.SetConstraints);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="OrmModel"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmModel"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.OrmModel poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.DataTypes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
+            {
+                poco.Definition = null;
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.FactTypes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Functions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.GeneralRules.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
+            {
+                poco.Note = null;
+            }
+
+            poco.Notes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ObjectTypes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.RecognizedPhrases.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ReferenceModeKinds.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ReferenceModes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.SetComparisonConstraints.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.SetConstraints.RemoveAll(x => identifiers.Contains(x.Id));
+        }
     }
 }
 

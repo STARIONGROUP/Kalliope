@@ -212,6 +212,89 @@ namespace Kalliope.Dal
 
             poco.ValueComparisonConstraintShapes.UpdateReferences(dto.ValueComparisonConstraintShapes, cache);
         }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="OrmDiagram"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmDiagram"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Diagrams.OrmDiagram poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.ExternalConstraintShapes);
+
+            modelThings.AddRange(poco.FactTypeShapes);
+
+            modelThings.AddRange(poco.FrequencyConstraintShapes);
+
+            modelThings.AddRange(poco.ModelNoteShapes);
+
+            modelThings.AddRange(poco.ObjectTypeShapes);
+
+            modelThings.AddRange(poco.RingConstraintShapes);
+
+            modelThings.AddRange(poco.ValueComparisonConstraintShapes);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="OrmDiagram"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmDiagram"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Diagrams.OrmDiagram poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ExternalConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.FactTypeShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.FrequencyConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ModelNoteShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ObjectTypeShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.RingConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ValueComparisonConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
+        }
     }
 }
 

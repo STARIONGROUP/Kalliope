@@ -39,9 +39,9 @@ namespace Kalliope.Absorption
         }
 
         /// <summary>
-        /// Gets or sets the <see cref="OrmModel"/> contained by .orm file
+        /// Gets or sets the <see cref="OrmModel"/> to which the <see cref="ElementOrganizations"/> refers
         /// </summary>
-        [Property(name: "Model", aggregation: AggregationKind.Composite, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel")]
+        [Property(name: "Model", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel")]
         public OrmModel Model { get; set; }
 
         /// <summary>

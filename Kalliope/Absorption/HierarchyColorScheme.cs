@@ -82,9 +82,9 @@ namespace Kalliope.Absorption
         public List<DiagramDynamicColor> ReferenceLocation { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="List{DisplayedHierarchy}"/> contained by the <see cref="HierarchyColorScheme"/>
+        /// Gets or sets the <see cref="List{Hierarchy}"/> that is displayed with the <see cref="HierarchyColorScheme"/>
         /// </summary>
-        [Property(name: "DisplayedHierarchies", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy")]
+        [Property(name: "DisplayedHierarchies", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy")]
         public List<Hierarchy> DisplayedHierarchies { get; set; }
     }
 }

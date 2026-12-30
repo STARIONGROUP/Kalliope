@@ -48,12 +48,11 @@ namespace Kalliope.DTO
             this.ReferenceLocation = new List<string>();
             this.TopLevel = new List<string>();
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
@@ -61,49 +60,48 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "Absorbed", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> Absorbed { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "AbsorptionAttachPoint", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> AbsorptionAttachPoint { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the contained <see cref="Hierarchy"/> instances
+        /// Gets or sets a list unique identifiers of the referenced <see cref="Hierarchy"/> instances
         /// </summary>
         [Description("")]
-        [Property(name: "DisplayedHierarchies", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "DisplayedHierarchies", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> DisplayedHierarchies { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "NotIncluded", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> NotIncluded { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "PrimaryLocation", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> PrimaryLocation { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "ReferenceLocation", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ReferenceLocation { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="DiagramDynamicColor"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "TopLevel", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DiagramDynamicColor", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> TopLevel { get; set; }
- 
     }
 }
 

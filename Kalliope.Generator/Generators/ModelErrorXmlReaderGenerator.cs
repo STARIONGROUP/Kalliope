@@ -117,29 +117,5 @@ namespace Kalliope.Generator.Generators
         {
             return this.Render(FactoryTemplate, Hash.FromAnonymousObject(new { ModelErrors = drops }));
         }
-
-        /// <summary>
-        /// Renders a template
-        /// </summary>
-        /// <param name="templateName">
-        /// The name of the template
-        /// </param>
-        /// <param name="content">
-        /// The content that is provided to the template
-        /// </param>
-        /// <returns>
-        /// returns the generated code
-        /// </returns>
-        private string Render(string templateName, Hash content)
-        {
-            if (!this.LiquidTemplates.TryGetValue(templateName, out var liquidTemplate))
-            {
-                throw new KeyNotFoundException($"Could not load the {templateName}");
-            }
-
-            var code = Template.Parse(liquidTemplate).Render(content);
-
-            return this.CodeCleanup(this.RemoveRedundantLines(code));
-        }
     }
 }
