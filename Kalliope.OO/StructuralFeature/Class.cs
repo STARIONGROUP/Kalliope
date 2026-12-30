@@ -35,9 +35,9 @@ namespace Kalliope.OO.StructuralFeature
     public abstract class Class : StructuralFeature
     {
         /// <summary>
-        /// Gets the <see cref="OrmModel"/>
+        /// Gets the <see cref="Core.OrmModel"/> from which this <see cref="Class"/> is generated
         /// </summary>
-        protected OrmModel OrmModel { get; }
+        public OrmModel OrmModel { get; }
 
         /// <summary>
         /// A <see cref="List{Class}"/> that contains all Classes
@@ -45,9 +45,10 @@ namespace Kalliope.OO.StructuralFeature
         public List<Class> Classes { get; }
 
         /// <summary>
-        /// Gets the <see cref="ObjectType"/>
+        /// Gets the <see cref="Core.ObjectType"/> from which this <see cref="Class"/> is generated. Its name is the name in the model, where
+        /// the name of the <see cref="Class"/> is converted to a name that can be used in code
         /// </summary>
-        protected ObjectType ObjectType { get; }
+        public ObjectType ObjectType { get; }
 
         /// <summary>
         /// Gets a value indicating if this <see cref="Class"/> is an abstract class.
