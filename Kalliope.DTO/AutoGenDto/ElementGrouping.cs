@@ -44,6 +44,7 @@ namespace Kalliope.DTO
         public ElementGrouping()
         {
             this.ChildGroupings = new List<string>();
+            this.Elements = new List<string>();
             this.ExcludedChildGroupings = new List<string>();
             this.ExcludedElements = new List<string>();
             this.IncludedChildGroupings = new List<string>();
@@ -51,90 +52,95 @@ namespace Kalliope.DTO
             this.MembershipContradictionErrors = new List<string>();
             this.TypeCompliance = GroupingMembershipTypeCompliance.NotExcluded;
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="ElementGrouping"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The nested groups, both included and excluded")]
         [Property(name: "ChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ChildGroupings { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="Definition"/>
         /// </summary>
         [Description("")]
         [Property(name: "Definition", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Definition", allowOverride: false, isOverride: false, isDerived: false)]
         public string Definition { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ElementGroupingDuplicateNameError"/>
         /// </summary>
-        [Description("")]
+        [Description("The error of a group that has the same name as another group")]
         [Property(name: "DuplicateNameError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGroupingDuplicateNameError", allowOverride: false, isOverride: false, isDerived: false)]
         public string DuplicateNameError { get; set; }
- 
+
+        /// <summary>
+        /// Gets or sets a list unique identifiers of the referenced <see cref="ModelThing"/> instances
+        /// </summary>
+        [Description("The elements that are included in and excluded from the group")]
+        [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing", allowOverride: false, isOverride: false, isDerived: false)]
+        public List<string> Elements { get; set; }
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="ElementGrouping"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The groups of which the contents are excluded from this group")]
         [Property(name: "ExcludedChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ExcludedChildGroupings { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="OrmModelElement"/> instances
+        /// Gets or sets a list unique identifiers of the referenced <see cref="ModelThing"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "ExcludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
+        [Description("The elements that are explicitly excluded from the group")]
+        [Property(name: "ExcludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> ExcludedElements { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="ElementGrouping"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The groups of which the contents are included in this group")]
         [Property(name: "IncludedChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> IncludedChildGroupings { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="OrmModelElement"/> instances
+        /// Gets or sets a list unique identifiers of the referenced <see cref="ModelThing"/> instances
         /// </summary>
-        [Description("")]
-        [Property(name: "IncludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
+        [Description("The elements that are included in the group")]
+        [Property(name: "IncludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> IncludedElements { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="ElementGroupingMembershipContradictionError"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "MembershipContradictionErrors", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGroupingMembershipContradictionError", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> MembershipContradictionErrors { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="Note"/>
         /// </summary>
         [Description("")]
         [Property(name: "Note", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Note", allowOverride: false, isOverride: false, isDerived: false)]
         public string Note { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a Priority
         /// </summary>
         [Description("Specify a priority relative to other Groups. If an element is included in two groups of the same type, the settings for the Group with the highest GroupPriority are given precedence")]
         [Property(name: "Priority", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Int32, defaultValue: "0", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public int Priority { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a TypeCompliance
         /// </summary>
         [Description("Specify the level of GroupType compliance for elements in this group. Not Excluded: Allow elements not explicitly excluded by a selected GroupType. by Some Type: Allow elements explicitly approved by at least one GroupType. Approved by All Types: Allow elements explicitly approved by all selected GroupTypes")]
         [Property(name: "TypeCompliance", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "NotExcluded", typeName: "GroupingMembershipTypeCompliance", allowOverride: false, isOverride: false, isDerived: false)]
         public GroupingMembershipTypeCompliance TypeCompliance { get; set; }
- 
     }
 }
 

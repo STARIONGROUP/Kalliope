@@ -80,6 +80,9 @@
       <None Update="Data\DynamicRulesAndDefaults.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Data\GroupsAndConstraints.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Data\NotesAndDiagram.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>

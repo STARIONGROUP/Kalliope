@@ -46,10 +46,10 @@ namespace Kalliope.DTO
         }
 
         /// <summary>
-        /// Gets or sets the unique identifier of the referenced <see cref="OrmModelElement"/>
+        /// Gets or sets the unique identifier of the referenced <see cref="ModelThing"/>
         /// </summary>
         [Description("The element that is both required and blocked in the group")]
-        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing", allowOverride: false, isOverride: false, isDerived: false)]
         public string Element { get; set; }
     }
 }

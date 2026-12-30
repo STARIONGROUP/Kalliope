@@ -95,5 +95,12 @@ namespace Kalliope
         [Description("Gets or sets the ElementOrganizations contained by the .orm file")]
         [Property(name: "ElementOrganizations", aggregation: AggregationKind.Composite, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementOrganizations")]
         public ElementOrganizations ElementOrganizations { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="ElementGroupingSet"/> that contains the groups in the .orm file
+        /// </summary>
+        [Description("Gets or sets the set that contains the groups in the .orm file")]
+        [Property(name: "GroupingSet", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGroupingSet")]
+        public ElementGroupingSet GroupingSet { get; set; }
     }
 }

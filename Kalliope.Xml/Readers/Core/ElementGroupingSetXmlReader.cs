@@ -58,7 +58,44 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(elementGroupingSet, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            elementGroupingSet.Id = reader.GetAttribute("id");
+
+            this.ReadChildElements(reader, element => this.ReadElement(elementGroupingSet, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of the <see cref="ElementGroupingSet"/>
+        /// </summary>
+        /// <param name="elementGroupingSet">
+        /// The subject <see cref="ElementGroupingSet"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(ElementGroupingSet elementGroupingSet, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "ORMModel":
+                    elementGroupingSet.Model = this.ReadReference(reader);
+                    break;
+                case "Groups":
+                    this.ReadContainedElements(reader, "Group", element =>
+                    {
+                        var elementGrouping = new ElementGrouping();
+                        var elementGroupingXmlReader = new ElementGroupingXmlReader(this.UnknownContentHandler);
+                        elementGroupingXmlReader.ReadXml(elementGrouping, element, modelThings);
+                        elementGrouping.Container = elementGroupingSet.Id;
+                        elementGroupingSet.Groupings.Add(elementGrouping.Id);
+                    });
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

@@ -451,10 +451,6 @@ namespace Kalliope.Dal
                     var generationState = dto as Kalliope.DTO.GenerationState;
                     var generationStateFactory = new GenerationStateFactory();
                     return generationStateFactory.Create(generationState);
-                case "Group":
-                    var group = dto as Kalliope.DTO.Group;
-                    var groupFactory = new GroupFactory();
-                    return groupFactory.Create(group);
                 case "Hierarchy":
                     var hierarchy = dto as Kalliope.DTO.Hierarchy;
                     var hierarchyFactory = new HierarchyFactory();

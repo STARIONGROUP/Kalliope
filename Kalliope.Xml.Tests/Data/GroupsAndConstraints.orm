@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of groups, and the properties of constraints that are calculated: the fact types to which a constraint applies and the text of
+     value constraints and cardinality constraints. The sample models of NORMA do not have groups -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="GroupsAndConstraints">
+		<orm:Objects>
+			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="name">
+				<orm:CardinalityRestriction>
+					<orm:CardinalityConstraint id="_PersonCardinality" Name="PersonCardinality">
+						<orm:Ranges>
+							<orm:CardinalityRange id="_PersonCardinality.1" From="0" To="0"/>
+							<orm:CardinalityRange id="_PersonCardinality.2" From="2" To="5"/>
+							<orm:CardinalityRange id="_PersonCardinality.3" From="10"/>
+						</orm:Ranges>
+					</orm:CardinalityConstraint>
+				</orm:CardinalityRestriction>
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonHasName.Person"/>
+					<orm:Role ref="_PersonHasAge.Person"/>
+					<orm:Role ref="_PersonPaysPrice.Person"/>
+					<orm:SupertypeMetaRole ref="_StudentIsPerson.Person"/>
+				</orm:PlayedRoles>
+				<orm:PreferredIdentifier ref="_UC_Person"/>
+			</orm:EntityType>
+			<orm:EntityType id="_Student" Name="Student">
+				<orm:PlayedRoles>
+					<orm:SubtypeMetaRole ref="_StudentIsPerson.Student"/>
+					<orm:Role ref="_StudentHasLevel.Student"/>
+				</orm:PlayedRoles>
+			</orm:EntityType>
+			<orm:ValueType id="_PersonName" Name="Person_name">
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonHasName.PersonName"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_PersonName.DataType" ref="_Text" Scale="0" Length="0"/>
+				<orm:ValueRestriction>
+					<orm:ValueConstraint id="_PersonNameValues" Name="ValueTypeValueConstraint1">
+						<orm:ValueRanges>
+							<orm:ValueRange id="_N1" MinValue="A" MaxValue="N" MinInclusion="Closed" MaxInclusion="Open"/>
+							<orm:ValueRange id="_N2" MinValue="O'Brien" MaxValue="O'Brien" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+							<orm:ValueRange id="_N3" MinValue="" MaxValue="" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+							<orm:ValueRange id="_N4" MinValue="P" MaxValue="" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+						</orm:ValueRanges>
+					</orm:ValueConstraint>
+				</orm:ValueRestriction>
+			</orm:ValueType>
+			<orm:ValueType id="_Age" Name="Age">
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonHasAge.Age"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Age.DataType" ref="_Integer" Scale="0" Length="0"/>
+				<orm:ValueRestriction>
+					<orm:ValueConstraint id="_AgeValues" Name="ValueTypeValueConstraint2">
+						<orm:Definitions>
+							<orm:Definition id="_AgeValues.Definition">
+								<orm:Text>The ages for which there is a discount</orm:Text>
+							</orm:Definition>
+						</orm:Definitions>
+						<orm:ValueRanges>
+							<orm:ValueRange id="_A1" MinValue="10" MaxValue="20" MinInclusion="Closed" MaxInclusion="Open" InvariantMinValue="10" InvariantMaxValue="20"/>
+							<orm:ValueRange id="_A2" MinValue="30" MaxValue="30" MinInclusion="NotSet" MaxInclusion="NotSet" InvariantMinValue="30" InvariantMaxValue="30"/>
+						</orm:ValueRanges>
+					</orm:ValueConstraint>
+				</orm:ValueRestriction>
+			</orm:ValueType>
+			<orm:ValueType id="_Price" Name="Price">
+				<orm:PlayedRoles>
+					<orm:Role ref="_PersonPaysPrice.Price"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Price.DataType" ref="_Decimal" Scale="0" Length="0"/>
+				<orm:ValueRestriction>
+					<orm:ValueConstraint id="_PriceValues" Name="ValueTypeValueConstraint3">
+						<orm:ValueRanges>
+							<orm:ValueRange id="_P1" MinValue="" MaxValue="0,5" MinInclusion="NotSet" MaxInclusion="Open" InvariantMaxValue="0.5"/>
+							<orm:ValueRange id="_P2" MinValue="1,5" MaxValue="" MinInclusion="Open" MaxInclusion="NotSet" InvariantMinValue="1.5"/>
+						</orm:ValueRanges>
+					</orm:ValueConstraint>
+				</orm:ValueRestriction>
+			</orm:ValueType>
+			<orm:ValueType id="_Level" Name="Level">
+				<orm:CardinalityRestriction>
+					<orm:CardinalityConstraint id="_LevelCardinality" Name="LevelCardinality">
+						<orm:Ranges>
+							<orm:CardinalityRange id="_LevelCardinality.1" From="0" To="10"/>
+						</orm:Ranges>
+					</orm:CardinalityConstraint>
+				</orm:CardinalityRestriction>
+				<orm:PlayedRoles>
+					<orm:Role ref="_StudentHasLevel.Level"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_Level.DataType" ref="_Text" Scale="0" Length="0"/>
+			</orm:ValueType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_PersonHasName" _Name="PersonHasName">
+				<orm:FactRoles>
+					<orm:Role id="_PersonHasName.Person" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Person"/>
+						<orm:ValueRestriction>
+							<orm:RoleValueConstraint id="_IdentifiedPersonValues" Name="RoleValueConstraint1">
+								<orm:ValueRanges>
+									<orm:ValueRange id="_R1" MinValue="Ann" MaxValue="Ann" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+								</orm:ValueRanges>
+							</orm:RoleValueConstraint>
+						</orm:ValueRestriction>
+					</orm:Role>
+					<orm:Role id="_PersonHasName.PersonName" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_PersonName"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonHasName.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonHasName.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonHasName.Person"/>
+							<orm:Role ref="_PersonHasName.PersonName"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Person"/>
+					<orm:UniquenessConstraint ref="_UC_PersonName"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_PersonHasAge" _Name="PersonHasAge">
+				<orm:FactRoles>
+					<orm:Role id="_PersonHasAge.Person" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Person"/>
+						<orm:ValueRestriction>
+							<orm:RoleValueConstraint id="_AgedPersonValues" Name="RoleValueConstraint2">
+								<orm:ValueRanges>
+									<orm:ValueRange id="_R2" MinValue="Ann" MaxValue="Bob" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+								</orm:ValueRanges>
+							</orm:RoleValueConstraint>
+						</orm:ValueRestriction>
+					</orm:Role>
+					<orm:Role id="_PersonHasAge.Age" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonHasAge.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonHasAge.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonHasAge.Person"/>
+							<orm:Role ref="_PersonHasAge.Age"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Age"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_PersonPaysPrice" _Name="PersonPaysPrice">
+				<orm:FactRoles>
+					<orm:Role id="_PersonPaysPrice.Person" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_PersonPaysPrice.Price" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Price"/>
+						<orm:ValueRestriction>
+							<orm:RoleValueConstraint id="_PaidPriceValues" Name="RoleValueConstraint3">
+								<orm:ValueRanges>
+									<orm:ValueRange id="_R3" MinValue="2" MaxValue="2" MinInclusion="NotSet" MaxInclusion="NotSet" InvariantMinValue="2" InvariantMaxValue="2"/>
+								</orm:ValueRanges>
+							</orm:RoleValueConstraint>
+						</orm:ValueRestriction>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_PersonPaysPrice.Order">
+						<orm:Readings>
+							<orm:Reading id="_PersonPaysPrice.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_PersonPaysPrice.Person"/>
+							<orm:Role ref="_PersonPaysPrice.Price"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Price"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:Fact id="_StudentHasLevel" _Name="StudentHasLevel">
+				<orm:FactRoles>
+					<orm:Role id="_StudentHasLevel.Student" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Student"/>
+						<orm:ValueRestriction>
+							<orm:RoleValueConstraint id="_LeveledStudentValues" Name="RoleValueConstraint4">
+								<orm:ValueRanges>
+									<orm:ValueRange id="_R4" MinValue="Bob" MaxValue="Bob" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+								</orm:ValueRanges>
+							</orm:RoleValueConstraint>
+						</orm:ValueRestriction>
+					</orm:Role>
+					<orm:Role id="_StudentHasLevel.Level" Name="" _IsMandatory="false" _Multiplicity="ZeroToMany">
+						<orm:RolePlayer ref="_Level"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_StudentHasLevel.Order">
+						<orm:Readings>
+							<orm:Reading id="_StudentHasLevel.Reading">
+								<orm:Data>{0} has {1}</orm:Data>
+								<orm:ExpandedData>
+									<orm:RoleText RoleIndex="0" FollowingText=" has "/>
+								</orm:ExpandedData>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_StudentHasLevel.Student"/>
+							<orm:Role ref="_StudentHasLevel.Level"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:InternalConstraints>
+					<orm:UniquenessConstraint ref="_UC_Level"/>
+				</orm:InternalConstraints>
+			</orm:Fact>
+			<orm:SubtypeFact id="_StudentIsPerson" _Name="StudentIsASubtypeOfPerson" PreferredIdentificationPath="true">
+				<orm:FactRoles>
+					<orm:SubtypeMetaRole id="_StudentIsPerson.Student" Name="" _IsMandatory="true" _Multiplicity="ZeroToOne">
+						<orm:RolePlayer ref="_Student"/>
+					</orm:SubtypeMetaRole>
+					<orm:SupertypeMetaRole id="_StudentIsPerson.Person" Name="" _IsMandatory="false" _Multiplicity="ExactlyOne">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:SupertypeMetaRole>
+				</orm:FactRoles>
+			</orm:SubtypeFact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_UC_Person" Name="UC1" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasName.PersonName"/>
+				</orm:RoleSequence>
+				<orm:PreferredIdentifierFor ref="_Person"/>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_PersonName" Name="UC2" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasName.Person"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Age" Name="UC3" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonHasAge.Person"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Price" Name="UC4" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonPaysPrice.Person"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_UC_Level" Name="UC5" IsInternal="true">
+				<orm:RoleSequence>
+					<orm:Role ref="_StudentHasLevel.Student"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:UniquenessConstraint id="_PriceAndAge" Name="ExternalUniquenessConstraint1">
+				<orm:RoleSequence>
+					<orm:Role ref="_PersonPaysPrice.Price"/>
+					<orm:Role ref="_PersonHasAge.Age"/>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:ExclusionConstraint id="_PriceOrAge" Name="ExclusionConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_PriceOrAge.Price">
+						<orm:Role ref="_PersonPaysPrice.Person"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_PriceOrAge.Age">
+						<orm:Role ref="_PersonHasAge.Person"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:ExclusionConstraint>
+		</orm:Constraints>
+		<orm:DataTypes>
+			<orm:VariableLengthTextDataType id="_Text"/>
+			<orm:SignedIntegerNumericDataType id="_Integer"/>
+			<orm:DecimalNumericDataType id="_Decimal"/>
+		</orm:DataTypes>
+	</orm:ORMModel>
+	<orm:Grouping id="_Grouping">
+		<orm:ORMModel ref="_Model"/>
+		<orm:Groups>
+			<orm:Group id="_People" Name="People" Priority="2" TypeCompliance="FullyApproved">
+				<orm:Definitions>
+					<orm:Definition id="_People.Definition">
+						<orm:Text>Everything about persons</orm:Text>
+					</orm:Definition>
+				</orm:Definitions>
+				<orm:Notes>
+					<orm:Note id="_People.Note">
+						<orm:Text>Without the students</orm:Text>
+					</orm:Note>
+				</orm:Notes>
+				<orm:Elements>
+					<orm:IncludedElement ref="_Person"/>
+					<orm:ExcludedElement ref="_Student"/>
+					<orm:IncludedElement ref="_PersonHasAge"/>
+				</orm:Elements>
+				<orm:NestedGroups>
+					<orm:ExcludedGroup ref="_Private"/>
+					<orm:IncludedGroup ref="_Money"/>
+				</orm:NestedGroups>
+			</orm:Group>
+			<orm:Group id="_Money" Name="Money">
+				<orm:Elements>
+					<orm:IncludedElement ref="_PriceAndAge"/>
+				</orm:Elements>
+			</orm:Group>
+			<orm:Group id="_Private" Name="Private"/>
+		</orm:Groups>
+	</orm:Grouping>
+</ormRoot:ORM2>

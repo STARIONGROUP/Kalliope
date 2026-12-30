@@ -365,9 +365,6 @@ namespace Kalliope.Dal
                 case "GenerationState":
                     var generationState = poco as Kalliope.Core.GenerationState;
                     return generationState.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GenerationState)dto);
-                case "Group":
-                    var group = poco as Kalliope.Core.Group;
-                    return group.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Group)dto);
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;
                     return hierarchy.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Hierarchy)dto);
@@ -1230,10 +1227,6 @@ namespace Kalliope.Dal
                 case "GenerationState":
                     var generationState = poco as Kalliope.Core.GenerationState;
                     generationState.UpdateReferenceProperties((Kalliope.DTO.GenerationState)dto, cache);
-                    break;
-                case "Group":
-                    var group = poco as Kalliope.Core.Group;
-                    group.UpdateReferenceProperties((Kalliope.DTO.Group)dto, cache);
                     break;
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;

@@ -26,7 +26,7 @@ namespace Kalliope.Xml.Readers
     using Kalliope.DTO;
 
     /// <summary>
-    /// The purpose of the <see cref="ElementGroupingXmlReader"/> is to deserialize a <see cref="ElementGrouping"/>
+    /// The purpose of the <see cref="ElementGroupingXmlReader"/> is to deserialize an <see cref="ElementGrouping"/>
     /// from an .orm XML file
     /// </summary>
     public class ElementGroupingXmlReader : OrmNamedElementXmlReader
@@ -49,7 +49,7 @@ namespace Kalliope.Xml.Readers
         /// The subject <see cref="ElementGrouping"/> that is to be deserialized
         /// </param>
         /// <param name="reader">
-        /// The <see cref="XmlReader"/> that contains the .orm XML
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
         /// </param>
         /// <param name="modelThings">
         /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
@@ -58,7 +58,121 @@ namespace Kalliope.Xml.Readers
         {
             base.ReadXml(elementGrouping, reader, modelThings);
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            elementGrouping.TypeCompliance = this.ReadEnumAttribute(reader, "TypeCompliance", elementGrouping.TypeCompliance);
+            elementGrouping.Priority = this.ReadIntegerAttribute(reader, "Priority", elementGrouping.Priority);
+
+            this.ReadChildElements(reader, element => this.ReadElement(elementGrouping, element, modelThings));
+        }
+
+        /// <summary>
+        /// Reads a child element of the <see cref="ElementGrouping"/>
+        /// </summary>
+        /// <param name="elementGrouping">
+        /// The subject <see cref="ElementGrouping"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadElement(ElementGrouping elementGrouping, XmlReader reader, List<ModelThing> modelThings)
+        {
+            switch (reader.LocalName)
+            {
+                case "Definitions":
+                    elementGrouping.Definition = this.ReadDefinitions(elementGrouping, reader, modelThings);
+                    break;
+                case "Notes":
+                    elementGrouping.Note = this.ReadNotes(elementGrouping, reader, modelThings);
+                    break;
+                case "GroupTypes":
+                    // the schema only has an abstract GroupType, the types themselves are part of NORMA Pro
+                    this.UnknownContentHandler.HandleChildElements(reader);
+                    break;
+                case "Elements":
+                    this.ReadChildElements(reader, element => this.ReadElementReference(elementGrouping, element));
+                    break;
+                case "NestedGroups":
+                    this.ReadChildElements(reader, element => this.ReadNestedGroup(elementGrouping, element));
+                    break;
+                case "Extensions":
+                    this.ReadExtensions(elementGrouping, reader, modelThings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the reference to an element that is included in or excluded from the <see cref="ElementGrouping"/>
+        /// </summary>
+        /// <param name="elementGrouping">
+        /// The subject <see cref="ElementGrouping"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        private void ReadElementReference(ElementGrouping elementGrouping, XmlReader reader)
+        {
+            switch (reader.LocalName)
+            {
+                case "IncludedElement":
+                    this.ReadReference(reader, elementGrouping.IncludedElements, elementGrouping.Elements);
+                    break;
+                case "ExcludedElement":
+                    this.ReadReference(reader, elementGrouping.ExcludedElements, elementGrouping.Elements);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads the reference to a group that is included in or excluded from the <see cref="ElementGrouping"/>
+        /// </summary>
+        /// <param name="elementGrouping">
+        /// The subject <see cref="ElementGrouping"/> that is to be deserialized
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        private void ReadNestedGroup(ElementGrouping elementGrouping, XmlReader reader)
+        {
+            switch (reader.LocalName)
+            {
+                case "IncludedGroup":
+                    this.ReadReference(reader, elementGrouping.IncludedChildGroupings, elementGrouping.ChildGroupings);
+                    break;
+                case "ExcludedGroup":
+                    this.ReadReference(reader, elementGrouping.ExcludedChildGroupings, elementGrouping.ChildGroupings);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Reads a reference and adds it to a list, and to the list with all references of the same kind
+        /// </summary>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        /// <param name="references">
+        /// The list with either the included or the excluded references
+        /// </param>
+        /// <param name="allReferences">
+        /// The list with both the included and the excluded references
+        /// </param>
+        private void ReadReference(XmlReader reader, List<string> references, List<string> allReferences)
+        {
+            var reference = this.ReadReference(reader);
+
+            AddReference(references, reference);
+            AddReference(allReferences, reference);
         }
     }
 }

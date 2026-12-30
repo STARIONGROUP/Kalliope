@@ -167,6 +167,114 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that a list in the object graph gets the order of the DTO when objects change places and when an object is added
+        /// at the start, and that the objects are not replaced
+        /// </summary>
+        [Test]
+        public void Verify_that_a_list_has_the_order_of_the_last_synchronization()
+        {
+            var modelThings = Read("GroupsAndConstraints.orm");
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(modelThings);
+
+            var constraint = (Core.ExclusionConstraint)modelAssembler.Cache["_PriceOrAge"].Value;
+            var roleSequences = constraint.RoleSequences;
+            var price = roleSequences[0];
+            var age = roleSequences[1];
+            var dto = modelThings.OfType<DTO.ExclusionConstraint>().Single();
+
+            dto.RoleSequences.Reverse();
+            modelAssembler.Synchronize(new[] { dto });
+
+            Assert.That(roleSequences, Is.EqualTo(new[] { age, price }));
+            Assert.That(constraint.RoleSequences, Is.SameAs(roleSequences));
+
+            var added = new DTO.SetComparisonConstraintRoleSequence { Id = "_ADDED", Container = dto.Id };
+            dto.RoleSequences.Insert(0, added.Id);
+            modelAssembler.Synchronize(new DTO.ModelThing[] { dto, added });
+
+            Assert.That(roleSequences, Is.EqualTo(new[] { modelAssembler.Cache[added.Id].Value, age, price }));
+        }
+
+        /// <summary>
+        /// Verifies that an object that is moved is removed from its previous container and refers to its new parent, when only the new
+        /// container and the object are synchronized
+        /// </summary>
+        /// <param name="from">
+        /// The identifier of the reading order that contains the reading
+        /// </param>
+        /// <param name="to">
+        /// The identifier of the reading order to which the reading is moved
+        /// </param>
+        [TestCase("_PersonHasAge", "_PersonPaysPrice")]
+        [TestCase("_PersonPaysPrice", "_PersonHasAge")]
+        [TestCase("_PersonHasName", "_StudentHasLevel")]
+        [TestCase("_StudentHasLevel", "_PersonHasName")]
+        public void Verify_that_a_moved_object_is_removed_from_a_container_that_is_not_synchronized(string from, string to)
+        {
+            var modelThings = Read("GroupsAndConstraints.orm");
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(modelThings);
+
+            var order = modelThings.OfType<DTO.ReadingOrder>().Single(x => x.Id == $"{to}.Order");
+            var reading = modelThings.OfType<DTO.Reading>().Single(x => x.Id == $"{from}.Reading");
+            order.Readings.Add(reading.Id);
+            reading.Container = order.Id;
+            modelAssembler.Synchronize(new DTO.ModelThing[] { order, reading });
+
+            var poco = (Core.Reading)modelAssembler.Cache[reading.Id].Value;
+
+            Assert.That(((Core.ReadingOrder)modelAssembler.Cache[$"{from}.Order"].Value).Readings, Is.Empty);
+            Assert.That(((Core.ReadingOrder)modelAssembler.Cache[order.Id].Value).Readings, Has.Count.EqualTo(2).And.Member(poco));
+            Assert.That(poco.ReadingOrder, Is.SameAs(modelAssembler.Cache[order.Id].Value));
+        }
+
+        /// <summary>
+        /// Verifies that a definition is moved from an object to an object of another class, when only the new container and the
+        /// definition are synchronized
+        /// </summary>
+        [Test]
+        public void Verify_that_a_moved_object_is_removed_from_a_single_reference()
+        {
+            var modelThings = Read("GroupsAndConstraints.orm");
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(modelThings);
+
+            var factType = modelThings.OfType<DTO.FactType>().Single(x => x.Id == "_PersonHasAge");
+            var definition = modelThings.OfType<DTO.Definition>().Single(x => x.Id == "_AgeValues.Definition");
+            factType.Definition = definition.Id;
+            definition.Container = factType.Id;
+            modelAssembler.Synchronize(new DTO.ModelThing[] { factType, definition });
+
+            var poco = (Core.Definition)modelAssembler.Cache[definition.Id].Value;
+
+            Assert.That(((Core.ValueConstraint)modelAssembler.Cache["_AgeValues"].Value).Definition, Is.Null);
+            Assert.That(((Core.FactType)modelAssembler.Cache[factType.Id].Value).Definition, Is.SameAs(poco));
+            Assert.That(poco.Container, Is.SameAs(modelAssembler.Cache[factType.Id].Value));
+        }
+
+        /// <summary>
+        /// Verifies for every object of a model that has each kind of error that the synchronization of that object only, without a
+        /// change, does not remove anything from the other objects. An error is contained by more than one object
+        /// </summary>
+        [Test]
+        public void Verify_that_the_synchronization_of_a_single_object_does_not_change_other_objects()
+        {
+            var modelThings = Read("ModelErrors.orm");
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(modelThings);
+
+            var expected = QueryValues(modelAssembler);
+
+            foreach (var modelThing in modelThings)
+            {
+                modelAssembler.Synchronize(new[] { modelThing });
+
+                Assert.That(QueryValues(modelAssembler), Is.EqualTo(expected), modelThing.Id);
+            }
+        }
+
+        /// <summary>
         /// Verifies that the objects that are contained by a deleted object are deleted as well, and that the references are
         /// correct when the deleted objects are added again
         /// </summary>
@@ -373,7 +481,7 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Gets the properties of a DTO that contain a value, without the identifier and the properties on which it is based
+        /// Gets the properties of a DTO that contain a value, without the identifier, the properties on which it is based and the properties that are calculated
         /// </summary>
         /// <param name="type">
         /// The type of the DTO
@@ -386,7 +494,8 @@ namespace Kalliope.Xml.Tests
             return type.GetProperties()
                 .Where(x => x.CanWrite && x.Name != nameof(DTO.ModelThing.Id))
                 .Where(x => type != typeof(DTO.RoleText) || x.Name != nameof(DTO.RoleText.RoleIndex))
-                .Where(x => GetPropertyAttribute(x) != null && GetPropertyAttribute(x).TypeKind != TypeKind.Object);
+                .Where(x => GetPropertyAttribute(x) != null && GetPropertyAttribute(x).TypeKind != TypeKind.Object)
+                .Where(x => x.GetCustomAttribute<CalculatedAttribute>() == null);
         }
 
         /// <summary>
@@ -590,7 +699,25 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Formats the value of a property, with the identifiers of the objects that it refers to and regardless of their order
+        /// Queries the values of all properties of the objects in the cache
+        /// </summary>
+        /// <param name="assembler">
+        /// The <see cref="Assembler"/> that has the cache
+        /// </param>
+        /// <returns>
+        /// The formatted values
+        /// </returns>
+        private static List<string> QueryValues(Assembler assembler)
+        {
+            return assembler.Cache.Values
+                .Select(x => x.Value)
+                .OrderBy(x => x.Id, StringComparer.Ordinal)
+                .SelectMany(x => x.GetType().GetProperties(), (poco, property) => $"{poco.Id} {property.Name}: {Format(property.GetValue(poco))}")
+                .ToList();
+        }
+
+        /// <summary>
+        /// Formats the value of a property, with the identifiers of the objects that it refers to in their order
         /// </summary>
         /// <param name="value">
         /// The value of the property
@@ -607,7 +734,7 @@ namespace Kalliope.Xml.Tests
 
             if (value is IEnumerable enumerable && !(value is string))
             {
-                return string.Join(",", enumerable.Cast<object>().Select(Format).OrderBy(x => x, StringComparer.Ordinal));
+                return string.Join(",", enumerable.Cast<object>().Select(Format));
             }
 
             return Convert.ToString(value);

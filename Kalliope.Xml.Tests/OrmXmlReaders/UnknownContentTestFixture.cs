@@ -211,6 +211,8 @@ namespace Kalliope.Xml.Tests
         [TestCase("<orm:ORMModel id=\"_M\"><orm:DataTypes><orm:MoneyNumericDataType id=\"_D\"><orm:Unknown/></orm:MoneyNumericDataType></orm:DataTypes></orm:ORMModel>")]
         [TestCase("<orm:ORMModel id=\"_M\"><orm:Extensions><orm:CustomProperty id=\"_C\"><orm:Definition ref=\"_D\"><orm:Unknown/></orm:Definition></orm:CustomProperty></orm:Extensions></orm:ORMModel>")]
         [TestCase("<orm:DisplayState id=\"_D\"><orm:Unknown/></orm:DisplayState>")]
+        [TestCase("<orm:Grouping id=\"_S\"><orm:Unknown/></orm:Grouping>")]
+        [TestCase("<orm:Grouping id=\"_S\"><orm:Groups><orm:Group id=\"_G\" Name=\"\"><orm:NestedGroups><orm:Unknown/></orm:NestedGroups></orm:Group></orm:Groups></orm:Grouping>")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:Unknown/></orm:ElementOrganizations>")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:Hierarchies><orm:Hierarchy id=\"_H\"><orm:ObjectTypes><orm:ObjectType id=\"_A\"><orm:HierarchyChildren><orm:HierarchyChild id=\"_C\"><orm:Unknown/></orm:HierarchyChild></orm:HierarchyChildren></orm:ObjectType></orm:ObjectTypes></orm:Hierarchy></orm:Hierarchies></orm:ElementOrganizations>")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:Hierarchies><orm:Hierarchy id=\"_H\"><orm:ObjectTypes><orm:ObjectType id=\"_A\"><orm:PossibleChildRoles><orm:ChildRole id=\"_C\"><orm:Unknown/></orm:ChildRole></orm:PossibleChildRoles></orm:ObjectType></orm:ObjectTypes></orm:Hierarchy></orm:Hierarchies></orm:ElementOrganizations>")]
@@ -234,7 +236,7 @@ namespace Kalliope.Xml.Tests
         /// <param name="expected">
         /// The name of the element that is expected to be skipped
         /// </param>
-        [TestCase("<orm:Grouping/>", "orm:Grouping")]
+        [TestCase("<orm:Grouping id=\"_S\"><orm:Groups><orm:Group id=\"_G\" Name=\"\"><orm:GroupTypes><orm:ShapeColorGroupType id=\"_T\"/></orm:GroupTypes></orm:Group></orm:Groups></orm:Grouping>", "orm:ShapeColorGroupType")]
         [TestCase("<orm:DisplayState id=\"_D\"><orm:GlobalDisplayOptions><orm:Deep/></orm:GlobalDisplayOptions></orm:DisplayState>", "orm:Deep")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:XmlSchemaCustomization/></orm:ElementOrganizations>", "orm:XmlSchemaCustomization")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:GlobalDefaultReferenceModeNaming/></orm:ElementOrganizations>", "orm:GlobalDefaultReferenceModeNaming")]

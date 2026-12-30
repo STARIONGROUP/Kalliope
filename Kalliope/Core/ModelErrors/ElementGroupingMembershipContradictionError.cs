@@ -33,10 +33,10 @@ namespace Kalliope.Core
     public class ElementGroupingMembershipContradictionError : ModelError
     {
         /// <summary>
-        /// Gets or sets the referenced <see cref="OrmModelElement"/>
+        /// Gets or sets the referenced <see cref="ModelThing"/>
         /// </summary>
         [Description("The element that is both required and blocked in the group")]
-        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
-        public OrmModelElement Element { get; set; }
+        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing")]
+        public ModelThing Element { get; set; }
     }
 }
