@@ -35,6 +35,36 @@ namespace Kalliope.Xml.Readers
     public class UnknownContentHandler
     {
         /// <summary>
+        /// The XML namespace of the abstraction model
+        /// </summary>
+        private const string AbstractionModelNamespace = "http://schemas.neumont.edu/ORM/Abstraction/2007-06/Core";
+
+        /// <summary>
+        /// The XML namespace of the bridge between the ORM model and the abstraction model
+        /// </summary>
+        private const string AbstractionBridgeNamespace = "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMToORMAbstraction";
+
+        /// <summary>
+        /// The XML namespace of the bridge between the abstraction model and the relational model
+        /// </summary>
+        private const string RelationalBridgeNamespace = "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase";
+
+        /// <summary>
+        /// The XML namespace of the relational model
+        /// </summary>
+        private const string RelationalModelNamespace = "http://schemas.neumont.edu/ORM/Relational/2007-06/ConceptualDatabase";
+
+        /// <summary>
+        /// The XML namespace of the diagram of the relational model
+        /// </summary>
+        private const string RelationalViewNamespace = "http://schemas.neumont.edu/ORM/2007-11/RelationalView";
+
+        /// <summary>
+        /// The XML namespace of the display of the diagrams in the NORMA application
+        /// </summary>
+        private const string DiagramDisplayNamespace = "http://schemas.neumont.edu/ORM/2008-11/DiagramDisplay";
+
+        /// <summary>
         /// The <see cref="ILogger"/> used to log the elements and attribute values that are skipped
         /// </summary>
         private readonly ILogger logger;
@@ -114,12 +144,12 @@ namespace Kalliope.Xml.Readers
         {
             switch (namespaceUri)
             {
-                case "http://schemas.neumont.edu/ORM/Abstraction/2007-06/Core":
-                case "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMToORMAbstraction":
-                case "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase":
-                case "http://schemas.neumont.edu/ORM/Relational/2007-06/ConceptualDatabase":
-                case "http://schemas.neumont.edu/ORM/2007-11/RelationalView":
-                case "http://schemas.neumont.edu/ORM/2008-11/DiagramDisplay":
+                case AbstractionModelNamespace:
+                case AbstractionBridgeNamespace:
+                case RelationalBridgeNamespace:
+                case RelationalModelNamespace:
+                case RelationalViewNamespace:
+                case DiagramDisplayNamespace:
                     return true;
                 default:
                     return false;
