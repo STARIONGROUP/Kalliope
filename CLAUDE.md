@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Kalliope is a set of C# libraries for ORM2 (Object-Role Modeling) files, as produced by NORMA and NORMA Pro. It is used by Starion Group to perform code generation from ORM models. Licensed under Apache 2.0.
 
-Only synchronous reading works today: `OrmFileReader.Write`, `OrmFileReader.Close` and the `OrmXmlReader.ReadAsync` overloads throw `NotImplementedException`.
+Kalliope only reads files, it does not write them. `OrmXmlReader.ReadAsync` loads the content into memory asynchronously, and then uses the same code as `Read`.
 
 ## Build & Test Commands
 

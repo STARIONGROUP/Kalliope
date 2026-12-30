@@ -121,6 +121,22 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// path is null or empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// thrown when the <paramref name="token"/> is cancelled before the content is loaded
+        /// </exception>
         Task<IEnumerable<ModelThing>> ReadAsync(string xmlFilePath, CancellationToken token, bool validate = false, ValidationEventHandler validationEventHandler = null);
 
         /// <summary>
@@ -143,6 +159,25 @@ namespace Kalliope.Xml
         /// <returns>
         /// An <see cref="IEnumerable{ModelThing}"/> which have been read from the data-source
         /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// thrown when the <paramref name="stream"/> is null
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// thrown when there is a <paramref name="validationEventHandler"/> and <paramref name="validate"/> is false, or when the
+        /// <paramref name="stream"/> is empty
+        /// </exception>
+        /// <exception cref="XmlSchemaValidationException">
+        /// thrown when <paramref name="validate"/> is true, the content is not valid and there is no <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="FormatException">
+        /// thrown when an attribute has a value that cannot be read, also when this is reported to the <paramref name="validationEventHandler"/>
+        /// </exception>
+        /// <exception cref="UnsupportedOrmFormatException">
+        /// thrown when the content is not an ORM file, or uses a version of the ORM format that is not supported
+        /// </exception>
+        /// <exception cref="OperationCanceledException">
+        /// thrown when the <paramref name="token"/> is cancelled before the content is loaded
+        /// </exception>
         Task<IEnumerable<ModelThing>> ReadAsync(Stream stream, CancellationToken token, bool validate = false, ValidationEventHandler validationEventHandler = null);
     }
 }

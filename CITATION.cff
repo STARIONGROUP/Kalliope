@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 
-title: "Kalliope: a set of C# libraries used to read and write ORM2 files"
-abstract: "Kalliope is a set of C# libraries used to read and write ORM2 files. Kalliope is used in Starion Group products and projects to perform code generation."
+title: "Kalliope: a set of C# libraries used to read ORM2 files"
+abstract: "Kalliope is a set of C# libraries used to read ORM2 files. Kalliope is used in Starion Group products and projects to perform code generation."
 version: "0.18.0"
 date-released: "2026-03-02"
 url: "https://github.com/STARIONGROUP/Kalliope.git"
@@ -28,7 +28,7 @@ license: "Apache-2.0"
 
 preferred-citation:
   type: software
-  title: "Kalliope: a set of C# libraries used to read and write ORM2 files"
+  title: "Kalliope: a set of C# libraries used to read ORM2 files"
   authors:
     - given-names: "Sam"
       family-names: "Gerené"
