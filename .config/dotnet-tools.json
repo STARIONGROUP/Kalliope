@@ -2,6 +2,13 @@
   "version": 1,
   "isRoot": true,
   "tools": {
+    "cyclonedx": {
+      "version": "6.3.2",
+      "commands": [
+        "dotnet-CycloneDX"
+      ],
+      "rollForward": false
+    },
     "dotnet-coverage": {
       "version": "18.12.0",
       "commands": [

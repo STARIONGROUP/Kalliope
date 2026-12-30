@@ -19,12 +19,12 @@ The packages are available on Nuget:
 
 project                                                                                             | Nuget
 --------------------------------------------------------------------------------------------------- | ------------
-[Kalliope](https://www.nuget.org/packages/Kalliope)               | [![NuGet Badge](https://buildstats.info/nuget/Kalliope)](https://buildstats.info/nuget/Kalliope)
-[Kalliope.Common](https://www.nuget.org/packages/Kalliope.Common) | [![NuGet Badge](https://buildstats.info/nuget/Kalliope.Common)](https://buildstats.info/nuget/Kalliope.Common)
-[Kalliope.DTO](https://www.nuget.org/packages/Kalliope.DTO)       | [![NuGet Badge](https://buildstats.info/nuget/Kalliope.DTO)](https://buildstats.info/nuget/Kalliope.DTO)
-[Kalliope.Dal](https://www.nuget.org/packages/Kalliope.Dal)       | [![NuGet Badge](https://buildstats.info/nuget/Kalliope.Dal)](https://buildstats.info/nuget/Kalliope.Dal)
-[Kalliope.Xml](https://www.nuget.org/packages/Kalliope.Xml)       | [![NuGet Badge](https://buildstats.info/nuget/Kalliope.Xml)](https://buildstats.info/nuget/Kalliope.Xml)
-[Kalliope.OO](https://www.nuget.org/packages/Kalliope.OO)         | [![NuGet Badge](https://buildstats.info/nuget/Kalliope.OO)](https://buildstats.info/nuget/Kalliope.OO)
+[Kalliope](https://www.nuget.org/packages/Kalliope)               | [![NuGet version](https://img.shields.io/nuget/v/Kalliope)](https://www.nuget.org/packages/Kalliope) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope)](https://www.nuget.org/packages/Kalliope)
+[Kalliope.Common](https://www.nuget.org/packages/Kalliope.Common) | [![NuGet version](https://img.shields.io/nuget/v/Kalliope.Common)](https://www.nuget.org/packages/Kalliope.Common) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope.Common)](https://www.nuget.org/packages/Kalliope.Common)
+[Kalliope.DTO](https://www.nuget.org/packages/Kalliope.DTO)       | [![NuGet version](https://img.shields.io/nuget/v/Kalliope.DTO)](https://www.nuget.org/packages/Kalliope.DTO) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope.DTO)](https://www.nuget.org/packages/Kalliope.DTO)
+[Kalliope.Dal](https://www.nuget.org/packages/Kalliope.Dal)       | [![NuGet version](https://img.shields.io/nuget/v/Kalliope.Dal)](https://www.nuget.org/packages/Kalliope.Dal) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope.Dal)](https://www.nuget.org/packages/Kalliope.Dal)
+[Kalliope.Xml](https://www.nuget.org/packages/Kalliope.Xml)       | [![NuGet version](https://img.shields.io/nuget/v/Kalliope.Xml)](https://www.nuget.org/packages/Kalliope.Xml) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope.Xml)](https://www.nuget.org/packages/Kalliope.Xml)
+[Kalliope.OO](https://www.nuget.org/packages/Kalliope.OO)         | [![NuGet version](https://img.shields.io/nuget/v/Kalliope.OO)](https://www.nuget.org/packages/Kalliope.OO) [![NuGet downloads](https://img.shields.io/nuget/dt/Kalliope.OO)](https://www.nuget.org/packages/Kalliope.OO)
 
 ## Build Status
 
@@ -34,6 +34,10 @@ Branch | Build Status
 ------- | :------------
 Master | ![Build Status](https://github.com/STARIONGROUP/Kalliope/actions/workflows/CodeQuality.yml/badge.svg?branch=master)
 Development | ![Build Status](https://github.com/STARIONGROUP/Kalliope/actions/workflows/CodeQuality.yml/badge.svg?branch=development)
+
+# Security
+
+See [SECURITY.md](https://github.com/STARIONGROUP/Kalliope/blob/master/SECURITY.md) for how to report a vulnerability, and how to verify a package with its Software Bill of Materials (SBOM) and its attestations.
 
 # License
 
