@@ -31,6 +31,24 @@ namespace Kalliope.OO.Extensions
     public static class StringExtensions
     {
         /// <summary>
+        /// The maximum time that a regular expression may take for one name
+        /// </summary>
+        private static readonly TimeSpan RegexTimeout = TimeSpan.FromSeconds(1);
+
+        /// <summary>
+        /// Matches a word in Pascal casing or in upper case, of which the start is converted to lower case
+        /// </summary>
+        private static readonly Regex LeadWordRegex = new Regex(@"([A-Z])([A-Z]+|[a-z0-9]+)($|[A-Z]\w*)", RegexOptions.None, RegexTimeout);
+
+        /// <summary>
+        /// Matches the positions between two words, based on casing
+        /// </summary>
+        private static readonly Regex WordBoundaryRegex = new Regex(@"
+                (?<=[A-Z])(?=[A-Z][a-z]) |
+                 (?<=[^A-Z])(?=[A-Z]) |
+                 (?<=[A-Za-z])(?=[^A-Za-z])", RegexOptions.IgnorePatternWhitespace, RegexTimeout);
+
+        /// <summary>
         /// Cleans the type name 
         /// </summary>
         /// <param name="typeName">
@@ -59,8 +77,7 @@ namespace Kalliope.OO.Extensions
             var words = value.Split(new[] { "_", " " }, StringSplitOptions.RemoveEmptyEntries);
 
             var leadWord = 
-                Regex.Replace(words[0], @"([A-Z])([A-Z]+|[a-z0-9]+)($|[A-Z]\w*)",
-                m => 
+                LeadWordRegex.Replace(words[0], m => 
                     m.Groups[1].Value.ToLower() + m.Groups[2].Value.ToLower() + m.Groups[3].Value);
             
             var tailWords = words.Skip(1)
@@ -84,9 +101,8 @@ namespace Kalliope.OO.Extensions
             var words = value.Split(new[] { "_", " ", "-" }, StringSplitOptions.RemoveEmptyEntries);
 
             var leadWord = 
-                Regex.Replace(words[0], @"([A-Z])([A-Z]+|[a-z0-9]+)($|[A-Z]\w*)",
-                    m => 
-                        m.Groups[1].Value.ToLower() + m.Groups[2].Value.ToLower() + m.Groups[3].Value);
+                LeadWordRegex.Replace(words[0], m => 
+                    m.Groups[1].Value.ToLower() + m.Groups[2].Value.ToLower() + m.Groups[3].Value);
             
             var tailWords = words.Skip(1)
                 .Select(word => char.ToUpper(word[0]) + word.Substring(1))
@@ -109,12 +125,7 @@ namespace Kalliope.OO.Extensions
         /// <returns>The splitted <see cref="string"/></returns>
         public static string SplitWords(this string value)
         {
-            var r = new Regex(@"
-                (?<=[A-Z])(?=[A-Z][a-z]) |
-                 (?<=[^A-Z])(?=[A-Z]) |
-                 (?<=[A-Za-z])(?=[^A-Za-z])", RegexOptions.IgnorePatternWhitespace);
-
-            return r.Replace(value, " ");
+            return WordBoundaryRegex.Replace(value, " ");
         }
 
         /// <summary>
