@@ -86,7 +86,8 @@ namespace Kalliope.Core
         /// <summary>
         /// Gets or sets the container <see cref="ValueConstraint"/>
         /// </summary>
-        [Ignore(description: "The reference to the parent is not set yet, see https://github.com/STARIONGROUP/Kalliope/issues/91")]
+        [Calculated("The reference to the parent is the opposite of ValueConstraint.ValueRanges")]
+        [Ignore(description: "The DTO contains the identifier of the parent in the Container property")]
         public ValueConstraint ValueConstraint { get; set; }
 
         /// <summary>

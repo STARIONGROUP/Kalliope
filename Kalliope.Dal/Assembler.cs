@@ -21,6 +21,7 @@
 namespace Kalliope.Dal
 {
     using System;
+    using System.Collections;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
     using System.Diagnostics;
@@ -40,6 +41,11 @@ namespace Kalliope.Dal
     /// </summary>
     public class Assembler : IAssembler
     {
+        /// <summary>
+        /// The <see cref="AggregationKind.Composite"/> properties of each class of the model
+        /// </summary>
+        private static readonly ConcurrentDictionary<Type, PropertyInfo[]> CompositeProperties = new ConcurrentDictionary<Type, PropertyInfo[]>();
+
         /// <summary>
         /// The <see cref="ILogger"/> used to log
         /// </summary>
@@ -120,6 +126,8 @@ namespace Kalliope.Dal
                     poco.UpdateReferenceProperties(dto, this.Cache);
                 }
             }
+
+            this.RemoveMovedPocos(new HashSet<string>(dtoIdentifiers));
             this.logger.LogDebug("POCO reference properties updated in {0} [ms]", sw.ElapsedMilliseconds);
 
             sw.Restart();
@@ -128,6 +136,54 @@ namespace Kalliope.Dal
             var calculatedPocoPropertyHandler = new CalculatedPocoPropertyHandler(this.Cache);
             calculatedPocoPropertyHandler.CalculateProperties();
             this.logger.LogDebug("Calculated POCO properties handled in {0} [ms]", sw.ElapsedMilliseconds);
+        }
+
+        /// <summary>
+        /// Removes the POCOs that are contained by a synchronized POCO from their previous container, when that container is not
+        /// synchronized itself and therefore still contains them
+        /// </summary>
+        /// <param name="dtoIdentifiers">
+        /// The unique identifiers of the DTOs
+        /// </param>
+        /// <remarks>
+        /// The previous container has the POCO in a property with the same name. A <see cref="ModelError"/> is not moved, as it is
+        /// contained by every object that has the error, and neither is the <see cref="OrmModel"/>
+        /// </remarks>
+        private void RemoveMovedPocos(HashSet<string> dtoIdentifiers)
+        {
+            var pocos = this.Cache.Values.Select(x => x.Value).ToList();
+            var otherPocos = pocos.Where(x => !dtoIdentifiers.Contains(x.Id)).ToList();
+
+            if (otherPocos.Count == 0)
+            {
+                return;
+            }
+
+            var containedPocos = new HashSet<(string PropertyName, ModelThing Poco)>(
+                pocos.Where(x => dtoIdentifiers.Contains(x.Id))
+                    .SelectMany(x => QueryCompositeProperties(x), (poco, property) => (poco, property))
+                    .SelectMany(x => QueryValues(x.poco, x.property), (x, value) => (x.property.Name, value))
+                    .Where(x => !(x.value is ModelError) && !(x.value is OrmModel)));
+
+            foreach (var poco in otherPocos)
+            {
+                foreach (var property in QueryCompositeProperties(poco))
+                {
+                    foreach (var movedPoco in QueryValues(poco, property).Where(x => containedPocos.Contains((property.Name, x))).ToList())
+                    {
+                        if (property.GetValue(poco) is IList list)
+                        {
+                            list.Remove(movedPoco);
+                        }
+                        else
+                        {
+                            property.SetValue(poco, null);
+                        }
+
+                        this.logger.LogTrace("{0} with identifier {1} was moved from {2}", movedPoco.GetType().Name, movedPoco.Id, poco.Id);
+                    }
+                }
+            }
         }
 
         /// <summary>
@@ -181,25 +237,47 @@ namespace Kalliope.Dal
         /// </returns>
         private static IEnumerable<Kalliope.Core.ModelThing> QueryContainedPocos(Kalliope.Core.ModelThing poco)
         {
-            var compositeProperties = poco.GetType().GetProperties()
-                .Where(x => x.GetCustomAttribute<PropertyAttribute>()?.Aggregation == AggregationKind.Composite);
+            return QueryCompositeProperties(poco).SelectMany(x => QueryValues(poco, x));
+        }
 
-            foreach (var property in compositeProperties)
+        /// <summary>
+        /// Queries the <see cref="AggregationKind.Composite"/> properties of a POCO
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="Core.ModelThing"/>
+        /// </param>
+        /// <returns>
+        /// The properties
+        /// </returns>
+        private static IEnumerable<PropertyInfo> QueryCompositeProperties(Kalliope.Core.ModelThing poco)
+        {
+            return CompositeProperties.GetOrAdd(poco.GetType(), type => type.GetProperties()
+                .Where(x => x.GetCustomAttribute<PropertyAttribute>()?.Aggregation == AggregationKind.Composite)
+                .ToArray());
+        }
+
+        /// <summary>
+        /// Queries the POCOs in a property that has either a single value or a list
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="Core.ModelThing"/> that has the property
+        /// </param>
+        /// <param name="property">
+        /// The property
+        /// </param>
+        /// <returns>
+        /// The <see cref="Core.ModelThing"/>s, which are none when the property has no value
+        /// </returns>
+        private static IEnumerable<Kalliope.Core.ModelThing> QueryValues(Kalliope.Core.ModelThing poco, PropertyInfo property)
+        {
+            var value = property.GetValue(poco);
+
+            if (value is Kalliope.Core.ModelThing containedPoco)
             {
-                var value = property.GetValue(poco);
-
-                if (value is Kalliope.Core.ModelThing containedPoco)
-                {
-                    yield return containedPoco;
-                }
-                else if (value is IEnumerable<Kalliope.Core.ModelThing> containedPocos)
-                {
-                    foreach (var item in containedPocos)
-                    {
-                        yield return item;
-                    }
-                }
+                return new[] { containedPoco };
             }
+
+            return value as IEnumerable<Kalliope.Core.ModelThing> ?? Enumerable.Empty<Kalliope.Core.ModelThing>();
         }
     }
 }
