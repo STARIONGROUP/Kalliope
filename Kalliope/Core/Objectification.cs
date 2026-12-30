@@ -69,10 +69,10 @@ namespace Kalliope.Core
         public FactType NestedFactType { get; set; }
         
         /// <summary>
-        /// Gets or sets the contained <see cref="FactType"/>
+        /// Gets or sets the implied <see cref="FactType"/>s, which are contained by the <see cref="OrmModel"/>
         /// </summary>
         [Description("")]
-        [Property(name: "ImpliedFactTypes", aggregation: AggregationKind.Composite, multiplicity: "1..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
+        [Property(name: "ImpliedFactTypes", aggregation: AggregationKind.None, multiplicity: "1..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
         public List<FactType> ImpliedFactTypes { get; set; }
     }
 }

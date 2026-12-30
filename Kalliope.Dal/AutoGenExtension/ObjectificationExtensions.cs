@@ -94,7 +94,6 @@ namespace Kalliope.Dal
             }
 
             var impliedFactTypesToDelete = poco.ImpliedFactTypes.Select(x => x.Id).Except(dto.ImpliedFactTypes).ToList();
-            identifiersOfObjectsToDelete.AddRange(impliedFactTypesToDelete);
             foreach (var identifier in impliedFactTypesToDelete)
             {
                 var factType = poco.ImpliedFactTypes.Single(x => x.Id == identifier);
@@ -191,8 +190,6 @@ namespace Kalliope.Dal
 
             modelThings.AddRange(poco.Extensions);
 
-            modelThings.AddRange(poco.ImpliedFactTypes);
-
             return modelThings;
         }
 
@@ -222,8 +219,6 @@ namespace Kalliope.Dal
             }
 
             poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
-
-            poco.ImpliedFactTypes.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

@@ -27,6 +27,7 @@ namespace Kalliope.Xml.Tests
 
     using Kalliope.Common;
     using Kalliope.Core;
+    using Kalliope.CustomProperties;
     using Kalliope.Dal;
 
     using NUnit.Framework;
@@ -88,6 +89,20 @@ namespace Kalliope.Xml.Tests
             Assert.That(group.IncludedChildGroupings.Select(x => x.Id), Is.EqualTo(new[] { "_Money" }));
             Assert.That(group.ExcludedChildGroupings.Select(x => x.Id), Is.EqualTo(new[] { "_Private" }));
             Assert.That(group.ChildGroupings.Select(x => x.Id), Is.EqualTo(new[] { "_Private", "_Money" }));
+        }
+
+        /// <summary>
+        /// Verifies that the custom properties of a group are read
+        /// </summary>
+        [Test]
+        public void Verify_that_the_custom_properties_of_a_group_are_read()
+        {
+            var group = (ElementGrouping)this.cache["_People"].Value;
+            var customProperty = (CustomProperty)group.Extensions.Single();
+
+            Assert.That(customProperty.Value, Is.EqualTo("Registry"));
+            Assert.That(customProperty.CustomPropertyDefinition, Is.SameAs(this.cache["_Owner"].Value));
+            Assert.That(customProperty.CustomPropertyDefinition.ORMTypes, Is.EqualTo(new[] { ORMType.ElementGrouping }));
         }
 
         /// <summary>

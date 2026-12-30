@@ -254,13 +254,44 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Verifies for every object of a model that has each kind of error that the synchronization of that object only, without a
-        /// change, does not remove anything from the other objects. An error is contained by more than one object
+        /// Verifies that the constraints and fact types that are implied by an object are not removed from the model, as the object
+        /// only refers to them
         /// </summary>
         [Test]
-        public void Verify_that_the_synchronization_of_a_single_object_does_not_change_other_objects()
+        public void Verify_that_implied_objects_are_not_removed_from_the_model()
         {
-            var modelThings = Read("ModelErrors.orm");
+            var modelThings = Read("ORM_Lab1.orm");
+            var modelAssembler = new Assembler();
+            modelAssembler.Synchronize(modelThings);
+
+            var model = modelAssembler.Cache.Values.Select(x => x.Value).OfType<Core.OrmModel>().Single();
+            var constraints = model.SetConstraints.ToList();
+            var factTypes = model.FactTypes.ToList();
+
+            var entityType = modelThings.OfType<DTO.EntityType>().First();
+            entityType.ImpliedMandatoryConstraint = constraints.OfType<Core.MandatoryConstraint>().First().Id;
+            var objectification = new DTO.Objectification { Id = "_Objectification", ImpliedFactTypes = { factTypes[0].Id } };
+            modelAssembler.Synchronize(new DTO.ModelThing[] { entityType, objectification });
+
+            Assert.That(((Core.EntityType)modelAssembler.Cache[entityType.Id].Value).ImpliedMandatoryConstraint, Is.Not.Null);
+            Assert.That(((Core.Objectification)modelAssembler.Cache[objectification.Id].Value).ImpliedFactTypes, Is.EqualTo(new[] { factTypes[0] }));
+            Assert.That(model.SetConstraints, Is.EqualTo(constraints));
+            Assert.That(model.FactTypes, Is.EqualTo(factTypes));
+        }
+
+        /// <summary>
+        /// Verifies for every object of a model that the synchronization of that object only, without a change, does not remove
+        /// anything from the other objects
+        /// </summary>
+        /// <param name="fileName">
+        /// The name of the .orm file
+        /// </param>
+        [TestCase("ModelErrors.orm", Description = "An error is contained by more than one object")]
+        [TestCase("HandMade.orm", Description = "The element organizations refer to the model")]
+        [TestCase("GroupsAndConstraints.orm")]
+        public void Verify_that_the_synchronization_of_a_single_object_does_not_change_other_objects(string fileName)
+        {
+            var modelThings = Read(fileName);
             var modelAssembler = new Assembler();
             modelAssembler.Synchronize(modelThings);
 

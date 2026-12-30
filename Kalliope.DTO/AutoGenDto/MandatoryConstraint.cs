@@ -35,7 +35,6 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A constraint specifying that a set must be populated
     /// </remarks>
-    [Container(typeName: "ObjectType", propertyName: "ImpliedMandatoryConstraint")]
     public partial class MandatoryConstraint : SetConstraint
     {
         /// <summary>

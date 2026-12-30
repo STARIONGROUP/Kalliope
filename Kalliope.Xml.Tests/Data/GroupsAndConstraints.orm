@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Written by hand to test the reading of groups, and the properties of constraints that are calculated: the fact types to which a constraint applies and the text of
      value constraints and cardinality constraints. The sample models of NORMA do not have groups -->
-<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:cp="http://schemas.neumont.edu/ORM/2007-11/CustomProperties" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
 	<orm:ORMModel id="_Model" Name="GroupsAndConstraints">
 		<orm:Objects>
 			<orm:EntityType id="_Person" Name="Person" _ReferenceMode="name">
@@ -321,6 +321,11 @@
 					<orm:ExcludedGroup ref="_Private"/>
 					<orm:IncludedGroup ref="_Money"/>
 				</orm:NestedGroups>
+				<orm:Extensions>
+					<cp:CustomProperty id="_People.Owner" value="Registry">
+						<cp:Definition ref="_Owner"/>
+					</cp:CustomProperty>
+				</orm:Extensions>
 			</orm:Group>
 			<orm:Group id="_Money" Name="Money">
 				<orm:Elements>
@@ -330,4 +335,9 @@
 			<orm:Group id="_Private" Name="Private"/>
 		</orm:Groups>
 	</orm:Grouping>
+	<cp:CustomPropertyGroup id="_Administration" name="Administration">
+		<cp:PropertyDefinitions>
+			<cp:Definition id="_Owner" name="Owner" dataType="String" ORMTypes="ElementGrouping"/>
+		</cp:PropertyDefinitions>
+	</cp:CustomPropertyGroup>
 </ormRoot:ORM2>

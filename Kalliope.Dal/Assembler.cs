@@ -148,8 +148,14 @@ namespace Kalliope.Dal
 
             foreach (var lazyPoco in this.Cache.Values)
             {
-                var pocos = dtoIdentifiers.Contains(lazyPoco.Value.Id) ? synchronizedPocos : otherPocos;
-                pocos.Add(lazyPoco.Value);
+                if (dtoIdentifiers.Contains(lazyPoco.Value.Id))
+                {
+                    synchronizedPocos.Add(lazyPoco.Value);
+                }
+                else
+                {
+                    otherPocos.Add(lazyPoco.Value);
+                }
             }
 
             if (otherPocos.Count == 0)

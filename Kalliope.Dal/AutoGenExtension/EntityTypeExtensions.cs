@@ -180,7 +180,6 @@ namespace Kalliope.Dal
 
             if (poco.ImpliedMandatoryConstraint != null && poco.ImpliedMandatoryConstraint.Id != dto.ImpliedMandatoryConstraint)
             {
-                identifiersOfObjectsToDelete.Add(poco.ImpliedMandatoryConstraint.Id);
                 poco.ImpliedMandatoryConstraint = null;
             }
 
@@ -447,11 +446,6 @@ namespace Kalliope.Dal
 
             modelThings.AddRange(poco.Extensions);
 
-            if (poco.ImpliedMandatoryConstraint != null)
-            {
-                modelThings.Add(poco.ImpliedMandatoryConstraint);
-            }
-
             if (poco.Note != null)
             {
                 modelThings.Add(poco.Note);
@@ -534,11 +528,6 @@ namespace Kalliope.Dal
             poco.EntityTypeSubtypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
 
             poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
-
-            if (poco.ImpliedMandatoryConstraint != null && identifiers.Contains(poco.ImpliedMandatoryConstraint.Id))
-            {
-                poco.ImpliedMandatoryConstraint = null;
-            }
 
             if (poco.Note != null && identifiers.Contains(poco.Note.Id))
             {

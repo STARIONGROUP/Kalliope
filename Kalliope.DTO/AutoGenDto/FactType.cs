@@ -35,7 +35,6 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A fact type directly specified by the modeler
     /// </remarks>
-    [Container(typeName: "Objectification", propertyName: "ImpliedFactTypes")]
     [Container(typeName: "OrmModel", propertyName: "FactTypes")]
     public partial class FactType : OrmModelElement
     {

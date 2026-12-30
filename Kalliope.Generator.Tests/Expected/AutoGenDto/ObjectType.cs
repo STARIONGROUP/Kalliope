@@ -172,10 +172,10 @@ namespace Kalliope.DTO
         public string FactType { get; set; }
 
         /// <summary>
-        /// Gets or sets the unique identifier of the contained <see cref="MandatoryConstraint"/>
+        /// Gets or sets the unique identifier of the referenced <see cref="MandatoryConstraint"/>
         /// </summary>
         [Description("")]
-        [Property(name: "ImpliedMandatoryConstraint", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "ImpliedMandatoryConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint", allowOverride: false, isOverride: false, isDerived: false)]
         public string ImpliedMandatoryConstraint { get; set; }
 
         /// <summary>

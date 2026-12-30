@@ -412,8 +412,8 @@ namespace Kalliope.Dal.CalculatedProperties
         /// </returns>
         private static bool ProvidesPreferredIdentifier(SubtypeFact subtypeFact)
         {
-#pragma warning disable CS0618 // files of older versions of NORMA only have the deprecated property
-            return subtypeFact.ProvidesPreferredIdentifier || subtypeFact.PreferredIdentificationPath;
+#pragma warning disable CS0618 // files of older versions of NORMA only have a deprecated property
+            return subtypeFact.ProvidesPreferredIdentifier || subtypeFact.PreferredIdentificationPath || subtypeFact.IsPrimary;
 #pragma warning restore CS0618
         }
 

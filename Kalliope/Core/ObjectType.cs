@@ -180,7 +180,7 @@ namespace Kalliope.Core
         /// Gets or sets the referenced <see cref="MandatoryConstraint"/>
         /// </summary>
         [Description("")]
-        [Property(name: "ImpliedMandatoryConstraint", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint")]
+        [Property(name: "ImpliedMandatoryConstraint", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "MandatoryConstraint")]
         public MandatoryConstraint ImpliedMandatoryConstraint { get; set; }
 
         /// <summary>

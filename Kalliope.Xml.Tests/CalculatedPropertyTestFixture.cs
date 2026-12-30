@@ -25,6 +25,7 @@ namespace Kalliope.Xml.Tests
     using System.Collections.Generic;
     using System.IO;
     using System.Linq;
+    using System.Threading.Tasks;
 
     using Kalliope.Common;
     using Kalliope.Core;
@@ -229,6 +230,103 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that a subtype is identified by the identifier of its supertype when one of the properties of the subtype fact
+        /// says so, of which two are deprecated and only used in older files
+        /// </summary>
+        /// <param name="providesPreferredIdentifier">
+        /// The value of <see cref="SubtypeFact.ProvidesPreferredIdentifier"/>
+        /// </param>
+        /// <param name="preferredIdentificationPath">
+        /// The value of the deprecated PreferredIdentificationPath
+        /// </param>
+        /// <param name="isPrimary">
+        /// The value of the deprecated IsPrimary
+        /// </param>
+        /// <param name="expected">
+        /// The expected text, in which a text value has quotes
+        /// </param>
+        [TestCase(true, false, false, "{'a'}")]
+        [TestCase(false, true, false, "{'a'}")]
+        [TestCase(false, false, true, "{'a'}")]
+        [TestCase(false, false, false, "{a}")]
+        public void Verify_that_a_subtype_uses_the_identifier_of_its_supertype(bool providesPreferredIdentifier, bool preferredIdentificationPath, bool isPrimary, string expected)
+        {
+            var subtype = new EntityType { Id = "_Subtype" };
+            var supertype = new EntityType { Id = "_Supertype" };
+            var factTypes = CreateIdentifier(supertype, CreateTextValueType("_Name"), out var identifier);
+            supertype.PreferredIdentifier = identifier;
+
+            var subtypeFact = CreateSubtypeFact(subtype, supertype);
+            subtypeFact.ProvidesPreferredIdentifier = providesPreferredIdentifier;
+#pragma warning disable CS0618 // the deprecated properties are used in older files
+            subtypeFact.PreferredIdentificationPath = preferredIdentificationPath;
+            subtypeFact.IsPrimary = isPrimary;
+#pragma warning restore CS0618
+
+            Assert.That(CalculateText(subtype, factTypes.Append(subtypeFact)), Is.EqualTo(expected));
+        }
+
+        /// <summary>
+        /// Verifies that the data type is found when an object type is identified by an object type that is itself identified by a value
+        /// </summary>
+        [Test]
+        public void Verify_that_the_data_type_is_found_through_several_identifiers()
+        {
+            var first = new EntityType { Id = "_First" };
+            var second = new EntityType { Id = "_Second" };
+            var factTypes = CreateIdentifier(first, second, out var firstIdentifier).Concat(CreateIdentifier(second, CreateTextValueType("_Name"), out var secondIdentifier));
+            first.PreferredIdentifier = firstIdentifier;
+            second.PreferredIdentifier = secondIdentifier;
+
+            Assert.That(CalculateText(first, factTypes), Is.EqualTo("{'a'}"));
+        }
+
+        /// <summary>
+        /// Verifies that object types that identify each other, which is an error in a model, do not prevent the calculation
+        /// </summary>
+        [Test]
+        public void Verify_that_a_cycle_of_identifiers_does_not_prevent_the_calculation()
+        {
+            var first = new EntityType { Id = "_First" };
+            var second = new EntityType { Id = "_Second" };
+            var factTypes = CreateIdentifier(first, second, out var firstIdentifier).Concat(CreateIdentifier(second, first, out var secondIdentifier));
+            first.PreferredIdentifier = firstIdentifier;
+            second.PreferredIdentifier = secondIdentifier;
+
+            var calculation = Task.Run(() => CalculateText(first, factTypes));
+
+            Assert.That(calculation.Wait(TimeSpan.FromSeconds(30)), Is.True);
+            Assert.That(calculation.Result, Is.EqualTo("{a}"));
+        }
+
+        /// <summary>
+        /// Verifies that an object type that is identified by a combination of values has no data type
+        /// </summary>
+        [Test]
+        public void Verify_that_an_identifier_with_two_roles_does_not_provide_a_data_type()
+        {
+            var entityType = new EntityType { Id = "_Entity" };
+            var factTypes = CreateIdentifier(entityType, CreateTextValueType("_Name"), out var identifier).Concat(CreateIdentifier(entityType, CreateTextValueType("_Code"), out var other));
+            identifier.Roles.AddRange(other.Roles);
+            entityType.PreferredIdentifier = identifier;
+
+            Assert.That(CalculateText(entityType, factTypes), Is.EqualTo("{a}"));
+        }
+
+        /// <summary>
+        /// Verifies that the data type is found through the identifier of an objectified fact type
+        /// </summary>
+        [Test]
+        public void Verify_that_the_data_type_is_found_through_the_identifier_of_an_objectified_type()
+        {
+            var objectifiedType = new ObjectifiedType { Id = "_Objectified" };
+            var factTypes = CreateIdentifier(objectifiedType, CreateTextValueType("_Name"), out var identifier);
+            objectifiedType.PreferredIdentifier = identifier;
+
+            Assert.That(CalculateText(objectifiedType, factTypes), Is.EqualTo("{'a'}"));
+        }
+
+        /// <summary>
         /// Verifies that a constraint without ranges has no text, and that a range without bounds has the text of NORMA for no restriction
         /// </summary>
         [Test]
@@ -314,6 +412,65 @@ namespace Kalliope.Xml.Tests
             valueConstraint.ValueRanges.Add(new ValueRange { MinValue = "a", MaxValue = "a" });
 
             return valueConstraint;
+        }
+
+        /// <summary>
+        /// Creates a value type with a text data type
+        /// </summary>
+        /// <param name="identifier">
+        /// The unique identifier
+        /// </param>
+        /// <returns>
+        /// The value type, that has the data type that <see cref="CalculateText"/> adds to the cache
+        /// </returns>
+        private static Core.ValueType CreateTextValueType(string identifier)
+        {
+            return new Core.ValueType { Id = identifier, ConceptualDataType = new DataTypeUse { Reference = "_Text" } };
+        }
+
+        /// <summary>
+        /// Creates a fact type between an object type and the object type that identifies it
+        /// </summary>
+        /// <param name="objectType">
+        /// The object type
+        /// </param>
+        /// <param name="identifyingType">
+        /// The object type that identifies it
+        /// </param>
+        /// <param name="identifier">
+        /// The constraint on the role of the identifying type
+        /// </param>
+        /// <returns>
+        /// The fact type
+        /// </returns>
+        private static IEnumerable<ModelThing> CreateIdentifier(ObjectType objectType, ObjectType identifyingType, out UniquenessConstraint identifier)
+        {
+            var identifyingRole = new Role { RolePlayer = identifyingType };
+            identifier = new UniquenessConstraint { Roles = { identifyingRole } };
+
+            return new ModelThing[] { new FactType { Roles = { new Role { RolePlayer = objectType }, identifyingRole } } };
+        }
+
+        /// <summary>
+        /// Calculates the text of a value constraint on a role of another fact type that is played by an object type
+        /// </summary>
+        /// <param name="objectType">
+        /// The object type
+        /// </param>
+        /// <param name="factTypes">
+        /// The fact types that identify the object type
+        /// </param>
+        /// <returns>
+        /// The text of the value constraint
+        /// </returns>
+        private static string CalculateText(ObjectType objectType, IEnumerable<ModelThing> factTypes)
+        {
+            var role = new Role { RolePlayer = objectType, ValueConstraint = CreateValueConstraint(new RoleValueConstraint()) };
+            var modelThings = factTypes.Concat(new ModelThing[] { new VariableLengthTextDataType { Id = "_Text" }, new FactType { Roles = { role } }, role, role.ValueConstraint });
+
+            new ConstraintCalculationModule().CalculateProperties(CreateCache(modelThings.ToArray()));
+
+            return role.ValueConstraint.Text;
         }
 
         /// <summary>
