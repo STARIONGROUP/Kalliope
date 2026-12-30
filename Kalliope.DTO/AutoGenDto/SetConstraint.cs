@@ -43,12 +43,11 @@ namespace Kalliope.DTO
             this.FactTypes = new List<string>();
             this.Modality = ConstraintModality.Alethic;
         }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the container
         /// </summary>
-        public string Container {get; set;}
- 
+        public string Container { get; set; }
 
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="CompatibleRolePlayerTypeError"/>
@@ -56,63 +55,63 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "CompatibleRolePlayerTypeError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "CompatibleRolePlayerTypeError", allowOverride: false, isOverride: false, isDerived: false)]
         public string CompatibleRolePlayerTypeError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="Definition"/>
         /// </summary>
         [Description("")]
         [Property(name: "Definition", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Definition", allowOverride: false, isOverride: false, isDerived: false)]
         public string Definition { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="ConstraintDuplicateNameError"/>
         /// </summary>
         [Description("")]
         [Property(name: "DuplicateNameError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintDuplicateNameError", allowOverride: false, isOverride: false, isDerived: false)]
         public string DuplicateNameError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the referenced <see cref="FactType"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "FactTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType", allowOverride: false, isOverride: false, isDerived: false)]
+        [Calculated("The .orm file does not contain the fact types, they are the fact types of the constrained roles")]
         public List<string> FactTypes { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="ImplicationError"/>
         /// </summary>
         [Description("")]
         [Property(name: "ImplicationError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ImplicationError", allowOverride: false, isOverride: false, isDerived: false)]
         public string ImplicationError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a Modality
         /// </summary>
         [Description("The constraint Modality. Alethic modality means the constraint is structurally enforced and data violating the constraint cannot be entered in the system. Deontic modality means that data violating the constraint can be recorded.")]
         [Property(name: "Modality", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Enumeration, defaultValue: "Alethic", typeName: "ConstraintModality", allowOverride: false, isOverride: false, isDerived: false)]
         public ConstraintModality Modality { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="Note"/>
         /// </summary>
         [Description("")]
         [Property(name: "Note", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Note", allowOverride: false, isOverride: false, isDerived: false)]
         public string Note { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="TooFewRoleSequencesError"/>
         /// </summary>
         [Description("")]
         [Property(name: "TooFewRoleSequencesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "TooFewRoleSequencesError", allowOverride: false, isOverride: false, isDerived: false)]
         public string TooFewRoleSequencesError { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the contained <see cref="TooManyRoleSequencesError"/>
         /// </summary>
         [Description("")]
         [Property(name: "TooManyRoleSequencesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "TooManyRoleSequencesError", allowOverride: false, isOverride: false, isDerived: false)]
         public string TooManyRoleSequencesError { get; set; }
- 
     }
 }
 
