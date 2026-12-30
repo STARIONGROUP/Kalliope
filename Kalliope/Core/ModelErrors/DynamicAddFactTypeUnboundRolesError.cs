@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Unbound Fact Type Roles for Add Action")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "DynamicAddFactTypeUnboundRolesError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "DynamicAddFactTypeUnboundRolesError")]
     public class DynamicAddFactTypeUnboundRolesError : ModelError
     {
     }

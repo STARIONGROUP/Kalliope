@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("A calculation is specified but does not have an associated function")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "CalculatedPathValue", propertyName: "FunctionRequiredError")]
+    [ModelErrorReference("CalculatedValue", "CalculatedPathValue", "FunctionRequiredError")]
     public class CalculatedPathValueRequiresFunctionError : ModelError
     {
     }

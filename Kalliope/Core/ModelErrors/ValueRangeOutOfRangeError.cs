@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Value Range Violates Context Value Constraint")]
     [Domain(isAbstract: false, general: "ValueConstraintError")]
     [Container(typeName: "ValueRange", propertyName: "OutOfRangeError")]
+    [ModelErrorReference("ValueRange", "ValueRange", "OutOfRangeError")]
     public class ValueRangeOutOfRangeError : ValueConstraintError
     {
     }

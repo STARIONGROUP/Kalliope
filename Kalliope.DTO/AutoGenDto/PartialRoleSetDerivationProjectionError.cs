@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A fact type derivation projection must project on every role in the fact type.
     /// </remarks>
+    [Container(typeName: "RoleSetDerivationProjection", propertyName: "PartialProjectionError")]
     public partial class PartialRoleSetDerivationProjectionError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public PartialRoleSetDerivationProjectionError()
         {
         }
- 
     }
 }
 

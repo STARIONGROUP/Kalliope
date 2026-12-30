@@ -211,10 +211,6 @@ namespace Kalliope.Dal
                     var derivationNote = dto as Kalliope.DTO.DerivationNote;
                     var derivationNoteFactory = new DerivationNoteFactory();
                     return derivationNoteFactory.Create(derivationNote);
-                case "DerivedFactTypeRoleProjectionCompatibilityError":
-                    var derivedFactTypeRoleProjectionCompatibilityError = dto as Kalliope.DTO.DerivedFactTypeRoleProjectionCompatibilityError;
-                    var derivedFactTypeRoleProjectionCompatibilityErrorFactory = new DerivedFactTypeRoleProjectionCompatibilityErrorFactory();
-                    return derivedFactTypeRoleProjectionCompatibilityErrorFactory.Create(derivedFactTypeRoleProjectionCompatibilityError);
                 case "DerivedRoleProjection":
                     var derivedRoleProjection = dto as Kalliope.DTO.DerivedRoleProjection;
                     var derivedRoleProjectionFactory = new DerivedRoleProjectionFactory();
@@ -279,6 +275,10 @@ namespace Kalliope.Dal
                     var elementGrouping = dto as Kalliope.DTO.ElementGrouping;
                     var elementGroupingFactory = new ElementGroupingFactory();
                     return elementGroupingFactory.Create(elementGrouping);
+                case "ElementGroupingDuplicateNameError":
+                    var elementGroupingDuplicateNameError = dto as Kalliope.DTO.ElementGroupingDuplicateNameError;
+                    var elementGroupingDuplicateNameErrorFactory = new ElementGroupingDuplicateNameErrorFactory();
+                    return elementGroupingDuplicateNameErrorFactory.Create(elementGroupingDuplicateNameError);
                 case "ElementGroupingMembershipContradictionError":
                     var elementGroupingMembershipContradictionError = dto as Kalliope.DTO.ElementGroupingMembershipContradictionError;
                     var elementGroupingMembershipContradictionErrorFactory = new ElementGroupingMembershipContradictionErrorFactory();
@@ -319,14 +319,6 @@ namespace Kalliope.Dal
                     var equalityConstraint = dto as Kalliope.DTO.EqualityConstraint;
                     var equalityConstraintFactory = new EqualityConstraintFactory();
                     return equalityConstraintFactory.Create(equalityConstraint);
-                case "EqualityConstraintImpliedByMandatoryConstraintsError":
-                    var equalityConstraintImpliedByMandatoryConstraintsError = dto as Kalliope.DTO.EqualityConstraintImpliedByMandatoryConstraintsError;
-                    var equalityConstraintImpliedByMandatoryConstraintsErrorFactory = new EqualityConstraintImpliedByMandatoryConstraintsErrorFactory();
-                    return equalityConstraintImpliedByMandatoryConstraintsErrorFactory.Create(equalityConstraintImpliedByMandatoryConstraintsError);
-                case "EqualityImpliedByMandatoryError":
-                    var equalityImpliedByMandatoryError = dto as Kalliope.DTO.EqualityImpliedByMandatoryError;
-                    var equalityImpliedByMandatoryErrorFactory = new EqualityImpliedByMandatoryErrorFactory();
-                    return equalityImpliedByMandatoryErrorFactory.Create(equalityImpliedByMandatoryError);
                 case "EqualityOrSubsetImpliedByMandatoryError":
                     var equalityOrSubsetImpliedByMandatoryError = dto as Kalliope.DTO.EqualityOrSubsetImpliedByMandatoryError;
                     var equalityOrSubsetImpliedByMandatoryErrorFactory = new EqualityOrSubsetImpliedByMandatoryErrorFactory();
@@ -371,10 +363,6 @@ namespace Kalliope.Dal
                     var factTypeDerivationPath = dto as Kalliope.DTO.FactTypeDerivationPath;
                     var factTypeDerivationPathFactory = new FactTypeDerivationPathFactory();
                     return factTypeDerivationPathFactory.Create(factTypeDerivationPath);
-                case "FactTypeDerivationRequiresProjectionError":
-                    var factTypeDerivationRequiresProjectionError = dto as Kalliope.DTO.FactTypeDerivationRequiresProjectionError;
-                    var factTypeDerivationRequiresProjectionErrorFactory = new FactTypeDerivationRequiresProjectionErrorFactory();
-                    return factTypeDerivationRequiresProjectionErrorFactory.Create(factTypeDerivationRequiresProjectionError);
                 case "FactTypeDerivationRule":
                     var factTypeDerivationRule = dto as Kalliope.DTO.FactTypeDerivationRule;
                     var factTypeDerivationRuleFactory = new FactTypeDerivationRuleFactory();
@@ -467,14 +455,6 @@ namespace Kalliope.Dal
                     var group = dto as Kalliope.DTO.Group;
                     var groupFactory = new GroupFactory();
                     return groupFactory.Create(group);
-                case "GroupDuplicateNameError":
-                    var groupDuplicateNameError = dto as Kalliope.DTO.GroupDuplicateNameError;
-                    var groupDuplicateNameErrorFactory = new GroupDuplicateNameErrorFactory();
-                    return groupDuplicateNameErrorFactory.Create(groupDuplicateNameError);
-                case "GroupMembershipContradictionError":
-                    var groupMembershipContradictionError = dto as Kalliope.DTO.GroupMembershipContradictionError;
-                    var groupMembershipContradictionErrorFactory = new GroupMembershipContradictionErrorFactory();
-                    return groupMembershipContradictionErrorFactory.Create(groupMembershipContradictionError);
                 case "Hierarchy":
                     var hierarchy = dto as Kalliope.DTO.Hierarchy;
                     var hierarchyFactory = new HierarchyFactory();
@@ -507,10 +487,6 @@ namespace Kalliope.Dal
                     var intrinsicReferenceMode = dto as Kalliope.DTO.IntrinsicReferenceMode;
                     var intrinsicReferenceModeFactory = new IntrinsicReferenceModeFactory();
                     return intrinsicReferenceModeFactory.Create(intrinsicReferenceMode);
-                case "JoinedConstraintRoleProjectionCompatibilityError":
-                    var joinedConstraintRoleProjectionCompatibilityError = dto as Kalliope.DTO.JoinedConstraintRoleProjectionCompatibilityError;
-                    var joinedConstraintRoleProjectionCompatibilityErrorFactory = new JoinedConstraintRoleProjectionCompatibilityErrorFactory();
-                    return joinedConstraintRoleProjectionCompatibilityErrorFactory.Create(joinedConstraintRoleProjectionCompatibilityError);
                 case "JoinedPathRoleRequiresCompatibleRolePlayerError":
                     var joinedPathRoleRequiresCompatibleRolePlayerError = dto as Kalliope.DTO.JoinedPathRoleRequiresCompatibleRolePlayerError;
                     var joinedPathRoleRequiresCompatibleRolePlayerErrorFactory = new JoinedPathRoleRequiresCompatibleRolePlayerErrorFactory();
@@ -519,10 +495,6 @@ namespace Kalliope.Dal
                     var joinPathRequiredError = dto as Kalliope.DTO.JoinPathRequiredError;
                     var joinPathRequiredErrorFactory = new JoinPathRequiredErrorFactory();
                     return joinPathRequiredErrorFactory.Create(joinPathRequiredError);
-                case "JoinPathRequiresProjectionError":
-                    var joinPathRequiresProjectionError = dto as Kalliope.DTO.JoinPathRequiresProjectionError;
-                    var joinPathRequiresProjectionErrorFactory = new JoinPathRequiresProjectionErrorFactory();
-                    return joinPathRequiresProjectionErrorFactory.Create(joinPathRequiresProjectionError);
                 case "LargeLengthRawDataDataType":
                     var largeLengthRawDataDataType = dto as Kalliope.DTO.LargeLengthRawDataDataType;
                     var largeLengthRawDataDataTypeFactory = new LargeLengthRawDataDataTypeFactory();
@@ -647,10 +619,6 @@ namespace Kalliope.Dal
                     var objectUnifierMismatchedDynamicStateError = dto as Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError;
                     var objectUnifierMismatchedDynamicStateErrorFactory = new ObjectUnifierMismatchedDynamicStateErrorFactory();
                     return objectUnifierMismatchedDynamicStateErrorFactory.Create(objectUnifierMismatchedDynamicStateError);
-                case "ObjectUnifierRequiresCompatibleObjectTypesError":
-                    var objectUnifierRequiresCompatibleObjectTypesError = dto as Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError;
-                    var objectUnifierRequiresCompatibleObjectTypesErrorFactory = new ObjectUnifierRequiresCompatibleObjectTypesErrorFactory();
-                    return objectUnifierRequiresCompatibleObjectTypesErrorFactory.Create(objectUnifierRequiresCompatibleObjectTypesError);
                 case "OleObjectRawDataDataType":
                     var oleObjectRawDataDataType = dto as Kalliope.DTO.OleObjectRawDataDataType;
                     var oleObjectRawDataDataTypeFactory = new OleObjectRawDataDataTypeFactory();
@@ -675,18 +643,6 @@ namespace Kalliope.Dal
                     var partialConstraintRoleSequenceJoinPathProjectionError = dto as Kalliope.DTO.PartialConstraintRoleSequenceJoinPathProjectionError;
                     var partialConstraintRoleSequenceJoinPathProjectionErrorFactory = new PartialConstraintRoleSequenceJoinPathProjectionErrorFactory();
                     return partialConstraintRoleSequenceJoinPathProjectionErrorFactory.Create(partialConstraintRoleSequenceJoinPathProjectionError);
-                case "PartialFactTypeDerivationProjectionError":
-                    var partialFactTypeDerivationProjectionError = dto as Kalliope.DTO.PartialFactTypeDerivationProjectionError;
-                    var partialFactTypeDerivationProjectionErrorFactory = new PartialFactTypeDerivationProjectionErrorFactory();
-                    return partialFactTypeDerivationProjectionErrorFactory.Create(partialFactTypeDerivationProjectionError);
-                case "PartialJoinPathProjectionError":
-                    var partialJoinPathProjectionError = dto as Kalliope.DTO.PartialJoinPathProjectionError;
-                    var partialJoinPathProjectionErrorFactory = new PartialJoinPathProjectionErrorFactory();
-                    return partialJoinPathProjectionErrorFactory.Create(partialJoinPathProjectionError);
-                case "PartialQueryDerivationProjectionError":
-                    var partialQueryDerivationProjectionError = dto as Kalliope.DTO.PartialQueryDerivationProjectionError;
-                    var partialQueryDerivationProjectionErrorFactory = new PartialQueryDerivationProjectionErrorFactory();
-                    return partialQueryDerivationProjectionErrorFactory.Create(partialQueryDerivationProjectionError);
                 case "PartialRoleSetDerivationProjectionError":
                     var partialRoleSetDerivationProjectionError = dto as Kalliope.DTO.PartialRoleSetDerivationProjectionError;
                     var partialRoleSetDerivationProjectionErrorFactory = new PartialRoleSetDerivationProjectionErrorFactory();
@@ -755,10 +711,6 @@ namespace Kalliope.Dal
                     var queryDerivationPath = dto as Kalliope.DTO.QueryDerivationPath;
                     var queryDerivationPathFactory = new QueryDerivationPathFactory();
                     return queryDerivationPathFactory.Create(queryDerivationPath);
-                case "QueryDerivationRequiresProjectionError":
-                    var queryDerivationRequiresProjectionError = dto as Kalliope.DTO.QueryDerivationRequiresProjectionError;
-                    var queryDerivationRequiresProjectionErrorFactory = new QueryDerivationRequiresProjectionErrorFactory();
-                    return queryDerivationRequiresProjectionErrorFactory.Create(queryDerivationRequiresProjectionError);
                 case "QueryDerivationRule":
                     var queryDerivationRule = dto as Kalliope.DTO.QueryDerivationRule;
                     var queryDerivationRuleFactory = new QueryDerivationRuleFactory();
@@ -771,10 +723,6 @@ namespace Kalliope.Dal
                     var queryParameterBinding = dto as Kalliope.DTO.QueryParameterBinding;
                     var queryParameterBindingFactory = new QueryParameterBindingFactory();
                     return queryParameterBindingFactory.Create(queryParameterBinding);
-                case "QueryRoleProjectionCompatibilityError":
-                    var queryRoleProjectionCompatibilityError = dto as Kalliope.DTO.QueryRoleProjectionCompatibilityError;
-                    var queryRoleProjectionCompatibilityErrorFactory = new QueryRoleProjectionCompatibilityErrorFactory();
-                    return queryRoleProjectionCompatibilityErrorFactory.Create(queryRoleProjectionCompatibilityError);
                 case "Reading":
                     var reading = dto as Kalliope.DTO.Reading;
                     var readingFactory = new ReadingFactory();
@@ -839,6 +787,10 @@ namespace Kalliope.Dal
                     var rolePlayerRequiredError = dto as Kalliope.DTO.RolePlayerRequiredError;
                     var rolePlayerRequiredErrorFactory = new RolePlayerRequiredErrorFactory();
                     return rolePlayerRequiredErrorFactory.Create(rolePlayerRequiredError);
+                case "RoleProjectedDerivationRequiresProjectionError":
+                    var roleProjectedDerivationRequiresProjectionError = dto as Kalliope.DTO.RoleProjectedDerivationRequiresProjectionError;
+                    var roleProjectedDerivationRequiresProjectionErrorFactory = new RoleProjectedDerivationRequiresProjectionErrorFactory();
+                    return roleProjectedDerivationRequiresProjectionErrorFactory.Create(roleProjectedDerivationRequiresProjectionError);
                 case "RoleProxy":
                     var roleProxy = dto as Kalliope.DTO.RoleProxy;
                     var roleProxyFactory = new RoleProxyFactory();
@@ -911,10 +863,6 @@ namespace Kalliope.Dal
                     var subsetConstraint = dto as Kalliope.DTO.SubsetConstraint;
                     var subsetConstraintFactory = new SubsetConstraintFactory();
                     return subsetConstraintFactory.Create(subsetConstraint);
-                case "SubsetConstraintImpliedByMandatoryConstraintsError":
-                    var subsetConstraintImpliedByMandatoryConstraintsError = dto as Kalliope.DTO.SubsetConstraintImpliedByMandatoryConstraintsError;
-                    var subsetConstraintImpliedByMandatoryConstraintsErrorFactory = new SubsetConstraintImpliedByMandatoryConstraintsErrorFactory();
-                    return subsetConstraintImpliedByMandatoryConstraintsErrorFactory.Create(subsetConstraintImpliedByMandatoryConstraintsError);
                 case "SubtypeDerivationExpression":
                     var subtypeDerivationExpression = dto as Kalliope.DTO.SubtypeDerivationExpression;
                     var subtypeDerivationExpressionFactory = new SubtypeDerivationExpressionFactory();

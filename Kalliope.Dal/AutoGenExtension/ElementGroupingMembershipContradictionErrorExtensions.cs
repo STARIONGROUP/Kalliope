@@ -78,6 +78,11 @@ namespace Kalliope.Dal
                 poco.AssociatedModelErrors.Remove(modelError);
             }
 
+            if (poco.Element != null && poco.Element.Id != dto.Element)
+            {
+                poco.Element = null;
+            }
+
             poco.ErrorState = dto.ErrorState;
 
             poco.ErrorText = dto.ErrorText;
@@ -142,6 +147,11 @@ namespace Kalliope.Dal
                     var modelError = (ModelError)lazyPoco.Value;
                     poco.AssociatedModelErrors.Add(modelError);
                 }
+            }
+
+            if (poco.Element == null && !string.IsNullOrEmpty(dto.Element) && cache.TryGetValue(dto.Element, out lazyPoco))
+            {
+                poco.Element = (OrmModelElement)lazyPoco.Value;
             }
 
             var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));

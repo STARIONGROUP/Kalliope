@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("Constraint Implied by Intersecting Constraints")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "SetConstraint", propertyName: "ImplicationError")]
+    [ModelErrorReference("SetComparisonConstraint", "SetComparisonConstraint", "ImplicationError")]
+    [ModelErrorReference("SetConstraint", "SetConstraint", "ImplicationError")]
     public class ImplicationError : ModelError
     {
     }

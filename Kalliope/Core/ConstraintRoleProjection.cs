@@ -71,5 +71,12 @@ namespace Kalliope.Core
         [Description("The constant value that populates the constrained role")]
         [Property(name: "ProjectedFromConstant", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathConstant")]
         public PathConstant ProjectedFromConstant { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="ConstraintRoleRequiresCompatibleJoinPathProjectionError"/>
+        /// </summary>
+        [Description("The error that the projected element is not compatible with the constrained role")]
+        [Property(name: "IncompatibleProjectionError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleRequiresCompatibleJoinPathProjectionError")]
+        public ConstraintRoleRequiresCompatibleJoinPathProjectionError IncompatibleProjectionError { get; set; }
     }
 }

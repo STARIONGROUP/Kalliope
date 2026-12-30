@@ -30,6 +30,8 @@ namespace Kalliope.Core
     [Description("A frequency constraint requires more role players than are allowed by an internal uniqueness constraint")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Obsolete("Deprecated by FrequencyConstraintViolatedByUniquenessConstraintErrorType")]
+    [ModelErrorReference("FrequencyConstraint", "FrequencyConstraint")]
+    [ModelErrorReference("Fact", "FactType")]
     public class FrequencyConstraintContradictsInternalUniquenessConstraintError : ModelError
     {
     }

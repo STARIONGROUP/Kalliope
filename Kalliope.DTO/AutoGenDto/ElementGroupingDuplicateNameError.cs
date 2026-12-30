@@ -35,15 +35,14 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Duplicate Group Names
     /// </remarks>
-    public abstract partial class ElementGroupingDuplicateNameError : ModelErrorCategory
+    public partial class ElementGroupingDuplicateNameError : DuplicateNameError
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ElementGroupingDuplicateNameError"/> class.
         /// </summary>
-        protected ElementGroupingDuplicateNameError()
+        public ElementGroupingDuplicateNameError()
         {
         }
- 
     }
 }
 

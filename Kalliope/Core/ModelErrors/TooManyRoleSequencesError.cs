@@ -29,6 +29,8 @@ namespace Kalliope.Core
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "SetComparisonConstraint", propertyName: "TooManyRoleSequencesError")]
     [Container(typeName: "SetConstraint", propertyName: "TooManyRoleSequencesError")]
+    [ModelErrorReference("SetComparisonConstraint", "SetComparisonConstraint", "TooManyRoleSequencesError")]
+    [ModelErrorReference("SetConstraint", "SetConstraint", "TooManyRoleSequencesError")]
     public class TooManyRoleSequencesError : ModelError
     {
     }

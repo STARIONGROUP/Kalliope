@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Inconsistent Frequency Constraint Minimum and Maximum Values")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FrequencyConstraint", propertyName: "FrequencyConstraintMinMaxError")]
+    [ModelErrorReference("FrequencyConstraint", "FrequencyConstraint", "FrequencyConstraintMinMaxError")]
     public class FrequencyConstraintMinMaxError : ModelError
     {
     }

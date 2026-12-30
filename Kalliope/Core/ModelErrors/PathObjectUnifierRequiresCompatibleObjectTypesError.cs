@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("Unified path elements must have compatible object types")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathObjectUnifier", propertyName: "CompatibilityError")]
+    [ModelErrorElement("ObjectUnifierRequiresCompatibleObjectTypesError")]
+    [ModelErrorReference("ObjectUnifier", "PathObjectUnifier", "CompatibilityError")]
     public class PathObjectUnifierRequiresCompatibleObjectTypesError : ModelError
     {
     }

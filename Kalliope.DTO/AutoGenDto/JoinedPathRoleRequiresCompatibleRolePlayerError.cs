@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A joined pathed roles must have a role player that is compatible with the join source, and a start role must be compatible with the root object type
     /// </remarks>
+    [Container(typeName: "PathedRole", propertyName: "JoinCompatibilityError")]
     public partial class JoinedPathRoleRequiresCompatibleRolePlayerError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public JoinedPathRoleRequiresCompatibleRolePlayerError()
         {
         }
- 
     }
 }
 

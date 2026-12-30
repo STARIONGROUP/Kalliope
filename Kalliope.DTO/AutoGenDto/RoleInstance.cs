@@ -56,6 +56,13 @@ namespace Kalliope.DTO
         [Description("The instance of the role player that is used by the role")]
         [Property(name: "ObjectTypeInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance", allowOverride: false, isOverride: false, isDerived: false)]
         public string ObjectTypeInstance { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="PopulationUniquenessError"/>
+        /// </summary>
+        [Description("The error that the role instances with the same value violate a uniqueness constraint")]
+        [Property(name: "PopulationUniquenessError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PopulationUniquenessError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string PopulationUniquenessError { get; set; }
     }
 }
 

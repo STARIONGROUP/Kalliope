@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A joined pathed roles must have a role player that is compatible with the join source, and a start role must be compatible with the root object type")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "PathedRole", propertyName: "JoinCompatibilityError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "JoinCompatibilityError")]
     public class JoinedPathRoleRequiresCompatibleRolePlayerError : ModelError
     {
     }

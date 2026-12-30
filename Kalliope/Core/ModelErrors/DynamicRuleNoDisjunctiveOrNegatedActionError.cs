@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("No Actions Under Disjunction or Negation")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "DynamicRule", propertyName: "NoDisjunctiveOrNegatedActionError")]
+    [ModelErrorReference("DynamicRule", "DynamicRule", "NoDisjunctiveOrNegatedActionError")]
     public class DynamicRuleNoDisjunctiveOrNegatedActionError : ModelError
     {
     }

@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate Recognized Phrases")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("RecognizedPhrase", "RecognizedPhrase", "DuplicateNameError", ContainerElementName = "RecognizedPhrases")]
+    [ModelErrorReference("RecognizedPhrase", "RecognizedPhrase", "DuplicateNameError", ContainerElementName = "Objects")]
     public class RecognizedPhraseDuplicateNameError : DuplicateNameError
     {
     }

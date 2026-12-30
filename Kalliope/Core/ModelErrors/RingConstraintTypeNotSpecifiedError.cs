@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Ring Constraint Type Not Specified")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "RingConstraint", propertyName: "RingConstraintTypeNotSpecifiedError")]
+    [ModelErrorReference("RingConstraint", "RingConstraint", "RingConstraintTypeNotSpecifiedError")]
     public class RingConstraintTypeNotSpecifiedError : ModelError
     {
     }

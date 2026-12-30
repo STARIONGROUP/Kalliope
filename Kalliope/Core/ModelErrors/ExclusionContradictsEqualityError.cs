@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Contradicting Exclusion and Equality Constraints")]
     [Domain(isAbstract: false, general: "ContradictionError")]
+    [ModelErrorReference("ExclusionConstraintThatContradictsWithEquality", "SetComparisonConstraint", "ExclusionContradictsEqualityError", "ContradictionError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("EqualityConstraint", "SetComparisonConstraint", "ExclusionContradictsEqualityError", "ContradictionError", ContainerElementName = "Constraints")]
     public class ExclusionContradictsEqualityError : ContradictionError
     {
     }

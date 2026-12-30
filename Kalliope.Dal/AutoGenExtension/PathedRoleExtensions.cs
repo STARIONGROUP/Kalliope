@@ -126,6 +126,18 @@ namespace Kalliope.Dal
 
             poco.IsNegated = dto.IsNegated;
 
+            if (poco.JoinCompatibilityError != null && poco.JoinCompatibilityError.Id != dto.JoinCompatibilityError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.JoinCompatibilityError.Id);
+                poco.JoinCompatibilityError = null;
+            }
+
+            if (poco.MandatoryOuterJoinError != null && poco.MandatoryOuterJoinError.Id != dto.MandatoryOuterJoinError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.MandatoryOuterJoinError.Id);
+                poco.MandatoryOuterJoinError = null;
+            }
+
             if (poco.MismatchedJoinDynamicStateError != null && poco.MismatchedJoinDynamicStateError.Id != dto.MismatchedJoinDynamicStateError)
             {
                 identifiersOfObjectsToDelete.Add(poco.MismatchedJoinDynamicStateError.Id);
@@ -149,6 +161,12 @@ namespace Kalliope.Dal
             if (poco.Role != null && poco.Role.Id != dto.Role)
             {
                 poco.Role = null;
+            }
+
+            if (poco.SameFactTypeRoleWithoutJoinError != null && poco.SameFactTypeRoleWithoutJoinError.Id != dto.SameFactTypeRoleWithoutJoinError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.SameFactTypeRoleWithoutJoinError.Id);
+                poco.SameFactTypeRoleWithoutJoinError = null;
             }
 
             if (poco.ValueConstraint != null && poco.ValueConstraint.Id != dto.ValueConstraint)
@@ -249,6 +267,16 @@ namespace Kalliope.Dal
                 }
             }
 
+            if (poco.JoinCompatibilityError == null && !string.IsNullOrEmpty(dto.JoinCompatibilityError) && cache.TryGetValue(dto.JoinCompatibilityError, out lazyPoco))
+            {
+                poco.JoinCompatibilityError = (JoinedPathRoleRequiresCompatibleRolePlayerError)lazyPoco.Value;
+            }
+
+            if (poco.MandatoryOuterJoinError == null && !string.IsNullOrEmpty(dto.MandatoryOuterJoinError) && cache.TryGetValue(dto.MandatoryOuterJoinError, out lazyPoco))
+            {
+                poco.MandatoryOuterJoinError = (PathOuterJoinRequiresOptionalRoleError)lazyPoco.Value;
+            }
+
             if (poco.MismatchedJoinDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedJoinDynamicStateError) && cache.TryGetValue(dto.MismatchedJoinDynamicStateError, out lazyPoco))
             {
                 poco.MismatchedJoinDynamicStateError = (MismatchedJoinDynamicStateError)lazyPoco.Value;
@@ -267,6 +295,11 @@ namespace Kalliope.Dal
             if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out lazyPoco))
             {
                 poco.Role = (Role)lazyPoco.Value;
+            }
+
+            if (poco.SameFactTypeRoleWithoutJoinError == null && !string.IsNullOrEmpty(dto.SameFactTypeRoleWithoutJoinError) && cache.TryGetValue(dto.SameFactTypeRoleWithoutJoinError, out lazyPoco))
+            {
+                poco.SameFactTypeRoleWithoutJoinError = (PathSameFactTypeRoleFollowsJoinError)lazyPoco.Value;
             }
 
             if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out lazyPoco))

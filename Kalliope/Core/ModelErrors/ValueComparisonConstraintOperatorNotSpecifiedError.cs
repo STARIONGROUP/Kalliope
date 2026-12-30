@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Value Comparison Operator Not Specified")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ValueComparisonConstraint", propertyName: "OperatorNotSpecifiedError")]
+    [ModelErrorReference("ValueComparisonConstraint", "ValueComparisonConstraint", "OperatorNotSpecifiedError")]
     public class ValueComparisonConstraintOperatorNotSpecifiedError : ModelError
     {
     }

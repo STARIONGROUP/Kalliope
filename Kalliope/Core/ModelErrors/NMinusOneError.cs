@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Insufficient Roles for Internal Uniqueness Constraint")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "UniquenessConstraint", propertyName: "NMinusOneError")]
+    [ModelErrorReference("UniquenessConstraint", "UniquenessConstraint", "NMinusOneError")]
     public class NMinusOneError : ModelError
     {
     }

@@ -51,6 +51,13 @@ namespace Kalliope.DTO
         public string Container { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="DerivedRoleRequiresCompatibleProjectionError"/>
+        /// </summary>
+        [Description("The error that the projected element is not compatible with the derived role")]
+        [Property(name: "IncompatibleProjectionError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DerivedRoleRequiresCompatibleProjectionError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string IncompatibleProjectionError { get; set; }
+
+        /// <summary>
         /// Gets or sets a IsAutomatic
         /// </summary>
         [Description("A value indicating whether the role is automatically projected onto the only matching path node")]

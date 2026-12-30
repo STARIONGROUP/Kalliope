@@ -86,6 +86,9 @@
       <None Update="Data\OwnSchema.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <None Update="Data\ModelErrors.orm">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </None>
       <None Update="Data\SamplePopulation.orm">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>

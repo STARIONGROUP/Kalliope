@@ -28,7 +28,14 @@ namespace Kalliope.Core
     [Description("A path calculation is missing an input for a function parameter")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "CalculatedPathValue", propertyName: "ParameterBindingErrors")]
+    [ModelErrorReference("CalculatedValue", "CalculatedPathValue", "ParameterBindingErrors")]
     public class CalculatedPathValueParameterBindingError : ModelError
     {
+        /// <summary>
+        /// Gets or sets the referenced <see cref="FunctionParameter"/>
+        /// </summary>
+        [Description("The function parameter for which the calculated value has no input")]
+        [Property(name: "Parameter", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FunctionParameter")]
+        public FunctionParameter Parameter { get; set; }
     }
 }

@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Incomplete Subquery Input Parameters")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "PartialSubqueryInputsError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "PartialSubqueryInputsError")]
     public class PartialSubqueryParameterInputsError : ModelError
     {
     }

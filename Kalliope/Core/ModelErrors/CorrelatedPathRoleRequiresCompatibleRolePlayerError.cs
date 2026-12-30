@@ -30,6 +30,7 @@ namespace Kalliope.Core
     [Description("A PathedRole has an explicit correlation with a PathedRole that has an incompatible role player.")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Obsolete("Deprecated, use ObjectUnifierRequiresCompatibleRolePlayersError")]
+    [ModelErrorReference("PathedRole", "PathedRole")]
     public class CorrelatedPathRoleRequiresCompatibleRolePlayerError : ModelError
     {
     }

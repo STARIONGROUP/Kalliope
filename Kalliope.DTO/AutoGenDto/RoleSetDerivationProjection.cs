@@ -53,6 +53,13 @@ namespace Kalliope.DTO
         public string Container { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="PartialRoleSetDerivationProjectionError"/>
+        /// </summary>
+        [Description("The error that there is no projection onto some of the derived roles")]
+        [Property(name: "PartialProjectionError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PartialRoleSetDerivationProjectionError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string PartialProjectionError { get; set; }
+
+        /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="LeadRolePath"/>
         /// </summary>
         [Description("The role path that is projected")]

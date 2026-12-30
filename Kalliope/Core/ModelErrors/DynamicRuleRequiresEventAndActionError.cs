@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Event and Action Required")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "DynamicRule", propertyName: "RequiresEventAndActionError")]
+    [ModelErrorReference("DynamicRule", "DynamicRule", "RequiresEventAndActionError")]
     public class DynamicRuleRequiresEventAndActionError : ModelError
     {
     }

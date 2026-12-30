@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate Readings")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("Reading", "Reading", "DuplicateSignatureError", ContainerElementName = "Readings")]
     public class DuplicateReadingSignatureError : DuplicateNameError
     {
     }

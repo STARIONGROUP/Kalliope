@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Contradicting Exclusion and Mandatory Constraints")]
     [Domain(isAbstract: false, general: "ContradictionError")]
+    [ModelErrorReference("MandatoryConstraint", "MandatoryConstraint", "ExclusionContradictsMandatoryError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("ExclusionConstraint", "ExclusionConstraint", "ExclusionContradictsMandatoryError", ContainerElementName = "Constraints")]
     public class ExclusionContradictsMandatoryError : ContradictionError
     {
     }

@@ -95,6 +95,25 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that the objectifying instance of a fact type instance is removed when only the instance that objectified it is
+        /// synchronized, and that of the other fact type instances is not
+        /// </summary>
+        [Test]
+        public void Verify_that_an_objectifying_instance_is_removed_when_only_that_instance_is_synchronized()
+        {
+            var modelThings = Read("SamplePopulation.orm");
+            var assembler = new Assembler();
+            assembler.Synchronize(modelThings);
+
+            var rating = modelThings.OfType<DTO.EntityTypeInstance>().Single(x => x.Id == "_Rating1");
+            rating.ObjectifiedInstance = null;
+            assembler.Synchronize(new[] { rating });
+
+            Assert.That(((FactTypeInstance)assembler.Cache["_BobRatedLogic"].Value).ObjectifyingInstance, Is.Null);
+            Assert.That(((FactTypeInstance)assembler.Cache["_AnnEnrolledInLogic"].Value).ObjectifyingInstance, Is.SameAs(assembler.Cache["_Enrollment1"].Value));
+        }
+
+        /// <summary>
         /// Verifies that the custom property of an instance is read
         /// </summary>
         /// <param name="identifier">

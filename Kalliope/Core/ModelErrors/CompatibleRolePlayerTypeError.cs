@@ -29,6 +29,8 @@ namespace Kalliope.Core
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "SetComparisonConstraint", propertyName: "CompatibleRolePlayerTypeErrors")]
     [Container(typeName: "SetConstraint", propertyName: "CompatibleRolePlayerTypeError")]
+    [ModelErrorReference("SetComparisonConstraint", "SetComparisonConstraint", "CompatibleRolePlayerTypeErrors")]
+    [ModelErrorReference("SetConstraint", "SetConstraint", "CompatibleRolePlayerTypeError")]
     public class CompatibleRolePlayerTypeError : ModelError
     {
         /// <summary>

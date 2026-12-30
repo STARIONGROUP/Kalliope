@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Cardinality Ranges Overlap")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "CardinalityConstraint", propertyName: "CardinalityRangeOverlapError")]
+    [ModelErrorReference("CardinalityConstraint", "CardinalityConstraint", "CardinalityRangeOverlapError")]
     public class CardinalityRangeOverlapError : ModelError
     {
     }

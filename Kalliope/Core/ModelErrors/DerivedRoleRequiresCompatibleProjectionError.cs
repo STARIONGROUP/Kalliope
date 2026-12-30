@@ -27,6 +27,10 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A role path projection onto a derived role must be of a type that is compatible with the derived role")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "DerivedRoleProjection", propertyName: "IncompatibleProjectionError")]
+    [ModelErrorElement("DerivedFactTypeRoleProjectionCompatibilityError")]
+    [ModelErrorElement("QueryRoleProjectionCompatibilityError")]
+    [ModelErrorReference("DerivedRoleProjection", "DerivedRoleProjection", "IncompatibleProjectionError")]
     public class DerivedRoleRequiresCompatibleProjectionError : ModelError
     {
     }

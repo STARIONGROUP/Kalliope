@@ -21,6 +21,7 @@
 namespace Kalliope.Xml.Readers
 {
     using System.Collections.Generic;
+    using System.Linq;
     using System.Xml;
     using Kalliope.DTO;
 
@@ -30,6 +31,11 @@ namespace Kalliope.Xml.Readers
     /// </summary>
     public class OrmModelXmlReader : OrmNamedElementXmlReader
     {
+        /// <summary>
+        /// The readers of the <see cref="ModelError"/>s, of which the references have to be resolved
+        /// </summary>
+        private readonly List<ModelErrorXmlReader> modelErrorXmlReaders = new List<ModelErrorXmlReader>();
+
         /// <summary>
         /// Initializes a new instance of the <see cref="OrmModelXmlReader"/> class
         /// </summary>
@@ -138,11 +144,7 @@ namespace Kalliope.Xml.Readers
                             }
                             break;
                         case "ModelErrors":
-                            using (var modelErrorsSubtree = reader.ReadSubtree())
-                            {
-                                modelErrorsSubtree.MoveToContent();
-                                this.UnknownContentHandler.HandleChildElements(modelErrorsSubtree);
-                            }
+                            this.ReadModelErrors(ormModel, reader, modelThings);
                             break;
                         case "RecognizedPhrases":
 	                        using (var recognizedPhrasesSubtree = reader.ReadSubtree())
@@ -162,6 +164,61 @@ namespace Kalliope.Xml.Readers
             }
         }
 
+        /// <summary>
+        /// Registers the <see cref="ModelError"/>s on the elements that have the error. This is done after the file has been read,
+        /// because an error can refer to an element that is read after it
+        /// </summary>
+        /// <param name="modelThings">
+        /// The <see cref="ModelThing"/>s that have been read
+        /// </param>
+        public void ResolveModelErrors(List<ModelThing> modelThings)
+        {
+            if (this.modelErrorXmlReaders.Count == 0)
+            {
+                return;
+            }
+
+            var modelThingsById = modelThings
+                .Where(x => x.Id != null)
+                .GroupBy(x => x.Id)
+                .ToDictionary(x => x.Key, x => x.First());
+
+            foreach (var modelErrorXmlReader in this.modelErrorXmlReaders)
+            {
+                modelErrorXmlReader.ResolveReferences(modelThingsById);
+            }
+        }
+
+        /// <summary>
+        /// Reads the <see cref="ModelError"/>s from the .orm file
+        /// </summary>
+        /// <param name="ormModel">
+        /// The subject <see cref="OrmModel"/> that is to be deserialized and is the container of the <see cref="ModelError"/>s
+        /// </param>
+        /// <param name="reader">
+        /// an instance of <see cref="XmlReader"/> used to read the .orm file
+        /// </param>
+        /// <param name="modelThings">
+        /// a list of <see cref="ModelThing"/>s to which the deserialized items are added
+        /// </param>
+        private void ReadModelErrors(OrmModel ormModel, XmlReader reader, List<ModelThing> modelThings)
+        {
+            this.ReadChildElements(reader, element =>
+            {
+                var modelErrorXmlReader = ModelErrorXmlReaderFactory.Create(element.LocalName, this.UnknownContentHandler);
+
+                if (modelErrorXmlReader == null)
+                {
+                    this.UnknownContentHandler.Handle(element);
+                    return;
+                }
+
+                var modelError = modelErrorXmlReader.ReadXml(element, modelThings);
+                modelError.Container = ormModel.Id;
+                ormModel.Errors.Add(modelError.Id);
+                this.modelErrorXmlReaders.Add(modelErrorXmlReader);
+            });
+        }
 
         /// <summary>
         /// Reads <see cref="ObjectType"/>s from the .orm file

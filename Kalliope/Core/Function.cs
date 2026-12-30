@@ -40,7 +40,6 @@ namespace Kalliope.Core
         /// </summary>
         public Function()
         {
-            this.DuplicateNameError = new FunctionDuplicateNameError();
             this.Parameters = new List<FunctionParameter>();
         }
 

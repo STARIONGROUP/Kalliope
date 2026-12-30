@@ -57,6 +57,13 @@ namespace Kalliope.DTO
         [Description("The projections of the role paths onto the roles of the query")]
         [Property(name: "DerivationProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleSetDerivationProjection", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> DerivationProjections { get; set; }
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="RoleProjectedDerivationRequiresProjectionError"/>
+        /// </summary>
+        [Description("The error that the derivation rule has no projection onto the derived roles")]
+        [Property(name: "ProjectionRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleProjectedDerivationRequiresProjectionError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ProjectionRequiredError { get; set; }
     }
 }
 

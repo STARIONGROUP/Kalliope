@@ -101,6 +101,12 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            if (poco.PartialProjectionError != null && poco.PartialProjectionError.Id != dto.PartialProjectionError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.PartialProjectionError.Id);
+                poco.PartialProjectionError = null;
+            }
+
             if (poco.RolePath != null && poco.RolePath.Id != dto.RolePath)
             {
                 poco.RolePath = null;
@@ -181,6 +187,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.PartialProjectionError == null && !string.IsNullOrEmpty(dto.PartialProjectionError) && cache.TryGetValue(dto.PartialProjectionError, out lazyPoco))
+            {
+                poco.PartialProjectionError = (PartialConstraintRoleSequenceJoinPathProjectionError)lazyPoco.Value;
             }
 
             if (poco.RolePath == null && !string.IsNullOrEmpty(dto.RolePath) && cache.TryGetValue(dto.RolePath, out lazyPoco))

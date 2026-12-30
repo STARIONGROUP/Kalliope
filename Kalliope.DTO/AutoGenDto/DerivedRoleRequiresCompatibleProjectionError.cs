@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A role path projection onto a derived role must be of a type that is compatible with the derived role
     /// </remarks>
+    [Container(typeName: "DerivedRoleProjection", propertyName: "IncompatibleProjectionError")]
     public partial class DerivedRoleRequiresCompatibleProjectionError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public DerivedRoleRequiresCompatibleProjectionError()
         {
         }
- 
     }
 }
 

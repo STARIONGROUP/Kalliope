@@ -29,6 +29,8 @@ namespace Kalliope.Core
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Role", propertyName: "DefaultValueOutOfRangeError")]
     [Container(typeName: "ValueType", propertyName: "DefaultValueOutOfRangeError")]
+    [ModelErrorReference("Role", "Role", "DefaultValueOutOfRangeError")]
+    [ModelErrorReference("ValueType", "ValueType", "DefaultValueOutOfRangeError")]
     public class DefaultValueOutOfRangeError : ModelError
     {
     }

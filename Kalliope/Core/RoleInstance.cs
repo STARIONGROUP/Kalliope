@@ -36,5 +36,12 @@ namespace Kalliope.Core
         [Description("The instance of the role player that is used by the role")]
         [Property(name: "ObjectTypeInstance", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ObjectTypeInstance")]
         public ObjectTypeInstance ObjectTypeInstance { get; set; }
+
+        /// <summary>
+        /// Gets or sets the referenced <see cref="PopulationUniquenessError"/>
+        /// </summary>
+        [Description("The error that the role instances with the same value violate a uniqueness constraint")]
+        [Property(name: "PopulationUniquenessError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PopulationUniquenessError")]
+        public PopulationUniquenessError PopulationUniquenessError { get; set; }
     }
 }

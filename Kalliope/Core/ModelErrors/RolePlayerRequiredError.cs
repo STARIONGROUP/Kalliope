@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Role Player Required")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Role", propertyName: "RolePlayerRequiredError")]
+    [ModelErrorReference("Role", "Role", "RolePlayerRequiredError")]
     public class RolePlayerRequiredError : ModelError
     {
     }

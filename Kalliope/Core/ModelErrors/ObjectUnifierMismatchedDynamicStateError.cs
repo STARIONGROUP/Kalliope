@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Correlated Nodes Dynamic State Mismatch")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathObjectUnifier", propertyName: "MismatchedDynamicStateError")]
+    [ModelErrorReference("ObjectUnifier", "PathObjectUnifier", "MismatchedDynamicStateError")]
     public class ObjectUnifierMismatchedDynamicStateError : ModelError
     {
     }

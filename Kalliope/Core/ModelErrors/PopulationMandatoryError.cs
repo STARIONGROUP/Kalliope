@@ -29,6 +29,8 @@ namespace Kalliope.Core
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "MandatoryConstraint", propertyName: "PopulationMandatoryErrors")]
     [Container(typeName: "ObjectTypeInstance", propertyName: "PopulationMandatoryErrors")]
+    [ModelErrorReference("ObjectTypeInstance", "ObjectTypeInstance", "PopulationMandatoryErrors")]
+    [ModelErrorReference("MandatoryConstraint", "MandatoryConstraint", "PopulationMandatoryErrors")]
     public class PopulationMandatoryError : ModelError
     {
     }

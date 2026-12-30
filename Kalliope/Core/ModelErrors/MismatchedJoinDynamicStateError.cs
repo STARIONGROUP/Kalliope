@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Joined Fact Type Dynamic State Mismatch")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "MismatchedJoinDynamicStateError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "MismatchedJoinDynamicStateError")]
     public class MismatchedJoinDynamicStateError : ModelError
     {
     }

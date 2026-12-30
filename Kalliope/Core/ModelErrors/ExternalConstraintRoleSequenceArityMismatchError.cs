@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Constraint Role Sequences with Different Numbers of Roles")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "SetComparisonConstraint", propertyName: "ArityMismatchError")]
+    [ModelErrorReference("Constraint", "SetComparisonConstraint", "ArityMismatchError")]
     public class ExternalConstraintRoleSequenceArityMismatchError : ModelError
     {
     }

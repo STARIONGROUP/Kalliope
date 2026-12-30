@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Sample Population Value Invalid for DataType")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ValueTypeInstance", propertyName: "CompatibleValueTypeInstanceValueError")]
+    [ModelErrorReference("ValueTypeInstance", "ValueTypeInstance", "CompatibleValueTypeInstanceValueError")]
     public class CompatibleValueTypeInstanceValueError : ModelError
     {
     }

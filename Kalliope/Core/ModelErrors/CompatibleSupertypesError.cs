@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Incompatible or Transitive Supertypes")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ObjectType", propertyName: "CompatibleSupertypesError")]
+    [ModelErrorReference("ObjectType", "ObjectType", "CompatibleSupertypesError")]
     public class CompatibleSupertypesError : ModelError
     {
     }

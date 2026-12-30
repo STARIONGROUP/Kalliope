@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// DataType not Specified for ValueType
     /// </remarks>
+    [Container(typeName: "DataTypeUse", propertyName: "DataTypeNotSpecifiedError")]
     public partial class DataTypeNotSpecifiedError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public DataTypeNotSpecifiedError()
         {
         }
- 
     }
 }
 

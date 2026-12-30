@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A constraint role join path projection must be of a type that is compatible with the constrained role
     /// </remarks>
+    [Container(typeName: "ConstraintRoleProjection", propertyName: "IncompatibleProjectionError")]
     public partial class ConstraintRoleRequiresCompatibleJoinPathProjectionError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public ConstraintRoleRequiresCompatibleJoinPathProjectionError()
         {
         }
- 
     }
 }
 

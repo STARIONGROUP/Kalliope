@@ -30,6 +30,7 @@ namespace Kalliope.Core
     [Obsolete("Deprecated, StartRole is no longer used")]
     [Description("A PathedRole with a purpose of StartRole must be the first PathedRole after the path root")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [ModelErrorReference("PathedRole", "PathedRole")]
     public class PathStartRoleFollowsRootObjectTypeError : ModelError
     {
     }

@@ -1,0 +1,63 @@
+﻿// -------------------------------------------------------------------------------------------------
+// <copyright file="ModelErrorXmlReaderFactory.cs" company="Starion Group S.A.">
+//
+//   Copyright 2022-2026 Starion Group S.A.
+//
+//   Licensed under the Apache License, Version 2.0 (the "License");
+//   you may not use this file except in compliance with the License.
+//   You may obtain a copy of the License at
+//
+//       http://www.apache.org/licenses/LICENSE-2.0
+//
+//   Unless required by applicable law or agreed to in writing, software
+//   distributed under the License is distributed on an "AS IS" BASIS,
+//   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//   See the License for the specific language governing permissions and
+//   limitations under the License.
+//
+// </copyright>
+// ------------------------------------------------------------------------------------------------
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------
+
+namespace Kalliope.Xml.Readers
+{
+    /// <summary>
+    /// The purpose of the <see cref="ModelErrorXmlReaderFactory"/> is to create the reader for the XML element of a model error
+    /// </summary>
+    public static class ModelErrorXmlReaderFactory
+    {
+        /// <summary>
+        /// Creates the reader for the XML element of a model error
+        /// </summary>
+        /// <param name="elementName">
+        /// The local name of the XML element
+        /// </param>
+        /// <param name="unknownContentHandler">
+        /// The <see cref="UnknownContentHandler"/> that handles the XML elements that are not supported
+        /// </param>
+        /// <returns>
+        /// The <see cref="ModelErrorXmlReader"/>, or null when the element is not supported
+        /// </returns>
+        public static ModelErrorXmlReader Create(string elementName, UnknownContentHandler unknownContentHandler)
+        {
+            switch (elementName)
+            {
+				{% for modelError in ModelErrors %}
+				{% for elementName in modelError.ElementNames %}
+                case "{{ elementName }}":
+				{% endfor %}
+                    return new {{ modelError.TypeDrop.Name }}XmlReader(unknownContentHandler);
+				{% endfor %}
+                default:
+                    return null;
+            }
+        }
+    }
+}
+
+// ------------------------------------------------------------------------------------------------
+// --------THIS IS AN AUTOMATICALLY GENERATED FILE. ANY MANUAL CHANGES WILL BE OVERWRITTEN!--------
+// ------------------------------------------------------------------------------------------------

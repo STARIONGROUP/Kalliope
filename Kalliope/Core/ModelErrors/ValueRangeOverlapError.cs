@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Value Ranges Overlap")]
     [Domain(isAbstract: false, general: "ValueConstraintError")]
     [Container(typeName: "ValueConstraint", propertyName: "ValueRangeOverlapError")]
+    [ModelErrorReference("ValueConstraint", "ValueConstraint", "ValueRangeOverlapError")]
     public class ValueRangeOverlapError : ValueConstraintError
     {
     }

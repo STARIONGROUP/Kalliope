@@ -60,5 +60,12 @@ namespace Kalliope.Core
         [Description("The value of the referenced element's unique id")]
         [Property(name: "Reference", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "")]
         public string Reference { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="DataTypeNotSpecifiedError"/>
+        /// </summary>
+        [Description("The error that no data type is specified for the value type")]
+        [Property(name: "DataTypeNotSpecifiedError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DataTypeNotSpecifiedError")]
+        public DataTypeNotSpecifiedError DataTypeNotSpecifiedError { get; set; }
     }
 }

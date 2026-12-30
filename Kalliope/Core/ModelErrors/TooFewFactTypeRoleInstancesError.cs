@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Incomplete FactType Sample Population")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FactTypeInstance", propertyName: "TooFewFactTypeRoleInstancesError")]
+    [ModelErrorReference("FactTypeInstance", "FactTypeInstance", "TooFewFactTypeRoleInstancesError")]
     public class TooFewFactTypeRoleInstancesError : ModelError
     {
     }

@@ -93,6 +93,12 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            if (poco.IncompatibleProjectionError != null && poco.IncompatibleProjectionError.Id != dto.IncompatibleProjectionError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.IncompatibleProjectionError.Id);
+                poco.IncompatibleProjectionError = null;
+            }
+
             poco.IsAutomatic = dto.IsAutomatic;
 
             if (poco.ProjectedFromCalculatedValue != null && poco.ProjectedFromCalculatedValue.Id != dto.ProjectedFromCalculatedValue)
@@ -186,6 +192,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.IncompatibleProjectionError == null && !string.IsNullOrEmpty(dto.IncompatibleProjectionError) && cache.TryGetValue(dto.IncompatibleProjectionError, out lazyPoco))
+            {
+                poco.IncompatibleProjectionError = (DerivedRoleRequiresCompatibleProjectionError)lazyPoco.Value;
             }
 
             if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out lazyPoco))

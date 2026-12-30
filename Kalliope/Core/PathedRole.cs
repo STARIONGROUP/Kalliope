@@ -129,5 +129,26 @@ namespace Kalliope.Core
         [Description("")]
         [Property(name: "DynamicObjectificationAddRequiresLinkFactTypesError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "DynamicObjectificationAddRequiresLinkFactTypesError")]
         public DynamicObjectificationAddRequiresLinkFactTypesError DynamicObjectificationAddRequiresLinkFactTypesError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="JoinedPathRoleRequiresCompatibleRolePlayerError"/>
+        /// </summary>
+        [Description("The error that the role player is not compatible with the role player of the previous role in the path")]
+        [Property(name: "JoinCompatibilityError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "JoinedPathRoleRequiresCompatibleRolePlayerError")]
+        public JoinedPathRoleRequiresCompatibleRolePlayerError JoinCompatibilityError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="PathOuterJoinRequiresOptionalRoleError"/>
+        /// </summary>
+        [Description("The error that an outer join is used with a role that is mandatory")]
+        [Property(name: "MandatoryOuterJoinError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathOuterJoinRequiresOptionalRoleError")]
+        public PathOuterJoinRequiresOptionalRoleError MandatoryOuterJoinError { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="PathSameFactTypeRoleFollowsJoinError"/>
+        /// </summary>
+        [Description("The error that a role with the purpose SameFactType does not follow an entry into the fact type")]
+        [Property(name: "SameFactTypeRoleWithoutJoinError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PathSameFactTypeRoleFollowsJoinError")]
+        public PathSameFactTypeRoleFollowsJoinError SameFactTypeRoleWithoutJoinError { get; set; }
     }
 }

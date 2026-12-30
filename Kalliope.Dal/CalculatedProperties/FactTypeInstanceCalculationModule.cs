@@ -40,13 +40,15 @@ namespace Kalliope.Dal.CalculatedProperties
         /// </param>
         public void CalculateProperties(ConcurrentDictionary<string, Lazy<ModelThing>> cache)
         {
-            var objectifyingInstances = cache
-                .Values
-                .Select(x => x.Value)
-                .OfType<ObjectTypeInstance>()
-                .Where(x => x.ObjectifiedInstance != null);
+            var modelThings = cache.Values.Select(x => x.Value).ToList();
 
-            foreach (var objectifyingInstance in objectifyingInstances)
+            // a reference that was set by an earlier synchronization may no longer apply, also when the object that has it is not synchronized
+            foreach (var factTypeInstance in modelThings.OfType<FactTypeInstance>())
+            {
+                factTypeInstance.ObjectifyingInstance = null;
+            }
+
+            foreach (var objectifyingInstance in modelThings.OfType<ObjectTypeInstance>().Where(x => x.ObjectifiedInstance != null))
             {
                 objectifyingInstance.ObjectifiedInstance.ObjectifyingInstance = objectifyingInstance;
             }

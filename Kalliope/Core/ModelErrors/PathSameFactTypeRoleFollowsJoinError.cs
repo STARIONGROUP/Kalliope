@@ -28,6 +28,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A role in a fact type was used without a join role entering that fact type, or a role from a single fact type was used multiple times without an intermediate join")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "PathedRole", propertyName: "SameFactTypeRoleWithoutJoinError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "SameFactTypeRoleWithoutJoinError")]
     public class PathSameFactTypeRoleFollowsJoinError : ModelError
     {
     }

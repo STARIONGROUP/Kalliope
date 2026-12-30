@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Represent Frequency Constraint of Exactly One as Uniqueneness")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FrequencyConstraint", propertyName: "FrequencyConstraintExactlyOneError")]
+    [ModelErrorReference("FrequencyConstraint", "FrequencyConstraint", "FrequencyConstraintExactlyOneError")]
     public class FrequencyConstraintExactlyOneError : ModelError
     {
     }

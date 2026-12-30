@@ -26,7 +26,9 @@ namespace Kalliope.Core
     /// Duplicate Group Names
     /// </summary>
     [Description("Duplicate Group Names")]
-    [Domain(isAbstract: true, general: "ModelErrorCategory")]
+    [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorElement("GroupDuplicateNameError")]
+    [ModelErrorReference("Group", "ElementGrouping", "DuplicateNameError", ContainerElementName = "Groups")]
     public class ElementGroupingDuplicateNameError : DuplicateNameError
     {
     }

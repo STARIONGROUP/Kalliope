@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A role in a fact type was used without a join role entering that fact type, or a role from a single fact type was used multiple times without an intermediate join
     /// </remarks>
+    [Container(typeName: "PathedRole", propertyName: "SameFactTypeRoleWithoutJoinError")]
     public partial class PathSameFactTypeRoleFollowsJoinError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public PathSameFactTypeRoleFollowsJoinError()
         {
         }
- 
     }
 }
 

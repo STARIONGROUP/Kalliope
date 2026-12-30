@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("FactType Requires Reading")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FactType", propertyName: "ReadingRequiredError")]
+    [ModelErrorReference("Fact", "FactType", "ReadingRequiredError")]
     public class FactTypeRequiresReadingError : ModelError
     {
     }

@@ -1,38 +1,10 @@
-2006-04/ORMCore | Constraints/EqualityConstraint | unread 2 of 9
-2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithEquality | unread 2 of 2
-2006-04/ORMCore | Constraints/ExclusionConstraintThatContradictsWithSubset | unread 2 of 2
-2006-04/ORMCore | Constraints/SubsetConstraint | unread 2 of 34
-2006-04/ORMCore | DataTypeNotSpecifiedError/ConceptualDataType | unread 6 of 6
-2006-04/ORMCore | EntityTypeRequiresReferenceSchemeError/EntityType | unread 9 of 9
-2006-04/ORMCore | ExternalConstraintRoleSequenceArityMismatchError/Constraint | unread 1 of 1
-2006-04/ORMCore | FactTypeRequiresInternalUniquenessConstraintError/Fact | unread 6 of 6
-2006-04/ORMCore | FactTypeRequiresReadingError/Fact | unread 5 of 5
-2006-04/ORMCore | FrequencyConstraintContradictsInternalUniquenessConstraintError/Fact | unread 1 of 1
-2006-04/ORMCore | FrequencyConstraintContradictsInternalUniquenessConstraintError/FrequencyConstraint | unread 1 of 1
-2006-04/ORMCore | FrequencyConstraintMinMaxError/FrequencyConstraint | unread 6 of 6
-2006-04/ORMCore | ImplicationError/SetConstraint | unread 3 of 3
-2006-04/ORMCore | ImpliedInternalUniquenessConstraintError/Fact | unread 3 of 3
-2006-04/ORMCore | JoinPathRequiredError/ConstraintRoleSequence | unread 2 of 2
-2006-04/ORMCore | ModelErrors/DataTypeNotSpecifiedError | unread 6 of 6
-2006-04/ORMCore | ModelErrors/EntityTypeRequiresReferenceSchemeError | unread 9 of 9
-2006-04/ORMCore | ModelErrors/ExclusionContradictsEqualityError | unread 2 of 2
-2006-04/ORMCore | ModelErrors/ExclusionContradictsSubsetError | unread 2 of 2
-2006-04/ORMCore | ModelErrors/ExternalConstraintRoleSequenceArityMismatchError | unread 1 of 1
-2006-04/ORMCore | ModelErrors/FactTypeRequiresInternalUniquenessConstraintError | unread 6 of 6
-2006-04/ORMCore | ModelErrors/FactTypeRequiresReadingError | unread 5 of 5
-2006-04/ORMCore | ModelErrors/FrequencyConstraintContradictsInternalUniquenessConstraintError | unread 1 of 1
-2006-04/ORMCore | ModelErrors/FrequencyConstraintMinMaxError | unread 6 of 6
-2006-04/ORMCore | ModelErrors/ImplicationError | unread 3 of 3
-2006-04/ORMCore | ModelErrors/ImpliedInternalUniquenessConstraintError | unread 3 of 3
-2006-04/ORMCore | ModelErrors/JoinPathRequiredError | unread 2 of 2
-2006-04/ORMCore | ModelErrors/NMinusOneError | unread 6 of 6
-2006-04/ORMCore | ModelErrors/RolePlayerRequiredError | unread 2 of 2
-2006-04/ORMCore | ModelErrors/ValueTypeDetachedError | unread 3 of 3
-2006-04/ORMCore | NMinusOneError/UniquenessConstraint | unread 6 of 6
+2006-04/ORMCore | (root)/Grouping | unread 1 of 1
+2006-04/ORMCore | CalculatedPathValueParameterBindingError/CalculatedValue @id | unread 1 of 1
+2006-04/ORMCore | GroupMembershipContradictionError/Group @id | unread 1 of 1
+2006-04/ORMCore | Grouping/ORMModel | unread 1 of 1
+2006-04/ORMCore | Groups/Group | unread 2 of 4
 2006-04/ORMCore | Objects/EntityType @InvalidAfterExtensions | unread 1 of 1
 2006-04/ORMCore | Objects/EntityType @InvalidAfterOther | unread 1 of 1
-2006-04/ORMCore | RolePlayerRequiredError/Role | unread 2 of 2
-2006-04/ORMCore | ValueTypeDetachedError/ValueConstraint | unread 3 of 3
 2007-11/RelationalView | (root)/RelationalDiagram | unread 10 of 10
 2007-11/RelationalView | RelationalDiagram/TableShape | unread 119 of 119
 2008-11/DiagramDisplay | (root)/DiagramDisplay | unread 5 of 5

@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("EntityType with Compound Preferred Identifier Requires Mandatory Constraint")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ObjectType", propertyName: "PreferredIdentifierRequiresMandatoryError")]
+    [ModelErrorReference("ObjectType", "ObjectType", "PreferredIdentifierRequiresMandatoryError")]
     public class PreferredIdentifierRequiresMandatoryError : ModelError
     {
     }
