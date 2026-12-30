@@ -64,7 +64,7 @@ namespace Kalliope.Xml.Tests.Corpus
         private static readonly HashSet<string> TextElementNames = new HashSet<string> { "Text", "Data", "Body", "CustomFormatString" };
 
         /// <summary>
-        /// The number of occurrences that were reported as skipped, per element kind
+        /// The number of occurrences that were reported as skipped or as out of scope, per element kind
         /// </summary>
         private readonly ConcurrentDictionary<string, int> skippedCounters = new ConcurrentDictionary<string, int>();
 
@@ -122,7 +122,7 @@ namespace Kalliope.Xml.Tests.Corpus
         }
 
         /// <summary>
-        /// Gets the content that the readers reported as skipped in the files that could be read,
+        /// Gets the content that the readers reported as skipped or as out of scope in the files that could be read,
         /// one line per element kind, ordered. Elements inside a skipped element are not included
         /// </summary>
         public IReadOnlyList<string> SkippedContent
@@ -130,7 +130,7 @@ namespace Kalliope.Xml.Tests.Corpus
             get
             {
                 return this.skippedCounters
-                    .Select(x => $"{x.Key} | skipped {x.Value}")
+                    .Select(x => $"{x.Key} {x.Value}")
                     .OrderBy(x => x, StringComparer.Ordinal)
                     .ToList();
             }
@@ -274,8 +274,9 @@ namespace Kalliope.Xml.Tests.Corpus
             var document = XDocument.Load(path, LoadOptions.SetLineInfo);
 
             var skippedElements = new HashSet<(int Line, int Position)>(skippedElementLogger.SkippedElements.Select(x => (x.Line, x.Position)));
+            var outOfScopeElements = new HashSet<(int Line, int Position)>(skippedElementLogger.OutOfScopeElements.Select(x => (x.Line, x.Position)));
 
-            this.CollectUnnoticedElements(document.Root, inspectedElements, skippedElements, relativePath);
+            this.CollectUnnoticedElements(document.Root, inspectedElements, skippedElements, outOfScopeElements, relativePath);
 
             foreach (var element in document.Root.Descendants())
             {
@@ -323,10 +324,13 @@ namespace Kalliope.Xml.Tests.Corpus
         /// <param name="skippedElements">
         /// The (line, position) of the elements that were reported as skipped
         /// </param>
+        /// <param name="outOfScopeElements">
+        /// The (line, position) of the elements that were skipped because they are not in the scope of Kalliope
+        /// </param>
         /// <param name="relativePath">
         /// The path of the .orm file as used in the report
         /// </param>
-        private void CollectUnnoticedElements(XElement parent, HashSet<(int Line, int Position)> inspectedElements, HashSet<(int Line, int Position)> skippedElements, string relativePath)
+        private void CollectUnnoticedElements(XElement parent, HashSet<(int Line, int Position)> inspectedElements, HashSet<(int Line, int Position)> skippedElements, HashSet<(int Line, int Position)> outOfScopeElements, string relativePath)
         {
             foreach (var element in parent.Elements())
             {
@@ -335,7 +339,13 @@ namespace Kalliope.Xml.Tests.Corpus
 
                 if (skippedElements.Contains(position))
                 {
-                    this.skippedCounters.AddOrUpdate(QueryElementKey(element), 1, (key, count) => count + 1);
+                    this.skippedCounters.AddOrUpdate($"{QueryElementKey(element)} | skipped", 1, (key, count) => count + 1);
+                    continue;
+                }
+
+                if (outOfScopeElements.Contains(position))
+                {
+                    this.skippedCounters.AddOrUpdate($"{QueryElementKey(element)} | out of scope", 1, (key, count) => count + 1);
                     continue;
                 }
 
@@ -345,7 +355,7 @@ namespace Kalliope.Xml.Tests.Corpus
                     continue;
                 }
 
-                this.CollectUnnoticedElements(element, inspectedElements, skippedElements, relativePath);
+                this.CollectUnnoticedElements(element, inspectedElements, skippedElements, outOfScopeElements, relativePath);
             }
         }
 
@@ -391,7 +401,7 @@ namespace Kalliope.Xml.Tests.Corpus
                 }
             }
 
-            var skippedElements = new HashSet<(int Line, int Position)>(skippedElementLogger.SkippedElements.Select(x => (x.Line, x.Position)));
+            var skippedElements = new HashSet<(int Line, int Position)>(skippedElementLogger.SkippedElements.Concat(skippedElementLogger.OutOfScopeElements).Select(x => (x.Line, x.Position)));
 
             this.CollectUnreportedUnknownContent(XDocument.Parse(xml, LoadOptions.SetLineInfo).Root, skippedElements);
         }
