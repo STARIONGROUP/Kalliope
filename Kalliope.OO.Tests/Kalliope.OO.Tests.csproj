@@ -29,6 +29,12 @@
     <None Include="..\Kalliope.Xml.Tests\Data\NORMA\TestSuites\RelationalTests\FullRegeneration\Tests.Test5.Compare.orm" Link="Data\Tests.Test5.Compare.orm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="..\Kalliope.Xml.Tests\Data\DynamicRulesAndDefaults.orm" Link="Data\DynamicRulesAndDefaults.orm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Kalliope.Xml.Tests\Data\HandMade.orm" Link="Data\HandMade.orm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Data\Bird Identification.orm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

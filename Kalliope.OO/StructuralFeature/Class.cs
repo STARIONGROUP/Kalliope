@@ -23,6 +23,7 @@ namespace Kalliope.OO.StructuralFeature
     using System.Collections.Generic;
     using System.Linq;
 
+    using Kalliope.Common;
     using Kalliope.Core;
     using Kalliope.CustomProperties;
     using Kalliope.OO.Extensions;
@@ -324,6 +325,11 @@ namespace Kalliope.OO.StructuralFeature
                     }
                     else
                     {
+                        if (this.TryAddUnaryProperty(playedRole))
+                        {
+                            result = true;
+                        }
+
                         var impliedFactType =
                             this.OrmModel.FactTypes
                                 .OfType<ImpliedFactType>()
@@ -441,6 +447,30 @@ namespace Kalliope.OO.StructuralFeature
                     .Single();
 
             this.SubObjectTypes.Add(subTypeRole.RolePlayer);
+        }
+
+        /// <summary>
+        /// Adds a <see cref="UnaryProperty"/> when a <see cref="Role"/> is the only one of its <see cref="FactType"/>. The negation of a
+        /// unary <see cref="FactType"/> has no property, because it is the value false of the property of the positive one
+        /// </summary>
+        /// <param name="playedRole">
+        /// The <see cref="Role"/> that is played by the <see cref="ObjectType"/>
+        /// </param>
+        /// <returns>
+        /// true when the property is added
+        /// </returns>
+        private bool TryAddUnaryProperty(Role playedRole)
+        {
+            var factType = this.OrmModel.FactTypes.FirstOrDefault(x => x.Roles.Contains(playedRole));
+
+            if (factType == null || factType.Roles.Count != 1 || factType.UnaryPattern is UnaryValuePattern.NotUnary or UnaryValuePattern.Negation)
+            {
+                return false;
+            }
+
+            this.UnfilteredProperties.Add(new UnaryProperty(this.OrmModel, this, playedRole, this.GeneratorSettings));
+
+            return true;
         }
 
         /// <summary>
