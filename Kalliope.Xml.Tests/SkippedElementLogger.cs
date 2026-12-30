@@ -39,6 +39,12 @@ namespace Kalliope.Xml.Tests
         public List<(string Name, int Line, int Position)> SkippedElements { get; } = new List<(string Name, int Line, int Position)>();
 
         /// <summary>
+        /// Gets the name, line and position of each element that was logged at the debug level because it is not in the scope of Kalliope,
+        /// in the order of logging
+        /// </summary>
+        public List<(string Name, int Line, int Position)> OutOfScopeElements { get; } = new List<(string Name, int Line, int Position)>();
+
+        /// <summary>
         /// Gets the element name, attribute name and value of each attribute value that was logged as a warning, in the order of logging
         /// </summary>
         public List<(string Element, string Attribute, string Value)> IgnoredValues { get; } = new List<(string Element, string Attribute, string Value)>();
@@ -75,8 +81,8 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Adds the element that the log entry reports as skipped to the <see cref="SkippedElements"/>, or the attribute value
-        /// that it reports as ignored to the <see cref="IgnoredValues"/>
+        /// Adds the element that the log entry reports as skipped to the <see cref="SkippedElements"/> or, when it is logged at the debug
+        /// level, to the <see cref="OutOfScopeElements"/>, or the attribute value that it reports as ignored to the <see cref="IgnoredValues"/>
         /// </summary>
         /// <typeparam name="TState">
         /// The type of the state
@@ -98,7 +104,7 @@ namespace Kalliope.Xml.Tests
         /// </param>
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
         {
-            if (logLevel != LogLevel.Warning)
+            if (logLevel != LogLevel.Warning && logLevel != LogLevel.Debug)
             {
                 return;
             }
@@ -111,7 +117,8 @@ namespace Kalliope.Xml.Tests
                 return;
             }
 
-            this.SkippedElements.Add(((string)values["ElementName"], (int)values["LineNumber"], (int)values["LinePosition"]));
+            var elements = logLevel == LogLevel.Debug ? this.OutOfScopeElements : this.SkippedElements;
+            elements.Add(((string)values["ElementName"], (int)values["LineNumber"], (int)values["LinePosition"]));
         }
     }
 }

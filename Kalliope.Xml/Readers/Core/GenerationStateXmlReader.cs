@@ -60,7 +60,27 @@ namespace Kalliope.Xml.Readers
 
             generationState.Id = reader.GetAttribute("id");
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadChildElements(reader, this.ReadElement);
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="GenerationState"/>. The generation settings are those of the abstraction
+        /// model and the relational model, which are not in the scope of Kalliope
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        private void ReadElement(XmlReader reader)
+        {
+            switch (reader.LocalName)
+            {
+                case "GenerationSettings":
+                    this.UnknownContentHandler.HandleChildElements(reader);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

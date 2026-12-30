@@ -76,7 +76,27 @@ namespace Kalliope.Xml.Readers
                 nameGenerator.UserDefinedMaximum = XmlConvert.ToInt32(userDefinedMaximum);
             }
 
-            this.UnknownContentHandler.HandleChildElements(reader);
+            this.ReadChildElements(reader, this.ReadElement);
+        }
+
+        /// <summary>
+        /// Reads a child element of a <see cref="NameGenerator"/>. The refinements are the settings for the names in the
+        /// relational model, which are not in the scope of Kalliope
+        /// </summary>
+        /// <param name="reader">
+        /// The <see cref="XmlReader"/> that is positioned on the start of the element
+        /// </param>
+        private void ReadElement(XmlReader reader)
+        {
+            switch (reader.LocalName)
+            {
+                case "Refinements":
+                    this.UnknownContentHandler.HandleChildElements(reader);
+                    break;
+                default:
+                    this.UnknownContentHandler.Handle(reader);
+                    break;
+            }
         }
     }
 }

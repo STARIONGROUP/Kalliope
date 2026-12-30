@@ -69,7 +69,8 @@ namespace Kalliope.Xml
         /// <see cref="NotSupportedException"/> is thrown, when false they are skipped and logged as a warning
         /// </summary>
         /// <remarks>
-        /// The default value is false
+        /// The default value is false. The abstraction model, the relational model and the diagram display that NORMA writes are not in the
+        /// scope of Kalliope. They are skipped without a warning or an exception, whatever the value is
         /// </remarks>
         public bool Strict { get; set; }
 

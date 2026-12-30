@@ -29,10 +29,41 @@ namespace Kalliope.Xml.Readers
 
     /// <summary>
     /// The purpose of the <see cref="UnknownContentHandler"/> is to handle the XML elements and attribute values that are
-    /// not supported by the readers in one way: they are skipped and logged, or, when strict, an exception is thrown
+    /// not supported by the readers in one way: they are skipped and logged, or, when strict, an exception is thrown. The sections of
+    /// NORMA that Kalliope does not read on purpose are skipped without a warning, also when strict
     /// </summary>
     public class UnknownContentHandler
     {
+        /// <summary>
+        /// The XML namespace of the abstraction model
+        /// </summary>
+        private const string AbstractionModelNamespace = "http://schemas.neumont.edu/ORM/Abstraction/2007-06/Core";
+
+        /// <summary>
+        /// The XML namespace of the bridge between the ORM model and the abstraction model
+        /// </summary>
+        private const string AbstractionBridgeNamespace = "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMToORMAbstraction";
+
+        /// <summary>
+        /// The XML namespace of the bridge between the abstraction model and the relational model
+        /// </summary>
+        private const string RelationalBridgeNamespace = "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase";
+
+        /// <summary>
+        /// The XML namespace of the relational model
+        /// </summary>
+        private const string RelationalModelNamespace = "http://schemas.neumont.edu/ORM/Relational/2007-06/ConceptualDatabase";
+
+        /// <summary>
+        /// The XML namespace of the diagram of the relational model
+        /// </summary>
+        private const string RelationalViewNamespace = "http://schemas.neumont.edu/ORM/2007-11/RelationalView";
+
+        /// <summary>
+        /// The XML namespace of the display of the diagrams in the NORMA application
+        /// </summary>
+        private const string DiagramDisplayNamespace = "http://schemas.neumont.edu/ORM/2008-11/DiagramDisplay";
+
         /// <summary>
         /// The <see cref="ILogger"/> used to log the elements and attribute values that are skipped
         /// </summary>
@@ -59,14 +90,15 @@ namespace Kalliope.Xml.Readers
         public bool Strict { get; }
 
         /// <summary>
-        /// Handles the element on which the <see cref="XmlReader"/> is positioned, which is not supported
+        /// Handles the element on which the <see cref="XmlReader"/> is positioned, which is not supported. An element that is not in the
+        /// scope of Kalliope, see <see cref="IsOutOfScope"/>, is skipped and only logged at the debug level
         /// </summary>
         /// <param name="reader">
         /// The <see cref="XmlReader"/> that is positioned on the start of the element. When the element is skipped, the
         /// reader is positioned on the end of the element, so that the next read moves to the content that follows it
         /// </param>
         /// <exception cref="NotSupportedException">
-        /// thrown when <see cref="Strict"/> is true
+        /// thrown when <see cref="Strict"/> is true and the element is in the scope of Kalliope
         /// </exception>
         public void Handle(XmlReader reader)
         {
@@ -79,6 +111,14 @@ namespace Kalliope.Xml.Readers
             var lineNumber = lineInfo?.LineNumber ?? 0;
             var linePosition = lineInfo?.LinePosition ?? 0;
 
+            if (IsOutOfScope(reader.NamespaceURI))
+            {
+                this.logger.LogDebug("The {ElementName} element at line {LineNumber}, position {LinePosition} is not in the scope of Kalliope and is skipped", reader.Name, lineNumber, linePosition);
+
+                reader.RunToEndOfSubtree();
+                return;
+            }
+
             if (this.Strict)
             {
                 throw new NotSupportedException($"The {reader.Name} element at line {lineNumber}, position {linePosition} is not supported");
@@ -87,6 +127,33 @@ namespace Kalliope.Xml.Readers
             this.logger.LogWarning("The {ElementName} element at line {LineNumber}, position {LinePosition} is not supported and is skipped", reader.Name, lineNumber, linePosition);
 
             reader.RunToEndOfSubtree();
+        }
+
+        /// <summary>
+        /// Queries whether the elements in an XML namespace are not in the scope of Kalliope: the abstraction model and the relational
+        /// model that NORMA derives from the ORM model, the settings of that derivation, and the display of the diagrams in the
+        /// NORMA application
+        /// </summary>
+        /// <param name="namespaceUri">
+        /// The XML namespace
+        /// </param>
+        /// <returns>
+        /// true when the elements are not in the scope of Kalliope
+        /// </returns>
+        private static bool IsOutOfScope(string namespaceUri)
+        {
+            switch (namespaceUri)
+            {
+                case AbstractionModelNamespace:
+                case AbstractionBridgeNamespace:
+                case RelationalBridgeNamespace:
+                case RelationalModelNamespace:
+                case RelationalViewNamespace:
+                case DiagramDisplayNamespace:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>

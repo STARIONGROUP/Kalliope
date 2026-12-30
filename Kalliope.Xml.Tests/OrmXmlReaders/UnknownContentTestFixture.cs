@@ -141,6 +141,51 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
+        /// Verifies that the sections that NORMA derives from the ORM model are skipped with all their content, without a warning and
+        /// also when the reader is strict, and that the content after them is read
+        /// </summary>
+        /// <param name="content">
+        /// The XML content of the root element that is placed before an ORM diagram, in which x is the prefix of the section
+        /// </param>
+        /// <param name="namespaceUri">
+        /// The XML namespace of the section
+        /// </param>
+        [TestCase("<x:model xmlns:x=\"{0}\"><x:conceptTypes/></x:model>", "http://schemas.neumont.edu/ORM/Abstraction/2007-06/Core")]
+        [TestCase("<x:Bridge xmlns:x=\"{0}\"/>", "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMToORMAbstraction")]
+        [TestCase("<x:MappingCustomization xmlns:x=\"{0}\"/>", "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase")]
+        [TestCase("<x:Catalog xmlns:x=\"{0}\"><Unknown/></x:Catalog>", "http://schemas.neumont.edu/ORM/Relational/2007-06/ConceptualDatabase")]
+        [TestCase("<x:RelationalDiagram xmlns:x=\"{0}\"/>", "http://schemas.neumont.edu/ORM/2007-11/RelationalView")]
+        [TestCase("<x:DiagramDisplay xmlns:x=\"{0}\"/>", "http://schemas.neumont.edu/ORM/2008-11/DiagramDisplay")]
+        [TestCase("<orm:GenerationState id=\"_G\"><orm:GenerationSettings><x:SchemaGenerationSetting xmlns:x=\"{0}\"/></orm:GenerationSettings></orm:GenerationState>", "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase")]
+        [TestCase("<orm:NameGenerator id=\"_N\"><orm:Refinements><x:RelationalNameGenerator xmlns:x=\"{0}\"/></orm:Refinements></orm:NameGenerator>", "http://schemas.neumont.edu/ORM/Bridge/2007-06/ORMAbstractionToConceptualDatabase")]
+        public void Verify_that_a_section_that_is_not_in_scope_is_skipped_without_a_warning(string content, string namespaceUri)
+        {
+            this.ormXmlReader.Strict = true;
+
+            var modelThings = this.ReadRoot(content.Replace("{0}", namespaceUri) + "<orm:ORMDiagram id=\"_DIAGRAM\"/>");
+
+            Assert.That(modelThings.OfType<OrmDiagram>().Single().Id, Is.EqualTo("_DIAGRAM"));
+            Assert.That(this.logger.SkippedElements, Is.Empty);
+            Assert.That(this.logger.OutOfScopeElements, Has.Count.EqualTo(1));
+        }
+
+        /// <summary>
+        /// Verifies that a model with a relational model, as NORMA saves it, can be read when the reader is strict
+        /// </summary>
+        [Test]
+        public void Verify_that_a_file_with_a_relational_model_is_read_when_the_reader_is_strict()
+        {
+            var path = Path.Combine(TestContext.CurrentContext.TestDirectory, "Data", "NORMA", "TestSuites", "RelationalTests", "FullRegeneration", "Tests.Test5.Compare.orm");
+            this.ormXmlReader.Strict = true;
+
+            var modelThings = this.ormXmlReader.Read(path).ToList();
+
+            Assert.That(modelThings.OfType<EntityType>(), Is.Not.Empty);
+            Assert.That(this.logger.SkippedElements, Is.Empty);
+            Assert.That(this.logger.OutOfScopeElements.Select(x => x.Name), Does.Contain("rcd:Catalog"));
+        }
+
+        /// <summary>
         /// Verifies that an unknown element is logged when it directly follows a text element, without whitespace
         /// </summary>
         [Test]
@@ -212,6 +257,10 @@ namespace Kalliope.Xml.Tests
         [TestCase("<orm:ORMModel id=\"_M\"><orm:Extensions><orm:CustomProperty id=\"_C\"><orm:Definition ref=\"_D\"><orm:Unknown/></orm:Definition></orm:CustomProperty></orm:Extensions></orm:ORMModel>")]
         [TestCase("<orm:DisplayState id=\"_D\"><orm:Unknown/></orm:DisplayState>")]
         [TestCase("<orm:Grouping id=\"_S\"><orm:Unknown/></orm:Grouping>")]
+        [TestCase("<orm:GenerationState id=\"_G\"><orm:Unknown/></orm:GenerationState>")]
+        [TestCase("<orm:GenerationState id=\"_G\"><orm:GenerationSettings><orm:Unknown/></orm:GenerationSettings></orm:GenerationState>")]
+        [TestCase("<orm:NameGenerator id=\"_N\"><orm:Unknown/></orm:NameGenerator>")]
+        [TestCase("<orm:NameGenerator id=\"_N\"><orm:Refinements><orm:Unknown/></orm:Refinements></orm:NameGenerator>")]
         [TestCase("<orm:Grouping id=\"_S\"><orm:Groups><orm:Group id=\"_G\" Name=\"\"><orm:NestedGroups><orm:Unknown/></orm:NestedGroups></orm:Group></orm:Groups></orm:Grouping>")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:Unknown/></orm:ElementOrganizations>")]
         [TestCase("<orm:ElementOrganizations id=\"_O\"><orm:Hierarchies><orm:Hierarchy id=\"_H\"><orm:ObjectTypes><orm:ObjectType id=\"_A\"><orm:HierarchyChildren><orm:HierarchyChild id=\"_C\"><orm:Unknown/></orm:HierarchyChild></orm:HierarchyChildren></orm:ObjectType></orm:ObjectTypes></orm:Hierarchy></orm:Hierarchies></orm:ElementOrganizations>")]

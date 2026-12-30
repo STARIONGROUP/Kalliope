@@ -1,13 +1,14 @@
-2006-04/ORMCore | GenerationState/GenerationSettings | skipped 28
-2006-04/ORMCore | NameGenerator/Refinements | skipped 37
 2006-04/ORMDiagram | ORMDiagram/Unknown | skipped 1
-2007-11/RelationalView | (root)/RelationalDiagram | skipped 10
-2008-11/DiagramDisplay | (root)/DiagramDisplay | skipped 5
-Abstraction/2007-06/Core | (root)/model | skipped 28
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/Bridge | skipped 28
-Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/MappingCustomization | skipped 8
-Bridge/2007-06/ORMToORMAbstraction | (root)/Bridge | skipped 28
-Relational/2007-06/ConceptualDatabase | (root)/Catalog | skipped 28
+2007-11/RelationalView | (root)/RelationalDiagram | out of scope 10
+2008-11/DiagramDisplay | (root)/DiagramDisplay | out of scope 5
+Abstraction/2007-06/Core | (root)/model | out of scope 28
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/Bridge | out of scope 28
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | (root)/MappingCustomization | out of scope 8
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | GenerationSettings/SchemaGenerationSetting | out of scope 28
+Bridge/2007-06/ORMAbstractionToConceptualDatabase | Refinements/RelationalNameGenerator | out of scope 37
+Bridge/2007-06/ORMToORMAbstraction | (root)/Bridge | out of scope 28
+Bridge/2007-06/ORMToORMAbstraction | GenerationSettings/AbstractionModelGenerationSetting | out of scope 28
+Relational/2007-06/ConceptualDatabase | (root)/Catalog | out of scope 28
 http://example.org/extension | (root)/Data | skipped 1
 http://example.org/extension | Extensions/Data | skipped 1
 http://example.org/extension | Objects/Other | skipped 1
