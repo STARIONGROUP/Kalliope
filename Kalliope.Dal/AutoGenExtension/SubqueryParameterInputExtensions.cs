@@ -160,66 +160,110 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.IncompatibleInputError == null && !string.IsNullOrEmpty(dto.IncompatibleInputError) && cache.TryGetValue(dto.IncompatibleInputError, out var lazyIncompatibleInputError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.IncompatibleInputError = (SubqueryParameterInputCompatibilityError)lazyIncompatibleInputError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.InputFromCalculatedValue == null && !string.IsNullOrEmpty(dto.InputFromCalculatedValue) && cache.TryGetValue(dto.InputFromCalculatedValue, out var lazyInputFromCalculatedValue))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.InputFromCalculatedValue = (CalculatedPathValue)lazyInputFromCalculatedValue.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.InputFromConstant == null && !string.IsNullOrEmpty(dto.InputFromConstant) && cache.TryGetValue(dto.InputFromConstant, out var lazyInputFromConstant))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.InputFromConstant = (PathConstant)lazyInputFromConstant.Value;
             }
 
-            if (poco.IncompatibleInputError == null && !string.IsNullOrEmpty(dto.IncompatibleInputError) && cache.TryGetValue(dto.IncompatibleInputError, out lazyPoco))
+            if (poco.InputFromPathedRole == null && !string.IsNullOrEmpty(dto.InputFromPathedRole) && cache.TryGetValue(dto.InputFromPathedRole, out var lazyInputFromPathedRole))
             {
-                poco.IncompatibleInputError = (SubqueryParameterInputCompatibilityError)lazyPoco.Value;
+                poco.InputFromPathedRole = (PathedRole)lazyInputFromPathedRole.Value;
             }
 
-            if (poco.InputFromCalculatedValue == null && !string.IsNullOrEmpty(dto.InputFromCalculatedValue) && cache.TryGetValue(dto.InputFromCalculatedValue, out lazyPoco))
+            if (poco.InputFromPathRoot == null && !string.IsNullOrEmpty(dto.InputFromPathRoot) && cache.TryGetValue(dto.InputFromPathRoot, out var lazyInputFromPathRoot))
             {
-                poco.InputFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+                poco.InputFromPathRoot = (RolePathObjectTypeRoot)lazyInputFromPathRoot.Value;
             }
 
-            if (poco.InputFromConstant == null && !string.IsNullOrEmpty(dto.InputFromConstant) && cache.TryGetValue(dto.InputFromConstant, out lazyPoco))
+            if (poco.Parameter == null && !string.IsNullOrEmpty(dto.Parameter) && cache.TryGetValue(dto.Parameter, out var lazyParameter))
             {
-                poco.InputFromConstant = (PathConstant)lazyPoco.Value;
+                poco.Parameter = (QueryParameter)lazyParameter.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="SubqueryParameterInput"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubqueryParameterInput"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.SubqueryParameterInput poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.InputFromPathedRole == null && !string.IsNullOrEmpty(dto.InputFromPathedRole) && cache.TryGetValue(dto.InputFromPathedRole, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.IncompatibleInputError != null)
             {
-                poco.InputFromPathedRole = (PathedRole)lazyPoco.Value;
+                modelThings.Add(poco.IncompatibleInputError);
             }
 
-            if (poco.InputFromPathRoot == null && !string.IsNullOrEmpty(dto.InputFromPathRoot) && cache.TryGetValue(dto.InputFromPathRoot, out lazyPoco))
+            if (poco.InputFromConstant != null)
             {
-                poco.InputFromPathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
+                modelThings.Add(poco.InputFromConstant);
             }
 
-            if (poco.Parameter == null && !string.IsNullOrEmpty(dto.Parameter) && cache.TryGetValue(dto.Parameter, out lazyPoco))
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="SubqueryParameterInput"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubqueryParameterInput"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.SubqueryParameterInput poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.Parameter = (QueryParameter)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.InputFromConstant != null && identifiers.Contains(poco.InputFromConstant.Id))
+            {
+                poco.InputFromConstant = null;
             }
         }
     }

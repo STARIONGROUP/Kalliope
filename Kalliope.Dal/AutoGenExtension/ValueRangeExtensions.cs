@@ -158,52 +158,96 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.MaxValueMismatchError == null && !string.IsNullOrEmpty(dto.MaxValueMismatchError) && cache.TryGetValue(dto.MaxValueMismatchError, out var lazyMaxValueMismatchError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.MaxValueMismatchError = (MaxValueMismatchError)lazyMaxValueMismatchError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.MinValueMismatchError == null && !string.IsNullOrEmpty(dto.MinValueMismatchError) && cache.TryGetValue(dto.MinValueMismatchError, out var lazyMinValueMismatchError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.MinValueMismatchError = (MinValueMismatchError)lazyMinValueMismatchError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.OutOfRangeError == null && !string.IsNullOrEmpty(dto.OutOfRangeError) && cache.TryGetValue(dto.OutOfRangeError, out var lazyOutOfRangeError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.OutOfRangeError = (ValueRangeOutOfRangeError)lazyOutOfRangeError.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ValueRange"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueRange"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ValueRange poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.MaxValueMismatchError == null && !string.IsNullOrEmpty(dto.MaxValueMismatchError) && cache.TryGetValue(dto.MaxValueMismatchError, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.MaxValueMismatchError != null)
             {
-                poco.MaxValueMismatchError = (MaxValueMismatchError)lazyPoco.Value;
+                modelThings.Add(poco.MaxValueMismatchError);
             }
 
-            if (poco.MinValueMismatchError == null && !string.IsNullOrEmpty(dto.MinValueMismatchError) && cache.TryGetValue(dto.MinValueMismatchError, out lazyPoco))
+            if (poco.MinValueMismatchError != null)
             {
-                poco.MinValueMismatchError = (MinValueMismatchError)lazyPoco.Value;
+                modelThings.Add(poco.MinValueMismatchError);
             }
 
-            if (poco.OutOfRangeError == null && !string.IsNullOrEmpty(dto.OutOfRangeError) && cache.TryGetValue(dto.OutOfRangeError, out lazyPoco))
+            if (poco.OutOfRangeError != null)
             {
-                poco.OutOfRangeError = (ValueRangeOutOfRangeError)lazyPoco.Value;
+                modelThings.Add(poco.OutOfRangeError);
             }
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ValueRange"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueRange"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ValueRange poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

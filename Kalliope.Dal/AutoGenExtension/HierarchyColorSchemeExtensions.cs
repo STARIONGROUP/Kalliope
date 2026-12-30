@@ -88,7 +88,6 @@ namespace Kalliope.Dal
             }
 
             var displayedHierarchiesToDelete = poco.DisplayedHierarchies.Select(x => x.Id).Except(dto.DisplayedHierarchies).ToList();
-            identifiersOfObjectsToDelete.AddRange(displayedHierarchiesToDelete);
             foreach (var identifier in displayedHierarchiesToDelete)
             {
                 var hierarchy = poco.DisplayedHierarchies.Single(x => x.Id == identifier);
@@ -162,77 +161,94 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Absorbed.UpdateReferences(dto.Absorbed, cache);
 
-            var absorbedToAdd = dto.Absorbed.Except(poco.Absorbed.Select(x => x.Id));
-            foreach (var identifier in absorbedToAdd)
+            poco.AbsorptionAttachPoint.UpdateReferences(dto.AbsorptionAttachPoint, cache);
+
+            poco.DisplayedHierarchies.UpdateReferences(dto.DisplayedHierarchies, cache);
+
+            poco.NotIncluded.UpdateReferences(dto.NotIncluded, cache);
+
+            poco.PrimaryLocation.UpdateReferences(dto.PrimaryLocation, cache);
+
+            poco.ReferenceLocation.UpdateReferences(dto.ReferenceLocation, cache);
+
+            poco.TopLevel.UpdateReferences(dto.TopLevel, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="HierarchyColorScheme"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="HierarchyColorScheme"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Absorption.HierarchyColorScheme poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.Absorbed.Add(diagramDynamicColor);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var absorptionAttachPointToAdd = dto.AbsorptionAttachPoint.Except(poco.AbsorptionAttachPoint.Select(x => x.Id));
-            foreach (var identifier in absorptionAttachPointToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Absorbed);
+
+            modelThings.AddRange(poco.AbsorptionAttachPoint);
+
+            modelThings.AddRange(poco.NotIncluded);
+
+            modelThings.AddRange(poco.PrimaryLocation);
+
+            modelThings.AddRange(poco.ReferenceLocation);
+
+            modelThings.AddRange(poco.TopLevel);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="HierarchyColorScheme"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="HierarchyColorScheme"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Absorption.HierarchyColorScheme poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.AbsorptionAttachPoint.Add(diagramDynamicColor);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var displayedHierarchiesToAdd = dto.DisplayedHierarchies.Except(poco.DisplayedHierarchies.Select(x => x.Id));
-            foreach (var identifier in displayedHierarchiesToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.DisplayedHierarchies.Add(hierarchy);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var notIncludedToAdd = dto.NotIncluded.Except(poco.NotIncluded.Select(x => x.Id));
-            foreach (var identifier in notIncludedToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.NotIncluded.Add(diagramDynamicColor);
-                }
-            }
+            poco.Absorbed.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var primaryLocationToAdd = dto.PrimaryLocation.Except(poco.PrimaryLocation.Select(x => x.Id));
-            foreach (var identifier in primaryLocationToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.PrimaryLocation.Add(diagramDynamicColor);
-                }
-            }
+            poco.AbsorptionAttachPoint.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var referenceLocationToAdd = dto.ReferenceLocation.Except(poco.ReferenceLocation.Select(x => x.Id));
-            foreach (var identifier in referenceLocationToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.ReferenceLocation.Add(diagramDynamicColor);
-                }
-            }
+            poco.NotIncluded.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var topLevelToAdd = dto.TopLevel.Except(poco.TopLevel.Select(x => x.Id));
-            foreach (var identifier in topLevelToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.TopLevel.Add(diagramDynamicColor);
-                }
-            }
+            poco.PrimaryLocation.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ReferenceLocation.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.TopLevel.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

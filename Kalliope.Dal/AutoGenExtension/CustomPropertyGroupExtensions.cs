@@ -120,17 +120,62 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.PropertyDefinitions.UpdateReferences(dto.PropertyDefinitions, cache);
+        }
 
-            var propertyDefinitionsToAdd = dto.PropertyDefinitions.Except(poco.PropertyDefinitions.Select(x => x.Id));
-            foreach (var identifier in propertyDefinitionsToAdd)
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="CustomPropertyGroup"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="CustomPropertyGroup"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.CustomProperties.CustomPropertyGroup poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var customPropertyDefinition = (CustomPropertyDefinition)lazyPoco.Value;
-                    poco.PropertyDefinitions.Add(customPropertyDefinition);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
+
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.PropertyDefinitions);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="CustomPropertyGroup"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="CustomPropertyGroup"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.CustomProperties.CustomPropertyGroup poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.PropertyDefinitions.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

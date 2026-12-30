@@ -196,7 +196,6 @@ namespace Kalliope.Dal
 
             if (poco.ImpliedMandatoryConstraint != null && poco.ImpliedMandatoryConstraint.Id != dto.ImpliedMandatoryConstraint)
             {
-                identifiersOfObjectsToDelete.Add(poco.ImpliedMandatoryConstraint.Id);
                 poco.ImpliedMandatoryConstraint = null;
             }
 
@@ -303,172 +302,272 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Abbreviations.UpdateReferences(dto.Abbreviations, cache);
 
-            var abbreviationsToAdd = dto.Abbreviations.Except(poco.Abbreviations.Select(x => x.Id));
-            foreach (var identifier in abbreviationsToAdd)
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
+
+            if (poco.Cardinality == null && !string.IsNullOrEmpty(dto.Cardinality) && cache.TryGetValue(dto.Cardinality, out var lazyCardinality))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var nameAlias = (NameAlias)lazyPoco.Value;
-                    poco.Abbreviations.Add(nameAlias);
-                }
+                poco.Cardinality = (ObjectTypeCardinalityRestriction)lazyCardinality.Value;
             }
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.CompatibleSupertypesError == null && !string.IsNullOrEmpty(dto.CompatibleSupertypesError) && cache.TryGetValue(dto.CompatibleSupertypesError, out var lazyCompatibleSupertypesError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.CompatibleSupertypesError = (CompatibleSupertypesError)lazyCompatibleSupertypesError.Value;
             }
 
-            if (poco.Cardinality == null && !string.IsNullOrEmpty(dto.Cardinality) && cache.TryGetValue(dto.Cardinality, out lazyPoco))
+            if (poco.ConceptualDataType == null && !string.IsNullOrEmpty(dto.ConceptualDataType) && cache.TryGetValue(dto.ConceptualDataType, out var lazyConceptualDataType))
             {
-                poco.Cardinality = (ObjectTypeCardinalityRestriction)lazyPoco.Value;
+                poco.ConceptualDataType = (DataTypeUse)lazyConceptualDataType.Value;
             }
 
-            if (poco.CompatibleSupertypesError == null && !string.IsNullOrEmpty(dto.CompatibleSupertypesError) && cache.TryGetValue(dto.CompatibleSupertypesError, out lazyPoco))
+            if (poco.DataType == null && !string.IsNullOrEmpty(dto.DataType) && cache.TryGetValue(dto.DataType, out var lazyDataType))
             {
-                poco.CompatibleSupertypesError = (CompatibleSupertypesError)lazyPoco.Value;
+                poco.DataType = (DataType)lazyDataType.Value;
             }
 
-            if (poco.ConceptualDataType == null && !string.IsNullOrEmpty(dto.ConceptualDataType) && cache.TryGetValue(dto.ConceptualDataType, out lazyPoco))
+            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out var lazyDefaultValueMismatchError))
             {
-                poco.ConceptualDataType = (DataTypeUse)lazyPoco.Value;
+                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyDefaultValueMismatchError.Value;
             }
 
-            if (poco.DataType == null && !string.IsNullOrEmpty(dto.DataType) && cache.TryGetValue(dto.DataType, out lazyPoco))
+            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out var lazyDefaultValueOutOfRangeError))
             {
-                poco.DataType = (DataType)lazyPoco.Value;
+                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyDefaultValueOutOfRangeError.Value;
             }
 
-            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out lazyPoco))
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyPoco.Value;
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out lazyPoco))
+            if (poco.DerivationExpression == null && !string.IsNullOrEmpty(dto.DerivationExpression) && cache.TryGetValue(dto.DerivationExpression, out var lazyDerivationExpression))
             {
-                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyPoco.Value;
+                poco.DerivationExpression = (SubtypeDerivationExpression)lazyDerivationExpression.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.DerivationRule == null && !string.IsNullOrEmpty(dto.DerivationRule) && cache.TryGetValue(dto.DerivationRule, out var lazyDerivationRule))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.DerivationRule = (SubtypeDerivationRule)lazyDerivationRule.Value;
             }
 
-            if (poco.DerivationExpression == null && !string.IsNullOrEmpty(dto.DerivationExpression) && cache.TryGetValue(dto.DerivationExpression, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.DerivationExpression = (SubtypeDerivationExpression)lazyPoco.Value;
+                poco.DuplicateNameError = (ObjectTypeDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DerivationRule == null && !string.IsNullOrEmpty(dto.DerivationRule) && cache.TryGetValue(dto.DerivationRule, out lazyPoco))
+            poco.EntityTypeInstances.UpdateReferences(dto.EntityTypeInstances, cache);
+
+            poco.EntityTypeSubtypeInstances.UpdateReferences(dto.EntityTypeSubtypeInstances, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.FactType == null && !string.IsNullOrEmpty(dto.FactType) && cache.TryGetValue(dto.FactType, out var lazyFactType))
             {
-                poco.DerivationRule = (SubtypeDerivationRule)lazyPoco.Value;
+                poco.FactType = (FactType)lazyFactType.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            if (poco.ImpliedMandatoryConstraint == null && !string.IsNullOrEmpty(dto.ImpliedMandatoryConstraint) && cache.TryGetValue(dto.ImpliedMandatoryConstraint, out var lazyImpliedMandatoryConstraint))
             {
-                poco.DuplicateNameError = (ObjectTypeDuplicateNameError)lazyPoco.Value;
+                poco.ImpliedMandatoryConstraint = (MandatoryConstraint)lazyImpliedMandatoryConstraint.Value;
             }
 
-            var entityTypeInstancesToAdd = dto.EntityTypeInstances.Except(poco.EntityTypeInstances.Select(x => x.Id));
-            foreach (var identifier in entityTypeInstancesToAdd)
+            if (poco.InherentMandatoryConstraint == null && !string.IsNullOrEmpty(dto.InherentMandatoryConstraint) && cache.TryGetValue(dto.InherentMandatoryConstraint, out var lazyInherentMandatoryConstraint))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var entityTypeInstance = (EntityTypeInstance)lazyPoco.Value;
-                    poco.EntityTypeInstances.Add(entityTypeInstance);
-                }
+                poco.InherentMandatoryConstraint = (MandatoryConstraint)lazyInherentMandatoryConstraint.Value;
             }
 
-            var entityTypeSubtypeInstancesToAdd = dto.EntityTypeSubtypeInstances.Except(poco.EntityTypeSubtypeInstances.Select(x => x.Id));
-            foreach (var identifier in entityTypeSubtypeInstancesToAdd)
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var entityTypeSubtypeInstance = (EntityTypeSubtypeInstance)lazyPoco.Value;
-                    poco.EntityTypeSubtypeInstances.Add(entityTypeSubtypeInstance);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.PlayedRoles.UpdateReferences(dto.PlayedRoles, cache);
+
+            if (poco.PreferredIdentifierRequiresMandatoryError == null && !string.IsNullOrEmpty(dto.PreferredIdentifierRequiresMandatoryError) && cache.TryGetValue(dto.PreferredIdentifierRequiresMandatoryError, out var lazyPreferredIdentifierRequiresMandatoryError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.PreferredIdentifierRequiresMandatoryError = (PreferredIdentifierRequiresMandatoryError)lazyPreferredIdentifierRequiresMandatoryError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.ReferenceSchemeError == null && !string.IsNullOrEmpty(dto.ReferenceSchemeError) && cache.TryGetValue(dto.ReferenceSchemeError, out var lazyReferenceSchemeError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.ReferenceSchemeError = (EntityTypeRequiresReferenceSchemeError)lazyReferenceSchemeError.Value;
             }
 
-            if (poco.FactType == null && !string.IsNullOrEmpty(dto.FactType) && cache.TryGetValue(dto.FactType, out lazyPoco))
+            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out var lazyValueConstraint))
             {
-                poco.FactType = (FactType)lazyPoco.Value;
+                poco.ValueConstraint = (ValueTypeValueConstraint)lazyValueConstraint.Value;
             }
 
-            if (poco.ImpliedMandatoryConstraint == null && !string.IsNullOrEmpty(dto.ImpliedMandatoryConstraint) && cache.TryGetValue(dto.ImpliedMandatoryConstraint, out lazyPoco))
+            poco.ValueTypeInstances.UpdateReferences(dto.ValueTypeInstances, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ValueType"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueType"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ValueType poco)
+        {
+            if (poco == null)
             {
-                poco.ImpliedMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.InherentMandatoryConstraint == null && !string.IsNullOrEmpty(dto.InherentMandatoryConstraint) && cache.TryGetValue(dto.InherentMandatoryConstraint, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Abbreviations);
+
+            if (poco.Cardinality != null)
             {
-                poco.InherentMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
+                modelThings.Add(poco.Cardinality);
             }
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
+            if (poco.CompatibleSupertypesError != null)
             {
-                poco.Note = (Note)lazyPoco.Value;
+                modelThings.Add(poco.CompatibleSupertypesError);
             }
 
-            var playedRolesToAdd = dto.PlayedRoles.Except(poco.PlayedRoles.Select(x => x.Id));
-            foreach (var identifier in playedRolesToAdd)
+            if (poco.ConceptualDataType != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var role = (Role)lazyPoco.Value;
-                    poco.PlayedRoles.Add(role);
-                }
+                modelThings.Add(poco.ConceptualDataType);
             }
 
-            if (poco.PreferredIdentifierRequiresMandatoryError == null && !string.IsNullOrEmpty(dto.PreferredIdentifierRequiresMandatoryError) && cache.TryGetValue(dto.PreferredIdentifierRequiresMandatoryError, out lazyPoco))
+            if (poco.DefaultValueMismatchError != null)
             {
-                poco.PreferredIdentifierRequiresMandatoryError = (PreferredIdentifierRequiresMandatoryError)lazyPoco.Value;
+                modelThings.Add(poco.DefaultValueMismatchError);
             }
 
-            if (poco.ReferenceSchemeError == null && !string.IsNullOrEmpty(dto.ReferenceSchemeError) && cache.TryGetValue(dto.ReferenceSchemeError, out lazyPoco))
+            if (poco.DefaultValueOutOfRangeError != null)
             {
-                poco.ReferenceSchemeError = (EntityTypeRequiresReferenceSchemeError)lazyPoco.Value;
+                modelThings.Add(poco.DefaultValueOutOfRangeError);
             }
 
-            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out lazyPoco))
+            if (poco.Definition != null)
             {
-                poco.ValueConstraint = (ValueTypeValueConstraint)lazyPoco.Value;
+                modelThings.Add(poco.Definition);
             }
 
-            var valueTypeInstancesToAdd = dto.ValueTypeInstances.Except(poco.ValueTypeInstances.Select(x => x.Id));
-            foreach (var identifier in valueTypeInstancesToAdd)
+            if (poco.DerivationExpression != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueTypeInstance = (ValueTypeInstance)lazyPoco.Value;
-                    poco.ValueTypeInstances.Add(valueTypeInstance);
-                }
+                modelThings.Add(poco.DerivationExpression);
             }
+
+            if (poco.DerivationRule != null)
+            {
+                modelThings.Add(poco.DerivationRule);
+            }
+
+            modelThings.AddRange(poco.EntityTypeInstances);
+
+            modelThings.AddRange(poco.EntityTypeSubtypeInstances);
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.Note != null)
+            {
+                modelThings.Add(poco.Note);
+            }
+
+            if (poco.PreferredIdentifierRequiresMandatoryError != null)
+            {
+                modelThings.Add(poco.PreferredIdentifierRequiresMandatoryError);
+            }
+
+            if (poco.ReferenceSchemeError != null)
+            {
+                modelThings.Add(poco.ReferenceSchemeError);
+            }
+
+            if (poco.ValueConstraint != null)
+            {
+                modelThings.Add(poco.ValueConstraint);
+            }
+
+            modelThings.AddRange(poco.ValueTypeInstances);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ValueType"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueType"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ValueType poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Abbreviations.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Cardinality != null && identifiers.Contains(poco.Cardinality.Id))
+            {
+                poco.Cardinality = null;
+            }
+
+            if (poco.ConceptualDataType != null && identifiers.Contains(poco.ConceptualDataType.Id))
+            {
+                poco.ConceptualDataType = null;
+            }
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
+            {
+                poco.Definition = null;
+            }
+
+            if (poco.DerivationExpression != null && identifiers.Contains(poco.DerivationExpression.Id))
+            {
+                poco.DerivationExpression = null;
+            }
+
+            if (poco.DerivationRule != null && identifiers.Contains(poco.DerivationRule.Id))
+            {
+                poco.DerivationRule = null;
+            }
+
+            poco.EntityTypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.EntityTypeSubtypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
+            {
+                poco.Note = null;
+            }
+
+            if (poco.ValueConstraint != null && identifiers.Contains(poco.ValueConstraint.Id))
+            {
+                poco.ValueConstraint = null;
+            }
+
+            poco.ValueTypeInstances.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

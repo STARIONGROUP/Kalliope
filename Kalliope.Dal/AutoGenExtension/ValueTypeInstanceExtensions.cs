@@ -159,62 +159,95 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.CompatibleValueTypeInstanceValueError == null && !string.IsNullOrEmpty(dto.CompatibleValueTypeInstanceValueError) && cache.TryGetValue(dto.CompatibleValueTypeInstanceValueError, out var lazyCompatibleValueTypeInstanceValueError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.CompatibleValueTypeInstanceValueError = (CompatibleValueTypeInstanceValueError)lazyCompatibleValueTypeInstanceValueError.Value;
             }
 
-            if (poco.CompatibleValueTypeInstanceValueError == null && !string.IsNullOrEmpty(dto.CompatibleValueTypeInstanceValueError) && cache.TryGetValue(dto.CompatibleValueTypeInstanceValueError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ObjectifiedInstance == null && !string.IsNullOrEmpty(dto.ObjectifiedInstance) && cache.TryGetValue(dto.ObjectifiedInstance, out var lazyObjectifiedInstance))
             {
-                poco.CompatibleValueTypeInstanceValueError = (CompatibleValueTypeInstanceValueError)lazyPoco.Value;
+                poco.ObjectifiedInstance = (FactTypeInstance)lazyObjectifiedInstance.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ObjectifiedInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifiedInstanceRequiredError) && cache.TryGetValue(dto.ObjectifiedInstanceRequiredError, out var lazyObjectifiedInstanceRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ObjectifiedInstanceRequiredError = (ObjectifiedInstanceRequiredError)lazyObjectifiedInstanceRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.PopulationMandatoryErrors.UpdateReferences(dto.PopulationMandatoryErrors, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ValueTypeInstance"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueTypeInstance"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ValueTypeInstance poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.ObjectifiedInstance == null && !string.IsNullOrEmpty(dto.ObjectifiedInstance) && cache.TryGetValue(dto.ObjectifiedInstance, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.CompatibleValueTypeInstanceValueError != null)
             {
-                poco.ObjectifiedInstance = (FactTypeInstance)lazyPoco.Value;
+                modelThings.Add(poco.CompatibleValueTypeInstanceValueError);
             }
 
-            if (poco.ObjectifiedInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifiedInstanceRequiredError) && cache.TryGetValue(dto.ObjectifiedInstanceRequiredError, out lazyPoco))
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.ObjectifiedInstanceRequiredError != null)
             {
-                poco.ObjectifiedInstanceRequiredError = (ObjectifiedInstanceRequiredError)lazyPoco.Value;
+                modelThings.Add(poco.ObjectifiedInstanceRequiredError);
             }
 
-            var populationMandatoryErrorsToAdd = dto.PopulationMandatoryErrors.Except(poco.PopulationMandatoryErrors.Select(x => x.Id));
-            foreach (var identifier in populationMandatoryErrorsToAdd)
+            modelThings.AddRange(poco.PopulationMandatoryErrors);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ValueTypeInstance"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueTypeInstance"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ValueTypeInstance poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var populationMandatoryError = (PopulationMandatoryError)lazyPoco.Value;
-                    poco.PopulationMandatoryErrors.Add(populationMandatoryError);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

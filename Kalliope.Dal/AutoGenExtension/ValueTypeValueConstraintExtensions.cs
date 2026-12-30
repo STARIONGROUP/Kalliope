@@ -171,72 +171,127 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyPoco.Value;
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ValueRangeOverlapError == null && !string.IsNullOrEmpty(dto.ValueRangeOverlapError) && cache.TryGetValue(dto.ValueRangeOverlapError, out var lazyValueRangeOverlapError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ValueRangeOverlapError = (ValueRangeOverlapError)lazyValueRangeOverlapError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.ValueRanges.UpdateReferences(dto.ValueRanges, cache);
+
+            if (poco.ValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.ValueTypeDetachedError) && cache.TryGetValue(dto.ValueTypeDetachedError, out var lazyValueTypeDetachedError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.ValueTypeDetachedError = (ValueConstraintValueTypeDetachedError)lazyValueTypeDetachedError.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ValueTypeValueConstraint"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueTypeValueConstraint"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ValueTypeValueConstraint poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.Definition != null)
             {
-                poco.Note = (Note)lazyPoco.Value;
+                modelThings.Add(poco.Definition);
             }
 
-            if (poco.ValueRangeOverlapError == null && !string.IsNullOrEmpty(dto.ValueRangeOverlapError) && cache.TryGetValue(dto.ValueRangeOverlapError, out lazyPoco))
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.Note != null)
             {
-                poco.ValueRangeOverlapError = (ValueRangeOverlapError)lazyPoco.Value;
+                modelThings.Add(poco.Note);
             }
 
-            var valueRangesToAdd = dto.ValueRanges.Except(poco.ValueRanges.Select(x => x.Id));
-            foreach (var identifier in valueRangesToAdd)
+            if (poco.ValueRangeOverlapError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueRange = (ValueRange)lazyPoco.Value;
-                    poco.ValueRanges.Add(valueRange);
-                }
+                modelThings.Add(poco.ValueRangeOverlapError);
             }
 
-            if (poco.ValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.ValueTypeDetachedError) && cache.TryGetValue(dto.ValueTypeDetachedError, out lazyPoco))
+            modelThings.AddRange(poco.ValueRanges);
+
+            if (poco.ValueTypeDetachedError != null)
             {
-                poco.ValueTypeDetachedError = (ValueConstraintValueTypeDetachedError)lazyPoco.Value;
+                modelThings.Add(poco.ValueTypeDetachedError);
             }
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ValueTypeValueConstraint"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ValueTypeValueConstraint"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ValueTypeValueConstraint poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
+            {
+                poco.Definition = null;
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
+            {
+                poco.Note = null;
+            }
+
+            poco.ValueRanges.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

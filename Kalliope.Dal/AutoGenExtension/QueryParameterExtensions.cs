@@ -143,52 +143,77 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ParameterType == null && !string.IsNullOrEmpty(dto.ParameterType) && cache.TryGetValue(dto.ParameterType, out var lazyParameterType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ParameterType = (ObjectType)lazyParameterType.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.PathBindings.UpdateReferences(dto.PathBindings, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="QueryParameter"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="QueryParameter"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.QueryParameter poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.PathBindings);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="QueryParameter"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="QueryParameter"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.QueryParameter poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.ParameterType == null && !string.IsNullOrEmpty(dto.ParameterType) && cache.TryGetValue(dto.ParameterType, out lazyPoco))
+            if (identifiers == null)
             {
-                poco.ParameterType = (ObjectType)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var pathBindingsToAdd = dto.PathBindings.Except(poco.PathBindings.Select(x => x.Id));
-            foreach (var identifier in pathBindingsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var queryParameterBinding = (QueryParameterBinding)lazyPoco.Value;
-                    poco.PathBindings.Add(queryParameterBinding);
-                }
-            }
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.PathBindings.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

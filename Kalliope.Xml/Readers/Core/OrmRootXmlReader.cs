@@ -139,6 +139,16 @@ namespace Kalliope.Xml.Readers
                                 ormRoot.CustomPropertyGroups.Add(customPropertyGroup.Id);
                             }
                             break;
+                        case "Grouping":
+                            using (var groupingSubtree = reader.ReadSubtree())
+                            {
+                                groupingSubtree.MoveToContent();
+                                var elementGroupingSet = new ElementGroupingSet();
+                                var elementGroupingSetXmlReader = new ElementGroupingSetXmlReader(this.unknownContentHandler);
+                                elementGroupingSetXmlReader.ReadXml(elementGroupingSet, groupingSubtree, modelThings);
+                                ormRoot.GroupingSet = elementGroupingSet.Id;
+                            }
+                            break;
                         case "ElementOrganizations":
                             using (var elementOrganizationsSubtree = reader.ReadSubtree())
                             {

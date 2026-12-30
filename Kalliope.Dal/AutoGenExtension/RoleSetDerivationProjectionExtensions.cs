@@ -147,57 +147,87 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.PartialProjectionError == null && !string.IsNullOrEmpty(dto.PartialProjectionError) && cache.TryGetValue(dto.PartialProjectionError, out var lazyPartialProjectionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.PartialProjectionError = (PartialRoleSetDerivationProjectionError)lazyPartialProjectionError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.RolePath == null && !string.IsNullOrEmpty(dto.RolePath) && cache.TryGetValue(dto.RolePath, out var lazyRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.RolePath = (LeadRolePath)lazyRolePath.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.RoleProjections.UpdateReferences(dto.RoleProjections, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="RoleSetDerivationProjection"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="RoleSetDerivationProjection"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.RoleSetDerivationProjection poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.PartialProjectionError == null && !string.IsNullOrEmpty(dto.PartialProjectionError) && cache.TryGetValue(dto.PartialProjectionError, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.PartialProjectionError != null)
             {
-                poco.PartialProjectionError = (PartialRoleSetDerivationProjectionError)lazyPoco.Value;
+                modelThings.Add(poco.PartialProjectionError);
             }
 
-            if (poco.RolePath == null && !string.IsNullOrEmpty(dto.RolePath) && cache.TryGetValue(dto.RolePath, out lazyPoco))
+            modelThings.AddRange(poco.RoleProjections);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="RoleSetDerivationProjection"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="RoleSetDerivationProjection"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.RoleSetDerivationProjection poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.RolePath = (LeadRolePath)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var roleProjectionsToAdd = dto.RoleProjections.Except(poco.RoleProjections.Select(x => x.Id));
-            foreach (var identifier in roleProjectionsToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var derivedRoleProjection = (DerivedRoleProjection)lazyPoco.Value;
-                    poco.RoleProjections.Add(derivedRoleProjection);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.RoleProjections.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

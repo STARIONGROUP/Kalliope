@@ -194,112 +194,111 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.InformalRule == null && !string.IsNullOrEmpty(dto.InformalRule) && cache.TryGetValue(dto.InformalRule, out var lazyInformalRule))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.InformalRule = (InformalDerivationRule)lazyInformalRule.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.LeadRolePaths.UpdateReferences(dto.LeadRolePaths, cache);
+
+            poco.OwnedLeadRolePaths.UpdateReferences(dto.OwnedLeadRolePaths, cache);
+
+            poco.OwnedSubqueries.UpdateReferences(dto.OwnedSubqueries, cache);
+
+            poco.SharedLeadRolePaths.UpdateReferences(dto.SharedLeadRolePaths, cache);
+
+            poco.SharedSubqueries.UpdateReferences(dto.SharedSubqueries, cache);
+
+            if (poco.SingleLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleLeadRolePath) && cache.TryGetValue(dto.SingleLeadRolePath, out var lazySingleLeadRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.SingleLeadRolePath = (LeadRolePath)lazySingleLeadRolePath.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.SingleOwnedLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleOwnedLeadRolePath) && cache.TryGetValue(dto.SingleOwnedLeadRolePath, out var lazySingleOwnedLeadRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.SingleOwnedLeadRolePath = (LeadRolePath)lazySingleOwnedLeadRolePath.Value;
             }
 
-            if (poco.InformalRule == null && !string.IsNullOrEmpty(dto.InformalRule) && cache.TryGetValue(dto.InformalRule, out lazyPoco))
+            poco.Subqueries.UpdateReferences(dto.Subqueries, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="SubtypeDerivationPath"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubtypeDerivationPath"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.SubtypeDerivationPath poco)
+        {
+            if (poco == null)
             {
-                poco.InformalRule = (InformalDerivationRule)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var leadRolePathsToAdd = dto.LeadRolePaths.Except(poco.LeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in leadRolePathsToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.InformalRule != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.LeadRolePaths.Add(leadRolePath);
-                }
+                modelThings.Add(poco.InformalRule);
             }
 
-            var ownedLeadRolePathsToAdd = dto.OwnedLeadRolePaths.Except(poco.OwnedLeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in ownedLeadRolePathsToAdd)
+            modelThings.AddRange(poco.OwnedLeadRolePaths);
+
+            modelThings.AddRange(poco.OwnedSubqueries);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="SubtypeDerivationPath"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubtypeDerivationPath"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.SubtypeDerivationPath poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.OwnedLeadRolePaths.Add(leadRolePath);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var ownedSubqueriesToAdd = dto.OwnedSubqueries.Except(poco.OwnedSubqueries.Select(x => x.Id));
-            foreach (var identifier in ownedSubqueriesToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.OwnedSubqueries.Add(subquery);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var sharedLeadRolePathsToAdd = dto.SharedLeadRolePaths.Except(poco.SharedLeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in sharedLeadRolePathsToAdd)
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.InformalRule != null && identifiers.Contains(poco.InformalRule.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.SharedLeadRolePaths.Add(leadRolePath);
-                }
+                poco.InformalRule = null;
             }
 
-            var sharedSubqueriesToAdd = dto.SharedSubqueries.Except(poco.SharedSubqueries.Select(x => x.Id));
-            foreach (var identifier in sharedSubqueriesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.SharedSubqueries.Add(subquery);
-                }
-            }
+            poco.OwnedLeadRolePaths.RemoveAll(x => identifiers.Contains(x.Id));
 
-            if (poco.SingleLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleLeadRolePath) && cache.TryGetValue(dto.SingleLeadRolePath, out lazyPoco))
-            {
-                poco.SingleLeadRolePath = (LeadRolePath)lazyPoco.Value;
-            }
-
-            if (poco.SingleOwnedLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleOwnedLeadRolePath) && cache.TryGetValue(dto.SingleOwnedLeadRolePath, out lazyPoco))
-            {
-                poco.SingleOwnedLeadRolePath = (LeadRolePath)lazyPoco.Value;
-            }
-
-            var subqueriesToAdd = dto.Subqueries.Except(poco.Subqueries.Select(x => x.Id));
-            foreach (var identifier in subqueriesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.Subqueries.Add(subquery);
-                }
-            }
+            poco.OwnedSubqueries.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

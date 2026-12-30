@@ -148,6 +148,9 @@ namespace Kalliope.Xml.Tests
         [TestCase("_GeneralRuleDuplicateNameError", typeof(GeneralRuleDuplicateNameError), "_Rule2", "DuplicateNameError")]
         [TestCase("_FunctionDuplicateNameError", typeof(FunctionDuplicateNameError), "_AverageFunction", "DuplicateNameError")]
         [TestCase("_FunctionDuplicateNameError", typeof(FunctionDuplicateNameError), "_GreaterFunction", "DuplicateNameError")]
+        [TestCase("_GroupDuplicateNameError", typeof(ElementGroupingDuplicateNameError), "_Group1", "DuplicateNameError")]
+        [TestCase("_GroupDuplicateNameError", typeof(ElementGroupingDuplicateNameError), "_Group2", "DuplicateNameError")]
+        [TestCase("_GroupMembershipContradictionError", typeof(ElementGroupingMembershipContradictionError), "_Group1", "MembershipContradictionErrors")]
         [TestCase("_DuplicateReadingSignatureError", typeof(DuplicateReadingSignatureError), "_Reading1", "DuplicateSignatureError")]
         [TestCase("_DuplicateReadingSignatureError", typeof(DuplicateReadingSignatureError), "_Reading2", "DuplicateSignatureError")]
         [TestCase("_ExternalConstraintRoleSequenceArityMismatchError", typeof(ExternalConstraintRoleSequenceArityMismatchError), "_Exclusion", "ArityMismatchError")]
@@ -289,13 +292,12 @@ namespace Kalliope.Xml.Tests
         }
 
         /// <summary>
-        /// Verifies that the references to groups, which are not read yet (GitHub issue 70), are the only content of the errors that is
-        /// reported
+        /// Verifies that all errors and all references to the elements that have them are supported
         /// </summary>
         [Test]
-        public void Verify_that_only_the_references_to_groups_are_not_supported()
+        public void Verify_that_the_model_has_no_unsupported_content()
         {
-            Assert.That(this.logger.SkippedElements.Select(x => x.Name), Is.EqualTo(new[] { "orm:Grouping", "orm:Group", "orm:Group", "orm:Group" }));
+            Assert.That(this.logger.SkippedElements, Is.Empty);
         }
 
         /// <summary>

@@ -44,8 +44,9 @@ namespace Kalliope.Core
             this.Priority = 0;
             this.MembershipContradictionErrors = new List<ElementGroupingMembershipContradictionError>();
             this.GroupingTypes = new List<ElementGroupingType>();
-            this.IncludedElements = new List<OrmModelElement>();
-            this.ExcludedElements = new List<OrmModelElement>();
+            this.Elements = new List<ModelThing>();
+            this.IncludedElements = new List<ModelThing>();
+            this.ExcludedElements = new List<ModelThing>();
             this.ChildGroupings = new List<ElementGrouping>();
             this.IncludedChildGroupings = new List<ElementGrouping>();
             this.ExcludedChildGroupings = new List<ElementGrouping>();
@@ -95,30 +96,55 @@ namespace Kalliope.Core
         /// </summary>
         [Description("")]
         [Property(name: "GroupingTypes", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGroupingType")]
-        [Ignore("This class derives from ModelThing and therefore has no Id property and is an abstract class that has no subclasses defined in the domain model")]
+        [Ignore("The types of a group are part of NORMA Pro and are not supported yet, see https://github.com/STARIONGROUP/Kalliope/issues/18")]
         public List<ElementGroupingType> GroupingTypes { get; set; }
 
-        [Description("")]
-        [Property(name: "IncludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
-        public List<OrmModelElement> IncludedElements { get; set; }
+        /// <summary>
+        /// Gets or sets the elements that are referenced by the group: the <see cref="IncludedElements"/> and the <see cref="ExcludedElements"/>
+        /// </summary>
+        [Description("The elements that are included in and excluded from the group")]
+        [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing")]
+        public List<ModelThing> Elements { get; set; }
 
-        [Description("")]
-        [Property(name: "ExcludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
-        public List<OrmModelElement> ExcludedElements { get; set; }
+        /// <summary>
+        /// Gets or sets the elements that are included in the group
+        /// </summary>
+        [Description("The elements that are included in the group")]
+        [Property(name: "IncludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing")]
+        public List<ModelThing> IncludedElements { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the elements that are explicitly excluded from the group
+        /// </summary>
+        [Description("The elements that are explicitly excluded from the group")]
+        [Property(name: "ExcludedElements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ModelThing")]
+        public List<ModelThing> ExcludedElements { get; set; }
+
+        /// <summary>
+        /// Gets or sets the nested groups: the <see cref="IncludedChildGroupings"/> and the <see cref="ExcludedChildGroupings"/>
+        /// </summary>
+        [Description("The nested groups, both included and excluded")]
         [Property(name: "ChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping")]
         public List<ElementGrouping> ChildGroupings { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the groups of which the contents are included in this group
+        /// </summary>
+        [Description("The groups of which the contents are included in this group")]
         [Property(name: "IncludedChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping")]
         public List<ElementGrouping> IncludedChildGroupings { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the groups of which the contents are excluded from this group
+        /// </summary>
+        [Description("The groups of which the contents are excluded from this group")]
         [Property(name: "ExcludedChildGroupings", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping")]
         public List<ElementGrouping> ExcludedChildGroupings { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the <see cref="ElementGroupingDuplicateNameError"/> of a group that has the same name as another group
+        /// </summary>
+        [Description("The error of a group that has the same name as another group")]
         [Property(name: "DuplicateNameError", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGroupingDuplicateNameError")]
         public ElementGroupingDuplicateNameError DuplicateNameError { get; set; }
     }

@@ -42,7 +42,6 @@ namespace Kalliope.DTO
             this.Hierarchies = new List<string>();
             this.HierarchyColorSchemes = new List<string>();
         }
- 
 
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="Hierarchy"/>
@@ -50,28 +49,27 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "ActiveOrganization", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy", allowOverride: false, isOverride: false, isDerived: false)]
         public string ActiveOrganization { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="Hierarchy"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "Hierarchies", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "Hierarchy", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> Hierarchies { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="HierarchyColorScheme"/> instances
         /// </summary>
         [Description("")]
         [Property(name: "HierarchyColorSchemes", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "HierarchyColorScheme", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> HierarchyColorSchemes { get; set; }
- 
+
         /// <summary>
-        /// Gets or sets the unique identifier of the contained <see cref="OrmModel"/>
+        /// Gets or sets the unique identifier of the referenced <see cref="OrmModel"/>
         /// </summary>
         [Description("")]
-        [Property(name: "Model", aggregation: AggregationKind.Composite, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel", allowOverride: false, isOverride: false, isDerived: false)]
+        [Property(name: "Model", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel", allowOverride: false, isOverride: false, isDerived: false)]
         public string Model { get; set; }
- 
     }
 }
 

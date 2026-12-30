@@ -159,61 +159,115 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.DisjunctionRequiresPositiveEventError == null && !string.IsNullOrEmpty(dto.DisjunctionRequiresPositiveEventError) && cache.TryGetValue(dto.DisjunctionRequiresPositiveEventError, out var lazyDisjunctionRequiresPositiveEventError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.DisjunctionRequiresPositiveEventError = (DynamicRuleDisjunctionRequiresPositiveEventError)lazyDisjunctionRequiresPositiveEventError.Value;
             }
 
-            if (poco.DisjunctionRequiresPositiveEventError == null && !string.IsNullOrEmpty(dto.DisjunctionRequiresPositiveEventError) && cache.TryGetValue(dto.DisjunctionRequiresPositiveEventError, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.DisjunctionRequiresPositiveEventError = (DynamicRuleDisjunctionRequiresPositiveEventError)lazyPoco.Value;
+                poco.DuplicateNameError = (GeneralRuleDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.LeadRolePath == null && !string.IsNullOrEmpty(dto.LeadRolePath) && cache.TryGetValue(dto.LeadRolePath, out var lazyLeadRolePath))
             {
-                poco.DuplicateNameError = (GeneralRuleDuplicateNameError)lazyPoco.Value;
+                poco.LeadRolePath = (LeadRolePath)lazyLeadRolePath.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.NoDisjunctiveOrNegatedActionError == null && !string.IsNullOrEmpty(dto.NoDisjunctiveOrNegatedActionError) && cache.TryGetValue(dto.NoDisjunctiveOrNegatedActionError, out var lazyNoDisjunctiveOrNegatedActionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.NoDisjunctiveOrNegatedActionError = (DynamicRuleNoDisjunctiveOrNegatedActionError)lazyNoDisjunctiveOrNegatedActionError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.RequiresEventAndActionError == null && !string.IsNullOrEmpty(dto.RequiresEventAndActionError) && cache.TryGetValue(dto.RequiresEventAndActionError, out var lazyRequiresEventAndActionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.RequiresEventAndActionError = (DynamicRuleRequiresEventAndActionError)lazyRequiresEventAndActionError.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="DynamicRule"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="DynamicRule"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.DynamicRule poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.LeadRolePath == null && !string.IsNullOrEmpty(dto.LeadRolePath) && cache.TryGetValue(dto.LeadRolePath, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.DisjunctionRequiresPositiveEventError != null)
             {
-                poco.LeadRolePath = (LeadRolePath)lazyPoco.Value;
+                modelThings.Add(poco.DisjunctionRequiresPositiveEventError);
             }
 
-            if (poco.NoDisjunctiveOrNegatedActionError == null && !string.IsNullOrEmpty(dto.NoDisjunctiveOrNegatedActionError) && cache.TryGetValue(dto.NoDisjunctiveOrNegatedActionError, out lazyPoco))
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.LeadRolePath != null)
             {
-                poco.NoDisjunctiveOrNegatedActionError = (DynamicRuleNoDisjunctiveOrNegatedActionError)lazyPoco.Value;
+                modelThings.Add(poco.LeadRolePath);
             }
 
-            if (poco.RequiresEventAndActionError == null && !string.IsNullOrEmpty(dto.RequiresEventAndActionError) && cache.TryGetValue(dto.RequiresEventAndActionError, out lazyPoco))
+            if (poco.NoDisjunctiveOrNegatedActionError != null)
             {
-                poco.RequiresEventAndActionError = (DynamicRuleRequiresEventAndActionError)lazyPoco.Value;
+                modelThings.Add(poco.NoDisjunctiveOrNegatedActionError);
+            }
+
+            if (poco.RequiresEventAndActionError != null)
+            {
+                modelThings.Add(poco.RequiresEventAndActionError);
+            }
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="DynamicRule"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="DynamicRule"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.DynamicRule poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.LeadRolePath != null && identifiers.Contains(poco.LeadRolePath.Id))
+            {
+                poco.LeadRolePath = null;
             }
         }
     }

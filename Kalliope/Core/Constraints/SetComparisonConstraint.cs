@@ -68,6 +68,7 @@ namespace Kalliope.Core
         /// Gets or sets the referenced <see cref="FactType"/>s
         /// </summary>
         [Description("")]
+        [Calculated("The .orm file does not contain the fact types, they are the fact types of the constrained roles")]
         [Property(name: "FactTypes", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "FactType")]
         public List<FactType> FactTypes { get; set; }
 

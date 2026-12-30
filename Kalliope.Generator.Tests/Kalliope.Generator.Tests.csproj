@@ -12,6 +12,9 @@
     <Compile Remove="Expected\AutoGenDto\ObjectType.cs" />
     <Compile Remove="Expected\AutoGenDto\Role.cs" />
     <Compile Remove="Expected\AutoGenDto\RoleText.cs" />
+    <Compile Remove="Expected\AutoGenEnumParsers\ConstraintModalityParser.cs" />
+    <Compile Remove="Expected\AutoGenEnumParsers\NameGeneratorUninitializedBooleanParser.cs" />
+    <Compile Remove="Expected\AutoGenEnumParsers\RingConstraintTypeParser.cs" />
     <Compile Remove="Expected\AutoGenExtension\EntityTypeExtensions.cs" />
     <Compile Remove="Expected\AutoGenExtension\FactTypeShapeExtensions.cs" />
     <Compile Remove="Expected\AutoGenExtension\ObjectTypeExtensions.cs" />
@@ -43,6 +46,15 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Expected\AutoGenDto\ObjectType.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenEnumParsers\ConstraintModalityParser.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenEnumParsers\NameGeneratorUninitializedBooleanParser.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenEnumParsers\RingConstraintTypeParser.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Expected\AutoGenExtension\EntityTypeExtensions.cs">

@@ -25,7 +25,6 @@ namespace Kalliope.Dal
     using System.Collections.Generic;
     using System.Diagnostics;
     using System.Linq;
-    using System.Reflection;
 
     using Kalliope.Common;
     using Kalliope.Core;
@@ -120,6 +119,8 @@ namespace Kalliope.Dal
                     poco.UpdateReferenceProperties(dto, this.Cache);
                 }
             }
+
+            this.RemoveMovedPocos(new HashSet<string>(dtoIdentifiers));
             this.logger.LogDebug("POCO reference properties updated in {0} [ms]", sw.ElapsedMilliseconds);
 
             sw.Restart();
@@ -128,6 +129,49 @@ namespace Kalliope.Dal
             var calculatedPocoPropertyHandler = new CalculatedPocoPropertyHandler(this.Cache);
             calculatedPocoPropertyHandler.CalculateProperties();
             this.logger.LogDebug("Calculated POCO properties handled in {0} [ms]", sw.ElapsedMilliseconds);
+        }
+
+        /// <summary>
+        /// Removes the POCOs that are contained by a synchronized POCO from their previous container, when that container is not
+        /// synchronized itself and therefore still contains them
+        /// </summary>
+        /// <param name="dtoIdentifiers">
+        /// The unique identifiers of the DTOs
+        /// </param>
+        /// <remarks>
+        /// A <see cref="ModelError"/> is not moved, as it is contained by every object that has the error
+        /// </remarks>
+        private void RemoveMovedPocos(HashSet<string> dtoIdentifiers)
+        {
+            var synchronizedPocos = new List<ModelThing>();
+            var otherPocos = new List<ModelThing>();
+
+            foreach (var lazyPoco in this.Cache.Values)
+            {
+                if (dtoIdentifiers.Contains(lazyPoco.Value.Id))
+                {
+                    synchronizedPocos.Add(lazyPoco.Value);
+                }
+                else
+                {
+                    otherPocos.Add(lazyPoco.Value);
+                }
+            }
+
+            if (otherPocos.Count == 0)
+            {
+                return;
+            }
+
+            var containedIdentifiers = new HashSet<string>(synchronizedPocos
+                .SelectMany(x => x.QueryContainedModelThings())
+                .Where(x => !(x is ModelError))
+                .Select(x => x.Id));
+
+            foreach (var poco in otherPocos)
+            {
+                poco.RemoveContainedModelThings(containedIdentifiers);
+            }
         }
 
         /// <summary>
@@ -156,7 +200,7 @@ namespace Kalliope.Dal
 
                 if (this.Cache.TryRemove(identifier, out var lazyPoco))
                 {
-                    foreach (var containedPoco in QueryContainedPocos(lazyPoco.Value))
+                    foreach (var containedPoco in lazyPoco.Value.QueryContainedModelThings())
                     {
                         identifiersToDelete.Enqueue(containedPoco.Id);
                     }
@@ -166,38 +210,6 @@ namespace Kalliope.Dal
                 else
                 {
                     this.logger.LogWarning("The object with identifier {0} was not deleted as it could not be found in the cache", identifier);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Queries the POCOs that are contained by a POCO, which are the values of its <see cref="AggregationKind.Composite"/> properties
-        /// </summary>
-        /// <param name="poco">
-        /// The <see cref="Core.ModelThing"/> that is the container
-        /// </param>
-        /// <returns>
-        /// The contained <see cref="Core.ModelThing"/>s
-        /// </returns>
-        private static IEnumerable<Kalliope.Core.ModelThing> QueryContainedPocos(Kalliope.Core.ModelThing poco)
-        {
-            var compositeProperties = poco.GetType().GetProperties()
-                .Where(x => x.GetCustomAttribute<PropertyAttribute>()?.Aggregation == AggregationKind.Composite);
-
-            foreach (var property in compositeProperties)
-            {
-                var value = property.GetValue(poco);
-
-                if (value is Kalliope.Core.ModelThing containedPoco)
-                {
-                    yield return containedPoco;
-                }
-                else if (value is IEnumerable<Kalliope.Core.ModelThing> containedPocos)
-                {
-                    foreach (var item in containedPocos)
-                    {
-                        yield return item;
-                    }
                 }
             }
         }

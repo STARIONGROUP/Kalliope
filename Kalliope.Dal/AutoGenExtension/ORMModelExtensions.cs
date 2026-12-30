@@ -238,167 +238,166 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.DataTypes.UpdateReferences(dto.DataTypes, cache);
+
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            var dataTypesToAdd = dto.DataTypes.Except(poco.DataTypes.Select(x => x.Id));
-            foreach (var identifier in dataTypesToAdd)
+            poco.Errors.UpdateReferences(dto.Errors, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.FactTypes.UpdateReferences(dto.FactTypes, cache);
+
+            poco.Functions.UpdateReferences(dto.Functions, cache);
+
+            poco.GeneralRules.UpdateReferences(dto.GeneralRules, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var dataType = (DataType)lazyPoco.Value;
-                    poco.DataTypes.Add(dataType);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            poco.Notes.UpdateReferences(dto.Notes, cache);
+
+            poco.ObjectTypes.UpdateReferences(dto.ObjectTypes, cache);
+
+            poco.RecognizedPhrases.UpdateReferences(dto.RecognizedPhrases, cache);
+
+            poco.ReferenceModeKinds.UpdateReferences(dto.ReferenceModeKinds, cache);
+
+            poco.ReferenceModes.UpdateReferences(dto.ReferenceModes, cache);
+
+            poco.SetComparisonConstraints.UpdateReferences(dto.SetComparisonConstraints, cache);
+
+            poco.SetConstraints.UpdateReferences(dto.SetConstraints, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="OrmModel"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmModel"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.OrmModel poco)
+        {
+            if (poco == null)
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var errorsToAdd = dto.Errors.Except(poco.Errors.Select(x => x.Id));
-            foreach (var identifier in errorsToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.DataTypes);
+
+            if (poco.Definition != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.Errors.Add(modelError);
-                }
+                modelThings.Add(poco.Definition);
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            modelThings.AddRange(poco.Errors);
+
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.FactTypes);
+
+            modelThings.AddRange(poco.Functions);
+
+            modelThings.AddRange(poco.GeneralRules);
+
+            if (poco.Note != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                modelThings.Add(poco.Note);
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            modelThings.AddRange(poco.Notes);
+
+            modelThings.AddRange(poco.ObjectTypes);
+
+            modelThings.AddRange(poco.RecognizedPhrases);
+
+            modelThings.AddRange(poco.ReferenceModeKinds);
+
+            modelThings.AddRange(poco.ReferenceModes);
+
+            modelThings.AddRange(poco.SetComparisonConstraints);
+
+            modelThings.AddRange(poco.SetConstraints);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="OrmModel"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmModel"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.OrmModel poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var factTypesToAdd = dto.FactTypes.Except(poco.FactTypes.Select(x => x.Id));
-            foreach (var identifier in factTypesToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factType = (FactType)lazyPoco.Value;
-                    poco.FactTypes.Add(factType);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var functionsToAdd = dto.Functions.Except(poco.Functions.Select(x => x.Id));
-            foreach (var identifier in functionsToAdd)
+            poco.DataTypes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var function = (Function)lazyPoco.Value;
-                    poco.Functions.Add(function);
-                }
+                poco.Definition = null;
             }
 
-            var generalRulesToAdd = dto.GeneralRules.Except(poco.GeneralRules.Select(x => x.Id));
-            foreach (var identifier in generalRulesToAdd)
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.FactTypes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Functions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.GeneralRules.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var generalRule = (GeneralRule)lazyPoco.Value;
-                    poco.GeneralRules.Add(generalRule);
-                }
+                poco.Note = null;
             }
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
-            {
-                poco.Note = (Note)lazyPoco.Value;
-            }
+            poco.Notes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var notesToAdd = dto.Notes.Except(poco.Notes.Select(x => x.Id));
-            foreach (var identifier in notesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelNote = (ModelNote)lazyPoco.Value;
-                    poco.Notes.Add(modelNote);
-                }
-            }
+            poco.ObjectTypes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var objectTypesToAdd = dto.ObjectTypes.Except(poco.ObjectTypes.Select(x => x.Id));
-            foreach (var identifier in objectTypesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectType = (ObjectType)lazyPoco.Value;
-                    poco.ObjectTypes.Add(objectType);
-                }
-            }
+            poco.RecognizedPhrases.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var recognizedPhrasesToAdd = dto.RecognizedPhrases.Except(poco.RecognizedPhrases.Select(x => x.Id));
-            foreach (var identifier in recognizedPhrasesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var recognizedPhrase = (RecognizedPhrase)lazyPoco.Value;
-                    poco.RecognizedPhrases.Add(recognizedPhrase);
-                }
-            }
+            poco.ReferenceModeKinds.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var referenceModeKindsToAdd = dto.ReferenceModeKinds.Except(poco.ReferenceModeKinds.Select(x => x.Id));
-            foreach (var identifier in referenceModeKindsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var referenceModeKind = (ReferenceModeKind)lazyPoco.Value;
-                    poco.ReferenceModeKinds.Add(referenceModeKind);
-                }
-            }
+            poco.ReferenceModes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var referenceModesToAdd = dto.ReferenceModes.Except(poco.ReferenceModes.Select(x => x.Id));
-            foreach (var identifier in referenceModesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var referenceMode = (ReferenceMode)lazyPoco.Value;
-                    poco.ReferenceModes.Add(referenceMode);
-                }
-            }
+            poco.SetComparisonConstraints.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var setComparisonConstraintsToAdd = dto.SetComparisonConstraints.Except(poco.SetComparisonConstraints.Select(x => x.Id));
-            foreach (var identifier in setComparisonConstraintsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setComparisonConstraint = (SetComparisonConstraint)lazyPoco.Value;
-                    poco.SetComparisonConstraints.Add(setComparisonConstraint);
-                }
-            }
-
-            var setConstraintsToAdd = dto.SetConstraints.Except(poco.SetConstraints.Select(x => x.Id));
-            foreach (var identifier in setConstraintsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setConstraint = (SetConstraint)lazyPoco.Value;
-                    poco.SetConstraints.Add(setConstraint);
-                }
-            }
+            poco.SetConstraints.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

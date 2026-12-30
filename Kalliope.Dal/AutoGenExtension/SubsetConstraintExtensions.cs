@@ -228,137 +228,180 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.ArityMismatchError == null && !string.IsNullOrEmpty(dto.ArityMismatchError) && cache.TryGetValue(dto.ArityMismatchError, out lazyPoco))
+            if (poco.ArityMismatchError == null && !string.IsNullOrEmpty(dto.ArityMismatchError) && cache.TryGetValue(dto.ArityMismatchError, out var lazyArityMismatchError))
             {
-                poco.ArityMismatchError = (ExternalConstraintRoleSequenceArityMismatchError)lazyPoco.Value;
+                poco.ArityMismatchError = (ExternalConstraintRoleSequenceArityMismatchError)lazyArityMismatchError.Value;
             }
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
+
+            poco.CompatibleRolePlayerTypeErrors.UpdateReferences(dto.CompatibleRolePlayerTypeErrors, cache);
+
+            poco.ContradictionError.UpdateReferences(dto.ContradictionError, cache);
+
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            var compatibleRolePlayerTypeErrorsToAdd = dto.CompatibleRolePlayerTypeErrors.Except(poco.CompatibleRolePlayerTypeErrors.Select(x => x.Id));
-            foreach (var identifier in compatibleRolePlayerTypeErrorsToAdd)
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var compatibleRolePlayerTypeError = (CompatibleRolePlayerTypeError)lazyPoco.Value;
-                    poco.CompatibleRolePlayerTypeErrors.Add(compatibleRolePlayerTypeError);
-                }
+                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            var contradictionErrorToAdd = dto.ContradictionError.Except(poco.ContradictionError.Select(x => x.Id));
-            foreach (var identifier in contradictionErrorToAdd)
+            if (poco.EqualityOrSubsetImpliedByMandatoryError == null && !string.IsNullOrEmpty(dto.EqualityOrSubsetImpliedByMandatoryError) && cache.TryGetValue(dto.EqualityOrSubsetImpliedByMandatoryError, out var lazyEqualityOrSubsetImpliedByMandatoryError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var contradictionError = (ContradictionError)lazyPoco.Value;
-                    poco.ContradictionError.Add(contradictionError);
-                }
+                poco.EqualityOrSubsetImpliedByMandatoryError = (EqualityOrSubsetImpliedByMandatoryError)lazyEqualityOrSubsetImpliedByMandatoryError.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.ExclusionContradictsEqualityError == null && !string.IsNullOrEmpty(dto.ExclusionContradictsEqualityError) && cache.TryGetValue(dto.ExclusionContradictsEqualityError, out var lazyExclusionContradictsEqualityError))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.ExclusionContradictsEqualityError = (ExclusionContradictsEqualityError)lazyExclusionContradictsEqualityError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            if (poco.ExclusionContradictsSubsetError == null && !string.IsNullOrEmpty(dto.ExclusionContradictsSubsetError) && cache.TryGetValue(dto.ExclusionContradictsSubsetError, out var lazyExclusionContradictsSubsetError))
             {
-                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyPoco.Value;
+                poco.ExclusionContradictsSubsetError = (ExclusionContradictsSubsetError)lazyExclusionContradictsSubsetError.Value;
             }
 
-            if (poco.EqualityOrSubsetImpliedByMandatoryError == null && !string.IsNullOrEmpty(dto.EqualityOrSubsetImpliedByMandatoryError) && cache.TryGetValue(dto.EqualityOrSubsetImpliedByMandatoryError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.FactTypes.UpdateReferences(dto.FactTypes, cache);
+
+            if (poco.ImplicationError == null && !string.IsNullOrEmpty(dto.ImplicationError) && cache.TryGetValue(dto.ImplicationError, out var lazyImplicationError))
             {
-                poco.EqualityOrSubsetImpliedByMandatoryError = (EqualityOrSubsetImpliedByMandatoryError)lazyPoco.Value;
+                poco.ImplicationError = (ImplicationError)lazyImplicationError.Value;
             }
 
-            if (poco.ExclusionContradictsEqualityError == null && !string.IsNullOrEmpty(dto.ExclusionContradictsEqualityError) && cache.TryGetValue(dto.ExclusionContradictsEqualityError, out lazyPoco))
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                poco.ExclusionContradictsEqualityError = (ExclusionContradictsEqualityError)lazyPoco.Value;
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            if (poco.ExclusionContradictsSubsetError == null && !string.IsNullOrEmpty(dto.ExclusionContradictsSubsetError) && cache.TryGetValue(dto.ExclusionContradictsSubsetError, out lazyPoco))
+            if (poco.NotWellModeledSubsetAndMandatoryError == null && !string.IsNullOrEmpty(dto.NotWellModeledSubsetAndMandatoryError) && cache.TryGetValue(dto.NotWellModeledSubsetAndMandatoryError, out var lazyNotWellModeledSubsetAndMandatoryError))
             {
-                poco.ExclusionContradictsSubsetError = (ExclusionContradictsSubsetError)lazyPoco.Value;
+                poco.NotWellModeledSubsetAndMandatoryError = (NotWellModeledSubsetAndMandatoryError)lazyNotWellModeledSubsetAndMandatoryError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.RoleSequences.UpdateReferences(dto.RoleSequences, cache);
+
+            if (poco.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError == null && !string.IsNullOrEmpty(dto.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError) && cache.TryGetValue(dto.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError, out var lazySupersetRoleOfSubtypeSubsetConstraintNotSubtypeError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError = (SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError)lazySupersetRoleOfSubtypeSubsetConstraintNotSubtypeError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.TooFewRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooFewRoleSequencesError) && cache.TryGetValue(dto.TooFewRoleSequencesError, out var lazyTooFewRoleSequencesError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.TooFewRoleSequencesError = (TooFewRoleSequencesError)lazyTooFewRoleSequencesError.Value;
             }
 
-            var factTypesToAdd = dto.FactTypes.Except(poco.FactTypes.Select(x => x.Id));
-            foreach (var identifier in factTypesToAdd)
+            if (poco.TooManyRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooManyRoleSequencesError) && cache.TryGetValue(dto.TooManyRoleSequencesError, out var lazyTooManyRoleSequencesError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factType = (FactType)lazyPoco.Value;
-                    poco.FactTypes.Add(factType);
-                }
+                poco.TooManyRoleSequencesError = (TooManyRoleSequencesError)lazyTooManyRoleSequencesError.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="SubsetConstraint"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubsetConstraint"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.SubsetConstraint poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.ImplicationError == null && !string.IsNullOrEmpty(dto.ImplicationError) && cache.TryGetValue(dto.ImplicationError, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.ArityMismatchError != null)
             {
-                poco.ImplicationError = (ImplicationError)lazyPoco.Value;
+                modelThings.Add(poco.ArityMismatchError);
             }
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
+            modelThings.AddRange(poco.CompatibleRolePlayerTypeErrors);
+
+            if (poco.Definition != null)
             {
-                poco.Note = (Note)lazyPoco.Value;
+                modelThings.Add(poco.Definition);
             }
 
-            if (poco.NotWellModeledSubsetAndMandatoryError == null && !string.IsNullOrEmpty(dto.NotWellModeledSubsetAndMandatoryError) && cache.TryGetValue(dto.NotWellModeledSubsetAndMandatoryError, out lazyPoco))
+            if (poco.EqualityOrSubsetImpliedByMandatoryError != null)
             {
-                poco.NotWellModeledSubsetAndMandatoryError = (NotWellModeledSubsetAndMandatoryError)lazyPoco.Value;
+                modelThings.Add(poco.EqualityOrSubsetImpliedByMandatoryError);
             }
 
-            var roleSequencesToAdd = dto.RoleSequences.Except(poco.RoleSequences.Select(x => x.Id));
-            foreach (var identifier in roleSequencesToAdd)
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.Note != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setComparisonConstraintRoleSequence = (SetComparisonConstraintRoleSequence)lazyPoco.Value;
-                    poco.RoleSequences.Add(setComparisonConstraintRoleSequence);
-                }
+                modelThings.Add(poco.Note);
             }
 
-            if (poco.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError == null && !string.IsNullOrEmpty(dto.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError) && cache.TryGetValue(dto.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError, out lazyPoco))
+            modelThings.AddRange(poco.RoleSequences);
+
+            if (poco.TooFewRoleSequencesError != null)
             {
-                poco.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError = (SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError)lazyPoco.Value;
+                modelThings.Add(poco.TooFewRoleSequencesError);
             }
 
-            if (poco.TooFewRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooFewRoleSequencesError) && cache.TryGetValue(dto.TooFewRoleSequencesError, out lazyPoco))
+            if (poco.TooManyRoleSequencesError != null)
             {
-                poco.TooFewRoleSequencesError = (TooFewRoleSequencesError)lazyPoco.Value;
+                modelThings.Add(poco.TooManyRoleSequencesError);
             }
 
-            if (poco.TooManyRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooManyRoleSequencesError) && cache.TryGetValue(dto.TooManyRoleSequencesError, out lazyPoco))
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="SubsetConstraint"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="SubsetConstraint"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.SubsetConstraint poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.TooManyRoleSequencesError = (TooManyRoleSequencesError)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
+            {
+                poco.Definition = null;
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
+            {
+                poco.Note = null;
+            }
+
+            poco.RoleSequences.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

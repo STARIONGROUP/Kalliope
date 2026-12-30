@@ -61,6 +61,7 @@ namespace Kalliope.Core
         /// Example: {[10..20), 30} specifies all values between 10 and 20 (but not including 20) and the value 30
         /// </summary>
         [Description("The range of possible values. To specify a range, use '..' between the range endpoints, square brackets to specify a closed endpoint, and parentheses to specify an open endpoint. Commas are used to entered multiple ranges or discrete values. Example: {[10..20), 30} specifies all values between 10 and 20 (but not including 20) and the value 30")]
+        [Calculated("The .orm file does not contain the text, it is based on the ValueRanges")]
         [Property(name: "Text", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.String, defaultValue: "", typeName: "")]
         public string Text { get; set; }
 

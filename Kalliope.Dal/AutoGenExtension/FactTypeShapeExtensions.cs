@@ -178,72 +178,93 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.CardinalityConstraintShapes.UpdateReferences(dto.CardinalityConstraintShapes, cache);
 
-            var cardinalityConstraintShapesToAdd = dto.CardinalityConstraintShapes.Except(poco.CardinalityConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in cardinalityConstraintShapesToAdd)
+            poco.ObjectifiedFactTypeNameShapes.UpdateReferences(dto.ObjectifiedFactTypeNameShapes, cache);
+
+            poco.ReadingShapes.UpdateReferences(dto.ReadingShapes, cache);
+
+            poco.RoleDisplayOrder.UpdateReferences(dto.RoleDisplayOrder, cache);
+
+            poco.RoleNameShapes.UpdateReferences(dto.RoleNameShapes, cache);
+
+            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out var lazySubject))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var cardinalityConstraintShape = (CardinalityConstraintShape)lazyPoco.Value;
-                    poco.CardinalityConstraintShapes.Add(cardinalityConstraintShape);
-                }
+                poco.Subject = (FactType)lazySubject.Value;
             }
 
-            var objectifiedFactTypeNameShapesToAdd = dto.ObjectifiedFactTypeNameShapes.Except(poco.ObjectifiedFactTypeNameShapes.Select(x => x.Id));
-            foreach (var identifier in objectifiedFactTypeNameShapesToAdd)
+            poco.ValueConstraintShapes.UpdateReferences(dto.ValueConstraintShapes, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="FactTypeShape"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="FactTypeShape"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Diagrams.FactTypeShape poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectTypeShape = (ObjectTypeShape)lazyPoco.Value;
-                    poco.ObjectifiedFactTypeNameShapes.Add(objectTypeShape);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var readingShapesToAdd = dto.ReadingShapes.Except(poco.ReadingShapes.Select(x => x.Id));
-            foreach (var identifier in readingShapesToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.CardinalityConstraintShapes);
+
+            modelThings.AddRange(poco.ObjectifiedFactTypeNameShapes);
+
+            modelThings.AddRange(poco.ReadingShapes);
+
+            modelThings.AddRange(poco.RoleNameShapes);
+
+            modelThings.AddRange(poco.ValueConstraintShapes);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="FactTypeShape"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="FactTypeShape"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Diagrams.FactTypeShape poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var readingShape = (ReadingShape)lazyPoco.Value;
-                    poco.ReadingShapes.Add(readingShape);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var roleDisplayOrderToAdd = dto.RoleDisplayOrder.Except(poco.RoleDisplayOrder.Select(x => x.Id));
-            foreach (var identifier in roleDisplayOrderToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleBase = (RoleBase)lazyPoco.Value;
-                    poco.RoleDisplayOrder.Add(roleBase);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var roleNameShapesToAdd = dto.RoleNameShapes.Except(poco.RoleNameShapes.Select(x => x.Id));
-            foreach (var identifier in roleNameShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleNameShape = (RoleNameShape)lazyPoco.Value;
-                    poco.RoleNameShapes.Add(roleNameShape);
-                }
-            }
+            poco.CardinalityConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out lazyPoco))
-            {
-                poco.Subject = (FactType)lazyPoco.Value;
-            }
+            poco.ObjectifiedFactTypeNameShapes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var valueConstraintShapesToAdd = dto.ValueConstraintShapes.Except(poco.ValueConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueConstraintShape = (ValueConstraintShape)lazyPoco.Value;
-                    poco.ValueConstraintShapes.Add(valueConstraintShape);
-                }
-            }
+            poco.ReadingShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.RoleNameShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ValueConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

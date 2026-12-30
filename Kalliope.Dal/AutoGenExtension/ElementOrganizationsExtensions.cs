@@ -94,7 +94,6 @@ namespace Kalliope.Dal
 
             if (poco.Model != null && poco.Model.Id != dto.Model)
             {
-                identifiersOfObjectsToDelete.Add(poco.Model.Id);
                 poco.Model = null;
             }
 
@@ -133,37 +132,78 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.ActiveOrganization == null && !string.IsNullOrEmpty(dto.ActiveOrganization) && cache.TryGetValue(dto.ActiveOrganization, out lazyPoco))
+            if (poco.ActiveOrganization == null && !string.IsNullOrEmpty(dto.ActiveOrganization) && cache.TryGetValue(dto.ActiveOrganization, out var lazyActiveOrganization))
             {
-                poco.ActiveOrganization = (Hierarchy)lazyPoco.Value;
+                poco.ActiveOrganization = (Hierarchy)lazyActiveOrganization.Value;
             }
 
-            var hierarchiesToAdd = dto.Hierarchies.Except(poco.Hierarchies.Select(x => x.Id));
-            foreach (var identifier in hierarchiesToAdd)
+            poco.Hierarchies.UpdateReferences(dto.Hierarchies, cache);
+
+            poco.HierarchyColorSchemes.UpdateReferences(dto.HierarchyColorSchemes, cache);
+
+            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out var lazyModel))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.Hierarchies.Add(hierarchy);
-                }
+                poco.Model = (OrmModel)lazyModel.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ElementOrganizations"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ElementOrganizations"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Absorption.ElementOrganizations poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var hierarchyColorSchemesToAdd = dto.HierarchyColorSchemes.Except(poco.HierarchyColorSchemes.Select(x => x.Id));
-            foreach (var identifier in hierarchyColorSchemesToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Hierarchies);
+
+            modelThings.AddRange(poco.HierarchyColorSchemes);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ElementOrganizations"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ElementOrganizations"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Absorption.ElementOrganizations poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchyColorScheme = (HierarchyColorScheme)lazyPoco.Value;
-                    poco.HierarchyColorSchemes.Add(hierarchyColorScheme);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out lazyPoco))
+            if (identifiers == null)
             {
-                poco.Model = (OrmModel)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
+
+            poco.Hierarchies.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.HierarchyColorSchemes.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

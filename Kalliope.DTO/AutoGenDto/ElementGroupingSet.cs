@@ -42,32 +42,22 @@ namespace Kalliope.DTO
         /// </summary>
         public ElementGroupingSet()
         {
-            this.Elements = new List<string>();
             this.Groupings = new List<string>();
         }
- 
 
-        /// <summary>
-        /// Gets or sets a list unique identifiers of the referenced <see cref="OrmModelElement"/> instances
-        /// </summary>
-        [Description("")]
-        [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
-        public List<string> Elements { get; set; }
- 
         /// <summary>
         /// Gets or sets a list unique identifiers of the contained <see cref="ElementGrouping"/> instances
         /// </summary>
-        [Description("")]
+        [Description("The groups that are contained by the set")]
         [Property(name: "Groupings", aggregation: AggregationKind.Composite, multiplicity: "1..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping", allowOverride: false, isOverride: false, isDerived: false)]
         public List<string> Groupings { get; set; }
- 
+
         /// <summary>
         /// Gets or sets the unique identifier of the referenced <see cref="OrmModel"/>
         /// </summary>
-        [Description("")]
+        [Description("The model with which the groups are associated")]
         [Property(name: "Model", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel", allowOverride: false, isOverride: false, isDerived: false)]
         public string Model { get; set; }
- 
     }
 }
 

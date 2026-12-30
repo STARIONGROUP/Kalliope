@@ -160,72 +160,100 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.CompatibilityError == null && !string.IsNullOrEmpty(dto.CompatibilityError) && cache.TryGetValue(dto.CompatibilityError, out var lazyCompatibilityError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.CompatibilityError = (PathObjectUnifierRequiresCompatibleObjectTypesError)lazyCompatibilityError.Value;
             }
 
-            if (poco.CompatibilityError == null && !string.IsNullOrEmpty(dto.CompatibilityError) && cache.TryGetValue(dto.CompatibilityError, out lazyPoco))
+            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out var lazyDynamicObjectAddPartialIdentifierError))
             {
-                poco.CompatibilityError = (PathObjectUnifierRequiresCompatibleObjectTypesError)lazyPoco.Value;
+                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyDynamicObjectAddPartialIdentifierError.Value;
             }
 
-            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.MismatchedDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedDynamicStateError) && cache.TryGetValue(dto.MismatchedDynamicStateError, out var lazyMismatchedDynamicStateError))
             {
-                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyPoco.Value;
+                poco.MismatchedDynamicStateError = (ObjectUnifierMismatchedDynamicStateError)lazyMismatchedDynamicStateError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.PathedRoles.UpdateReferences(dto.PathedRoles, cache);
+
+            poco.PathRoots.UpdateReferences(dto.PathRoots, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="PathObjectUnifier"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="PathObjectUnifier"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.PathObjectUnifier poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.CompatibilityError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                modelThings.Add(poco.CompatibilityError);
             }
 
-            if (poco.MismatchedDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedDynamicStateError) && cache.TryGetValue(dto.MismatchedDynamicStateError, out lazyPoco))
+            if (poco.DynamicObjectAddPartialIdentifierError != null)
             {
-                poco.MismatchedDynamicStateError = (ObjectUnifierMismatchedDynamicStateError)lazyPoco.Value;
+                modelThings.Add(poco.DynamicObjectAddPartialIdentifierError);
             }
 
-            var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));
-            foreach (var identifier in pathedRolesToAdd)
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.MismatchedDynamicStateError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var pathedRole = (PathedRole)lazyPoco.Value;
-                    poco.PathedRoles.Add(pathedRole);
-                }
+                modelThings.Add(poco.MismatchedDynamicStateError);
             }
 
-            var pathRootsToAdd = dto.PathRoots.Except(poco.PathRoots.Select(x => x.Id));
-            foreach (var identifier in pathRootsToAdd)
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="PathObjectUnifier"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="PathObjectUnifier"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.PathObjectUnifier poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var rolePathObjectTypeRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
-                    poco.PathRoots.Add(rolePathObjectTypeRoot);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

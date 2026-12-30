@@ -29,7 +29,6 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A fact type directly specified by the modeler")]
     [Domain(isAbstract: false, general: "OrmModelElement")]
-    [Container(typeName: "Objectification", propertyName: "ImpliedFactTypes")]
     [Container(typeName: "OrmModel", propertyName: "FactTypes")]
     public class FactType : OrmModelElement
     {

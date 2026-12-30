@@ -21,11 +21,13 @@
 namespace Kalliope.Generator
 {
     using System;
+    using System.Linq;
     using System.Reflection;
 
     using DotLiquid;
 
     using Kalliope.Common;
+    using Kalliope.Core;
 
     /// <summary>
     /// The purpose of the <see cref="PropertyDrop"/> is to encapsulate a <see cref="PropertyInfo"/> in a <see cref="Drop"/>
@@ -161,6 +163,11 @@ namespace Kalliope.Generator
         /// Gets a value indicating whether the property is part of a <see cref="AggregationKind.Composite"/> relationship
         /// </summary>
         public bool IsComposite => this.PropertyAttribute.Aggregation == AggregationKind.Composite;
+
+        /// <summary>
+        /// Gets a value indicating whether the property contains a <see cref="ModelError"/>, or a list of them
+        /// </summary>
+        public bool IsModelError => typeof(ModelError).IsAssignableFrom(this.PropertyInfo.PropertyType.GetGenericArguments().FirstOrDefault() ?? this.PropertyInfo.PropertyType);
 
         /// <summary>
         /// Gets a value indicating whether the property is is allowed to be overriden

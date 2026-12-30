@@ -37,19 +37,20 @@ namespace Kalliope.Core
         public ElementGroupingSet()
         {
             this.Groupings = new List<ElementGrouping>();
-            this.Elements = new List<OrmModelElement>();
         }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the contained <see cref="ElementGrouping"/>s
+        /// </summary>
+        [Description("The groups that are contained by the set")]
         [Property(name: "Groupings", aggregation: AggregationKind.Composite, multiplicity: "1..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ElementGrouping")]
         public List<ElementGrouping> Groupings { get; set; }
 
-        [Description("")]
+        /// <summary>
+        /// Gets or sets the <see cref="OrmModel"/> with which the groups are associated
+        /// </summary>
+        [Description("The model with which the groups are associated")]
         [Property(name: "Model", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModel")]
         public OrmModel Model { get; set; }
-
-        [Description("")]
-        [Property(name: "Elements", aggregation: AggregationKind.None, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
-        public List<OrmModelElement> Elements { get; set; }
     }
 }

@@ -19,6 +19,12 @@
     <None Update="Templates\dto-class-template.liquid">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Templates\enum-parser-template.liquid">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Templates\enum-xmlreader-template.liquid">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Templates\modelerror-xmlreader-template.liquid">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

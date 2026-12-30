@@ -43,7 +43,6 @@ namespace Kalliope.DTO
         public SubtypeFact()
         {
         }
- 
 
         /// <summary>
         /// Gets or sets a IsPrimary
@@ -51,21 +50,21 @@ namespace Kalliope.DTO
         [Description("")]
         [Property(name: "IsPrimary", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool IsPrimary { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a PreferredIdentificationPath
         /// </summary>
         [Description("The subtype fact is a possible path through the subtype graph for retrieving the identifying supertype for the subtype.")]
         [Property(name: "PreferredIdentificationPath", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
         public bool PreferredIdentificationPath { get; set; }
- 
+
         /// <summary>
         /// Gets or sets a ProvidesPreferredIdentifier
         /// </summary>
         [Description("The preferred identification scheme for the subtype is provided by a supertype reached through this path")]
         [Property(name: "ProvidesPreferredIdentifier", aggregation: AggregationKind.None, multiplicity: "1..1", typeKind: TypeKind.Boolean, defaultValue: "false", typeName: "", allowOverride: false, isOverride: false, isDerived: false)]
+        [Calculated("The .orm file contains the PreferredIdentificationPath, or the IsPrimary of older versions, which are not always complete")]
         public bool ProvidesPreferredIdentifier { get; set; }
- 
     }
 }
 

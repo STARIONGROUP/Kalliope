@@ -48,33 +48,9 @@ namespace Kalliope.OO.StructuralFeature
         public string DataType { get; protected set; }
 
         /// <summary>
-        /// Gets the ORM ReferenceMode as a string
+        /// Gets the ORM ReferenceMode as a string. A subtype has the ReferenceMode of the supertype that identifies it
         /// </summary>
-        public string ReferenceMode => this.GetReferenceMode();
-
-        /// <summary>
-        /// Retrieves the ReferenceMode
-        /// </summary>
-        /// <returns>the ReferenceMode as a string</returns>
-        private string GetReferenceMode()
-        {
-            if (this.ObjectType.PlayedRoles.OfType<SubtypeMetaRole>().Any())
-            {
-                foreach (var subTypeMetaRole in this.ObjectType.PlayedRoles.OfType<SubtypeMetaRole>())
-                {
-                    var inheritanceFactType = this.OrmModel.FactTypes.OfType<SubtypeFact>().SingleOrDefault(x => x.Roles.Contains(subTypeMetaRole) && (x.PreferredIdentificationPath || x.ProvidesPreferredIdentifier));
-
-                    var superTypeMetaRole = inheritanceFactType?.Roles.OfType<SupertypeMetaRole>().FirstOrDefault();
-
-                    if (superTypeMetaRole != null)
-                    {
-                        return superTypeMetaRole.RolePlayer.ReferenceMode;
-                    }
-                }
-            }
-
-            return this.ObjectType.ReferenceMode;
-        }
+        public string ReferenceMode => this.ObjectType.QueryIdentifyingType(this.OrmModel).ReferenceMode;
 
         /// <summary>
         /// Gets or sets the scale of the property
@@ -89,7 +65,7 @@ namespace Kalliope.OO.StructuralFeature
         /// <summary>
         /// Gets a value indicating if the property is mandatory
         /// </summary>
-        public bool IsMandatory => this.ClassRole.IsMandatory && this.ClassRole.MandatoryConstraintModality != ConstraintModality.Deontic;
+        public virtual bool IsMandatory => this.ClassRole.IsMandatory && this.ClassRole.MandatoryConstraintModality != ConstraintModality.Deontic;
 
         /// <summary>
         /// Gets a value indicating that this property is part of the primary key
@@ -152,7 +128,7 @@ namespace Kalliope.OO.StructuralFeature
         /// Retrieves the ORM <see cref="DataType"/> for a <see cref="IProperty"/>
         /// </summary>
         /// <returns>The ORM <see cref="DataType"/></returns>
-        private DataType GetOrmDataType()
+        protected virtual DataType GetOrmDataType()
         {
             if (this.IsEnum)
             {
@@ -240,12 +216,9 @@ namespace Kalliope.OO.StructuralFeature
                            && x.CustomPropertyDefinition.Name == "RelationshipType")?
                        .Value.ToString();
 
-            if (modelRelationType == null || !Enum.TryParse<RelationType>(modelRelationType, true, out var relationType))
-            {
-                return RelationType.Aggregation;
-            }
-
-            return relationType;
+            return string.Equals(modelRelationType?.Trim(), nameof(RelationType.Composite), StringComparison.OrdinalIgnoreCase)
+                ? RelationType.Composite
+                : RelationType.Aggregation;
         }
 
         /// <summary>
@@ -256,7 +229,7 @@ namespace Kalliope.OO.StructuralFeature
         /// <summary>
         /// Gets a value indicating that this <see cref="IProperty"/> is a derived property
         /// </summary>
-        public bool IsDerived => this.FactType.DerivationRule != null;
+        public bool IsDerived => this.FactType.DerivationRule != null || this.FactType.DerivationExpression != null;
 
         /// <summary>
         /// Gets a value indicating that this <see cref="IProperty"/> is a fully derived property
@@ -271,12 +244,54 @@ namespace Kalliope.OO.StructuralFeature
         /// <summary>
         /// Gets the <see cref="DerivationStorage"/> type of this <see cref="IProperty"/>
         /// </summary>
-        public DerivationStorage? DerivationStorage => this.IsDerived ? this.FactType.DerivationRule.FactTypeDerivationPath?.DerivationStorage : null;
+        public DerivationStorage? DerivationStorage => this.CalculateDerivationStorage();
 
         /// <summary>
         /// Gets the <see cref="DerivationCompleteness"/> type of this <see cref="IProperty"/>
         /// </summary>
-        public DerivationCompleteness? DerivationCompleteness => this.IsDerived ? this.FactType.DerivationRule.FactTypeDerivationPath?.DerivationCompleteness : null;
+        public DerivationCompleteness? DerivationCompleteness => this.CalculateDerivationCompleteness();
+
+#pragma warning disable CS0618 // files of older versions of NORMA have a derivation expression instead of a derivation path
+        /// <summary>
+        /// Calculates whether the derived facts are stored, from the derivation path or from the derivation expression of an older file
+        /// </summary>
+        /// <returns>
+        /// The <see cref="DerivationStorage"/>, or null when it is not specified
+        /// </returns>
+        private DerivationStorage? CalculateDerivationStorage()
+        {
+            switch (this.FactType.DerivationExpression?.DerivationStorage)
+            {
+                case null:
+                    return this.FactType.DerivationRule?.FactTypeDerivationPath?.DerivationStorage;
+                case DerivationExpressionStorageType.DerivedAndStored:
+                case DerivationExpressionStorageType.PartiallyDerivedAndStored:
+                    return Common.DerivationStorage.Stored;
+                default:
+                    return Common.DerivationStorage.NotStored;
+            }
+        }
+
+        /// <summary>
+        /// Calculates whether all facts are derived, from the derivation path or from the derivation expression of an older file
+        /// </summary>
+        /// <returns>
+        /// The <see cref="DerivationCompleteness"/>, or null when it is not specified
+        /// </returns>
+        private DerivationCompleteness? CalculateDerivationCompleteness()
+        {
+            switch (this.FactType.DerivationExpression?.DerivationStorage)
+            {
+                case null:
+                    return this.FactType.DerivationRule?.FactTypeDerivationPath?.DerivationCompleteness;
+                case DerivationExpressionStorageType.PartiallyDerived:
+                case DerivationExpressionStorageType.PartiallyDerivedAndStored:
+                    return Common.DerivationCompleteness.PartiallyDerived;
+                default:
+                    return Common.DerivationCompleteness.FullyDerived;
+            }
+        }
+#pragma warning restore CS0618
 
         /// <summary>
         /// Calculates if the Class that belongs to a Role is the Role Owner of the relationship that belongs to this <see cref="ReferenceProperty{T}"/>

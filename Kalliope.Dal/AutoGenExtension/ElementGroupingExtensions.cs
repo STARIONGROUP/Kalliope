@@ -96,6 +96,13 @@ namespace Kalliope.Dal
                 poco.DuplicateNameError = null;
             }
 
+            var elementsToDelete = poco.Elements.Select(x => x.Id).Except(dto.Elements).ToList();
+            foreach (var identifier in elementsToDelete)
+            {
+                var modelThing = poco.Elements.Single(x => x.Id == identifier);
+                poco.Elements.Remove(modelThing);
+            }
+
             var excludedChildGroupingsToDelete = poco.ExcludedChildGroupings.Select(x => x.Id).Except(dto.ExcludedChildGroupings).ToList();
             foreach (var identifier in excludedChildGroupingsToDelete)
             {
@@ -106,8 +113,8 @@ namespace Kalliope.Dal
             var excludedElementsToDelete = poco.ExcludedElements.Select(x => x.Id).Except(dto.ExcludedElements).ToList();
             foreach (var identifier in excludedElementsToDelete)
             {
-                var ormModelElement = poco.ExcludedElements.Single(x => x.Id == identifier);
-                poco.ExcludedElements.Remove(ormModelElement);
+                var modelThing = poco.ExcludedElements.Single(x => x.Id == identifier);
+                poco.ExcludedElements.Remove(modelThing);
             }
 
             var extensionModelErrorsToDelete = poco.ExtensionModelErrors.Select(x => x.Id).Except(dto.ExtensionModelErrors).ToList();
@@ -135,8 +142,8 @@ namespace Kalliope.Dal
             var includedElementsToDelete = poco.IncludedElements.Select(x => x.Id).Except(dto.IncludedElements).ToList();
             foreach (var identifier in includedElementsToDelete)
             {
-                var ormModelElement = poco.IncludedElements.Single(x => x.Id == identifier);
-                poco.IncludedElements.Remove(ormModelElement);
+                var modelThing = poco.IncludedElements.Single(x => x.Id == identifier);
+                poco.IncludedElements.Remove(modelThing);
             }
 
             var membershipContradictionErrorsToDelete = poco.MembershipContradictionErrors.Select(x => x.Id).Except(dto.MembershipContradictionErrors).ToList();
@@ -194,111 +201,116 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ChildGroupings.UpdateReferences(dto.ChildGroupings, cache);
+
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            var childGroupingsToAdd = dto.ChildGroupings.Except(poco.ChildGroupings.Select(x => x.Id));
-            foreach (var identifier in childGroupingsToAdd)
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var elementGrouping = (ElementGrouping)lazyPoco.Value;
-                    poco.ChildGroupings.Add(elementGrouping);
-                }
+                poco.DuplicateNameError = (ElementGroupingDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            poco.Elements.UpdateReferences(dto.Elements, cache);
+
+            poco.ExcludedChildGroupings.UpdateReferences(dto.ExcludedChildGroupings, cache);
+
+            poco.ExcludedElements.UpdateReferences(dto.ExcludedElements, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.IncludedChildGroupings.UpdateReferences(dto.IncludedChildGroupings, cache);
+
+            poco.IncludedElements.UpdateReferences(dto.IncludedElements, cache);
+
+            poco.MembershipContradictionErrors.UpdateReferences(dto.MembershipContradictionErrors, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.Note = (Note)lazyNote.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ElementGrouping"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ElementGrouping"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ElementGrouping poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.Definition != null)
             {
-                poco.DuplicateNameError = (ElementGroupingDuplicateNameError)lazyPoco.Value;
+                modelThings.Add(poco.Definition);
             }
 
-            var excludedChildGroupingsToAdd = dto.ExcludedChildGroupings.Except(poco.ExcludedChildGroupings.Select(x => x.Id));
-            foreach (var identifier in excludedChildGroupingsToAdd)
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.MembershipContradictionErrors);
+
+            if (poco.Note != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var elementGrouping = (ElementGrouping)lazyPoco.Value;
-                    poco.ExcludedChildGroupings.Add(elementGrouping);
-                }
+                modelThings.Add(poco.Note);
             }
 
-            var excludedElementsToAdd = dto.ExcludedElements.Except(poco.ExcludedElements.Select(x => x.Id));
-            foreach (var identifier in excludedElementsToAdd)
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ElementGrouping"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ElementGrouping"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ElementGrouping poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var ormModelElement = (OrmModelElement)lazyPoco.Value;
-                    poco.ExcludedElements.Add(ormModelElement);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.Definition != null && identifiers.Contains(poco.Definition.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.Definition = null;
             }
 
-            var includedChildGroupingsToAdd = dto.IncludedChildGroupings.Except(poco.IncludedChildGroupings.Select(x => x.Id));
-            foreach (var identifier in includedChildGroupingsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var elementGrouping = (ElementGrouping)lazyPoco.Value;
-                    poco.IncludedChildGroupings.Add(elementGrouping);
-                }
-            }
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var includedElementsToAdd = dto.IncludedElements.Except(poco.IncludedElements.Select(x => x.Id));
-            foreach (var identifier in includedElementsToAdd)
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var ormModelElement = (OrmModelElement)lazyPoco.Value;
-                    poco.IncludedElements.Add(ormModelElement);
-                }
-            }
-
-            var membershipContradictionErrorsToAdd = dto.MembershipContradictionErrors.Except(poco.MembershipContradictionErrors.Select(x => x.Id));
-            foreach (var identifier in membershipContradictionErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var elementGroupingMembershipContradictionError = (ElementGroupingMembershipContradictionError)lazyPoco.Value;
-                    poco.MembershipContradictionErrors.Add(elementGroupingMembershipContradictionError);
-                }
-            }
-
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
-            {
-                poco.Note = (Note)lazyPoco.Value;
+                poco.Note = null;
             }
         }
     }

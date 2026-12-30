@@ -66,6 +66,17 @@ namespace Kalliope.OO.Tests
         }
 
         /// <summary>
+        /// Verifies that a model is found when its identifier is not a GUID, as in the templates of NORMA
+        /// </summary>
+        [Test]
+        public void Verify_that_a_model_with_another_kind_of_identifier_is_loaded()
+        {
+            var ormRoot = OrmModelLoader.Load(Path.Combine(TestContext.CurrentContext.TestDirectory, "Data", "NewModel.orm"));
+
+            Assert.That(ormRoot?.Model?.Name, Is.EqualTo("NewModel"));
+        }
+
+        /// <summary>
         /// Verifies that content that is not supported is logged, or rejected when strict, and that it is skipped by default
         /// </summary>
         [Test]

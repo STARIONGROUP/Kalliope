@@ -202,117 +202,143 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.CalculatedConditions.UpdateReferences(dto.CalculatedConditions, cache);
+
+            poco.CalculatedValues.UpdateReferences(dto.CalculatedValues, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            var calculatedConditionsToAdd = dto.CalculatedConditions.Except(poco.CalculatedConditions.Select(x => x.Id));
-            foreach (var identifier in calculatedConditionsToAdd)
+            poco.ObjectUnifiers.UpdateReferences(dto.ObjectUnifiers, cache);
+
+            poco.PathedRoles.UpdateReferences(dto.PathedRoles, cache);
+
+            if (poco.PathRoot == null && !string.IsNullOrEmpty(dto.PathRoot) && cache.TryGetValue(dto.PathRoot, out var lazyPathRoot))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValue = (CalculatedPathValue)lazyPoco.Value;
-                    poco.CalculatedConditions.Add(calculatedPathValue);
-                }
+                poco.PathRoot = (RolePathObjectTypeRoot)lazyPathRoot.Value;
             }
 
-            var calculatedValuesToAdd = dto.CalculatedValues.Except(poco.CalculatedValues.Select(x => x.Id));
-            foreach (var identifier in calculatedValuesToAdd)
+            if (poco.RootObjectType == null && !string.IsNullOrEmpty(dto.RootObjectType) && cache.TryGetValue(dto.RootObjectType, out var lazyRootObjectType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValue = (CalculatedPathValue)lazyPoco.Value;
-                    poco.CalculatedValues.Add(calculatedPathValue);
-                }
+                poco.RootObjectType = (ObjectType)lazyRootObjectType.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.RootObjectTypeRequiredError == null && !string.IsNullOrEmpty(dto.RootObjectTypeRequiredError) && cache.TryGetValue(dto.RootObjectTypeRequiredError, out var lazyRootObjectTypeRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.RootObjectTypeRequiredError = (PathRequiresRootObjectTypeError)lazyRootObjectTypeRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.SubPaths.UpdateReferences(dto.SubPaths, cache);
+
+            poco.SubqueryParameterInputs.UpdateReferences(dto.SubqueryParameterInputs, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="LeadRolePath"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="LeadRolePath"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.LeadRolePath poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.CalculatedValues);
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.Note != null)
             {
-                poco.Note = (Note)lazyPoco.Value;
+                modelThings.Add(poco.Note);
             }
 
-            var objectUnifiersToAdd = dto.ObjectUnifiers.Except(poco.ObjectUnifiers.Select(x => x.Id));
-            foreach (var identifier in objectUnifiersToAdd)
+            modelThings.AddRange(poco.ObjectUnifiers);
+
+            modelThings.AddRange(poco.PathedRoles);
+
+            if (poco.PathRoot != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var pathObjectUnifier = (PathObjectUnifier)lazyPoco.Value;
-                    poco.ObjectUnifiers.Add(pathObjectUnifier);
-                }
+                modelThings.Add(poco.PathRoot);
             }
 
-            var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));
-            foreach (var identifier in pathedRolesToAdd)
+            if (poco.RootObjectTypeRequiredError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var pathedRole = (PathedRole)lazyPoco.Value;
-                    poco.PathedRoles.Add(pathedRole);
-                }
+                modelThings.Add(poco.RootObjectTypeRequiredError);
             }
 
-            if (poco.PathRoot == null && !string.IsNullOrEmpty(dto.PathRoot) && cache.TryGetValue(dto.PathRoot, out lazyPoco))
+            modelThings.AddRange(poco.SubPaths);
+
+            modelThings.AddRange(poco.SubqueryParameterInputs);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="LeadRolePath"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="LeadRolePath"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.LeadRolePath poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.PathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.RootObjectType == null && !string.IsNullOrEmpty(dto.RootObjectType) && cache.TryGetValue(dto.RootObjectType, out lazyPoco))
+            if (identifiers == null)
             {
-                poco.RootObjectType = (ObjectType)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            if (poco.RootObjectTypeRequiredError == null && !string.IsNullOrEmpty(dto.RootObjectTypeRequiredError) && cache.TryGetValue(dto.RootObjectTypeRequiredError, out lazyPoco))
+            poco.CalculatedValues.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.Note != null && identifiers.Contains(poco.Note.Id))
             {
-                poco.RootObjectTypeRequiredError = (PathRequiresRootObjectTypeError)lazyPoco.Value;
+                poco.Note = null;
             }
 
-            var subPathsToAdd = dto.SubPaths.Except(poco.SubPaths.Select(x => x.Id));
-            foreach (var identifier in subPathsToAdd)
+            poco.ObjectUnifiers.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.PathedRoles.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.PathRoot != null && identifiers.Contains(poco.PathRoot.Id))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleSubPath = (RoleSubPath)lazyPoco.Value;
-                    poco.SubPaths.Add(roleSubPath);
-                }
+                poco.PathRoot = null;
             }
 
-            var subqueryParameterInputsToAdd = dto.SubqueryParameterInputs.Except(poco.SubqueryParameterInputs.Select(x => x.Id));
-            foreach (var identifier in subqueryParameterInputsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subqueryParameterInputs = (SubqueryParameterInputs)lazyPoco.Value;
-                    poco.SubqueryParameterInputs.Add(subqueryParameterInputs);
-                }
-            }
+            poco.SubPaths.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.SubqueryParameterInputs.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

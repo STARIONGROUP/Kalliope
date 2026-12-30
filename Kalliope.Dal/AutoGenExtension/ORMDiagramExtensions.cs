@@ -191,92 +191,109 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.ExternalConstraintShapes.UpdateReferences(dto.ExternalConstraintShapes, cache);
+
+            poco.FactTypeShapes.UpdateReferences(dto.FactTypeShapes, cache);
+
+            poco.FrequencyConstraintShapes.UpdateReferences(dto.FrequencyConstraintShapes, cache);
+
+            poco.ModelNoteShapes.UpdateReferences(dto.ModelNoteShapes, cache);
+
+            poco.ObjectTypeShapes.UpdateReferences(dto.ObjectTypeShapes, cache);
+
+            poco.RingConstraintShapes.UpdateReferences(dto.RingConstraintShapes, cache);
+
+            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out var lazySubject))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.Subject = (OrmModel)lazySubject.Value;
             }
 
-            var externalConstraintShapesToAdd = dto.ExternalConstraintShapes.Except(poco.ExternalConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in externalConstraintShapesToAdd)
+            poco.ValueComparisonConstraintShapes.UpdateReferences(dto.ValueComparisonConstraintShapes, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="OrmDiagram"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmDiagram"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Diagrams.OrmDiagram poco)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var externalConstraintShape = (ExternalConstraintShape)lazyPoco.Value;
-                    poco.ExternalConstraintShapes.Add(externalConstraintShape);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var factTypeShapesToAdd = dto.FactTypeShapes.Except(poco.FactTypeShapes.Select(x => x.Id));
-            foreach (var identifier in factTypeShapesToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            modelThings.AddRange(poco.ExternalConstraintShapes);
+
+            modelThings.AddRange(poco.FactTypeShapes);
+
+            modelThings.AddRange(poco.FrequencyConstraintShapes);
+
+            modelThings.AddRange(poco.ModelNoteShapes);
+
+            modelThings.AddRange(poco.ObjectTypeShapes);
+
+            modelThings.AddRange(poco.RingConstraintShapes);
+
+            modelThings.AddRange(poco.ValueComparisonConstraintShapes);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="OrmDiagram"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="OrmDiagram"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Diagrams.OrmDiagram poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factTypeShape = (FactTypeShape)lazyPoco.Value;
-                    poco.FactTypeShapes.Add(factTypeShape);
-                }
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var frequencyConstraintShapesToAdd = dto.FrequencyConstraintShapes.Except(poco.FrequencyConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in frequencyConstraintShapesToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var frequencyConstraintShape = (FrequencyConstraintShape)lazyPoco.Value;
-                    poco.FrequencyConstraintShapes.Add(frequencyConstraintShape);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var modelNoteShapesToAdd = dto.ModelNoteShapes.Except(poco.ModelNoteShapes.Select(x => x.Id));
-            foreach (var identifier in modelNoteShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelNoteShape = (ModelNoteShape)lazyPoco.Value;
-                    poco.ModelNoteShapes.Add(modelNoteShape);
-                }
-            }
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var objectTypeShapesToAdd = dto.ObjectTypeShapes.Except(poco.ObjectTypeShapes.Select(x => x.Id));
-            foreach (var identifier in objectTypeShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectTypeShape = (ObjectTypeShape)lazyPoco.Value;
-                    poco.ObjectTypeShapes.Add(objectTypeShape);
-                }
-            }
+            poco.ExternalConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var ringConstraintShapesToAdd = dto.RingConstraintShapes.Except(poco.RingConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in ringConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var ringConstraintShape = (RingConstraintShape)lazyPoco.Value;
-                    poco.RingConstraintShapes.Add(ringConstraintShape);
-                }
-            }
+            poco.FactTypeShapes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out lazyPoco))
-            {
-                poco.Subject = (OrmModel)lazyPoco.Value;
-            }
+            poco.FrequencyConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
 
-            var valueComparisonConstraintShapesToAdd = dto.ValueComparisonConstraintShapes.Except(poco.ValueComparisonConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueComparisonConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueComparisonConstraintShape = (ValueComparisonConstraintShape)lazyPoco.Value;
-                    poco.ValueComparisonConstraintShapes.Add(valueComparisonConstraintShape);
-                }
-            }
+            poco.ModelNoteShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ObjectTypeShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.RingConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.ValueComparisonConstraintShapes.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

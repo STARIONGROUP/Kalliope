@@ -183,97 +183,115 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AggregationContextPathedRoles.UpdateReferences(dto.AggregationContextPathedRoles, cache);
 
-            var aggregationContextPathedRolesToAdd = dto.AggregationContextPathedRoles.Except(poco.AggregationContextPathedRoles.Select(x => x.Id));
-            foreach (var identifier in aggregationContextPathedRolesToAdd)
+            poco.AggregationContextPathRoots.UpdateReferences(dto.AggregationContextPathRoots, cache);
+
+            if (poco.AggregationContextRequiredError == null && !string.IsNullOrEmpty(dto.AggregationContextRequiredError) && cache.TryGetValue(dto.AggregationContextRequiredError, out var lazyAggregationContextRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var pathedRole = (PathedRole)lazyPoco.Value;
-                    poco.AggregationContextPathedRoles.Add(pathedRole);
-                }
+                poco.AggregationContextRequiredError = (CalculatedPathValueRequiresAggregationContextError)lazyAggregationContextRequiredError.Value;
             }
 
-            var aggregationContextPathRootsToAdd = dto.AggregationContextPathRoots.Except(poco.AggregationContextPathRoots.Select(x => x.Id));
-            foreach (var identifier in aggregationContextPathRootsToAdd)
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
+
+            if (poco.ConsumptionRequiredError == null && !string.IsNullOrEmpty(dto.ConsumptionRequiredError) && cache.TryGetValue(dto.ConsumptionRequiredError, out var lazyConsumptionRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var rolePathObjectTypeRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
-                    poco.AggregationContextPathRoots.Add(rolePathObjectTypeRoot);
-                }
+                poco.ConsumptionRequiredError = (CalculatedPathValueMustBeConsumedError)lazyConsumptionRequiredError.Value;
             }
 
-            if (poco.AggregationContextRequiredError == null && !string.IsNullOrEmpty(dto.AggregationContextRequiredError) && cache.TryGetValue(dto.AggregationContextRequiredError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.Function == null && !string.IsNullOrEmpty(dto.Function) && cache.TryGetValue(dto.Function, out var lazyFunction))
             {
-                poco.AggregationContextRequiredError = (CalculatedPathValueRequiresAggregationContextError)lazyPoco.Value;
+                poco.Function = (Function)lazyFunction.Value;
             }
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.FunctionRequiredError == null && !string.IsNullOrEmpty(dto.FunctionRequiredError) && cache.TryGetValue(dto.FunctionRequiredError, out var lazyFunctionRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.FunctionRequiredError = (CalculatedPathValueRequiresFunctionError)lazyFunctionRequiredError.Value;
             }
 
-            if (poco.ConsumptionRequiredError == null && !string.IsNullOrEmpty(dto.ConsumptionRequiredError) && cache.TryGetValue(dto.ConsumptionRequiredError, out lazyPoco))
+            poco.Inputs.UpdateReferences(dto.Inputs, cache);
+
+            poco.ParameterBindingErrors.UpdateReferences(dto.ParameterBindingErrors, cache);
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="CalculatedPathValue"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="CalculatedPathValue"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.CalculatedPathValue poco)
+        {
+            if (poco == null)
             {
-                poco.ConsumptionRequiredError = (CalculatedPathValueMustBeConsumedError)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            if (poco.AggregationContextRequiredError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                modelThings.Add(poco.AggregationContextRequiredError);
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.ConsumptionRequiredError != null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                modelThings.Add(poco.ConsumptionRequiredError);
             }
 
-            if (poco.Function == null && !string.IsNullOrEmpty(dto.Function) && cache.TryGetValue(dto.Function, out lazyPoco))
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.FunctionRequiredError != null)
             {
-                poco.Function = (Function)lazyPoco.Value;
+                modelThings.Add(poco.FunctionRequiredError);
             }
 
-            if (poco.FunctionRequiredError == null && !string.IsNullOrEmpty(dto.FunctionRequiredError) && cache.TryGetValue(dto.FunctionRequiredError, out lazyPoco))
+            modelThings.AddRange(poco.Inputs);
+
+            modelThings.AddRange(poco.ParameterBindingErrors);
+
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="CalculatedPathValue"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="CalculatedPathValue"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.CalculatedPathValue poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.FunctionRequiredError = (CalculatedPathValueRequiresFunctionError)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            var inputsToAdd = dto.Inputs.Except(poco.Inputs.Select(x => x.Id));
-            foreach (var identifier in inputsToAdd)
+            if (identifiers == null)
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValueInput = (CalculatedPathValueInput)lazyPoco.Value;
-                    poco.Inputs.Add(calculatedPathValueInput);
-                }
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
             }
 
-            var parameterBindingErrorsToAdd = dto.ParameterBindingErrors.Except(poco.ParameterBindingErrors.Select(x => x.Id));
-            foreach (var identifier in parameterBindingErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var calculatedPathValueParameterBindingError = (CalculatedPathValueParameterBindingError)lazyPoco.Value;
-                    poco.ParameterBindingErrors.Add(calculatedPathValueParameterBindingError);
-                }
-            }
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            poco.Inputs.RemoveAll(x => identifiers.Contains(x.Id));
         }
     }
 }

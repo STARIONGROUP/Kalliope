@@ -51,8 +51,8 @@ ORM2 files (.orm)
 `OrmFileReader` runs the first two steps; `OrmModelLoader.Load` (Kalliope.OO) wraps it and returns the `OrmRoot`.
 
 - DTOs never reference each other as objects: a reference property holds the `Id` string(s) of its target, and a contained DTO holds the `Id` of its parent in `Container`.
-- `Assembler.Synchronize` can be called repeatedly on the same cache. It updates value properties and drops deleted references, deletes the POCOs that are no longer in a container together with everything they contain (unless their DTO is still provided, as after a move), creates POCOs for new ids, resolves reference properties through the cache, and finally runs the calculation modules.
-- Calculated POCO properties (marked `[Calculated]`) are filled by `ICalculationModule` implementations in `Kalliope.Dal/CalculatedProperties/`. These are discovered by reflection, so a new module needs no registration.
+- `Assembler.Synchronize` can be called repeatedly on the same cache. It updates value properties and drops deleted references, deletes the POCOs that are no longer in a container together with everything they contain (unless their DTO is still provided, as after a move), creates POCOs for new ids, resolves reference properties through the cache, gives the lists the order of the DTO (`ReferenceListExtensions`), removes a moved POCO from its previous container when that is not synchronized, and finally runs the calculation modules.
+- Calculated POCO properties (marked `[Calculated]`) are filled by `ICalculationModule` implementations in `Kalliope.Dal/CalculatedProperties/`. A new module must be added to the list in `CalculatedPocoPropertyHandler`. Every synchronization clears a calculated reference before it is set again, because the object that has it may not be synchronized. `SubtypeFactCalculationModule` determines which supertypes identify a subtype (`SubtypeFact.ProvidesPreferredIdentifier`) in the way NORMA does when it loads a file; use that property, not `PreferredIdentificationPath` or `IsPrimary`, which are only what the file says. The references to a parent, such as `Reading.ReadingOrder`, are also calculated: `ParentCalculationModule` sets them from the property of the parent that contains the object. The text of constraints does not depend on the culture of the computer, unlike in NORMA.
 
 ### Projects
 
@@ -63,7 +63,7 @@ Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kallio
 - **Kalliope.DTO** — `AutoGenDto/` is generated; the partial classes in `Dto/` are hand-coded.
 - **Kalliope.Dal** — `Assembler` is hand-coded; all `AutoGen*` folders are generated.
 - **Kalliope.Generator** — DotLiquid templates plus Roslyn for formatting.
-- **Kalliope.Xml** — XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. They are hand-written, except the readers of the model errors in `AutoGenModelErrorReaders/`. Not every model class has one. The ORM2 `.xsd` files used for optional validation are in `Resources/`.
+- **Kalliope.Xml** — XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. They are hand-written, except the readers of the model errors in `AutoGenModelErrorReaders/` and the parsers of the enumerations in `AutoGenEnumParsers/`. Not every model class has one. The ORM2 `.xsd` files used for optional validation are in `Resources/`.
 - **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`). `Documentation/html` is Doxygen output.
 
 ## Code Generation
@@ -79,7 +79,12 @@ Never hand-edit files in an `AutoGen*` folder. Change the POCO attributes or the
 | `PocoFactoryGenerator` | `poco-factory-class-template` | `Kalliope.Dal/AutoGenModelThingFactories` |
 | `ModelThingExtensionsGenerator` | `modelthing-extensions-template` | `Kalliope.Dal/AutoGenModelThing` |
 | `ModelThingFactoryGenerator` | `modelthingfactory-template` | `Kalliope.Dal/AutoGenModelThingFactory` |
+| `EnumParserGenerator` | `enum-parser-template`, `enum-xmlreader-template` | `Kalliope.Xml/AutoGenEnumParsers` |
 | `ModelErrorXmlReaderGenerator` | `modelerror-xmlreader-template`, `modelerror-xmlreaderfactory-template` | `Kalliope.Xml/AutoGenModelErrorReaders` |
+
+`EnumParserGenerator` generates a parser for every enumeration in `Kalliope.Common`, and a `ReadEnumAttribute` method for it in the generated part of `ModelThingXmlReader`.
+
+`poco-extensions-class-template` also generates `QueryContainedModelThings` and `RemoveContainedModelThings`, from the properties with `AggregationKind.Composite`. Use `Composite` only for a property that contains the object, not for one that refers to an object that is contained elsewhere: `Assembler` deletes an object that is removed from a composite property.
 
 There is no command that regenerates in place. Running the `Kalliope.Generator.Tests` project writes the output to folders with the same names under `Kalliope.Generator.Tests/bin/Debug/net10.0/`; copy the changed files from there to the output folders by hand. When doing so:
 
@@ -111,7 +116,18 @@ The base readers of the constraints (`SetConstraintXmlReader`, `SetComparisonCon
 
 New readers use the helpers of `ModelThingXmlReader` instead of their own reading loop: `ReadChildElements` for the child elements of an element, `ReadContainedElements` and `ReadReferences` for a list with one kind of element, `ReadReference` for an element with a `ref`, `ReadExtensions` for the custom properties of an element, and `ReadBooleanAttribute` and `ReadIntegerAttribute`. They report unknown content.
 
+Groups are read into `OrmRoot.GroupingSet`. The types of a group (`GroupTypes`) are part of NORMA Pro; the schema only has an abstract element for them, so they are reported as not supported.
+
 Every element that a reader does not support goes through `UnknownContentHandler`, which each reader gets in its constructor: it skips the element and logs a warning, or throws `NotSupportedException` when `OrmXmlReader.Strict` is set. Call `Handle` in the `default` branch of a `switch` on child elements, and `HandleChildElements` after reading the attributes of an element of which only the attributes are read. Read an attribute that contains an enumeration literal with `ReadEnumAttribute`, which applies the same policy to other values. Read the text of an element with the `ReadElementText` extension; `ReadElementContentAsString` moves past the end of the element, so the reading loop would miss the next element. Do not write to the console or skip an element silently. `OrmModelElementXmlReader` has the shared methods for `Definitions` and `Notes`.
+
+## No reflection in the libraries
+
+Do not use reflection in the libraries (`Kalliope`, `Kalliope.Common`, `Kalliope.DTO`, `Kalliope.Dal`, `Kalliope.Xml`, `Kalliope.OO`), especially not for something that can be defined in code. This repository generates code so that the result is static and explicit, which is easier to read, to understand and to debug.
+
+- Code that is needed for every class or property of the model (such as "all contained objects") is generated: add it to a template in `Kalliope.Generator/Templates/`. Do not loop over properties or read attributes at runtime.
+- A small, known set of classes is written out in code, for example as a list or a `switch` on the type. Do not search the assemblies for implementations of an interface, and do not create objects with `Activator`.
+- `Kalliope.Generator` does use reflection: it reads the attributes of the model when the code is generated. That is the only place where those attributes are read.
+- Reading an embedded resource through its `Assembly` is allowed, as .NET has no other way.
 
 ## Testing
 

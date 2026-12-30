@@ -124,6 +124,30 @@ namespace Kalliope.Generator
         }
 
         /// <summary>
+        /// Renders a template
+        /// </summary>
+        /// <param name="templateName">
+        /// The name of the template
+        /// </param>
+        /// <param name="content">
+        /// The content that is provided to the template
+        /// </param>
+        /// <returns>
+        /// returns the generated code
+        /// </returns>
+        protected string Render(string templateName, Hash content)
+        {
+            if (!this.LiquidTemplates.TryGetValue(templateName, out var liquidTemplate))
+            {
+                throw new KeyNotFoundException($"Could not load the {templateName}");
+            }
+
+            var code = Template.Parse(liquidTemplate).Render(content);
+
+            return this.CodeCleanup(this.RemoveRedundantLines(code));
+        }
+
+        /// <summary>
         /// Register safe types with the DotLiquid <see cref="Template"/>
         /// </summary>
         protected virtual void RegisterSafeTypes()

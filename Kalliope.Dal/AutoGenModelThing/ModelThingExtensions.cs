@@ -365,9 +365,6 @@ namespace Kalliope.Dal
                 case "GenerationState":
                     var generationState = poco as Kalliope.Core.GenerationState;
                     return generationState.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GenerationState)dto);
-                case "Group":
-                    var group = poco as Kalliope.Core.Group;
-                    return group.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Group)dto);
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;
                     return hierarchy.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Hierarchy)dto);
@@ -1231,10 +1228,6 @@ namespace Kalliope.Dal
                     var generationState = poco as Kalliope.Core.GenerationState;
                     generationState.UpdateReferenceProperties((Kalliope.DTO.GenerationState)dto, cache);
                     break;
-                case "Group":
-                    var group = poco as Kalliope.Core.Group;
-                    group.UpdateReferenceProperties((Kalliope.DTO.Group)dto, cache);
-                    break;
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;
                     hierarchy.UpdateReferenceProperties((Kalliope.DTO.Hierarchy)dto, cache);
@@ -1802,6 +1795,1270 @@ namespace Kalliope.Dal
                 case "YesOrNoLogicalDataType":
                     var yesOrNoLogicalDataType = poco as Kalliope.Core.YesOrNoLogicalDataType;
                     yesOrNoLogicalDataType.UpdateReferenceProperties((Kalliope.DTO.YesOrNoLogicalDataType)dto, cache);
+                    break;
+                default:
+                    throw new System.NotSupportedException($"{poco.GetType().Name} not yet supported");
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="Kalliope.Core.ModelThing"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="Kalliope.Core.ModelThing"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ModelThing poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            switch (poco.GetType().Name)
+            {
+                case "AbsorbedFactType":
+                    return ((Kalliope.Absorption.AbsorbedFactType)poco).QueryContainedModelThings();
+                case "AbsorbedObjectType":
+                    return ((Kalliope.Absorption.AbsorbedObjectType)poco).QueryContainedModelThings();
+                case "AbsorbedRole":
+                    return ((Kalliope.Absorption.AbsorbedRole)poco).QueryContainedModelThings();
+                case "AutoCounterNumericDataType":
+                    return ((Kalliope.Core.AutoCounterNumericDataType)poco).QueryContainedModelThings();
+                case "AutoTimestampTemporalDataType":
+                    return ((Kalliope.Core.AutoTimestampTemporalDataType)poco).QueryContainedModelThings();
+                case "CalculatedPathValue":
+                    return ((Kalliope.Core.CalculatedPathValue)poco).QueryContainedModelThings();
+                case "CalculatedPathValueInput":
+                    return ((Kalliope.Core.CalculatedPathValueInput)poco).QueryContainedModelThings();
+                case "CalculatedPathValueMustBeConsumedError":
+                    return ((Kalliope.Core.CalculatedPathValueMustBeConsumedError)poco).QueryContainedModelThings();
+                case "CalculatedPathValueParameterBindingError":
+                    return ((Kalliope.Core.CalculatedPathValueParameterBindingError)poco).QueryContainedModelThings();
+                case "CalculatedPathValueRequiresAggregationContextError":
+                    return ((Kalliope.Core.CalculatedPathValueRequiresAggregationContextError)poco).QueryContainedModelThings();
+                case "CalculatedPathValueRequiresFunctionError":
+                    return ((Kalliope.Core.CalculatedPathValueRequiresFunctionError)poco).QueryContainedModelThings();
+                case "CardinalityConstraintShape":
+                    return ((Kalliope.Diagrams.CardinalityConstraintShape)poco).QueryContainedModelThings();
+                case "CardinalityRange":
+                    return ((Kalliope.Core.CardinalityRange)poco).QueryContainedModelThings();
+                case "CardinalityRangeOverlapError":
+                    return ((Kalliope.Core.CardinalityRangeOverlapError)poco).QueryContainedModelThings();
+                case "ChildRole":
+                    return ((Kalliope.Absorption.ChildRole)poco).QueryContainedModelThings();
+                case "CompatibleRolePlayerTypeError":
+                    return ((Kalliope.Core.CompatibleRolePlayerTypeError)poco).QueryContainedModelThings();
+                case "CompatibleSupertypesError":
+                    return ((Kalliope.Core.CompatibleSupertypesError)poco).QueryContainedModelThings();
+                case "CompatibleValueTypeInstanceValueError":
+                    return ((Kalliope.Core.CompatibleValueTypeInstanceValueError)poco).QueryContainedModelThings();
+                case "ConstraintDuplicateNameError":
+                    return ((Kalliope.Core.ConstraintDuplicateNameError)poco).QueryContainedModelThings();
+                case "ConstraintRoleProjection":
+                    return ((Kalliope.Core.ConstraintRoleProjection)poco).QueryContainedModelThings();
+                case "ConstraintRoleRequiresCompatibleJoinPathProjectionError":
+                    return ((Kalliope.Core.ConstraintRoleRequiresCompatibleJoinPathProjectionError)poco).QueryContainedModelThings();
+                case "ConstraintRoleSequenceJoinPath":
+                    return ((Kalliope.Core.ConstraintRoleSequenceJoinPath)poco).QueryContainedModelThings();
+                case "ConstraintRoleSequenceJoinPathProjection":
+                    return ((Kalliope.Core.ConstraintRoleSequenceJoinPathProjection)poco).QueryContainedModelThings();
+                case "ConstraintRoleSequenceJoinPathRequiresProjectionError":
+                    return ((Kalliope.Core.ConstraintRoleSequenceJoinPathRequiresProjectionError)poco).QueryContainedModelThings();
+                case "CorrelatedPathRoleRequiresCompatibleRolePlayerError":
+                    return ((Kalliope.Core.CorrelatedPathRoleRequiresCompatibleRolePlayerError)poco).QueryContainedModelThings();
+                case "CustomProperty":
+                    return ((Kalliope.CustomProperties.CustomProperty)poco).QueryContainedModelThings();
+                case "CustomPropertyDefinition":
+                    return ((Kalliope.CustomProperties.CustomPropertyDefinition)poco).QueryContainedModelThings();
+                case "CustomPropertyGroup":
+                    return ((Kalliope.CustomProperties.CustomPropertyGroup)poco).QueryContainedModelThings();
+                case "CustomReferenceMode":
+                    return ((Kalliope.Core.CustomReferenceMode)poco).QueryContainedModelThings();
+                case "DataTypeNotSpecifiedError":
+                    return ((Kalliope.Core.DataTypeNotSpecifiedError)poco).QueryContainedModelThings();
+                case "DataTypeUse":
+                    return ((Kalliope.Core.DataTypeUse)poco).QueryContainedModelThings();
+                case "DateAndTimeTemporalDataType":
+                    return ((Kalliope.Core.DateAndTimeTemporalDataType)poco).QueryContainedModelThings();
+                case "DateTemporalDataType":
+                    return ((Kalliope.Core.DateTemporalDataType)poco).QueryContainedModelThings();
+                case "DecimalNumericDataType":
+                    return ((Kalliope.Core.DecimalNumericDataType)poco).QueryContainedModelThings();
+                case "DefaultValueMismatchError":
+                    return ((Kalliope.Core.DefaultValueMismatchError)poco).QueryContainedModelThings();
+                case "DefaultValueOutOfRangeError":
+                    return ((Kalliope.Core.DefaultValueOutOfRangeError)poco).QueryContainedModelThings();
+                case "DefaultValueValueTypeDetachedError":
+                    return ((Kalliope.Core.DefaultValueValueTypeDetachedError)poco).QueryContainedModelThings();
+                case "Definition":
+                    return ((Kalliope.Core.Definition)poco).QueryContainedModelThings();
+                case "DerivationNote":
+                    return ((Kalliope.Core.DerivationNote)poco).QueryContainedModelThings();
+                case "DerivedRoleProjection":
+                    return ((Kalliope.Core.DerivedRoleProjection)poco).QueryContainedModelThings();
+                case "DerivedRoleRequiresCompatibleProjectionError":
+                    return ((Kalliope.Core.DerivedRoleRequiresCompatibleProjectionError)poco).QueryContainedModelThings();
+                case "DiagramDynamicColor":
+                    return ((Kalliope.Diagrams.DiagramDynamicColor)poco).QueryContainedModelThings();
+                case "DisplaySettingPlaceholder":
+                    return ((Kalliope.Core.DisplaySettingPlaceholder)poco).QueryContainedModelThings();
+                case "DisplayState":
+                    return ((Kalliope.Core.DisplayState)poco).QueryContainedModelThings();
+                case "DoublePrecisionFloatingPointNumericDataType":
+                    return ((Kalliope.Core.DoublePrecisionFloatingPointNumericDataType)poco).QueryContainedModelThings();
+                case "DuplicateReadingSignatureError":
+                    return ((Kalliope.Core.DuplicateReadingSignatureError)poco).QueryContainedModelThings();
+                case "DynamicActionRoleUndeclaredObjectError":
+                    return ((Kalliope.Core.DynamicActionRoleUndeclaredObjectError)poco).QueryContainedModelThings();
+                case "DynamicAddFactTypeUnboundRolesError":
+                    return ((Kalliope.Core.DynamicAddFactTypeUnboundRolesError)poco).QueryContainedModelThings();
+                case "DynamicObjectAddPartialIdentifierError":
+                    return ((Kalliope.Core.DynamicObjectAddPartialIdentifierError)poco).QueryContainedModelThings();
+                case "DynamicObjectificationAddRequiresLinkFactTypesError":
+                    return ((Kalliope.Core.DynamicObjectificationAddRequiresLinkFactTypesError)poco).QueryContainedModelThings();
+                case "DynamicRule":
+                    return ((Kalliope.Core.DynamicRule)poco).QueryContainedModelThings();
+                case "DynamicRuleDisjunctionRequiresPositiveEventError":
+                    return ((Kalliope.Core.DynamicRuleDisjunctionRequiresPositiveEventError)poco).QueryContainedModelThings();
+                case "DynamicRuleNoDisjunctiveOrNegatedActionError":
+                    return ((Kalliope.Core.DynamicRuleNoDisjunctiveOrNegatedActionError)poco).QueryContainedModelThings();
+                case "DynamicRuleRequiresEventAndActionError":
+                    return ((Kalliope.Core.DynamicRuleRequiresEventAndActionError)poco).QueryContainedModelThings();
+                case "ElementGrouping":
+                    return ((Kalliope.Core.ElementGrouping)poco).QueryContainedModelThings();
+                case "ElementGroupingDuplicateNameError":
+                    return ((Kalliope.Core.ElementGroupingDuplicateNameError)poco).QueryContainedModelThings();
+                case "ElementGroupingMembershipContradictionError":
+                    return ((Kalliope.Core.ElementGroupingMembershipContradictionError)poco).QueryContainedModelThings();
+                case "ElementGroupingSet":
+                    return ((Kalliope.Core.ElementGroupingSet)poco).QueryContainedModelThings();
+                case "ElementOrganizations":
+                    return ((Kalliope.Absorption.ElementOrganizations)poco).QueryContainedModelThings();
+                case "ElementsNotOnDiagramError":
+                    return ((Kalliope.ShapeGrouping.ElementsNotOnDiagramError)poco).QueryContainedModelThings();
+                case "EntityType":
+                    return ((Kalliope.Core.EntityType)poco).QueryContainedModelThings();
+                case "EntityTypeInstance":
+                    return ((Kalliope.Core.EntityTypeInstance)poco).QueryContainedModelThings();
+                case "EntityTypeRequiresReferenceSchemeError":
+                    return ((Kalliope.Core.EntityTypeRequiresReferenceSchemeError)poco).QueryContainedModelThings();
+                case "EntityTypeRoleInstance":
+                    return ((Kalliope.Core.EntityTypeRoleInstance)poco).QueryContainedModelThings();
+                case "EntityTypeSubtypeInstance":
+                    return ((Kalliope.Core.EntityTypeSubtypeInstance)poco).QueryContainedModelThings();
+                case "EqualityConstraint":
+                    return ((Kalliope.Core.EqualityConstraint)poco).QueryContainedModelThings();
+                case "EqualityOrSubsetImpliedByMandatoryError":
+                    return ((Kalliope.Core.EqualityOrSubsetImpliedByMandatoryError)poco).QueryContainedModelThings();
+                case "ExclusionConstraint":
+                    return ((Kalliope.Core.ExclusionConstraint)poco).QueryContainedModelThings();
+                case "ExclusionContradictsEqualityError":
+                    return ((Kalliope.Core.ExclusionContradictsEqualityError)poco).QueryContainedModelThings();
+                case "ExclusionContradictsMandatoryError":
+                    return ((Kalliope.Core.ExclusionContradictsMandatoryError)poco).QueryContainedModelThings();
+                case "ExclusionContradictsSubsetError":
+                    return ((Kalliope.Core.ExclusionContradictsSubsetError)poco).QueryContainedModelThings();
+                case "ExtensionModelError":
+                    return ((Kalliope.Core.ExtensionModelError)poco).QueryContainedModelThings();
+                case "ExternalConstraintRoleSequenceArityMismatchError":
+                    return ((Kalliope.Core.ExternalConstraintRoleSequenceArityMismatchError)poco).QueryContainedModelThings();
+                case "ExternalConstraintShape":
+                    return ((Kalliope.Diagrams.ExternalConstraintShape)poco).QueryContainedModelThings();
+                case "FactType":
+                    return ((Kalliope.Core.FactType)poco).QueryContainedModelThings();
+                case "FactTypeDerivationExpression":
+                    return ((Kalliope.Core.FactTypeDerivationExpression)poco).QueryContainedModelThings();
+                case "FactTypeDerivationPath":
+                    return ((Kalliope.Core.FactTypeDerivationPath)poco).QueryContainedModelThings();
+                case "FactTypeDerivationRule":
+                    return ((Kalliope.Core.FactTypeDerivationRule)poco).QueryContainedModelThings();
+                case "FactTypeInstance":
+                    return ((Kalliope.Core.FactTypeInstance)poco).QueryContainedModelThings();
+                case "FactTypeLinkConnectorShape":
+                    return ((Kalliope.Diagrams.FactTypeLinkConnectorShape)poco).QueryContainedModelThings();
+                case "FactTypeRequiresInternalUniquenessConstraintError":
+                    return ((Kalliope.Core.FactTypeRequiresInternalUniquenessConstraintError)poco).QueryContainedModelThings();
+                case "FactTypeRequiresReadingError":
+                    return ((Kalliope.Core.FactTypeRequiresReadingError)poco).QueryContainedModelThings();
+                case "FactTypeRoleInstance":
+                    return ((Kalliope.Core.FactTypeRoleInstance)poco).QueryContainedModelThings();
+                case "FactTypeShape":
+                    return ((Kalliope.Diagrams.FactTypeShape)poco).QueryContainedModelThings();
+                case "FixedLengthRawDataDataType":
+                    return ((Kalliope.Core.FixedLengthRawDataDataType)poco).QueryContainedModelThings();
+                case "FixedLengthTextDataType":
+                    return ((Kalliope.Core.FixedLengthTextDataType)poco).QueryContainedModelThings();
+                case "FloatingPointNumericDataType":
+                    return ((Kalliope.Core.FloatingPointNumericDataType)poco).QueryContainedModelThings();
+                case "FrequencyConstraint":
+                    return ((Kalliope.Core.FrequencyConstraint)poco).QueryContainedModelThings();
+                case "FrequencyConstraintContradictsInternalUniquenessConstraintError":
+                    return ((Kalliope.Core.FrequencyConstraintContradictsInternalUniquenessConstraintError)poco).QueryContainedModelThings();
+                case "FrequencyConstraintExactlyOneError":
+                    return ((Kalliope.Core.FrequencyConstraintExactlyOneError)poco).QueryContainedModelThings();
+                case "FrequencyConstraintMinMaxError":
+                    return ((Kalliope.Core.FrequencyConstraintMinMaxError)poco).QueryContainedModelThings();
+                case "FrequencyConstraintNonRestrictiveRangeError":
+                    return ((Kalliope.Core.FrequencyConstraintNonRestrictiveRangeError)poco).QueryContainedModelThings();
+                case "FrequencyConstraintShape":
+                    return ((Kalliope.Diagrams.FrequencyConstraintShape)poco).QueryContainedModelThings();
+                case "FrequencyConstraintViolatedByUniquenessConstraintError":
+                    return ((Kalliope.Core.FrequencyConstraintViolatedByUniquenessConstraintError)poco).QueryContainedModelThings();
+                case "Function":
+                    return ((Kalliope.Core.Function)poco).QueryContainedModelThings();
+                case "FunctionDuplicateNameError":
+                    return ((Kalliope.Core.FunctionDuplicateNameError)poco).QueryContainedModelThings();
+                case "FunctionParameter":
+                    return ((Kalliope.Core.FunctionParameter)poco).QueryContainedModelThings();
+                case "GeneralRuleDuplicateNameError":
+                    return ((Kalliope.Core.GeneralRuleDuplicateNameError)poco).QueryContainedModelThings();
+                case "GenerationState":
+                    return ((Kalliope.Core.GenerationState)poco).QueryContainedModelThings();
+                case "Hierarchy":
+                    return ((Kalliope.Absorption.Hierarchy)poco).QueryContainedModelThings();
+                case "HierarchyChild":
+                    return ((Kalliope.Absorption.HierarchyChild)poco).QueryContainedModelThings();
+                case "HierarchyColorScheme":
+                    return ((Kalliope.Absorption.HierarchyColorScheme)poco).QueryContainedModelThings();
+                case "ImplicationError":
+                    return ((Kalliope.Core.ImplicationError)poco).QueryContainedModelThings();
+                case "ImpliedFactType":
+                    return ((Kalliope.Core.ImpliedFactType)poco).QueryContainedModelThings();
+                case "ImpliedInternalUniquenessConstraintError":
+                    return ((Kalliope.Core.ImpliedInternalUniquenessConstraintError)poco).QueryContainedModelThings();
+                case "InformalDerivationRule":
+                    return ((Kalliope.Core.InformalDerivationRule)poco).QueryContainedModelThings();
+                case "IntrinsicReferenceMode":
+                    return ((Kalliope.Core.IntrinsicReferenceMode)poco).QueryContainedModelThings();
+                case "JoinedPathRoleRequiresCompatibleRolePlayerError":
+                    return ((Kalliope.Core.JoinedPathRoleRequiresCompatibleRolePlayerError)poco).QueryContainedModelThings();
+                case "JoinPathRequiredError":
+                    return ((Kalliope.Core.JoinPathRequiredError)poco).QueryContainedModelThings();
+                case "LargeLengthRawDataDataType":
+                    return ((Kalliope.Core.LargeLengthRawDataDataType)poco).QueryContainedModelThings();
+                case "LargeLengthTextDataType":
+                    return ((Kalliope.Core.LargeLengthTextDataType)poco).QueryContainedModelThings();
+                case "LeadRolePath":
+                    return ((Kalliope.Core.LeadRolePath)poco).QueryContainedModelThings();
+                case "LinkConnectorShape":
+                    return ((Kalliope.Diagrams.LinkConnectorShape)poco).QueryContainedModelThings();
+                case "MandatoryConstraint":
+                    return ((Kalliope.Core.MandatoryConstraint)poco).QueryContainedModelThings();
+                case "MaxValueMismatchError":
+                    return ((Kalliope.Core.MaxValueMismatchError)poco).QueryContainedModelThings();
+                case "MinValueMismatchError":
+                    return ((Kalliope.Core.MinValueMismatchError)poco).QueryContainedModelThings();
+                case "MismatchedJoinDynamicStateError":
+                    return ((Kalliope.Core.MismatchedJoinDynamicStateError)poco).QueryContainedModelThings();
+                case "MismatchedRolePlayerDynamicStateError":
+                    return ((Kalliope.Core.MismatchedRolePlayerDynamicStateError)poco).QueryContainedModelThings();
+                case "ModelBrowserColorGroupType":
+                    return ((Kalliope.ShapeGrouping.ModelBrowserColorGroupType)poco).QueryContainedModelThings();
+                case "ModelNote":
+                    return ((Kalliope.Core.ModelNote)poco).QueryContainedModelThings();
+                case "ModelNoteShape":
+                    return ((Kalliope.Diagrams.ModelNoteShape)poco).QueryContainedModelThings();
+                case "MoneyNumericDataType":
+                    return ((Kalliope.Core.MoneyNumericDataType)poco).QueryContainedModelThings();
+                case "NameAlias":
+                    return ((Kalliope.Core.NameAlias)poco).QueryContainedModelThings();
+                case "NameConsumer":
+                    return ((Kalliope.Core.NameConsumer)poco).QueryContainedModelThings();
+                case "NameGenerator":
+                    return ((Kalliope.Core.NameGenerator)poco).QueryContainedModelThings();
+                case "NMinusOneError":
+                    return ((Kalliope.Core.NMinusOneError)poco).QueryContainedModelThings();
+                case "Note":
+                    return ((Kalliope.Core.Note)poco).QueryContainedModelThings();
+                case "NotWellModeledSubsetAndMandatoryError":
+                    return ((Kalliope.Core.NotWellModeledSubsetAndMandatoryError)poco).QueryContainedModelThings();
+                case "ObjectIdOtherDataType":
+                    return ((Kalliope.Core.ObjectIdOtherDataType)poco).QueryContainedModelThings();
+                case "Objectification":
+                    return ((Kalliope.Core.Objectification)poco).QueryContainedModelThings();
+                case "ObjectifiedInstanceRequiredError":
+                    return ((Kalliope.Core.ObjectifiedInstanceRequiredError)poco).QueryContainedModelThings();
+                case "ObjectifiedType":
+                    return ((Kalliope.Core.ObjectifiedType)poco).QueryContainedModelThings();
+                case "ObjectifiedUnaryRole":
+                    return ((Kalliope.Core.ObjectifiedUnaryRole)poco).QueryContainedModelThings();
+                case "ObjectifyingInstanceRequiredError":
+                    return ((Kalliope.Core.ObjectifyingInstanceRequiredError)poco).QueryContainedModelThings();
+                case "ObjectTypeCardinalityConstraint":
+                    return ((Kalliope.Core.ObjectTypeCardinalityConstraint)poco).QueryContainedModelThings();
+                case "ObjectTypeCardinalityRestriction":
+                    return ((Kalliope.Core.ObjectTypeCardinalityRestriction)poco).QueryContainedModelThings();
+                case "ObjectTypeDuplicateNameError":
+                    return ((Kalliope.Core.ObjectTypeDuplicateNameError)poco).QueryContainedModelThings();
+                case "ObjectTypeRequiresPrimarySupertypeError":
+                    return ((Kalliope.Core.ObjectTypeRequiresPrimarySupertypeError)poco).QueryContainedModelThings();
+                case "ObjectTypeShape":
+                    return ((Kalliope.Diagrams.ObjectTypeShape)poco).QueryContainedModelThings();
+                case "ObjectUnifierMismatchedDynamicStateError":
+                    return ((Kalliope.Core.ObjectUnifierMismatchedDynamicStateError)poco).QueryContainedModelThings();
+                case "OleObjectRawDataDataType":
+                    return ((Kalliope.Core.OleObjectRawDataDataType)poco).QueryContainedModelThings();
+                case "OrmDiagram":
+                    return ((Kalliope.Diagrams.OrmDiagram)poco).QueryContainedModelThings();
+                case "OrmDiagramDisplayOptions":
+                    return ((Kalliope.Diagrams.OrmDiagramDisplayOptions)poco).QueryContainedModelThings();
+                case "OrmModel":
+                    return ((Kalliope.Core.OrmModel)poco).QueryContainedModelThings();
+                case "OrmRoot":
+                    return ((Kalliope.OrmRoot)poco).QueryContainedModelThings();
+                case "PartialConstraintRoleSequenceJoinPathProjectionError":
+                    return ((Kalliope.Core.PartialConstraintRoleSequenceJoinPathProjectionError)poco).QueryContainedModelThings();
+                case "PartialRoleSetDerivationProjectionError":
+                    return ((Kalliope.Core.PartialRoleSetDerivationProjectionError)poco).QueryContainedModelThings();
+                case "PartialSubqueryParameterInputsError":
+                    return ((Kalliope.Core.PartialSubqueryParameterInputsError)poco).QueryContainedModelThings();
+                case "PathConditionRoleValueConstraint":
+                    return ((Kalliope.Core.PathConditionRoleValueConstraint)poco).QueryContainedModelThings();
+                case "PathConditionRootValueConstraint":
+                    return ((Kalliope.Core.PathConditionRootValueConstraint)poco).QueryContainedModelThings();
+                case "PathConstant":
+                    return ((Kalliope.Core.PathConstant)poco).QueryContainedModelThings();
+                case "PathedRole":
+                    return ((Kalliope.Core.PathedRole)poco).QueryContainedModelThings();
+                case "PathObjectUnifier":
+                    return ((Kalliope.Core.PathObjectUnifier)poco).QueryContainedModelThings();
+                case "PathObjectUnifierRequiresCompatibleObjectTypesError":
+                    return ((Kalliope.Core.PathObjectUnifierRequiresCompatibleObjectTypesError)poco).QueryContainedModelThings();
+                case "PathOuterJoinRequiresOptionalRoleError":
+                    return ((Kalliope.Core.PathOuterJoinRequiresOptionalRoleError)poco).QueryContainedModelThings();
+                case "PathRequiresRootObjectTypeError":
+                    return ((Kalliope.Core.PathRequiresRootObjectTypeError)poco).QueryContainedModelThings();
+                case "PathSameFactTypeRoleFollowsJoinError":
+                    return ((Kalliope.Core.PathSameFactTypeRoleFollowsJoinError)poco).QueryContainedModelThings();
+                case "PathStartRoleFollowsRootObjectTypeError":
+                    return ((Kalliope.Core.PathStartRoleFollowsRootObjectTypeError)poco).QueryContainedModelThings();
+                case "PictureRawDataDataType":
+                    return ((Kalliope.Core.PictureRawDataDataType)poco).QueryContainedModelThings();
+                case "PopulationMandatoryError":
+                    return ((Kalliope.Core.PopulationMandatoryError)poco).QueryContainedModelThings();
+                case "PopulationUniquenessError":
+                    return ((Kalliope.Core.PopulationUniquenessError)poco).QueryContainedModelThings();
+                case "PreferredIdentifierRequiresMandatoryError":
+                    return ((Kalliope.Core.PreferredIdentifierRequiresMandatoryError)poco).QueryContainedModelThings();
+                case "QueryDerivationPath":
+                    return ((Kalliope.Core.QueryDerivationPath)poco).QueryContainedModelThings();
+                case "QueryDerivationRule":
+                    return ((Kalliope.Core.QueryDerivationRule)poco).QueryContainedModelThings();
+                case "QueryParameter":
+                    return ((Kalliope.Core.QueryParameter)poco).QueryContainedModelThings();
+                case "QueryParameterBinding":
+                    return ((Kalliope.Core.QueryParameterBinding)poco).QueryContainedModelThings();
+                case "Reading":
+                    return ((Kalliope.Core.Reading)poco).QueryContainedModelThings();
+                case "ReadingOrder":
+                    return ((Kalliope.Core.ReadingOrder)poco).QueryContainedModelThings();
+                case "ReadingRequiresUserModificationError":
+                    return ((Kalliope.Core.ReadingRequiresUserModificationError)poco).QueryContainedModelThings();
+                case "ReadingShape":
+                    return ((Kalliope.Diagrams.ReadingShape)poco).QueryContainedModelThings();
+                case "RecognizedPhrase":
+                    return ((Kalliope.Core.RecognizedPhrase)poco).QueryContainedModelThings();
+                case "RecognizedPhraseDuplicateNameError":
+                    return ((Kalliope.Core.RecognizedPhraseDuplicateNameError)poco).QueryContainedModelThings();
+                case "ReferenceModeKind":
+                    return ((Kalliope.Core.ReferenceModeKind)poco).QueryContainedModelThings();
+                case "RelationalElementsNotOnDiagramError":
+                    return ((Kalliope.MultiPageRelationalView.RelationalElementsNotOnDiagramError)poco).QueryContainedModelThings();
+                case "RelationalShapeMissingGroupType":
+                    return ((Kalliope.MultiPageRelationalView.RelationalShapeMissingGroupType)poco).QueryContainedModelThings();
+                case "RingConstraint":
+                    return ((Kalliope.Core.RingConstraint)poco).QueryContainedModelThings();
+                case "RingConstraintShape":
+                    return ((Kalliope.Diagrams.RingConstraintShape)poco).QueryContainedModelThings();
+                case "RingConstraintTypeNotSpecifiedError":
+                    return ((Kalliope.Core.RingConstraintTypeNotSpecifiedError)poco).QueryContainedModelThings();
+                case "Role":
+                    return ((Kalliope.Core.Role)poco).QueryContainedModelThings();
+                case "RoleNameShape":
+                    return ((Kalliope.Diagrams.RoleNameShape)poco).QueryContainedModelThings();
+                case "RolePathObjectTypeRoot":
+                    return ((Kalliope.Core.RolePathObjectTypeRoot)poco).QueryContainedModelThings();
+                case "RolePlayerRequiredError":
+                    return ((Kalliope.Core.RolePlayerRequiredError)poco).QueryContainedModelThings();
+                case "RoleProjectedDerivationRequiresProjectionError":
+                    return ((Kalliope.Core.RoleProjectedDerivationRequiresProjectionError)poco).QueryContainedModelThings();
+                case "RoleProxy":
+                    return ((Kalliope.Core.RoleProxy)poco).QueryContainedModelThings();
+                case "RoleSetDerivationProjection":
+                    return ((Kalliope.Core.RoleSetDerivationProjection)poco).QueryContainedModelThings();
+                case "RoleSubPath":
+                    return ((Kalliope.Core.RoleSubPath)poco).QueryContainedModelThings();
+                case "RoleText":
+                    return ((Kalliope.Core.RoleText)poco).QueryContainedModelThings();
+                case "RoleValueConstraint":
+                    return ((Kalliope.Core.RoleValueConstraint)poco).QueryContainedModelThings();
+                case "RowIdOtherDataType":
+                    return ((Kalliope.Core.RowIdOtherDataType)poco).QueryContainedModelThings();
+                case "SetComparisonConstraintRoleSequence":
+                    return ((Kalliope.Core.SetComparisonConstraintRoleSequence)poco).QueryContainedModelThings();
+                case "ShapeColorGroupType":
+                    return ((Kalliope.ShapeGrouping.ShapeColorGroupType)poco).QueryContainedModelThings();
+                case "ShapeMissingGroupType":
+                    return ((Kalliope.ShapeGrouping.ShapeMissingGroupType)poco).QueryContainedModelThings();
+                case "SignedIntegerNumericDataType":
+                    return ((Kalliope.Core.SignedIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "SignedLargeIntegerNumericDataType":
+                    return ((Kalliope.Core.SignedLargeIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "SignedSmallIntegerNumericDataType":
+                    return ((Kalliope.Core.SignedSmallIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "SinglePrecisionFloatingPointNumericDataType":
+                    return ((Kalliope.Core.SinglePrecisionFloatingPointNumericDataType)poco).QueryContainedModelThings();
+                case "Subquery":
+                    return ((Kalliope.Core.Subquery)poco).QueryContainedModelThings();
+                case "SubqueryParameterInput":
+                    return ((Kalliope.Core.SubqueryParameterInput)poco).QueryContainedModelThings();
+                case "SubqueryParameterInputCompatibilityError":
+                    return ((Kalliope.Core.SubqueryParameterInputCompatibilityError)poco).QueryContainedModelThings();
+                case "SubqueryParameterInputs":
+                    return ((Kalliope.Core.SubqueryParameterInputs)poco).QueryContainedModelThings();
+                case "SubsetConstraint":
+                    return ((Kalliope.Core.SubsetConstraint)poco).QueryContainedModelThings();
+                case "SubtypeDerivationExpression":
+                    return ((Kalliope.Core.SubtypeDerivationExpression)poco).QueryContainedModelThings();
+                case "SubtypeDerivationPath":
+                    return ((Kalliope.Core.SubtypeDerivationPath)poco).QueryContainedModelThings();
+                case "SubtypeDerivationRule":
+                    return ((Kalliope.Core.SubtypeDerivationRule)poco).QueryContainedModelThings();
+                case "SubtypeFact":
+                    return ((Kalliope.Core.SubtypeFact)poco).QueryContainedModelThings();
+                case "SubtypeLink":
+                    return ((Kalliope.Diagrams.SubtypeLink)poco).QueryContainedModelThings();
+                case "SubtypeMetaRole":
+                    return ((Kalliope.Core.SubtypeMetaRole)poco).QueryContainedModelThings();
+                case "SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError":
+                    return ((Kalliope.Core.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError)poco).QueryContainedModelThings();
+                case "SupertypeMetaRole":
+                    return ((Kalliope.Core.SupertypeMetaRole)poco).QueryContainedModelThings();
+                case "TimeTemporalDataType":
+                    return ((Kalliope.Core.TimeTemporalDataType)poco).QueryContainedModelThings();
+                case "TooFewEntityTypeRoleInstancesError":
+                    return ((Kalliope.Core.TooFewEntityTypeRoleInstancesError)poco).QueryContainedModelThings();
+                case "TooFewFactTypeRoleInstancesError":
+                    return ((Kalliope.Core.TooFewFactTypeRoleInstancesError)poco).QueryContainedModelThings();
+                case "TooFewReadingRolesError":
+                    return ((Kalliope.Core.TooFewReadingRolesError)poco).QueryContainedModelThings();
+                case "TooFewRoleSequencesError":
+                    return ((Kalliope.Core.TooFewRoleSequencesError)poco).QueryContainedModelThings();
+                case "TooManyReadingRolesError":
+                    return ((Kalliope.Core.TooManyReadingRolesError)poco).QueryContainedModelThings();
+                case "TooManyRoleSequencesError":
+                    return ((Kalliope.Core.TooManyRoleSequencesError)poco).QueryContainedModelThings();
+                case "TrueLogicalDataType":
+                    return ((Kalliope.Core.TrueLogicalDataType)poco).QueryContainedModelThings();
+                case "TrueOrFalseLogicalDataType":
+                    return ((Kalliope.Core.TrueOrFalseLogicalDataType)poco).QueryContainedModelThings();
+                case "UnaryRoleCardinalityConstraint":
+                    return ((Kalliope.Core.UnaryRoleCardinalityConstraint)poco).QueryContainedModelThings();
+                case "UniquenessConstraint":
+                    return ((Kalliope.Core.UniquenessConstraint)poco).QueryContainedModelThings();
+                case "UnsignedIntegerNumericDataType":
+                    return ((Kalliope.Core.UnsignedIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "UnsignedLargeIntegerNumericDataType":
+                    return ((Kalliope.Core.UnsignedLargeIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "UnsignedSmallIntegerNumericDataType":
+                    return ((Kalliope.Core.UnsignedSmallIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "UnsignedTinyIntegerNumericDataType":
+                    return ((Kalliope.Core.UnsignedTinyIntegerNumericDataType)poco).QueryContainedModelThings();
+                case "UnspecifiedDataType":
+                    return ((Kalliope.Core.UnspecifiedDataType)poco).QueryContainedModelThings();
+                case "UUIDNumericDataType":
+                    return ((Kalliope.Core.UUIDNumericDataType)poco).QueryContainedModelThings();
+                case "ValueComparisonConstraint":
+                    return ((Kalliope.Core.ValueComparisonConstraint)poco).QueryContainedModelThings();
+                case "ValueComparisonConstraintOperatorNotSpecifiedError":
+                    return ((Kalliope.Core.ValueComparisonConstraintOperatorNotSpecifiedError)poco).QueryContainedModelThings();
+                case "ValueComparisonConstraintShape":
+                    return ((Kalliope.Diagrams.ValueComparisonConstraintShape)poco).QueryContainedModelThings();
+                case "ValueComparisonRolesNotComparableError":
+                    return ((Kalliope.Core.ValueComparisonRolesNotComparableError)poco).QueryContainedModelThings();
+                case "ValueConstraintShape":
+                    return ((Kalliope.Diagrams.ValueConstraintShape)poco).QueryContainedModelThings();
+                case "ValueConstraintValueTypeDetachedError":
+                    return ((Kalliope.Core.ValueConstraintValueTypeDetachedError)poco).QueryContainedModelThings();
+                case "ValueRange":
+                    return ((Kalliope.Core.ValueRange)poco).QueryContainedModelThings();
+                case "ValueRangeOutOfRangeError":
+                    return ((Kalliope.Core.ValueRangeOutOfRangeError)poco).QueryContainedModelThings();
+                case "ValueRangeOverlapError":
+                    return ((Kalliope.Core.ValueRangeOverlapError)poco).QueryContainedModelThings();
+                case "ValueType":
+                    return ((Kalliope.Core.ValueType)poco).QueryContainedModelThings();
+                case "ValueTypeInstance":
+                    return ((Kalliope.Core.ValueTypeInstance)poco).QueryContainedModelThings();
+                case "ValueTypeValueConstraint":
+                    return ((Kalliope.Core.ValueTypeValueConstraint)poco).QueryContainedModelThings();
+                case "VariableLengthRawDataDataType":
+                    return ((Kalliope.Core.VariableLengthRawDataDataType)poco).QueryContainedModelThings();
+                case "VariableLengthTextDataType":
+                    return ((Kalliope.Core.VariableLengthTextDataType)poco).QueryContainedModelThings();
+                case "YesOrNoLogicalDataType":
+                    return ((Kalliope.Core.YesOrNoLogicalDataType)poco).QueryContainedModelThings();
+                default:
+                    throw new System.NotSupportedException($"{poco.GetType().Name} not yet supported");
+            }
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="Kalliope.Core.ModelThing"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="Kalliope.Core.ModelThing"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ModelThing poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            switch (poco.GetType().Name)
+            {
+                case "AbsorbedFactType":
+                    ((Kalliope.Absorption.AbsorbedFactType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "AbsorbedObjectType":
+                    ((Kalliope.Absorption.AbsorbedObjectType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "AbsorbedRole":
+                    ((Kalliope.Absorption.AbsorbedRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "AutoCounterNumericDataType":
+                    ((Kalliope.Core.AutoCounterNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "AutoTimestampTemporalDataType":
+                    ((Kalliope.Core.AutoTimestampTemporalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValue":
+                    ((Kalliope.Core.CalculatedPathValue)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValueInput":
+                    ((Kalliope.Core.CalculatedPathValueInput)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValueMustBeConsumedError":
+                    ((Kalliope.Core.CalculatedPathValueMustBeConsumedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValueParameterBindingError":
+                    ((Kalliope.Core.CalculatedPathValueParameterBindingError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValueRequiresAggregationContextError":
+                    ((Kalliope.Core.CalculatedPathValueRequiresAggregationContextError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CalculatedPathValueRequiresFunctionError":
+                    ((Kalliope.Core.CalculatedPathValueRequiresFunctionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CardinalityConstraintShape":
+                    ((Kalliope.Diagrams.CardinalityConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CardinalityRange":
+                    ((Kalliope.Core.CardinalityRange)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CardinalityRangeOverlapError":
+                    ((Kalliope.Core.CardinalityRangeOverlapError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ChildRole":
+                    ((Kalliope.Absorption.ChildRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CompatibleRolePlayerTypeError":
+                    ((Kalliope.Core.CompatibleRolePlayerTypeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CompatibleSupertypesError":
+                    ((Kalliope.Core.CompatibleSupertypesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CompatibleValueTypeInstanceValueError":
+                    ((Kalliope.Core.CompatibleValueTypeInstanceValueError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintDuplicateNameError":
+                    ((Kalliope.Core.ConstraintDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintRoleProjection":
+                    ((Kalliope.Core.ConstraintRoleProjection)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintRoleRequiresCompatibleJoinPathProjectionError":
+                    ((Kalliope.Core.ConstraintRoleRequiresCompatibleJoinPathProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintRoleSequenceJoinPath":
+                    ((Kalliope.Core.ConstraintRoleSequenceJoinPath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintRoleSequenceJoinPathProjection":
+                    ((Kalliope.Core.ConstraintRoleSequenceJoinPathProjection)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ConstraintRoleSequenceJoinPathRequiresProjectionError":
+                    ((Kalliope.Core.ConstraintRoleSequenceJoinPathRequiresProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CorrelatedPathRoleRequiresCompatibleRolePlayerError":
+                    ((Kalliope.Core.CorrelatedPathRoleRequiresCompatibleRolePlayerError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CustomProperty":
+                    ((Kalliope.CustomProperties.CustomProperty)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CustomPropertyDefinition":
+                    ((Kalliope.CustomProperties.CustomPropertyDefinition)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CustomPropertyGroup":
+                    ((Kalliope.CustomProperties.CustomPropertyGroup)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "CustomReferenceMode":
+                    ((Kalliope.Core.CustomReferenceMode)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DataTypeNotSpecifiedError":
+                    ((Kalliope.Core.DataTypeNotSpecifiedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DataTypeUse":
+                    ((Kalliope.Core.DataTypeUse)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DateAndTimeTemporalDataType":
+                    ((Kalliope.Core.DateAndTimeTemporalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DateTemporalDataType":
+                    ((Kalliope.Core.DateTemporalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DecimalNumericDataType":
+                    ((Kalliope.Core.DecimalNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DefaultValueMismatchError":
+                    ((Kalliope.Core.DefaultValueMismatchError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DefaultValueOutOfRangeError":
+                    ((Kalliope.Core.DefaultValueOutOfRangeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DefaultValueValueTypeDetachedError":
+                    ((Kalliope.Core.DefaultValueValueTypeDetachedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Definition":
+                    ((Kalliope.Core.Definition)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DerivationNote":
+                    ((Kalliope.Core.DerivationNote)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DerivedRoleProjection":
+                    ((Kalliope.Core.DerivedRoleProjection)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DerivedRoleRequiresCompatibleProjectionError":
+                    ((Kalliope.Core.DerivedRoleRequiresCompatibleProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DiagramDynamicColor":
+                    ((Kalliope.Diagrams.DiagramDynamicColor)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DisplaySettingPlaceholder":
+                    ((Kalliope.Core.DisplaySettingPlaceholder)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DisplayState":
+                    ((Kalliope.Core.DisplayState)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DoublePrecisionFloatingPointNumericDataType":
+                    ((Kalliope.Core.DoublePrecisionFloatingPointNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DuplicateReadingSignatureError":
+                    ((Kalliope.Core.DuplicateReadingSignatureError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicActionRoleUndeclaredObjectError":
+                    ((Kalliope.Core.DynamicActionRoleUndeclaredObjectError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicAddFactTypeUnboundRolesError":
+                    ((Kalliope.Core.DynamicAddFactTypeUnboundRolesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicObjectAddPartialIdentifierError":
+                    ((Kalliope.Core.DynamicObjectAddPartialIdentifierError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicObjectificationAddRequiresLinkFactTypesError":
+                    ((Kalliope.Core.DynamicObjectificationAddRequiresLinkFactTypesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicRule":
+                    ((Kalliope.Core.DynamicRule)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicRuleDisjunctionRequiresPositiveEventError":
+                    ((Kalliope.Core.DynamicRuleDisjunctionRequiresPositiveEventError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicRuleNoDisjunctiveOrNegatedActionError":
+                    ((Kalliope.Core.DynamicRuleNoDisjunctiveOrNegatedActionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "DynamicRuleRequiresEventAndActionError":
+                    ((Kalliope.Core.DynamicRuleRequiresEventAndActionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementGrouping":
+                    ((Kalliope.Core.ElementGrouping)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementGroupingDuplicateNameError":
+                    ((Kalliope.Core.ElementGroupingDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementGroupingMembershipContradictionError":
+                    ((Kalliope.Core.ElementGroupingMembershipContradictionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementGroupingSet":
+                    ((Kalliope.Core.ElementGroupingSet)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementOrganizations":
+                    ((Kalliope.Absorption.ElementOrganizations)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ElementsNotOnDiagramError":
+                    ((Kalliope.ShapeGrouping.ElementsNotOnDiagramError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EntityType":
+                    ((Kalliope.Core.EntityType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EntityTypeInstance":
+                    ((Kalliope.Core.EntityTypeInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EntityTypeRequiresReferenceSchemeError":
+                    ((Kalliope.Core.EntityTypeRequiresReferenceSchemeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EntityTypeRoleInstance":
+                    ((Kalliope.Core.EntityTypeRoleInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EntityTypeSubtypeInstance":
+                    ((Kalliope.Core.EntityTypeSubtypeInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EqualityConstraint":
+                    ((Kalliope.Core.EqualityConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "EqualityOrSubsetImpliedByMandatoryError":
+                    ((Kalliope.Core.EqualityOrSubsetImpliedByMandatoryError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExclusionConstraint":
+                    ((Kalliope.Core.ExclusionConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExclusionContradictsEqualityError":
+                    ((Kalliope.Core.ExclusionContradictsEqualityError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExclusionContradictsMandatoryError":
+                    ((Kalliope.Core.ExclusionContradictsMandatoryError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExclusionContradictsSubsetError":
+                    ((Kalliope.Core.ExclusionContradictsSubsetError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExtensionModelError":
+                    ((Kalliope.Core.ExtensionModelError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExternalConstraintRoleSequenceArityMismatchError":
+                    ((Kalliope.Core.ExternalConstraintRoleSequenceArityMismatchError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ExternalConstraintShape":
+                    ((Kalliope.Diagrams.ExternalConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactType":
+                    ((Kalliope.Core.FactType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeDerivationExpression":
+                    ((Kalliope.Core.FactTypeDerivationExpression)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeDerivationPath":
+                    ((Kalliope.Core.FactTypeDerivationPath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeDerivationRule":
+                    ((Kalliope.Core.FactTypeDerivationRule)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeInstance":
+                    ((Kalliope.Core.FactTypeInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeLinkConnectorShape":
+                    ((Kalliope.Diagrams.FactTypeLinkConnectorShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeRequiresInternalUniquenessConstraintError":
+                    ((Kalliope.Core.FactTypeRequiresInternalUniquenessConstraintError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeRequiresReadingError":
+                    ((Kalliope.Core.FactTypeRequiresReadingError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeRoleInstance":
+                    ((Kalliope.Core.FactTypeRoleInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FactTypeShape":
+                    ((Kalliope.Diagrams.FactTypeShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FixedLengthRawDataDataType":
+                    ((Kalliope.Core.FixedLengthRawDataDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FixedLengthTextDataType":
+                    ((Kalliope.Core.FixedLengthTextDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FloatingPointNumericDataType":
+                    ((Kalliope.Core.FloatingPointNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraint":
+                    ((Kalliope.Core.FrequencyConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintContradictsInternalUniquenessConstraintError":
+                    ((Kalliope.Core.FrequencyConstraintContradictsInternalUniquenessConstraintError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintExactlyOneError":
+                    ((Kalliope.Core.FrequencyConstraintExactlyOneError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintMinMaxError":
+                    ((Kalliope.Core.FrequencyConstraintMinMaxError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintNonRestrictiveRangeError":
+                    ((Kalliope.Core.FrequencyConstraintNonRestrictiveRangeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintShape":
+                    ((Kalliope.Diagrams.FrequencyConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FrequencyConstraintViolatedByUniquenessConstraintError":
+                    ((Kalliope.Core.FrequencyConstraintViolatedByUniquenessConstraintError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Function":
+                    ((Kalliope.Core.Function)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FunctionDuplicateNameError":
+                    ((Kalliope.Core.FunctionDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "FunctionParameter":
+                    ((Kalliope.Core.FunctionParameter)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "GeneralRuleDuplicateNameError":
+                    ((Kalliope.Core.GeneralRuleDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "GenerationState":
+                    ((Kalliope.Core.GenerationState)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Hierarchy":
+                    ((Kalliope.Absorption.Hierarchy)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "HierarchyChild":
+                    ((Kalliope.Absorption.HierarchyChild)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "HierarchyColorScheme":
+                    ((Kalliope.Absorption.HierarchyColorScheme)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ImplicationError":
+                    ((Kalliope.Core.ImplicationError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ImpliedFactType":
+                    ((Kalliope.Core.ImpliedFactType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ImpliedInternalUniquenessConstraintError":
+                    ((Kalliope.Core.ImpliedInternalUniquenessConstraintError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "InformalDerivationRule":
+                    ((Kalliope.Core.InformalDerivationRule)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "IntrinsicReferenceMode":
+                    ((Kalliope.Core.IntrinsicReferenceMode)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "JoinedPathRoleRequiresCompatibleRolePlayerError":
+                    ((Kalliope.Core.JoinedPathRoleRequiresCompatibleRolePlayerError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "JoinPathRequiredError":
+                    ((Kalliope.Core.JoinPathRequiredError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "LargeLengthRawDataDataType":
+                    ((Kalliope.Core.LargeLengthRawDataDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "LargeLengthTextDataType":
+                    ((Kalliope.Core.LargeLengthTextDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "LeadRolePath":
+                    ((Kalliope.Core.LeadRolePath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "LinkConnectorShape":
+                    ((Kalliope.Diagrams.LinkConnectorShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MandatoryConstraint":
+                    ((Kalliope.Core.MandatoryConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MaxValueMismatchError":
+                    ((Kalliope.Core.MaxValueMismatchError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MinValueMismatchError":
+                    ((Kalliope.Core.MinValueMismatchError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MismatchedJoinDynamicStateError":
+                    ((Kalliope.Core.MismatchedJoinDynamicStateError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MismatchedRolePlayerDynamicStateError":
+                    ((Kalliope.Core.MismatchedRolePlayerDynamicStateError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ModelBrowserColorGroupType":
+                    ((Kalliope.ShapeGrouping.ModelBrowserColorGroupType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ModelNote":
+                    ((Kalliope.Core.ModelNote)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ModelNoteShape":
+                    ((Kalliope.Diagrams.ModelNoteShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "MoneyNumericDataType":
+                    ((Kalliope.Core.MoneyNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "NameAlias":
+                    ((Kalliope.Core.NameAlias)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "NameConsumer":
+                    ((Kalliope.Core.NameConsumer)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "NameGenerator":
+                    ((Kalliope.Core.NameGenerator)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "NMinusOneError":
+                    ((Kalliope.Core.NMinusOneError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Note":
+                    ((Kalliope.Core.Note)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "NotWellModeledSubsetAndMandatoryError":
+                    ((Kalliope.Core.NotWellModeledSubsetAndMandatoryError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectIdOtherDataType":
+                    ((Kalliope.Core.ObjectIdOtherDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Objectification":
+                    ((Kalliope.Core.Objectification)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectifiedInstanceRequiredError":
+                    ((Kalliope.Core.ObjectifiedInstanceRequiredError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectifiedType":
+                    ((Kalliope.Core.ObjectifiedType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectifiedUnaryRole":
+                    ((Kalliope.Core.ObjectifiedUnaryRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectifyingInstanceRequiredError":
+                    ((Kalliope.Core.ObjectifyingInstanceRequiredError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectTypeCardinalityConstraint":
+                    ((Kalliope.Core.ObjectTypeCardinalityConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectTypeCardinalityRestriction":
+                    ((Kalliope.Core.ObjectTypeCardinalityRestriction)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectTypeDuplicateNameError":
+                    ((Kalliope.Core.ObjectTypeDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectTypeRequiresPrimarySupertypeError":
+                    ((Kalliope.Core.ObjectTypeRequiresPrimarySupertypeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectTypeShape":
+                    ((Kalliope.Diagrams.ObjectTypeShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ObjectUnifierMismatchedDynamicStateError":
+                    ((Kalliope.Core.ObjectUnifierMismatchedDynamicStateError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "OleObjectRawDataDataType":
+                    ((Kalliope.Core.OleObjectRawDataDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "OrmDiagram":
+                    ((Kalliope.Diagrams.OrmDiagram)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "OrmDiagramDisplayOptions":
+                    ((Kalliope.Diagrams.OrmDiagramDisplayOptions)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "OrmModel":
+                    ((Kalliope.Core.OrmModel)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "OrmRoot":
+                    ((Kalliope.OrmRoot)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PartialConstraintRoleSequenceJoinPathProjectionError":
+                    ((Kalliope.Core.PartialConstraintRoleSequenceJoinPathProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PartialRoleSetDerivationProjectionError":
+                    ((Kalliope.Core.PartialRoleSetDerivationProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PartialSubqueryParameterInputsError":
+                    ((Kalliope.Core.PartialSubqueryParameterInputsError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathConditionRoleValueConstraint":
+                    ((Kalliope.Core.PathConditionRoleValueConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathConditionRootValueConstraint":
+                    ((Kalliope.Core.PathConditionRootValueConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathConstant":
+                    ((Kalliope.Core.PathConstant)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathedRole":
+                    ((Kalliope.Core.PathedRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathObjectUnifier":
+                    ((Kalliope.Core.PathObjectUnifier)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathObjectUnifierRequiresCompatibleObjectTypesError":
+                    ((Kalliope.Core.PathObjectUnifierRequiresCompatibleObjectTypesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathOuterJoinRequiresOptionalRoleError":
+                    ((Kalliope.Core.PathOuterJoinRequiresOptionalRoleError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathRequiresRootObjectTypeError":
+                    ((Kalliope.Core.PathRequiresRootObjectTypeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathSameFactTypeRoleFollowsJoinError":
+                    ((Kalliope.Core.PathSameFactTypeRoleFollowsJoinError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PathStartRoleFollowsRootObjectTypeError":
+                    ((Kalliope.Core.PathStartRoleFollowsRootObjectTypeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PictureRawDataDataType":
+                    ((Kalliope.Core.PictureRawDataDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PopulationMandatoryError":
+                    ((Kalliope.Core.PopulationMandatoryError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PopulationUniquenessError":
+                    ((Kalliope.Core.PopulationUniquenessError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "PreferredIdentifierRequiresMandatoryError":
+                    ((Kalliope.Core.PreferredIdentifierRequiresMandatoryError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "QueryDerivationPath":
+                    ((Kalliope.Core.QueryDerivationPath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "QueryDerivationRule":
+                    ((Kalliope.Core.QueryDerivationRule)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "QueryParameter":
+                    ((Kalliope.Core.QueryParameter)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "QueryParameterBinding":
+                    ((Kalliope.Core.QueryParameterBinding)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Reading":
+                    ((Kalliope.Core.Reading)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ReadingOrder":
+                    ((Kalliope.Core.ReadingOrder)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ReadingRequiresUserModificationError":
+                    ((Kalliope.Core.ReadingRequiresUserModificationError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ReadingShape":
+                    ((Kalliope.Diagrams.ReadingShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RecognizedPhrase":
+                    ((Kalliope.Core.RecognizedPhrase)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RecognizedPhraseDuplicateNameError":
+                    ((Kalliope.Core.RecognizedPhraseDuplicateNameError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ReferenceModeKind":
+                    ((Kalliope.Core.ReferenceModeKind)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RelationalElementsNotOnDiagramError":
+                    ((Kalliope.MultiPageRelationalView.RelationalElementsNotOnDiagramError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RelationalShapeMissingGroupType":
+                    ((Kalliope.MultiPageRelationalView.RelationalShapeMissingGroupType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RingConstraint":
+                    ((Kalliope.Core.RingConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RingConstraintShape":
+                    ((Kalliope.Diagrams.RingConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RingConstraintTypeNotSpecifiedError":
+                    ((Kalliope.Core.RingConstraintTypeNotSpecifiedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Role":
+                    ((Kalliope.Core.Role)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleNameShape":
+                    ((Kalliope.Diagrams.RoleNameShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RolePathObjectTypeRoot":
+                    ((Kalliope.Core.RolePathObjectTypeRoot)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RolePlayerRequiredError":
+                    ((Kalliope.Core.RolePlayerRequiredError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleProjectedDerivationRequiresProjectionError":
+                    ((Kalliope.Core.RoleProjectedDerivationRequiresProjectionError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleProxy":
+                    ((Kalliope.Core.RoleProxy)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleSetDerivationProjection":
+                    ((Kalliope.Core.RoleSetDerivationProjection)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleSubPath":
+                    ((Kalliope.Core.RoleSubPath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleText":
+                    ((Kalliope.Core.RoleText)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RoleValueConstraint":
+                    ((Kalliope.Core.RoleValueConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "RowIdOtherDataType":
+                    ((Kalliope.Core.RowIdOtherDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SetComparisonConstraintRoleSequence":
+                    ((Kalliope.Core.SetComparisonConstraintRoleSequence)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ShapeColorGroupType":
+                    ((Kalliope.ShapeGrouping.ShapeColorGroupType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ShapeMissingGroupType":
+                    ((Kalliope.ShapeGrouping.ShapeMissingGroupType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SignedIntegerNumericDataType":
+                    ((Kalliope.Core.SignedIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SignedLargeIntegerNumericDataType":
+                    ((Kalliope.Core.SignedLargeIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SignedSmallIntegerNumericDataType":
+                    ((Kalliope.Core.SignedSmallIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SinglePrecisionFloatingPointNumericDataType":
+                    ((Kalliope.Core.SinglePrecisionFloatingPointNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "Subquery":
+                    ((Kalliope.Core.Subquery)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubqueryParameterInput":
+                    ((Kalliope.Core.SubqueryParameterInput)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubqueryParameterInputCompatibilityError":
+                    ((Kalliope.Core.SubqueryParameterInputCompatibilityError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubqueryParameterInputs":
+                    ((Kalliope.Core.SubqueryParameterInputs)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubsetConstraint":
+                    ((Kalliope.Core.SubsetConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeDerivationExpression":
+                    ((Kalliope.Core.SubtypeDerivationExpression)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeDerivationPath":
+                    ((Kalliope.Core.SubtypeDerivationPath)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeDerivationRule":
+                    ((Kalliope.Core.SubtypeDerivationRule)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeFact":
+                    ((Kalliope.Core.SubtypeFact)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeLink":
+                    ((Kalliope.Diagrams.SubtypeLink)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SubtypeMetaRole":
+                    ((Kalliope.Core.SubtypeMetaRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError":
+                    ((Kalliope.Core.SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "SupertypeMetaRole":
+                    ((Kalliope.Core.SupertypeMetaRole)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TimeTemporalDataType":
+                    ((Kalliope.Core.TimeTemporalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooFewEntityTypeRoleInstancesError":
+                    ((Kalliope.Core.TooFewEntityTypeRoleInstancesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooFewFactTypeRoleInstancesError":
+                    ((Kalliope.Core.TooFewFactTypeRoleInstancesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooFewReadingRolesError":
+                    ((Kalliope.Core.TooFewReadingRolesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooFewRoleSequencesError":
+                    ((Kalliope.Core.TooFewRoleSequencesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooManyReadingRolesError":
+                    ((Kalliope.Core.TooManyReadingRolesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TooManyRoleSequencesError":
+                    ((Kalliope.Core.TooManyRoleSequencesError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TrueLogicalDataType":
+                    ((Kalliope.Core.TrueLogicalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "TrueOrFalseLogicalDataType":
+                    ((Kalliope.Core.TrueOrFalseLogicalDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnaryRoleCardinalityConstraint":
+                    ((Kalliope.Core.UnaryRoleCardinalityConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UniquenessConstraint":
+                    ((Kalliope.Core.UniquenessConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnsignedIntegerNumericDataType":
+                    ((Kalliope.Core.UnsignedIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnsignedLargeIntegerNumericDataType":
+                    ((Kalliope.Core.UnsignedLargeIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnsignedSmallIntegerNumericDataType":
+                    ((Kalliope.Core.UnsignedSmallIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnsignedTinyIntegerNumericDataType":
+                    ((Kalliope.Core.UnsignedTinyIntegerNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UnspecifiedDataType":
+                    ((Kalliope.Core.UnspecifiedDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "UUIDNumericDataType":
+                    ((Kalliope.Core.UUIDNumericDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueComparisonConstraint":
+                    ((Kalliope.Core.ValueComparisonConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueComparisonConstraintOperatorNotSpecifiedError":
+                    ((Kalliope.Core.ValueComparisonConstraintOperatorNotSpecifiedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueComparisonConstraintShape":
+                    ((Kalliope.Diagrams.ValueComparisonConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueComparisonRolesNotComparableError":
+                    ((Kalliope.Core.ValueComparisonRolesNotComparableError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueConstraintShape":
+                    ((Kalliope.Diagrams.ValueConstraintShape)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueConstraintValueTypeDetachedError":
+                    ((Kalliope.Core.ValueConstraintValueTypeDetachedError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueRange":
+                    ((Kalliope.Core.ValueRange)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueRangeOutOfRangeError":
+                    ((Kalliope.Core.ValueRangeOutOfRangeError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueRangeOverlapError":
+                    ((Kalliope.Core.ValueRangeOverlapError)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueType":
+                    ((Kalliope.Core.ValueType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueTypeInstance":
+                    ((Kalliope.Core.ValueTypeInstance)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "ValueTypeValueConstraint":
+                    ((Kalliope.Core.ValueTypeValueConstraint)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "VariableLengthRawDataDataType":
+                    ((Kalliope.Core.VariableLengthRawDataDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "VariableLengthTextDataType":
+                    ((Kalliope.Core.VariableLengthTextDataType)poco).RemoveContainedModelThings(identifiers);
+                    break;
+                case "YesOrNoLogicalDataType":
+                    ((Kalliope.Core.YesOrNoLogicalDataType)poco).RemoveContainedModelThings(identifiers);
                     break;
                 default:
                     throw new System.NotSupportedException($"{poco.GetType().Name} not yet supported");

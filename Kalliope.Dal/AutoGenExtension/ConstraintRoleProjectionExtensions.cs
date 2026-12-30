@@ -162,66 +162,110 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.IncompatibleProjectionError == null && !string.IsNullOrEmpty(dto.IncompatibleProjectionError) && cache.TryGetValue(dto.IncompatibleProjectionError, out var lazyIncompatibleProjectionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.IncompatibleProjectionError = (ConstraintRoleRequiresCompatibleJoinPathProjectionError)lazyIncompatibleProjectionError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ProjectedConstraintRole == null && !string.IsNullOrEmpty(dto.ProjectedConstraintRole) && cache.TryGetValue(dto.ProjectedConstraintRole, out var lazyProjectedConstraintRole))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ProjectedConstraintRole = (RoleProxy)lazyProjectedConstraintRole.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out var lazyProjectedFromCalculatedValue))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.ProjectedFromCalculatedValue = (CalculatedPathValue)lazyProjectedFromCalculatedValue.Value;
             }
 
-            if (poco.IncompatibleProjectionError == null && !string.IsNullOrEmpty(dto.IncompatibleProjectionError) && cache.TryGetValue(dto.IncompatibleProjectionError, out lazyPoco))
+            if (poco.ProjectedFromConstant == null && !string.IsNullOrEmpty(dto.ProjectedFromConstant) && cache.TryGetValue(dto.ProjectedFromConstant, out var lazyProjectedFromConstant))
             {
-                poco.IncompatibleProjectionError = (ConstraintRoleRequiresCompatibleJoinPathProjectionError)lazyPoco.Value;
+                poco.ProjectedFromConstant = (PathConstant)lazyProjectedFromConstant.Value;
             }
 
-            if (poco.ProjectedConstraintRole == null && !string.IsNullOrEmpty(dto.ProjectedConstraintRole) && cache.TryGetValue(dto.ProjectedConstraintRole, out lazyPoco))
+            if (poco.ProjectedFromPathedRole == null && !string.IsNullOrEmpty(dto.ProjectedFromPathedRole) && cache.TryGetValue(dto.ProjectedFromPathedRole, out var lazyProjectedFromPathedRole))
             {
-                poco.ProjectedConstraintRole = (RoleProxy)lazyPoco.Value;
+                poco.ProjectedFromPathedRole = (PathedRole)lazyProjectedFromPathedRole.Value;
             }
 
-            if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out lazyPoco))
+            if (poco.ProjectedFromPathRoot == null && !string.IsNullOrEmpty(dto.ProjectedFromPathRoot) && cache.TryGetValue(dto.ProjectedFromPathRoot, out var lazyProjectedFromPathRoot))
             {
-                poco.ProjectedFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+                poco.ProjectedFromPathRoot = (RolePathObjectTypeRoot)lazyProjectedFromPathRoot.Value;
+            }
+        }
+
+        /// <summary>
+        /// Queries the objects that are contained by the <see cref="ConstraintRoleProjection"/>, which are the values of its
+        /// <see cref="AggregationKind.Composite"/> properties
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ConstraintRoleProjection"/> that is the container
+        /// </param>
+        /// <returns>
+        /// The contained objects
+        /// </returns>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> is null
+        /// </exception>
+        public static IEnumerable<Kalliope.Core.ModelThing> QueryContainedModelThings(this Kalliope.Core.ConstraintRoleProjection poco)
+        {
+            if (poco == null)
+            {
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
             }
 
-            if (poco.ProjectedFromConstant == null && !string.IsNullOrEmpty(dto.ProjectedFromConstant) && cache.TryGetValue(dto.ProjectedFromConstant, out lazyPoco))
+            var modelThings = new List<Kalliope.Core.ModelThing>();
+
+            modelThings.AddRange(poco.Extensions);
+
+            if (poco.IncompatibleProjectionError != null)
             {
-                poco.ProjectedFromConstant = (PathConstant)lazyPoco.Value;
+                modelThings.Add(poco.IncompatibleProjectionError);
             }
 
-            if (poco.ProjectedFromPathedRole == null && !string.IsNullOrEmpty(dto.ProjectedFromPathedRole) && cache.TryGetValue(dto.ProjectedFromPathedRole, out lazyPoco))
+            if (poco.ProjectedFromConstant != null)
             {
-                poco.ProjectedFromPathedRole = (PathedRole)lazyPoco.Value;
+                modelThings.Add(poco.ProjectedFromConstant);
             }
 
-            if (poco.ProjectedFromPathRoot == null && !string.IsNullOrEmpty(dto.ProjectedFromPathRoot) && cache.TryGetValue(dto.ProjectedFromPathRoot, out lazyPoco))
+            return modelThings;
+        }
+
+        /// <summary>
+        /// Removes objects from the <see cref="AggregationKind.Composite"/> properties of the <see cref="ConstraintRoleProjection"/>, because they
+        /// have been moved to another container. A <see cref="Kalliope.Core.ModelError"/> is not removed, as it is contained by every object that has the error
+        /// </summary>
+        /// <param name="poco">
+        /// The <see cref="ConstraintRoleProjection"/> that is the previous container
+        /// </param>
+        /// <param name="identifiers">
+        /// The unique identifiers of the objects that have been moved
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// Thrown when the <paramref name="poco"/> or <paramref name="identifiers"/> is null
+        /// </exception>
+        public static void RemoveContainedModelThings(this Kalliope.Core.ConstraintRoleProjection poco, HashSet<string> identifiers)
+        {
+            if (poco == null)
             {
-                poco.ProjectedFromPathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
+                throw new ArgumentNullException(nameof(poco), $"the {nameof(poco)} may not be null");
+            }
+
+            if (identifiers == null)
+            {
+                throw new ArgumentNullException(nameof(identifiers), $"the {nameof(identifiers)} may not be null");
+            }
+
+            poco.Extensions.RemoveAll(x => identifiers.Contains(x.Id));
+
+            if (poco.ProjectedFromConstant != null && identifiers.Contains(poco.ProjectedFromConstant.Id))
+            {
+                poco.ProjectedFromConstant = null;
             }
         }
     }

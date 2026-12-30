@@ -79,9 +79,13 @@ namespace Kalliope.Xml.Readers
             var ormTypes = ormTypesAttribute.Split(',').Select(x => x.Trim()).Where(x => x != string.Empty);
             foreach (var ormType in ormTypes)
             {
-                if (this.TryParseLiteral(reader, "ORMTypes", ormType, out ORMType ormTypeInstance))
+                if (ORMTypeParser.TryParse(ormType, out var ormTypeInstance))
                 {
                     customPropertyDefinition.ORMTypes.Add(ormTypeInstance);
+                }
+                else
+                {
+                    this.UnknownContentHandler.HandleAttributeValue(reader, "ORMTypes", ormType);
                 }
             }
 
