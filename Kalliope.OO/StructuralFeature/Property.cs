@@ -89,7 +89,7 @@ namespace Kalliope.OO.StructuralFeature
         /// <summary>
         /// Gets a value indicating if the property is mandatory
         /// </summary>
-        public bool IsMandatory => this.ClassRole.IsMandatory && this.ClassRole.MandatoryConstraintModality != ConstraintModality.Deontic;
+        public virtual bool IsMandatory => this.ClassRole.IsMandatory && this.ClassRole.MandatoryConstraintModality != ConstraintModality.Deontic;
 
         /// <summary>
         /// Gets a value indicating that this property is part of the primary key
@@ -152,7 +152,7 @@ namespace Kalliope.OO.StructuralFeature
         /// Retrieves the ORM <see cref="DataType"/> for a <see cref="IProperty"/>
         /// </summary>
         /// <returns>The ORM <see cref="DataType"/></returns>
-        private DataType GetOrmDataType()
+        protected virtual DataType GetOrmDataType()
         {
             if (this.IsEnum)
             {
