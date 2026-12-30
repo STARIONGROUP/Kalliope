@@ -69,6 +69,21 @@ namespace Kalliope.OO.Tests
             Assert.That(classes.SelectMany(x => x.SubClasses).Count(), Is.EqualTo(5));
         }
 
+        /// <summary>
+        /// Verifies that a class gives access to the model and the object type from which it is generated, with the names in the model
+        /// </summary>
+        [Test]
+        public void Verify_that_a_class_refers_to_the_model_and_the_object_type()
+        {
+            var model = OrmModelLoader.Load(Path.Combine(TestContext.CurrentContext.TestDirectory, "Data", "IT Management data model.orm")).Model;
+
+            var configurationItem = new ClassGenerator(model, new GeneratorSettings()).Generate().Single(x => x.Name == "ConfigurationItem");
+
+            Assert.That(configurationItem.OrmModel.Name, Is.EqualTo("IT Management"));
+            Assert.That(configurationItem.OrmModel, Is.SameAs(model));
+            Assert.That(configurationItem.ObjectType, Is.SameAs(model.ObjectTypes.Single(x => x.Name == "Configuration Item")));
+        }
+
         [Test]
         public void VerifyThatEntityTypeClassIsCreated()
         {
