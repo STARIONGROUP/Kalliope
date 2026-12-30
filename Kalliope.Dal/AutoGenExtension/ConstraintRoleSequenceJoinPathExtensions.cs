@@ -198,122 +198,40 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.JoinPathProjections.UpdateReferences(dto.JoinPathProjections, cache);
+
+            poco.LeadRolePaths.UpdateReferences(dto.LeadRolePaths, cache);
+
+            poco.OwnedLeadRolePaths.UpdateReferences(dto.OwnedLeadRolePaths, cache);
+
+            poco.OwnedSubqueries.UpdateReferences(dto.OwnedSubqueries, cache);
+
+            if (poco.ProjectionRequiredError == null && !string.IsNullOrEmpty(dto.ProjectionRequiredError) && cache.TryGetValue(dto.ProjectionRequiredError, out var lazyProjectionRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ProjectionRequiredError = (ConstraintRoleSequenceJoinPathRequiresProjectionError)lazyProjectionRequiredError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.SharedLeadRolePaths.UpdateReferences(dto.SharedLeadRolePaths, cache);
+
+            poco.SharedSubqueries.UpdateReferences(dto.SharedSubqueries, cache);
+
+            if (poco.SingleLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleLeadRolePath) && cache.TryGetValue(dto.SingleLeadRolePath, out var lazySingleLeadRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.SingleLeadRolePath = (LeadRolePath)lazySingleLeadRolePath.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.SingleOwnedLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleOwnedLeadRolePath) && cache.TryGetValue(dto.SingleOwnedLeadRolePath, out var lazySingleOwnedLeadRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.SingleOwnedLeadRolePath = (LeadRolePath)lazySingleOwnedLeadRolePath.Value;
             }
 
-            var joinPathProjectionsToAdd = dto.JoinPathProjections.Except(poco.JoinPathProjections.Select(x => x.Id));
-            foreach (var identifier in joinPathProjectionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var constraintRoleSequenceJoinPathProjection = (ConstraintRoleSequenceJoinPathProjection)lazyPoco.Value;
-                    poco.JoinPathProjections.Add(constraintRoleSequenceJoinPathProjection);
-                }
-            }
-
-            var leadRolePathsToAdd = dto.LeadRolePaths.Except(poco.LeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in leadRolePathsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.LeadRolePaths.Add(leadRolePath);
-                }
-            }
-
-            var ownedLeadRolePathsToAdd = dto.OwnedLeadRolePaths.Except(poco.OwnedLeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in ownedLeadRolePathsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.OwnedLeadRolePaths.Add(leadRolePath);
-                }
-            }
-
-            var ownedSubqueriesToAdd = dto.OwnedSubqueries.Except(poco.OwnedSubqueries.Select(x => x.Id));
-            foreach (var identifier in ownedSubqueriesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.OwnedSubqueries.Add(subquery);
-                }
-            }
-
-            if (poco.ProjectionRequiredError == null && !string.IsNullOrEmpty(dto.ProjectionRequiredError) && cache.TryGetValue(dto.ProjectionRequiredError, out lazyPoco))
-            {
-                poco.ProjectionRequiredError = (ConstraintRoleSequenceJoinPathRequiresProjectionError)lazyPoco.Value;
-            }
-
-            var sharedLeadRolePathsToAdd = dto.SharedLeadRolePaths.Except(poco.SharedLeadRolePaths.Select(x => x.Id));
-            foreach (var identifier in sharedLeadRolePathsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var leadRolePath = (LeadRolePath)lazyPoco.Value;
-                    poco.SharedLeadRolePaths.Add(leadRolePath);
-                }
-            }
-
-            var sharedSubqueriesToAdd = dto.SharedSubqueries.Except(poco.SharedSubqueries.Select(x => x.Id));
-            foreach (var identifier in sharedSubqueriesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.SharedSubqueries.Add(subquery);
-                }
-            }
-
-            if (poco.SingleLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleLeadRolePath) && cache.TryGetValue(dto.SingleLeadRolePath, out lazyPoco))
-            {
-                poco.SingleLeadRolePath = (LeadRolePath)lazyPoco.Value;
-            }
-
-            if (poco.SingleOwnedLeadRolePath == null && !string.IsNullOrEmpty(dto.SingleOwnedLeadRolePath) && cache.TryGetValue(dto.SingleOwnedLeadRolePath, out lazyPoco))
-            {
-                poco.SingleOwnedLeadRolePath = (LeadRolePath)lazyPoco.Value;
-            }
-
-            var subqueriesToAdd = dto.Subqueries.Except(poco.Subqueries.Select(x => x.Id));
-            foreach (var identifier in subqueriesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subquery = (Subquery)lazyPoco.Value;
-                    poco.Subqueries.Add(subquery);
-                }
-            }
+            poco.Subqueries.UpdateReferences(dto.Subqueries, cache);
         }
     }
 }

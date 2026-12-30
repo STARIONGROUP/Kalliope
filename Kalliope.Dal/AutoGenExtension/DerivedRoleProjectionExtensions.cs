@@ -162,66 +162,40 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.IncompatibleProjectionError == null && !string.IsNullOrEmpty(dto.IncompatibleProjectionError) && cache.TryGetValue(dto.IncompatibleProjectionError, out var lazyIncompatibleProjectionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.IncompatibleProjectionError = (DerivedRoleRequiresCompatibleProjectionError)lazyIncompatibleProjectionError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out var lazyProjectedFromCalculatedValue))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ProjectedFromCalculatedValue = (CalculatedPathValue)lazyProjectedFromCalculatedValue.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.ProjectedFromConstant == null && !string.IsNullOrEmpty(dto.ProjectedFromConstant) && cache.TryGetValue(dto.ProjectedFromConstant, out var lazyProjectedFromConstant))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.ProjectedFromConstant = (PathConstant)lazyProjectedFromConstant.Value;
             }
 
-            if (poco.IncompatibleProjectionError == null && !string.IsNullOrEmpty(dto.IncompatibleProjectionError) && cache.TryGetValue(dto.IncompatibleProjectionError, out lazyPoco))
+            if (poco.ProjectedFromPathedRole == null && !string.IsNullOrEmpty(dto.ProjectedFromPathedRole) && cache.TryGetValue(dto.ProjectedFromPathedRole, out var lazyProjectedFromPathedRole))
             {
-                poco.IncompatibleProjectionError = (DerivedRoleRequiresCompatibleProjectionError)lazyPoco.Value;
+                poco.ProjectedFromPathedRole = (PathedRole)lazyProjectedFromPathedRole.Value;
             }
 
-            if (poco.ProjectedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.ProjectedFromCalculatedValue) && cache.TryGetValue(dto.ProjectedFromCalculatedValue, out lazyPoco))
+            if (poco.ProjectedFromPathRoot == null && !string.IsNullOrEmpty(dto.ProjectedFromPathRoot) && cache.TryGetValue(dto.ProjectedFromPathRoot, out var lazyProjectedFromPathRoot))
             {
-                poco.ProjectedFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+                poco.ProjectedFromPathRoot = (RolePathObjectTypeRoot)lazyProjectedFromPathRoot.Value;
             }
 
-            if (poco.ProjectedFromConstant == null && !string.IsNullOrEmpty(dto.ProjectedFromConstant) && cache.TryGetValue(dto.ProjectedFromConstant, out lazyPoco))
+            if (poco.ProjectedRole == null && !string.IsNullOrEmpty(dto.ProjectedRole) && cache.TryGetValue(dto.ProjectedRole, out var lazyProjectedRole))
             {
-                poco.ProjectedFromConstant = (PathConstant)lazyPoco.Value;
-            }
-
-            if (poco.ProjectedFromPathedRole == null && !string.IsNullOrEmpty(dto.ProjectedFromPathedRole) && cache.TryGetValue(dto.ProjectedFromPathedRole, out lazyPoco))
-            {
-                poco.ProjectedFromPathedRole = (PathedRole)lazyPoco.Value;
-            }
-
-            if (poco.ProjectedFromPathRoot == null && !string.IsNullOrEmpty(dto.ProjectedFromPathRoot) && cache.TryGetValue(dto.ProjectedFromPathRoot, out lazyPoco))
-            {
-                poco.ProjectedFromPathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
-            }
-
-            if (poco.ProjectedRole == null && !string.IsNullOrEmpty(dto.ProjectedRole) && cache.TryGetValue(dto.ProjectedRole, out lazyPoco))
-            {
-                poco.ProjectedRole = (Role)lazyPoco.Value;
+                poco.ProjectedRole = (Role)lazyProjectedRole.Value;
             }
         }
     }

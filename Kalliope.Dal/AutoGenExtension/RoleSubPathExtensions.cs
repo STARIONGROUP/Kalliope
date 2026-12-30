@@ -165,72 +165,30 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.PathedRoles.UpdateReferences(dto.PathedRoles, cache);
+
+            if (poco.PathRoot == null && !string.IsNullOrEmpty(dto.PathRoot) && cache.TryGetValue(dto.PathRoot, out var lazyPathRoot))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.PathRoot = (RolePathObjectTypeRoot)lazyPathRoot.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.RootObjectType == null && !string.IsNullOrEmpty(dto.RootObjectType) && cache.TryGetValue(dto.RootObjectType, out var lazyRootObjectType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.RootObjectType = (ObjectType)lazyRootObjectType.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.RootObjectTypeRequiredError == null && !string.IsNullOrEmpty(dto.RootObjectTypeRequiredError) && cache.TryGetValue(dto.RootObjectTypeRequiredError, out var lazyRootObjectTypeRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.RootObjectTypeRequiredError = (PathRequiresRootObjectTypeError)lazyRootObjectTypeRequiredError.Value;
             }
 
-            var pathedRolesToAdd = dto.PathedRoles.Except(poco.PathedRoles.Select(x => x.Id));
-            foreach (var identifier in pathedRolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var pathedRole = (PathedRole)lazyPoco.Value;
-                    poco.PathedRoles.Add(pathedRole);
-                }
-            }
-
-            if (poco.PathRoot == null && !string.IsNullOrEmpty(dto.PathRoot) && cache.TryGetValue(dto.PathRoot, out lazyPoco))
-            {
-                poco.PathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
-            }
-
-            if (poco.RootObjectType == null && !string.IsNullOrEmpty(dto.RootObjectType) && cache.TryGetValue(dto.RootObjectType, out lazyPoco))
-            {
-                poco.RootObjectType = (ObjectType)lazyPoco.Value;
-            }
-
-            if (poco.RootObjectTypeRequiredError == null && !string.IsNullOrEmpty(dto.RootObjectTypeRequiredError) && cache.TryGetValue(dto.RootObjectTypeRequiredError, out lazyPoco))
-            {
-                poco.RootObjectTypeRequiredError = (PathRequiresRootObjectTypeError)lazyPoco.Value;
-            }
-
-            var subPathsToAdd = dto.SubPaths.Except(poco.SubPaths.Select(x => x.Id));
-            foreach (var identifier in subPathsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleSubPath = (RoleSubPath)lazyPoco.Value;
-                    poco.SubPaths.Add(roleSubPath);
-                }
-            }
+            poco.SubPaths.UpdateReferences(dto.SubPaths, cache);
         }
     }
 }

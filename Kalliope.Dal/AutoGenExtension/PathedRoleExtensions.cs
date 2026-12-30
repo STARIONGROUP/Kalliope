@@ -210,101 +210,75 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.CorrelatingParent == null && !string.IsNullOrEmpty(dto.CorrelatingParent) && cache.TryGetValue(dto.CorrelatingParent, out var lazyCorrelatingParent))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.CorrelatingParent = (PathedRole)lazyCorrelatingParent.Value;
             }
 
-            if (poco.CorrelatingParent == null && !string.IsNullOrEmpty(dto.CorrelatingParent) && cache.TryGetValue(dto.CorrelatingParent, out lazyPoco))
+            if (poco.DynamicActionRoleUndeclaredObjectError == null && !string.IsNullOrEmpty(dto.DynamicActionRoleUndeclaredObjectError) && cache.TryGetValue(dto.DynamicActionRoleUndeclaredObjectError, out var lazyDynamicActionRoleUndeclaredObjectError))
             {
-                poco.CorrelatingParent = (PathedRole)lazyPoco.Value;
+                poco.DynamicActionRoleUndeclaredObjectError = (DynamicActionRoleUndeclaredObjectError)lazyDynamicActionRoleUndeclaredObjectError.Value;
             }
 
-            if (poco.DynamicActionRoleUndeclaredObjectError == null && !string.IsNullOrEmpty(dto.DynamicActionRoleUndeclaredObjectError) && cache.TryGetValue(dto.DynamicActionRoleUndeclaredObjectError, out lazyPoco))
+            if (poco.DynamicAddFactTypeUnboundRolesError == null && !string.IsNullOrEmpty(dto.DynamicAddFactTypeUnboundRolesError) && cache.TryGetValue(dto.DynamicAddFactTypeUnboundRolesError, out var lazyDynamicAddFactTypeUnboundRolesError))
             {
-                poco.DynamicActionRoleUndeclaredObjectError = (DynamicActionRoleUndeclaredObjectError)lazyPoco.Value;
+                poco.DynamicAddFactTypeUnboundRolesError = (DynamicAddFactTypeUnboundRolesError)lazyDynamicAddFactTypeUnboundRolesError.Value;
             }
 
-            if (poco.DynamicAddFactTypeUnboundRolesError == null && !string.IsNullOrEmpty(dto.DynamicAddFactTypeUnboundRolesError) && cache.TryGetValue(dto.DynamicAddFactTypeUnboundRolesError, out lazyPoco))
+            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out var lazyDynamicObjectAddPartialIdentifierError))
             {
-                poco.DynamicAddFactTypeUnboundRolesError = (DynamicAddFactTypeUnboundRolesError)lazyPoco.Value;
+                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyDynamicObjectAddPartialIdentifierError.Value;
             }
 
-            if (poco.DynamicObjectAddPartialIdentifierError == null && !string.IsNullOrEmpty(dto.DynamicObjectAddPartialIdentifierError) && cache.TryGetValue(dto.DynamicObjectAddPartialIdentifierError, out lazyPoco))
+            if (poco.DynamicObjectificationAddRequiresLinkFactTypesError == null && !string.IsNullOrEmpty(dto.DynamicObjectificationAddRequiresLinkFactTypesError) && cache.TryGetValue(dto.DynamicObjectificationAddRequiresLinkFactTypesError, out var lazyDynamicObjectificationAddRequiresLinkFactTypesError))
             {
-                poco.DynamicObjectAddPartialIdentifierError = (DynamicObjectAddPartialIdentifierError)lazyPoco.Value;
+                poco.DynamicObjectificationAddRequiresLinkFactTypesError = (DynamicObjectificationAddRequiresLinkFactTypesError)lazyDynamicObjectificationAddRequiresLinkFactTypesError.Value;
             }
 
-            if (poco.DynamicObjectificationAddRequiresLinkFactTypesError == null && !string.IsNullOrEmpty(dto.DynamicObjectificationAddRequiresLinkFactTypesError) && cache.TryGetValue(dto.DynamicObjectificationAddRequiresLinkFactTypesError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.JoinCompatibilityError == null && !string.IsNullOrEmpty(dto.JoinCompatibilityError) && cache.TryGetValue(dto.JoinCompatibilityError, out var lazyJoinCompatibilityError))
             {
-                poco.DynamicObjectificationAddRequiresLinkFactTypesError = (DynamicObjectificationAddRequiresLinkFactTypesError)lazyPoco.Value;
+                poco.JoinCompatibilityError = (JoinedPathRoleRequiresCompatibleRolePlayerError)lazyJoinCompatibilityError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.MandatoryOuterJoinError == null && !string.IsNullOrEmpty(dto.MandatoryOuterJoinError) && cache.TryGetValue(dto.MandatoryOuterJoinError, out var lazyMandatoryOuterJoinError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.MandatoryOuterJoinError = (PathOuterJoinRequiresOptionalRoleError)lazyMandatoryOuterJoinError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.MismatchedJoinDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedJoinDynamicStateError) && cache.TryGetValue(dto.MismatchedJoinDynamicStateError, out var lazyMismatchedJoinDynamicStateError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.MismatchedJoinDynamicStateError = (MismatchedJoinDynamicStateError)lazyMismatchedJoinDynamicStateError.Value;
             }
 
-            if (poco.JoinCompatibilityError == null && !string.IsNullOrEmpty(dto.JoinCompatibilityError) && cache.TryGetValue(dto.JoinCompatibilityError, out lazyPoco))
+            if (poco.MismatchedRolePlayerDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedRolePlayerDynamicStateError) && cache.TryGetValue(dto.MismatchedRolePlayerDynamicStateError, out var lazyMismatchedRolePlayerDynamicStateError))
             {
-                poco.JoinCompatibilityError = (JoinedPathRoleRequiresCompatibleRolePlayerError)lazyPoco.Value;
+                poco.MismatchedRolePlayerDynamicStateError = (MismatchedRolePlayerDynamicStateError)lazyMismatchedRolePlayerDynamicStateError.Value;
             }
 
-            if (poco.MandatoryOuterJoinError == null && !string.IsNullOrEmpty(dto.MandatoryOuterJoinError) && cache.TryGetValue(dto.MandatoryOuterJoinError, out lazyPoco))
+            if (poco.PartialSubqueryInputsError == null && !string.IsNullOrEmpty(dto.PartialSubqueryInputsError) && cache.TryGetValue(dto.PartialSubqueryInputsError, out var lazyPartialSubqueryInputsError))
             {
-                poco.MandatoryOuterJoinError = (PathOuterJoinRequiresOptionalRoleError)lazyPoco.Value;
+                poco.PartialSubqueryInputsError = (PartialSubqueryParameterInputsError)lazyPartialSubqueryInputsError.Value;
             }
 
-            if (poco.MismatchedJoinDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedJoinDynamicStateError) && cache.TryGetValue(dto.MismatchedJoinDynamicStateError, out lazyPoco))
+            if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out var lazyRole))
             {
-                poco.MismatchedJoinDynamicStateError = (MismatchedJoinDynamicStateError)lazyPoco.Value;
+                poco.Role = (Role)lazyRole.Value;
             }
 
-            if (poco.MismatchedRolePlayerDynamicStateError == null && !string.IsNullOrEmpty(dto.MismatchedRolePlayerDynamicStateError) && cache.TryGetValue(dto.MismatchedRolePlayerDynamicStateError, out lazyPoco))
+            if (poco.SameFactTypeRoleWithoutJoinError == null && !string.IsNullOrEmpty(dto.SameFactTypeRoleWithoutJoinError) && cache.TryGetValue(dto.SameFactTypeRoleWithoutJoinError, out var lazySameFactTypeRoleWithoutJoinError))
             {
-                poco.MismatchedRolePlayerDynamicStateError = (MismatchedRolePlayerDynamicStateError)lazyPoco.Value;
+                poco.SameFactTypeRoleWithoutJoinError = (PathSameFactTypeRoleFollowsJoinError)lazySameFactTypeRoleWithoutJoinError.Value;
             }
 
-            if (poco.PartialSubqueryInputsError == null && !string.IsNullOrEmpty(dto.PartialSubqueryInputsError) && cache.TryGetValue(dto.PartialSubqueryInputsError, out lazyPoco))
+            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out var lazyValueConstraint))
             {
-                poco.PartialSubqueryInputsError = (PartialSubqueryParameterInputsError)lazyPoco.Value;
-            }
-
-            if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out lazyPoco))
-            {
-                poco.Role = (Role)lazyPoco.Value;
-            }
-
-            if (poco.SameFactTypeRoleWithoutJoinError == null && !string.IsNullOrEmpty(dto.SameFactTypeRoleWithoutJoinError) && cache.TryGetValue(dto.SameFactTypeRoleWithoutJoinError, out lazyPoco))
-            {
-                poco.SameFactTypeRoleWithoutJoinError = (PathSameFactTypeRoleFollowsJoinError)lazyPoco.Value;
-            }
-
-            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out lazyPoco))
-            {
-                poco.ValueConstraint = (PathConditionRoleValueConstraint)lazyPoco.Value;
+                poco.ValueConstraint = (PathConditionRoleValueConstraint)lazyValueConstraint.Value;
             }
         }
     }

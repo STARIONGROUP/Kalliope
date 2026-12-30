@@ -160,66 +160,40 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.IncompatibleInputError == null && !string.IsNullOrEmpty(dto.IncompatibleInputError) && cache.TryGetValue(dto.IncompatibleInputError, out var lazyIncompatibleInputError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.IncompatibleInputError = (SubqueryParameterInputCompatibilityError)lazyIncompatibleInputError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.InputFromCalculatedValue == null && !string.IsNullOrEmpty(dto.InputFromCalculatedValue) && cache.TryGetValue(dto.InputFromCalculatedValue, out var lazyInputFromCalculatedValue))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.InputFromCalculatedValue = (CalculatedPathValue)lazyInputFromCalculatedValue.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.InputFromConstant == null && !string.IsNullOrEmpty(dto.InputFromConstant) && cache.TryGetValue(dto.InputFromConstant, out var lazyInputFromConstant))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.InputFromConstant = (PathConstant)lazyInputFromConstant.Value;
             }
 
-            if (poco.IncompatibleInputError == null && !string.IsNullOrEmpty(dto.IncompatibleInputError) && cache.TryGetValue(dto.IncompatibleInputError, out lazyPoco))
+            if (poco.InputFromPathedRole == null && !string.IsNullOrEmpty(dto.InputFromPathedRole) && cache.TryGetValue(dto.InputFromPathedRole, out var lazyInputFromPathedRole))
             {
-                poco.IncompatibleInputError = (SubqueryParameterInputCompatibilityError)lazyPoco.Value;
+                poco.InputFromPathedRole = (PathedRole)lazyInputFromPathedRole.Value;
             }
 
-            if (poco.InputFromCalculatedValue == null && !string.IsNullOrEmpty(dto.InputFromCalculatedValue) && cache.TryGetValue(dto.InputFromCalculatedValue, out lazyPoco))
+            if (poco.InputFromPathRoot == null && !string.IsNullOrEmpty(dto.InputFromPathRoot) && cache.TryGetValue(dto.InputFromPathRoot, out var lazyInputFromPathRoot))
             {
-                poco.InputFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+                poco.InputFromPathRoot = (RolePathObjectTypeRoot)lazyInputFromPathRoot.Value;
             }
 
-            if (poco.InputFromConstant == null && !string.IsNullOrEmpty(dto.InputFromConstant) && cache.TryGetValue(dto.InputFromConstant, out lazyPoco))
+            if (poco.Parameter == null && !string.IsNullOrEmpty(dto.Parameter) && cache.TryGetValue(dto.Parameter, out var lazyParameter))
             {
-                poco.InputFromConstant = (PathConstant)lazyPoco.Value;
-            }
-
-            if (poco.InputFromPathedRole == null && !string.IsNullOrEmpty(dto.InputFromPathedRole) && cache.TryGetValue(dto.InputFromPathedRole, out lazyPoco))
-            {
-                poco.InputFromPathedRole = (PathedRole)lazyPoco.Value;
-            }
-
-            if (poco.InputFromPathRoot == null && !string.IsNullOrEmpty(dto.InputFromPathRoot) && cache.TryGetValue(dto.InputFromPathRoot, out lazyPoco))
-            {
-                poco.InputFromPathRoot = (RolePathObjectTypeRoot)lazyPoco.Value;
-            }
-
-            if (poco.Parameter == null && !string.IsNullOrEmpty(dto.Parameter) && cache.TryGetValue(dto.Parameter, out lazyPoco))
-            {
-                poco.Parameter = (QueryParameter)lazyPoco.Value;
+                poco.Parameter = (QueryParameter)lazyParameter.Value;
             }
         }
     }

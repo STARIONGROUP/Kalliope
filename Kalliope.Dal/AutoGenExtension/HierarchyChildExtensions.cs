@@ -121,11 +121,9 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.AbsorbedObjectType == null && !string.IsNullOrEmpty(dto.AbsorbedObjectType) && cache.TryGetValue(dto.AbsorbedObjectType, out lazyPoco))
+            if (poco.AbsorbedObjectType == null && !string.IsNullOrEmpty(dto.AbsorbedObjectType) && cache.TryGetValue(dto.AbsorbedObjectType, out var lazyAbsorbedObjectType))
             {
-                poco.AbsorbedObjectType = (AbsorbedObjectType)lazyPoco.Value;
+                poco.AbsorbedObjectType = (AbsorbedObjectType)lazyAbsorbedObjectType.Value;
             }
         }
     }

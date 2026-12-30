@@ -154,61 +154,27 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ObjectifiedInstance == null && !string.IsNullOrEmpty(dto.ObjectifiedInstance) && cache.TryGetValue(dto.ObjectifiedInstance, out var lazyObjectifiedInstance))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ObjectifiedInstance = (FactTypeInstance)lazyObjectifiedInstance.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ObjectifiedInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifiedInstanceRequiredError) && cache.TryGetValue(dto.ObjectifiedInstanceRequiredError, out var lazyObjectifiedInstanceRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ObjectifiedInstanceRequiredError = (ObjectifiedInstanceRequiredError)lazyObjectifiedInstanceRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.PopulationMandatoryErrors.UpdateReferences(dto.PopulationMandatoryErrors, cache);
 
-            if (poco.ObjectifiedInstance == null && !string.IsNullOrEmpty(dto.ObjectifiedInstance) && cache.TryGetValue(dto.ObjectifiedInstance, out lazyPoco))
+            if (poco.SupertypeInstance == null && !string.IsNullOrEmpty(dto.SupertypeInstance) && cache.TryGetValue(dto.SupertypeInstance, out var lazySupertypeInstance))
             {
-                poco.ObjectifiedInstance = (FactTypeInstance)lazyPoco.Value;
-            }
-
-            if (poco.ObjectifiedInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifiedInstanceRequiredError) && cache.TryGetValue(dto.ObjectifiedInstanceRequiredError, out lazyPoco))
-            {
-                poco.ObjectifiedInstanceRequiredError = (ObjectifiedInstanceRequiredError)lazyPoco.Value;
-            }
-
-            var populationMandatoryErrorsToAdd = dto.PopulationMandatoryErrors.Except(poco.PopulationMandatoryErrors.Select(x => x.Id));
-            foreach (var identifier in populationMandatoryErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var populationMandatoryError = (PopulationMandatoryError)lazyPoco.Value;
-                    poco.PopulationMandatoryErrors.Add(populationMandatoryError);
-                }
-            }
-
-            if (poco.SupertypeInstance == null && !string.IsNullOrEmpty(dto.SupertypeInstance) && cache.TryGetValue(dto.SupertypeInstance, out lazyPoco))
-            {
-                poco.SupertypeInstance = (EntityTypeInstance)lazyPoco.Value;
+                poco.SupertypeInstance = (EntityTypeInstance)lazySupertypeInstance.Value;
             }
         }
     }

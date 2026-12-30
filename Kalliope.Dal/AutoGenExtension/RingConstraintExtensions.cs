@@ -208,106 +208,64 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.CompatibleRolePlayerTypeError == null && !string.IsNullOrEmpty(dto.CompatibleRolePlayerTypeError) && cache.TryGetValue(dto.CompatibleRolePlayerTypeError, out var lazyCompatibleRolePlayerTypeError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.CompatibleRolePlayerTypeError = (CompatibleRolePlayerTypeError)lazyCompatibleRolePlayerTypeError.Value;
             }
 
-            if (poco.CompatibleRolePlayerTypeError == null && !string.IsNullOrEmpty(dto.CompatibleRolePlayerTypeError) && cache.TryGetValue(dto.CompatibleRolePlayerTypeError, out lazyPoco))
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                poco.CompatibleRolePlayerTypeError = (CompatibleRolePlayerTypeError)lazyPoco.Value;
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.FactTypes.UpdateReferences(dto.FactTypes, cache);
+
+            if (poco.ImplicationError == null && !string.IsNullOrEmpty(dto.ImplicationError) && cache.TryGetValue(dto.ImplicationError, out var lazyImplicationError))
             {
-                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyPoco.Value;
+                poco.ImplicationError = (ImplicationError)lazyImplicationError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.JoinPath == null && !string.IsNullOrEmpty(dto.JoinPath) && cache.TryGetValue(dto.JoinPath, out var lazyJoinPath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.JoinPath = (ConstraintRoleSequenceJoinPath)lazyJoinPath.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.JoinPathRequiredError == null && !string.IsNullOrEmpty(dto.JoinPathRequiredError) && cache.TryGetValue(dto.JoinPathRequiredError, out var lazyJoinPathRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.JoinPathRequiredError = (JoinPathRequiredError)lazyJoinPathRequiredError.Value;
             }
 
-            var factTypesToAdd = dto.FactTypes.Except(poco.FactTypes.Select(x => x.Id));
-            foreach (var identifier in factTypesToAdd)
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factType = (FactType)lazyPoco.Value;
-                    poco.FactTypes.Add(factType);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            if (poco.ImplicationError == null && !string.IsNullOrEmpty(dto.ImplicationError) && cache.TryGetValue(dto.ImplicationError, out lazyPoco))
+            if (poco.RingConstraintTypeNotSpecifiedError == null && !string.IsNullOrEmpty(dto.RingConstraintTypeNotSpecifiedError) && cache.TryGetValue(dto.RingConstraintTypeNotSpecifiedError, out var lazyRingConstraintTypeNotSpecifiedError))
             {
-                poco.ImplicationError = (ImplicationError)lazyPoco.Value;
+                poco.RingConstraintTypeNotSpecifiedError = (RingConstraintTypeNotSpecifiedError)lazyRingConstraintTypeNotSpecifiedError.Value;
             }
 
-            if (poco.JoinPath == null && !string.IsNullOrEmpty(dto.JoinPath) && cache.TryGetValue(dto.JoinPath, out lazyPoco))
+            poco.Roles.UpdateReferences(dto.Roles, cache);
+
+            if (poco.TooFewRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooFewRoleSequencesError) && cache.TryGetValue(dto.TooFewRoleSequencesError, out var lazyTooFewRoleSequencesError))
             {
-                poco.JoinPath = (ConstraintRoleSequenceJoinPath)lazyPoco.Value;
+                poco.TooFewRoleSequencesError = (TooFewRoleSequencesError)lazyTooFewRoleSequencesError.Value;
             }
 
-            if (poco.JoinPathRequiredError == null && !string.IsNullOrEmpty(dto.JoinPathRequiredError) && cache.TryGetValue(dto.JoinPathRequiredError, out lazyPoco))
+            if (poco.TooManyRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooManyRoleSequencesError) && cache.TryGetValue(dto.TooManyRoleSequencesError, out var lazyTooManyRoleSequencesError))
             {
-                poco.JoinPathRequiredError = (JoinPathRequiredError)lazyPoco.Value;
-            }
-
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
-            {
-                poco.Note = (Note)lazyPoco.Value;
-            }
-
-            if (poco.RingConstraintTypeNotSpecifiedError == null && !string.IsNullOrEmpty(dto.RingConstraintTypeNotSpecifiedError) && cache.TryGetValue(dto.RingConstraintTypeNotSpecifiedError, out lazyPoco))
-            {
-                poco.RingConstraintTypeNotSpecifiedError = (RingConstraintTypeNotSpecifiedError)lazyPoco.Value;
-            }
-
-            var rolesToAdd = dto.Roles.Except(poco.Roles.Select(x => x.Id));
-            foreach (var identifier in rolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleBase = (RoleBase)lazyPoco.Value;
-                    poco.Roles.Add(roleBase);
-                }
-            }
-
-            if (poco.TooFewRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooFewRoleSequencesError) && cache.TryGetValue(dto.TooFewRoleSequencesError, out lazyPoco))
-            {
-                poco.TooFewRoleSequencesError = (TooFewRoleSequencesError)lazyPoco.Value;
-            }
-
-            if (poco.TooManyRoleSequencesError == null && !string.IsNullOrEmpty(dto.TooManyRoleSequencesError) && cache.TryGetValue(dto.TooManyRoleSequencesError, out lazyPoco))
-            {
-                poco.TooManyRoleSequencesError = (TooManyRoleSequencesError)lazyPoco.Value;
+                poco.TooManyRoleSequencesError = (TooManyRoleSequencesError)lazyTooManyRoleSequencesError.Value;
             }
         }
     }

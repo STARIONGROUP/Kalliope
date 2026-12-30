@@ -133,21 +133,19 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.AbsorbedFactType == null && !string.IsNullOrEmpty(dto.AbsorbedFactType) && cache.TryGetValue(dto.AbsorbedFactType, out lazyPoco))
+            if (poco.AbsorbedFactType == null && !string.IsNullOrEmpty(dto.AbsorbedFactType) && cache.TryGetValue(dto.AbsorbedFactType, out var lazyAbsorbedFactType))
             {
-                poco.AbsorbedFactType = (AbsorbedFactType)lazyPoco.Value;
+                poco.AbsorbedFactType = (AbsorbedFactType)lazyAbsorbedFactType.Value;
             }
 
-            if (poco.AbsorbedObjectType == null && !string.IsNullOrEmpty(dto.AbsorbedObjectType) && cache.TryGetValue(dto.AbsorbedObjectType, out lazyPoco))
+            if (poco.AbsorbedObjectType == null && !string.IsNullOrEmpty(dto.AbsorbedObjectType) && cache.TryGetValue(dto.AbsorbedObjectType, out var lazyAbsorbedObjectType))
             {
-                poco.AbsorbedObjectType = (AbsorbedObjectType)lazyPoco.Value;
+                poco.AbsorbedObjectType = (AbsorbedObjectType)lazyAbsorbedObjectType.Value;
             }
 
-            if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out lazyPoco))
+            if (poco.Role == null && !string.IsNullOrEmpty(dto.Role) && cache.TryGetValue(dto.Role, out var lazyRole))
             {
-                poco.Role = (Role)lazyPoco.Value;
+                poco.Role = (Role)lazyRole.Value;
             }
         }
     }

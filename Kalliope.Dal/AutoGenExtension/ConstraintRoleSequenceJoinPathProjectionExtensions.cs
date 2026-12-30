@@ -147,56 +147,22 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ConstraintRoleProjections.UpdateReferences(dto.ConstraintRoleProjections, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.PartialProjectionError == null && !string.IsNullOrEmpty(dto.PartialProjectionError) && cache.TryGetValue(dto.PartialProjectionError, out var lazyPartialProjectionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.PartialProjectionError = (PartialConstraintRoleSequenceJoinPathProjectionError)lazyPartialProjectionError.Value;
             }
 
-            var constraintRoleProjectionsToAdd = dto.ConstraintRoleProjections.Except(poco.ConstraintRoleProjections.Select(x => x.Id));
-            foreach (var identifier in constraintRoleProjectionsToAdd)
+            if (poco.RolePath == null && !string.IsNullOrEmpty(dto.RolePath) && cache.TryGetValue(dto.RolePath, out var lazyRolePath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var constraintRoleProjection = (ConstraintRoleProjection)lazyPoco.Value;
-                    poco.ConstraintRoleProjections.Add(constraintRoleProjection);
-                }
-            }
-
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.PartialProjectionError == null && !string.IsNullOrEmpty(dto.PartialProjectionError) && cache.TryGetValue(dto.PartialProjectionError, out lazyPoco))
-            {
-                poco.PartialProjectionError = (PartialConstraintRoleSequenceJoinPathProjectionError)lazyPoco.Value;
-            }
-
-            if (poco.RolePath == null && !string.IsNullOrEmpty(dto.RolePath) && cache.TryGetValue(dto.RolePath, out lazyPoco))
-            {
-                poco.RolePath = (LeadRolePath)lazyPoco.Value;
+                poco.RolePath = (LeadRolePath)lazyRolePath.Value;
             }
         }
     }

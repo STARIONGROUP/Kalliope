@@ -145,57 +145,15 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
-            }
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.Readings.UpdateReferences(dto.Readings, cache);
 
-            var readingsToAdd = dto.Readings.Except(poco.Readings.Select(x => x.Id));
-            foreach (var identifier in readingsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var reading = (Reading)lazyPoco.Value;
-                    poco.Readings.Add(reading);
-                }
-            }
-
-            var rolesToAdd = dto.Roles.Except(poco.Roles.Select(x => x.Id));
-            foreach (var identifier in rolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleBase = (RoleBase)lazyPoco.Value;
-                    poco.Roles.Add(roleBase);
-                }
-            }
+            poco.Roles.UpdateReferences(dto.Roles, cache);
         }
     }
 }

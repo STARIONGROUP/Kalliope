@@ -138,46 +138,20 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ObjectTypeInstance == null && !string.IsNullOrEmpty(dto.ObjectTypeInstance) && cache.TryGetValue(dto.ObjectTypeInstance, out var lazyObjectTypeInstance))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ObjectTypeInstance = (ObjectTypeInstance)lazyObjectTypeInstance.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.PopulationUniquenessError == null && !string.IsNullOrEmpty(dto.PopulationUniquenessError) && cache.TryGetValue(dto.PopulationUniquenessError, out var lazyPopulationUniquenessError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.ObjectTypeInstance == null && !string.IsNullOrEmpty(dto.ObjectTypeInstance) && cache.TryGetValue(dto.ObjectTypeInstance, out lazyPoco))
-            {
-                poco.ObjectTypeInstance = (ObjectTypeInstance)lazyPoco.Value;
-            }
-
-            if (poco.PopulationUniquenessError == null && !string.IsNullOrEmpty(dto.PopulationUniquenessError) && cache.TryGetValue(dto.PopulationUniquenessError, out lazyPoco))
-            {
-                poco.PopulationUniquenessError = (PopulationUniquenessError)lazyPoco.Value;
+                poco.PopulationUniquenessError = (PopulationUniquenessError)lazyPopulationUniquenessError.Value;
             }
         }
     }

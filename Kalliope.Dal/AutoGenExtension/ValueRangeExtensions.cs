@@ -158,51 +158,25 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.MaxValueMismatchError == null && !string.IsNullOrEmpty(dto.MaxValueMismatchError) && cache.TryGetValue(dto.MaxValueMismatchError, out var lazyMaxValueMismatchError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.MaxValueMismatchError = (MaxValueMismatchError)lazyMaxValueMismatchError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.MinValueMismatchError == null && !string.IsNullOrEmpty(dto.MinValueMismatchError) && cache.TryGetValue(dto.MinValueMismatchError, out var lazyMinValueMismatchError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.MinValueMismatchError = (MinValueMismatchError)lazyMinValueMismatchError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.OutOfRangeError == null && !string.IsNullOrEmpty(dto.OutOfRangeError) && cache.TryGetValue(dto.OutOfRangeError, out var lazyOutOfRangeError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.MaxValueMismatchError == null && !string.IsNullOrEmpty(dto.MaxValueMismatchError) && cache.TryGetValue(dto.MaxValueMismatchError, out lazyPoco))
-            {
-                poco.MaxValueMismatchError = (MaxValueMismatchError)lazyPoco.Value;
-            }
-
-            if (poco.MinValueMismatchError == null && !string.IsNullOrEmpty(dto.MinValueMismatchError) && cache.TryGetValue(dto.MinValueMismatchError, out lazyPoco))
-            {
-                poco.MinValueMismatchError = (MinValueMismatchError)lazyPoco.Value;
-            }
-
-            if (poco.OutOfRangeError == null && !string.IsNullOrEmpty(dto.OutOfRangeError) && cache.TryGetValue(dto.OutOfRangeError, out lazyPoco))
-            {
-                poco.OutOfRangeError = (ValueRangeOutOfRangeError)lazyPoco.Value;
+                poco.OutOfRangeError = (ValueRangeOutOfRangeError)lazyOutOfRangeError.Value;
             }
         }
     }

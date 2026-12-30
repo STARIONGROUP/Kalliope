@@ -112,11 +112,9 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.CardinalityConstraint == null && !string.IsNullOrEmpty(dto.CardinalityConstraint) && cache.TryGetValue(dto.CardinalityConstraint, out lazyPoco))
+            if (poco.CardinalityConstraint == null && !string.IsNullOrEmpty(dto.CardinalityConstraint) && cache.TryGetValue(dto.CardinalityConstraint, out var lazyCardinalityConstraint))
             {
-                poco.CardinalityConstraint = (CardinalityConstraint)lazyPoco.Value;
+                poco.CardinalityConstraint = (CardinalityConstraint)lazyCardinalityConstraint.Value;
             }
         }
     }

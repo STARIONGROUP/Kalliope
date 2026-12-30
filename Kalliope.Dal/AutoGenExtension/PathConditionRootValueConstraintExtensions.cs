@@ -171,71 +171,37 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                poco.DuplicateNameError = (ConstraintDuplicateNameError)lazyPoco.Value;
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ValueRangeOverlapError == null && !string.IsNullOrEmpty(dto.ValueRangeOverlapError) && cache.TryGetValue(dto.ValueRangeOverlapError, out var lazyValueRangeOverlapError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ValueRangeOverlapError = (ValueRangeOverlapError)lazyValueRangeOverlapError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.ValueRanges.UpdateReferences(dto.ValueRanges, cache);
 
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
+            if (poco.ValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.ValueTypeDetachedError) && cache.TryGetValue(dto.ValueTypeDetachedError, out var lazyValueTypeDetachedError))
             {
-                poco.Note = (Note)lazyPoco.Value;
-            }
-
-            if (poco.ValueRangeOverlapError == null && !string.IsNullOrEmpty(dto.ValueRangeOverlapError) && cache.TryGetValue(dto.ValueRangeOverlapError, out lazyPoco))
-            {
-                poco.ValueRangeOverlapError = (ValueRangeOverlapError)lazyPoco.Value;
-            }
-
-            var valueRangesToAdd = dto.ValueRanges.Except(poco.ValueRanges.Select(x => x.Id));
-            foreach (var identifier in valueRangesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueRange = (ValueRange)lazyPoco.Value;
-                    poco.ValueRanges.Add(valueRange);
-                }
-            }
-
-            if (poco.ValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.ValueTypeDetachedError) && cache.TryGetValue(dto.ValueTypeDetachedError, out lazyPoco))
-            {
-                poco.ValueTypeDetachedError = (ValueConstraintValueTypeDetachedError)lazyPoco.Value;
+                poco.ValueTypeDetachedError = (ValueConstraintValueTypeDetachedError)lazyValueTypeDetachedError.Value;
             }
         }
     }

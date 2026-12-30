@@ -135,32 +135,14 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.CardinalityConstraintShapes.UpdateReferences(dto.CardinalityConstraintShapes, cache);
 
-            var cardinalityConstraintShapesToAdd = dto.CardinalityConstraintShapes.Except(poco.CardinalityConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in cardinalityConstraintShapesToAdd)
+            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out var lazySubject))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var cardinalityConstraintShape = (CardinalityConstraintShape)lazyPoco.Value;
-                    poco.CardinalityConstraintShapes.Add(cardinalityConstraintShape);
-                }
+                poco.Subject = (ObjectType)lazySubject.Value;
             }
 
-            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out lazyPoco))
-            {
-                poco.Subject = (ObjectType)lazyPoco.Value;
-            }
-
-            var valueConstraintShapesToAdd = dto.ValueConstraintShapes.Except(poco.ValueConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueConstraintShape = (ValueConstraintShape)lazyPoco.Value;
-                    poco.ValueConstraintShapes.Add(valueConstraintShape);
-                }
-            }
+            poco.ValueConstraintShapes.UpdateReferences(dto.ValueConstraintShapes, cache);
         }
     }
 }

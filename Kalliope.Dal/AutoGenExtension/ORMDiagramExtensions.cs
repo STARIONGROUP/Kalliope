@@ -191,92 +191,26 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            poco.ExternalConstraintShapes.UpdateReferences(dto.ExternalConstraintShapes, cache);
+
+            poco.FactTypeShapes.UpdateReferences(dto.FactTypeShapes, cache);
+
+            poco.FrequencyConstraintShapes.UpdateReferences(dto.FrequencyConstraintShapes, cache);
+
+            poco.ModelNoteShapes.UpdateReferences(dto.ModelNoteShapes, cache);
+
+            poco.ObjectTypeShapes.UpdateReferences(dto.ObjectTypeShapes, cache);
+
+            poco.RingConstraintShapes.UpdateReferences(dto.RingConstraintShapes, cache);
+
+            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out var lazySubject))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.Subject = (OrmModel)lazySubject.Value;
             }
 
-            var externalConstraintShapesToAdd = dto.ExternalConstraintShapes.Except(poco.ExternalConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in externalConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var externalConstraintShape = (ExternalConstraintShape)lazyPoco.Value;
-                    poco.ExternalConstraintShapes.Add(externalConstraintShape);
-                }
-            }
-
-            var factTypeShapesToAdd = dto.FactTypeShapes.Except(poco.FactTypeShapes.Select(x => x.Id));
-            foreach (var identifier in factTypeShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factTypeShape = (FactTypeShape)lazyPoco.Value;
-                    poco.FactTypeShapes.Add(factTypeShape);
-                }
-            }
-
-            var frequencyConstraintShapesToAdd = dto.FrequencyConstraintShapes.Except(poco.FrequencyConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in frequencyConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var frequencyConstraintShape = (FrequencyConstraintShape)lazyPoco.Value;
-                    poco.FrequencyConstraintShapes.Add(frequencyConstraintShape);
-                }
-            }
-
-            var modelNoteShapesToAdd = dto.ModelNoteShapes.Except(poco.ModelNoteShapes.Select(x => x.Id));
-            foreach (var identifier in modelNoteShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelNoteShape = (ModelNoteShape)lazyPoco.Value;
-                    poco.ModelNoteShapes.Add(modelNoteShape);
-                }
-            }
-
-            var objectTypeShapesToAdd = dto.ObjectTypeShapes.Except(poco.ObjectTypeShapes.Select(x => x.Id));
-            foreach (var identifier in objectTypeShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectTypeShape = (ObjectTypeShape)lazyPoco.Value;
-                    poco.ObjectTypeShapes.Add(objectTypeShape);
-                }
-            }
-
-            var ringConstraintShapesToAdd = dto.RingConstraintShapes.Except(poco.RingConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in ringConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var ringConstraintShape = (RingConstraintShape)lazyPoco.Value;
-                    poco.RingConstraintShapes.Add(ringConstraintShape);
-                }
-            }
-
-            if (poco.Subject == null && !string.IsNullOrEmpty(dto.Subject) && cache.TryGetValue(dto.Subject, out lazyPoco))
-            {
-                poco.Subject = (OrmModel)lazyPoco.Value;
-            }
-
-            var valueComparisonConstraintShapesToAdd = dto.ValueComparisonConstraintShapes.Except(poco.ValueComparisonConstraintShapes.Select(x => x.Id));
-            foreach (var identifier in valueComparisonConstraintShapesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var valueComparisonConstraintShape = (ValueComparisonConstraintShape)lazyPoco.Value;
-                    poco.ValueComparisonConstraintShapes.Add(valueComparisonConstraintShape);
-                }
-            }
+            poco.ValueComparisonConstraintShapes.UpdateReferences(dto.ValueComparisonConstraintShapes, cache);
         }
     }
 }

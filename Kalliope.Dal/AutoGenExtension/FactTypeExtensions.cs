@@ -231,132 +231,74 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
+            if (poco.DerivationExpression == null && !string.IsNullOrEmpty(dto.DerivationExpression) && cache.TryGetValue(dto.DerivationExpression, out var lazyDerivationExpression))
             {
-                poco.Definition = (Definition)lazyPoco.Value;
+                poco.DerivationExpression = (FactTypeDerivationExpression)lazyDerivationExpression.Value;
             }
 
-            if (poco.DerivationExpression == null && !string.IsNullOrEmpty(dto.DerivationExpression) && cache.TryGetValue(dto.DerivationExpression, out lazyPoco))
+            if (poco.DerivationRule == null && !string.IsNullOrEmpty(dto.DerivationRule) && cache.TryGetValue(dto.DerivationRule, out var lazyDerivationRule))
             {
-                poco.DerivationExpression = (FactTypeDerivationExpression)lazyPoco.Value;
+                poco.DerivationRule = (FactTypeDerivationRule)lazyDerivationRule.Value;
             }
 
-            if (poco.DerivationRule == null && !string.IsNullOrEmpty(dto.DerivationRule) && cache.TryGetValue(dto.DerivationRule, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.FactTypeInstances.UpdateReferences(dto.FactTypeInstances, cache);
+
+            if (poco.ImpliedInternalUniquenessConstraintError == null && !string.IsNullOrEmpty(dto.ImpliedInternalUniquenessConstraintError) && cache.TryGetValue(dto.ImpliedInternalUniquenessConstraintError, out var lazyImpliedInternalUniquenessConstraintError))
             {
-                poco.DerivationRule = (FactTypeDerivationRule)lazyPoco.Value;
+                poco.ImpliedInternalUniquenessConstraintError = (ImpliedInternalUniquenessConstraintError)lazyImpliedInternalUniquenessConstraintError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            poco.InternalConstraints.UpdateReferences(dto.InternalConstraints, cache);
+
+            if (poco.InternalUniquenessConstraintRequiredError == null && !string.IsNullOrEmpty(dto.InternalUniquenessConstraintRequiredError) && cache.TryGetValue(dto.InternalUniquenessConstraintRequiredError, out var lazyInternalUniquenessConstraintRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.InternalUniquenessConstraintRequiredError = (FactTypeRequiresInternalUniquenessConstraintError)lazyInternalUniquenessConstraintRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.NegationExclusionConstraint == null && !string.IsNullOrEmpty(dto.NegationExclusionConstraint) && cache.TryGetValue(dto.NegationExclusionConstraint, out var lazyNegationExclusionConstraint))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.NegationExclusionConstraint = (ExclusionConstraint)lazyNegationExclusionConstraint.Value;
             }
 
-            var factTypeInstancesToAdd = dto.FactTypeInstances.Except(poco.FactTypeInstances.Select(x => x.Id));
-            foreach (var identifier in factTypeInstancesToAdd)
+            if (poco.NegationMandatoryConstraint == null && !string.IsNullOrEmpty(dto.NegationMandatoryConstraint) && cache.TryGetValue(dto.NegationMandatoryConstraint, out var lazyNegationMandatoryConstraint))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factTypeInstance = (FactTypeInstance)lazyPoco.Value;
-                    poco.FactTypeInstances.Add(factTypeInstance);
-                }
+                poco.NegationMandatoryConstraint = (MandatoryConstraint)lazyNegationMandatoryConstraint.Value;
             }
 
-            if (poco.ImpliedInternalUniquenessConstraintError == null && !string.IsNullOrEmpty(dto.ImpliedInternalUniquenessConstraintError) && cache.TryGetValue(dto.ImpliedInternalUniquenessConstraintError, out lazyPoco))
+            if (poco.NegationUnaryFactType == null && !string.IsNullOrEmpty(dto.NegationUnaryFactType) && cache.TryGetValue(dto.NegationUnaryFactType, out var lazyNegationUnaryFactType))
             {
-                poco.ImpliedInternalUniquenessConstraintError = (ImpliedInternalUniquenessConstraintError)lazyPoco.Value;
+                poco.NegationUnaryFactType = (FactType)lazyNegationUnaryFactType.Value;
             }
 
-            var internalConstraintsToAdd = dto.InternalConstraints.Except(poco.InternalConstraints.Select(x => x.Id));
-            foreach (var identifier in internalConstraintsToAdd)
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setConstraint = (SetConstraint)lazyPoco.Value;
-                    poco.InternalConstraints.Add(setConstraint);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            if (poco.InternalUniquenessConstraintRequiredError == null && !string.IsNullOrEmpty(dto.InternalUniquenessConstraintRequiredError) && cache.TryGetValue(dto.InternalUniquenessConstraintRequiredError, out lazyPoco))
+            if (poco.PositiveUnaryFactType == null && !string.IsNullOrEmpty(dto.PositiveUnaryFactType) && cache.TryGetValue(dto.PositiveUnaryFactType, out var lazyPositiveUnaryFactType))
             {
-                poco.InternalUniquenessConstraintRequiredError = (FactTypeRequiresInternalUniquenessConstraintError)lazyPoco.Value;
+                poco.PositiveUnaryFactType = (FactType)lazyPositiveUnaryFactType.Value;
             }
 
-            if (poco.NegationExclusionConstraint == null && !string.IsNullOrEmpty(dto.NegationExclusionConstraint) && cache.TryGetValue(dto.NegationExclusionConstraint, out lazyPoco))
+            poco.ReadingOrders.UpdateReferences(dto.ReadingOrders, cache);
+
+            if (poco.ReadingRequiredError == null && !string.IsNullOrEmpty(dto.ReadingRequiredError) && cache.TryGetValue(dto.ReadingRequiredError, out var lazyReadingRequiredError))
             {
-                poco.NegationExclusionConstraint = (ExclusionConstraint)lazyPoco.Value;
+                poco.ReadingRequiredError = (FactTypeRequiresReadingError)lazyReadingRequiredError.Value;
             }
 
-            if (poco.NegationMandatoryConstraint == null && !string.IsNullOrEmpty(dto.NegationMandatoryConstraint) && cache.TryGetValue(dto.NegationMandatoryConstraint, out lazyPoco))
-            {
-                poco.NegationMandatoryConstraint = (MandatoryConstraint)lazyPoco.Value;
-            }
-
-            if (poco.NegationUnaryFactType == null && !string.IsNullOrEmpty(dto.NegationUnaryFactType) && cache.TryGetValue(dto.NegationUnaryFactType, out lazyPoco))
-            {
-                poco.NegationUnaryFactType = (FactType)lazyPoco.Value;
-            }
-
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
-            {
-                poco.Note = (Note)lazyPoco.Value;
-            }
-
-            if (poco.PositiveUnaryFactType == null && !string.IsNullOrEmpty(dto.PositiveUnaryFactType) && cache.TryGetValue(dto.PositiveUnaryFactType, out lazyPoco))
-            {
-                poco.PositiveUnaryFactType = (FactType)lazyPoco.Value;
-            }
-
-            var readingOrdersToAdd = dto.ReadingOrders.Except(poco.ReadingOrders.Select(x => x.Id));
-            foreach (var identifier in readingOrdersToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var readingOrder = (ReadingOrder)lazyPoco.Value;
-                    poco.ReadingOrders.Add(readingOrder);
-                }
-            }
-
-            if (poco.ReadingRequiredError == null && !string.IsNullOrEmpty(dto.ReadingRequiredError) && cache.TryGetValue(dto.ReadingRequiredError, out lazyPoco))
-            {
-                poco.ReadingRequiredError = (FactTypeRequiresReadingError)lazyPoco.Value;
-            }
-
-            var rolesToAdd = dto.Roles.Except(poco.Roles.Select(x => x.Id));
-            foreach (var identifier in rolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleBase = (RoleBase)lazyPoco.Value;
-                    poco.Roles.Add(roleBase);
-                }
-            }
+            poco.Roles.UpdateReferences(dto.Roles, cache);
         }
     }
 }

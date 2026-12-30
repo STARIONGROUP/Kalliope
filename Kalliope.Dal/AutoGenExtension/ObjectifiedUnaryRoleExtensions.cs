@@ -218,101 +218,67 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.Cardinality == null && !string.IsNullOrEmpty(dto.Cardinality) && cache.TryGetValue(dto.Cardinality, out var lazyCardinality))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Cardinality = (UnaryRoleCardinalityConstraint)lazyCardinality.Value;
             }
 
-            if (poco.Cardinality == null && !string.IsNullOrEmpty(dto.Cardinality) && cache.TryGetValue(dto.Cardinality, out lazyPoco))
+            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out var lazyDefaultValueMismatchError))
             {
-                poco.Cardinality = (UnaryRoleCardinalityConstraint)lazyPoco.Value;
+                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyDefaultValueMismatchError.Value;
             }
 
-            if (poco.DefaultValueMismatchError == null && !string.IsNullOrEmpty(dto.DefaultValueMismatchError) && cache.TryGetValue(dto.DefaultValueMismatchError, out lazyPoco))
+            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out var lazyDefaultValueOutOfRangeError))
             {
-                poco.DefaultValueMismatchError = (DefaultValueMismatchError)lazyPoco.Value;
+                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyDefaultValueOutOfRangeError.Value;
             }
 
-            if (poco.DefaultValueOutOfRangeError == null && !string.IsNullOrEmpty(dto.DefaultValueOutOfRangeError) && cache.TryGetValue(dto.DefaultValueOutOfRangeError, out lazyPoco))
+            if (poco.DefaultValueValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.DefaultValueValueTypeDetachedError) && cache.TryGetValue(dto.DefaultValueValueTypeDetachedError, out var lazyDefaultValueValueTypeDetachedError))
             {
-                poco.DefaultValueOutOfRangeError = (DefaultValueOutOfRangeError)lazyPoco.Value;
+                poco.DefaultValueValueTypeDetachedError = (DefaultValueValueTypeDetachedError)lazyDefaultValueValueTypeDetachedError.Value;
             }
 
-            if (poco.DefaultValueValueTypeDetachedError == null && !string.IsNullOrEmpty(dto.DefaultValueValueTypeDetachedError) && cache.TryGetValue(dto.DefaultValueValueTypeDetachedError, out lazyPoco))
+            if (poco.DerivedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.DerivedFromCalculatedValue) && cache.TryGetValue(dto.DerivedFromCalculatedValue, out var lazyDerivedFromCalculatedValue))
             {
-                poco.DefaultValueValueTypeDetachedError = (DefaultValueValueTypeDetachedError)lazyPoco.Value;
+                poco.DerivedFromCalculatedValue = (CalculatedPathValue)lazyDerivedFromCalculatedValue.Value;
             }
 
-            if (poco.DerivedFromCalculatedValue == null && !string.IsNullOrEmpty(dto.DerivedFromCalculatedValue) && cache.TryGetValue(dto.DerivedFromCalculatedValue, out lazyPoco))
+            if (poco.DerivedFromConstant == null && !string.IsNullOrEmpty(dto.DerivedFromConstant) && cache.TryGetValue(dto.DerivedFromConstant, out var lazyDerivedFromConstant))
             {
-                poco.DerivedFromCalculatedValue = (CalculatedPathValue)lazyPoco.Value;
+                poco.DerivedFromConstant = (PathConstant)lazyDerivedFromConstant.Value;
             }
 
-            if (poco.DerivedFromConstant == null && !string.IsNullOrEmpty(dto.DerivedFromConstant) && cache.TryGetValue(dto.DerivedFromConstant, out lazyPoco))
+            if (poco.DerivedFromPathedRole == null && !string.IsNullOrEmpty(dto.DerivedFromPathedRole) && cache.TryGetValue(dto.DerivedFromPathedRole, out var lazyDerivedFromPathedRole))
             {
-                poco.DerivedFromConstant = (PathConstant)lazyPoco.Value;
+                poco.DerivedFromPathedRole = (PathedRole)lazyDerivedFromPathedRole.Value;
             }
 
-            if (poco.DerivedFromPathedRole == null && !string.IsNullOrEmpty(dto.DerivedFromPathedRole) && cache.TryGetValue(dto.DerivedFromPathedRole, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.RoleInstances.UpdateReferences(dto.RoleInstances, cache);
+
+            if (poco.RolePlayer == null && !string.IsNullOrEmpty(dto.RolePlayer) && cache.TryGetValue(dto.RolePlayer, out var lazyRolePlayer))
             {
-                poco.DerivedFromPathedRole = (PathedRole)lazyPoco.Value;
+                poco.RolePlayer = (ObjectType)lazyRolePlayer.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.RolePlayerRequiredError == null && !string.IsNullOrEmpty(dto.RolePlayerRequiredError) && cache.TryGetValue(dto.RolePlayerRequiredError, out var lazyRolePlayerRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.RolePlayerRequiredError = (RolePlayerRequiredError)lazyRolePlayerRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.TargetRole == null && !string.IsNullOrEmpty(dto.TargetRole) && cache.TryGetValue(dto.TargetRole, out var lazyTargetRole))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
+                poco.TargetRole = (Role)lazyTargetRole.Value;
             }
 
-            var roleInstancesToAdd = dto.RoleInstances.Except(poco.RoleInstances.Select(x => x.Id));
-            foreach (var identifier in roleInstancesToAdd)
+            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out var lazyValueConstraint))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleInstance = (RoleInstance)lazyPoco.Value;
-                    poco.RoleInstances.Add(roleInstance);
-                }
-            }
-
-            if (poco.RolePlayer == null && !string.IsNullOrEmpty(dto.RolePlayer) && cache.TryGetValue(dto.RolePlayer, out lazyPoco))
-            {
-                poco.RolePlayer = (ObjectType)lazyPoco.Value;
-            }
-
-            if (poco.RolePlayerRequiredError == null && !string.IsNullOrEmpty(dto.RolePlayerRequiredError) && cache.TryGetValue(dto.RolePlayerRequiredError, out lazyPoco))
-            {
-                poco.RolePlayerRequiredError = (RolePlayerRequiredError)lazyPoco.Value;
-            }
-
-            if (poco.TargetRole == null && !string.IsNullOrEmpty(dto.TargetRole) && cache.TryGetValue(dto.TargetRole, out lazyPoco))
-            {
-                poco.TargetRole = (Role)lazyPoco.Value;
-            }
-
-            if (poco.ValueConstraint == null && !string.IsNullOrEmpty(dto.ValueConstraint) && cache.TryGetValue(dto.ValueConstraint, out lazyPoco))
-            {
-                poco.ValueConstraint = (RoleValueConstraint)lazyPoco.Value;
+                poco.ValueConstraint = (RoleValueConstraint)lazyValueConstraint.Value;
             }
         }
     }

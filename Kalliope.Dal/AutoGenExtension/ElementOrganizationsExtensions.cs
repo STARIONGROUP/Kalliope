@@ -133,36 +133,18 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.ActiveOrganization == null && !string.IsNullOrEmpty(dto.ActiveOrganization) && cache.TryGetValue(dto.ActiveOrganization, out lazyPoco))
+            if (poco.ActiveOrganization == null && !string.IsNullOrEmpty(dto.ActiveOrganization) && cache.TryGetValue(dto.ActiveOrganization, out var lazyActiveOrganization))
             {
-                poco.ActiveOrganization = (Hierarchy)lazyPoco.Value;
+                poco.ActiveOrganization = (Hierarchy)lazyActiveOrganization.Value;
             }
 
-            var hierarchiesToAdd = dto.Hierarchies.Except(poco.Hierarchies.Select(x => x.Id));
-            foreach (var identifier in hierarchiesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.Hierarchies.Add(hierarchy);
-                }
-            }
+            poco.Hierarchies.UpdateReferences(dto.Hierarchies, cache);
 
-            var hierarchyColorSchemesToAdd = dto.HierarchyColorSchemes.Except(poco.HierarchyColorSchemes.Select(x => x.Id));
-            foreach (var identifier in hierarchyColorSchemesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchyColorScheme = (HierarchyColorScheme)lazyPoco.Value;
-                    poco.HierarchyColorSchemes.Add(hierarchyColorScheme);
-                }
-            }
+            poco.HierarchyColorSchemes.UpdateReferences(dto.HierarchyColorSchemes, cache);
 
-            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out lazyPoco))
+            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out var lazyModel))
             {
-                poco.Model = (OrmModel)lazyPoco.Value;
+                poco.Model = (OrmModel)lazyModel.Value;
             }
         }
     }

@@ -159,61 +159,35 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.DisjunctionRequiresPositiveEventError == null && !string.IsNullOrEmpty(dto.DisjunctionRequiresPositiveEventError) && cache.TryGetValue(dto.DisjunctionRequiresPositiveEventError, out var lazyDisjunctionRequiresPositiveEventError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.DisjunctionRequiresPositiveEventError = (DynamicRuleDisjunctionRequiresPositiveEventError)lazyDisjunctionRequiresPositiveEventError.Value;
             }
 
-            if (poco.DisjunctionRequiresPositiveEventError == null && !string.IsNullOrEmpty(dto.DisjunctionRequiresPositiveEventError) && cache.TryGetValue(dto.DisjunctionRequiresPositiveEventError, out lazyPoco))
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                poco.DisjunctionRequiresPositiveEventError = (DynamicRuleDisjunctionRequiresPositiveEventError)lazyPoco.Value;
+                poco.DuplicateNameError = (GeneralRuleDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.LeadRolePath == null && !string.IsNullOrEmpty(dto.LeadRolePath) && cache.TryGetValue(dto.LeadRolePath, out var lazyLeadRolePath))
             {
-                poco.DuplicateNameError = (GeneralRuleDuplicateNameError)lazyPoco.Value;
+                poco.LeadRolePath = (LeadRolePath)lazyLeadRolePath.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.NoDisjunctiveOrNegatedActionError == null && !string.IsNullOrEmpty(dto.NoDisjunctiveOrNegatedActionError) && cache.TryGetValue(dto.NoDisjunctiveOrNegatedActionError, out var lazyNoDisjunctiveOrNegatedActionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.NoDisjunctiveOrNegatedActionError = (DynamicRuleNoDisjunctiveOrNegatedActionError)lazyNoDisjunctiveOrNegatedActionError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.RequiresEventAndActionError == null && !string.IsNullOrEmpty(dto.RequiresEventAndActionError) && cache.TryGetValue(dto.RequiresEventAndActionError, out var lazyRequiresEventAndActionError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.LeadRolePath == null && !string.IsNullOrEmpty(dto.LeadRolePath) && cache.TryGetValue(dto.LeadRolePath, out lazyPoco))
-            {
-                poco.LeadRolePath = (LeadRolePath)lazyPoco.Value;
-            }
-
-            if (poco.NoDisjunctiveOrNegatedActionError == null && !string.IsNullOrEmpty(dto.NoDisjunctiveOrNegatedActionError) && cache.TryGetValue(dto.NoDisjunctiveOrNegatedActionError, out lazyPoco))
-            {
-                poco.NoDisjunctiveOrNegatedActionError = (DynamicRuleNoDisjunctiveOrNegatedActionError)lazyPoco.Value;
-            }
-
-            if (poco.RequiresEventAndActionError == null && !string.IsNullOrEmpty(dto.RequiresEventAndActionError) && cache.TryGetValue(dto.RequiresEventAndActionError, out lazyPoco))
-            {
-                poco.RequiresEventAndActionError = (DynamicRuleRequiresEventAndActionError)lazyPoco.Value;
+                poco.RequiresEventAndActionError = (DynamicRuleRequiresEventAndActionError)lazyRequiresEventAndActionError.Value;
             }
         }
     }

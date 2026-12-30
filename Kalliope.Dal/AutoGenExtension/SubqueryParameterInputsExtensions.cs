@@ -141,51 +141,17 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
-            }
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.Inputs.UpdateReferences(dto.Inputs, cache);
 
-            var inputsToAdd = dto.Inputs.Except(poco.Inputs.Select(x => x.Id));
-            foreach (var identifier in inputsToAdd)
+            if (poco.PathedEntryRole == null && !string.IsNullOrEmpty(dto.PathedEntryRole) && cache.TryGetValue(dto.PathedEntryRole, out var lazyPathedEntryRole))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var subqueryParameterInput = (SubqueryParameterInput)lazyPoco.Value;
-                    poco.Inputs.Add(subqueryParameterInput);
-                }
-            }
-
-            if (poco.PathedEntryRole == null && !string.IsNullOrEmpty(dto.PathedEntryRole) && cache.TryGetValue(dto.PathedEntryRole, out lazyPoco))
-            {
-                poco.PathedEntryRole = (PathedRole)lazyPoco.Value;
+                poco.PathedEntryRole = (PathedRole)lazyPathedEntryRole.Value;
             }
         }
     }

@@ -134,41 +134,15 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
-            }
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.SubtypeDerivationPath == null && !string.IsNullOrEmpty(dto.SubtypeDerivationPath) && cache.TryGetValue(dto.SubtypeDerivationPath, out var lazySubtypeDerivationPath))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.SubtypeDerivationPath == null && !string.IsNullOrEmpty(dto.SubtypeDerivationPath) && cache.TryGetValue(dto.SubtypeDerivationPath, out lazyPoco))
-            {
-                poco.SubtypeDerivationPath = (SubtypeDerivationPath)lazyPoco.Value;
+                poco.SubtypeDerivationPath = (SubtypeDerivationPath)lazySubtypeDerivationPath.Value;
             }
         }
     }

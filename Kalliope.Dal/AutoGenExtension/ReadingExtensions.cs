@@ -173,66 +173,32 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.DuplicateSignatureError == null && !string.IsNullOrEmpty(dto.DuplicateSignatureError) && cache.TryGetValue(dto.DuplicateSignatureError, out var lazyDuplicateSignatureError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.DuplicateSignatureError = (DuplicateReadingSignatureError)lazyDuplicateSignatureError.Value;
             }
 
-            if (poco.DuplicateSignatureError == null && !string.IsNullOrEmpty(dto.DuplicateSignatureError) && cache.TryGetValue(dto.DuplicateSignatureError, out lazyPoco))
+            poco.ExpandedData.UpdateReferences(dto.ExpandedData, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.RequiresUserModificationError == null && !string.IsNullOrEmpty(dto.RequiresUserModificationError) && cache.TryGetValue(dto.RequiresUserModificationError, out var lazyRequiresUserModificationError))
             {
-                poco.DuplicateSignatureError = (DuplicateReadingSignatureError)lazyPoco.Value;
+                poco.RequiresUserModificationError = (ReadingRequiresUserModificationError)lazyRequiresUserModificationError.Value;
             }
 
-            var expandedDataToAdd = dto.ExpandedData.Except(poco.ExpandedData.Select(x => x.Id));
-            foreach (var identifier in expandedDataToAdd)
+            if (poco.TooFewRolesError == null && !string.IsNullOrEmpty(dto.TooFewRolesError) && cache.TryGetValue(dto.TooFewRolesError, out var lazyTooFewRolesError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var roleText = (RoleText)lazyPoco.Value;
-                    poco.ExpandedData.Add(roleText);
-                }
+                poco.TooFewRolesError = (TooFewReadingRolesError)lazyTooFewRolesError.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.TooManyRolesError == null && !string.IsNullOrEmpty(dto.TooManyRolesError) && cache.TryGetValue(dto.TooManyRolesError, out var lazyTooManyRolesError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.RequiresUserModificationError == null && !string.IsNullOrEmpty(dto.RequiresUserModificationError) && cache.TryGetValue(dto.RequiresUserModificationError, out lazyPoco))
-            {
-                poco.RequiresUserModificationError = (ReadingRequiresUserModificationError)lazyPoco.Value;
-            }
-
-            if (poco.TooFewRolesError == null && !string.IsNullOrEmpty(dto.TooFewRolesError) && cache.TryGetValue(dto.TooFewRolesError, out lazyPoco))
-            {
-                poco.TooFewRolesError = (TooFewReadingRolesError)lazyPoco.Value;
-            }
-
-            if (poco.TooManyRolesError == null && !string.IsNullOrEmpty(dto.TooManyRolesError) && cache.TryGetValue(dto.TooManyRolesError, out lazyPoco))
-            {
-                poco.TooManyRolesError = (TooManyReadingRolesError)lazyPoco.Value;
+                poco.TooManyRolesError = (TooManyReadingRolesError)lazyTooManyRolesError.Value;
             }
         }
     }

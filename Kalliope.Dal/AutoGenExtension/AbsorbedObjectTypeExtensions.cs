@@ -149,42 +149,16 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AbsorbedRoles.UpdateReferences(dto.AbsorbedRoles, cache);
 
-            var absorbedRolesToAdd = dto.AbsorbedRoles.Except(poco.AbsorbedRoles.Select(x => x.Id));
-            foreach (var identifier in absorbedRolesToAdd)
+            poco.HierarchyChildren.UpdateReferences(dto.HierarchyChildren, cache);
+
+            if (poco.ObjectType == null && !string.IsNullOrEmpty(dto.ObjectType) && cache.TryGetValue(dto.ObjectType, out var lazyObjectType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var absorbedRole = (AbsorbedRole)lazyPoco.Value;
-                    poco.AbsorbedRoles.Add(absorbedRole);
-                }
+                poco.ObjectType = (ObjectType)lazyObjectType.Value;
             }
 
-            var hierarchyChildrenToAdd = dto.HierarchyChildren.Except(poco.HierarchyChildren.Select(x => x.Id));
-            foreach (var identifier in hierarchyChildrenToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchyChild = (HierarchyChild)lazyPoco.Value;
-                    poco.HierarchyChildren.Add(hierarchyChild);
-                }
-            }
-
-            if (poco.ObjectType == null && !string.IsNullOrEmpty(dto.ObjectType) && cache.TryGetValue(dto.ObjectType, out lazyPoco))
-            {
-                poco.ObjectType = (ObjectType)lazyPoco.Value;
-            }
-
-            var possibleChildRolesToAdd = dto.PossibleChildRoles.Except(poco.PossibleChildRoles.Select(x => x.Id));
-            foreach (var identifier in possibleChildRolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var childRole = (ChildRole)lazyPoco.Value;
-                    poco.PossibleChildRoles.Add(childRole);
-                }
-            }
+            poco.PossibleChildRoles.UpdateReferences(dto.PossibleChildRoles, cache);
         }
     }
 }

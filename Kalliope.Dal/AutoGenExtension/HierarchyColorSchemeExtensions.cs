@@ -162,77 +162,19 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Absorbed.UpdateReferences(dto.Absorbed, cache);
 
-            var absorbedToAdd = dto.Absorbed.Except(poco.Absorbed.Select(x => x.Id));
-            foreach (var identifier in absorbedToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.Absorbed.Add(diagramDynamicColor);
-                }
-            }
+            poco.AbsorptionAttachPoint.UpdateReferences(dto.AbsorptionAttachPoint, cache);
 
-            var absorptionAttachPointToAdd = dto.AbsorptionAttachPoint.Except(poco.AbsorptionAttachPoint.Select(x => x.Id));
-            foreach (var identifier in absorptionAttachPointToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.AbsorptionAttachPoint.Add(diagramDynamicColor);
-                }
-            }
+            poco.DisplayedHierarchies.UpdateReferences(dto.DisplayedHierarchies, cache);
 
-            var displayedHierarchiesToAdd = dto.DisplayedHierarchies.Except(poco.DisplayedHierarchies.Select(x => x.Id));
-            foreach (var identifier in displayedHierarchiesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var hierarchy = (Hierarchy)lazyPoco.Value;
-                    poco.DisplayedHierarchies.Add(hierarchy);
-                }
-            }
+            poco.NotIncluded.UpdateReferences(dto.NotIncluded, cache);
 
-            var notIncludedToAdd = dto.NotIncluded.Except(poco.NotIncluded.Select(x => x.Id));
-            foreach (var identifier in notIncludedToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.NotIncluded.Add(diagramDynamicColor);
-                }
-            }
+            poco.PrimaryLocation.UpdateReferences(dto.PrimaryLocation, cache);
 
-            var primaryLocationToAdd = dto.PrimaryLocation.Except(poco.PrimaryLocation.Select(x => x.Id));
-            foreach (var identifier in primaryLocationToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.PrimaryLocation.Add(diagramDynamicColor);
-                }
-            }
+            poco.ReferenceLocation.UpdateReferences(dto.ReferenceLocation, cache);
 
-            var referenceLocationToAdd = dto.ReferenceLocation.Except(poco.ReferenceLocation.Select(x => x.Id));
-            foreach (var identifier in referenceLocationToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.ReferenceLocation.Add(diagramDynamicColor);
-                }
-            }
-
-            var topLevelToAdd = dto.TopLevel.Except(poco.TopLevel.Select(x => x.Id));
-            foreach (var identifier in topLevelToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var diagramDynamicColor = (DiagramDynamicColor)lazyPoco.Value;
-                    poco.TopLevel.Add(diagramDynamicColor);
-                }
-            }
+            poco.TopLevel.UpdateReferences(dto.TopLevel, cache);
         }
     }
 }

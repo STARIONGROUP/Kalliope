@@ -113,11 +113,9 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            if (poco.CustomPropertyDefinition == null && !string.IsNullOrEmpty(dto.CustomPropertyDefinition) && cache.TryGetValue(dto.CustomPropertyDefinition, out lazyPoco))
+            if (poco.CustomPropertyDefinition == null && !string.IsNullOrEmpty(dto.CustomPropertyDefinition) && cache.TryGetValue(dto.CustomPropertyDefinition, out var lazyCustomPropertyDefinition))
             {
-                poco.CustomPropertyDefinition = (CustomPropertyDefinition)lazyPoco.Value;
+                poco.CustomPropertyDefinition = (CustomPropertyDefinition)lazyCustomPropertyDefinition.Value;
             }
         }
     }

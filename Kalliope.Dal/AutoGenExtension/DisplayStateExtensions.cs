@@ -119,21 +119,11 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.DisplaySettings.UpdateReferences(dto.DisplaySettings, cache);
 
-            var displaySettingsToAdd = dto.DisplaySettings.Except(poco.DisplaySettings.Select(x => x.Id));
-            foreach (var identifier in displaySettingsToAdd)
+            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out var lazyModel))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var displaySetting = (DisplaySetting)lazyPoco.Value;
-                    poco.DisplaySettings.Add(displaySetting);
-                }
-            }
-
-            if (poco.Model == null && !string.IsNullOrEmpty(dto.Model) && cache.TryGetValue(dto.Model, out lazyPoco))
-            {
-                poco.Model = (OrmModel)lazyPoco.Value;
+                poco.Model = (OrmModel)lazyModel.Value;
             }
         }
     }

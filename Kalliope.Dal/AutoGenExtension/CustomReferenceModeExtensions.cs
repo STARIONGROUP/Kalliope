@@ -142,46 +142,20 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            if (poco.DefaultDataType == null && !string.IsNullOrEmpty(dto.DefaultDataType) && cache.TryGetValue(dto.DefaultDataType, out var lazyDefaultDataType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.DefaultDataType = (DataType)lazyDefaultDataType.Value;
             }
 
-            if (poco.DefaultDataType == null && !string.IsNullOrEmpty(dto.DefaultDataType) && cache.TryGetValue(dto.DefaultDataType, out lazyPoco))
-            {
-                poco.DefaultDataType = (DataType)lazyPoco.Value;
-            }
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
+            if (poco.Kind == null && !string.IsNullOrEmpty(dto.Kind) && cache.TryGetValue(dto.Kind, out var lazyKind))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.Kind == null && !string.IsNullOrEmpty(dto.Kind) && cache.TryGetValue(dto.Kind, out lazyPoco))
-            {
-                poco.Kind = (ReferenceModeKind)lazyPoco.Value;
+                poco.Kind = (ReferenceModeKind)lazyKind.Value;
             }
         }
     }

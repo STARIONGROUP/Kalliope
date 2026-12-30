@@ -154,61 +154,27 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ObjectifyingInstance == null && !string.IsNullOrEmpty(dto.ObjectifyingInstance) && cache.TryGetValue(dto.ObjectifyingInstance, out var lazyObjectifyingInstance))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ObjectifyingInstance = (ObjectTypeInstance)lazyObjectifyingInstance.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.ObjectifyingInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifyingInstanceRequiredError) && cache.TryGetValue(dto.ObjectifyingInstanceRequiredError, out var lazyObjectifyingInstanceRequiredError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
+                poco.ObjectifyingInstanceRequiredError = (ObjectifyingInstanceRequiredError)lazyObjectifyingInstanceRequiredError.Value;
             }
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.RoleInstances.UpdateReferences(dto.RoleInstances, cache);
 
-            if (poco.ObjectifyingInstance == null && !string.IsNullOrEmpty(dto.ObjectifyingInstance) && cache.TryGetValue(dto.ObjectifyingInstance, out lazyPoco))
+            if (poco.TooFewFactTypeRoleInstancesError == null && !string.IsNullOrEmpty(dto.TooFewFactTypeRoleInstancesError) && cache.TryGetValue(dto.TooFewFactTypeRoleInstancesError, out var lazyTooFewFactTypeRoleInstancesError))
             {
-                poco.ObjectifyingInstance = (ObjectTypeInstance)lazyPoco.Value;
-            }
-
-            if (poco.ObjectifyingInstanceRequiredError == null && !string.IsNullOrEmpty(dto.ObjectifyingInstanceRequiredError) && cache.TryGetValue(dto.ObjectifyingInstanceRequiredError, out lazyPoco))
-            {
-                poco.ObjectifyingInstanceRequiredError = (ObjectifyingInstanceRequiredError)lazyPoco.Value;
-            }
-
-            var roleInstancesToAdd = dto.RoleInstances.Except(poco.RoleInstances.Select(x => x.Id));
-            foreach (var identifier in roleInstancesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factTypeRoleInstance = (FactTypeRoleInstance)lazyPoco.Value;
-                    poco.RoleInstances.Add(factTypeRoleInstance);
-                }
-            }
-
-            if (poco.TooFewFactTypeRoleInstancesError == null && !string.IsNullOrEmpty(dto.TooFewFactTypeRoleInstancesError) && cache.TryGetValue(dto.TooFewFactTypeRoleInstancesError, out lazyPoco))
-            {
-                poco.TooFewFactTypeRoleInstancesError = (TooFewFactTypeRoleInstancesError)lazyPoco.Value;
+                poco.TooFewFactTypeRoleInstancesError = (TooFewFactTypeRoleInstancesError)lazyTooFewFactTypeRoleInstancesError.Value;
             }
         }
     }

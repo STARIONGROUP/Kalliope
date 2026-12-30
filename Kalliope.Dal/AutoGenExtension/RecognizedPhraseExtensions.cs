@@ -143,52 +143,18 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.Abbreviations.UpdateReferences(dto.Abbreviations, cache);
 
-            var abbreviationsToAdd = dto.Abbreviations.Except(poco.Abbreviations.Select(x => x.Id));
-            foreach (var identifier in abbreviationsToAdd)
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
+
+            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out var lazyDuplicateNameError))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var nameAlias = (NameAlias)lazyPoco.Value;
-                    poco.Abbreviations.Add(nameAlias);
-                }
+                poco.DuplicateNameError = (RecognizedPhraseDuplicateNameError)lazyDuplicateNameError.Value;
             }
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
-            }
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
 
-            if (poco.DuplicateNameError == null && !string.IsNullOrEmpty(dto.DuplicateNameError) && cache.TryGetValue(dto.DuplicateNameError, out lazyPoco))
-            {
-                poco.DuplicateNameError = (RecognizedPhraseDuplicateNameError)lazyPoco.Value;
-            }
-
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
         }
     }
 }

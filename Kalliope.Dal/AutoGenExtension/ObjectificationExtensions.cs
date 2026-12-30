@@ -148,56 +148,22 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.ImpliedFactTypes.UpdateReferences(dto.ImpliedFactTypes, cache);
+
+            if (poco.NestedFactType == null && !string.IsNullOrEmpty(dto.NestedFactType) && cache.TryGetValue(dto.NestedFactType, out var lazyNestedFactType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.NestedFactType = (FactType)lazyNestedFactType.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
+            if (poco.NestingType == null && !string.IsNullOrEmpty(dto.NestingType) && cache.TryGetValue(dto.NestingType, out var lazyNestingType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            var impliedFactTypesToAdd = dto.ImpliedFactTypes.Except(poco.ImpliedFactTypes.Select(x => x.Id));
-            foreach (var identifier in impliedFactTypesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factType = (FactType)lazyPoco.Value;
-                    poco.ImpliedFactTypes.Add(factType);
-                }
-            }
-
-            if (poco.NestedFactType == null && !string.IsNullOrEmpty(dto.NestedFactType) && cache.TryGetValue(dto.NestedFactType, out lazyPoco))
-            {
-                poco.NestedFactType = (FactType)lazyPoco.Value;
-            }
-
-            if (poco.NestingType == null && !string.IsNullOrEmpty(dto.NestingType) && cache.TryGetValue(dto.NestingType, out lazyPoco))
-            {
-                poco.NestingType = (ObjectType)lazyPoco.Value;
+                poco.NestingType = (ObjectType)lazyNestingType.Value;
             }
         }
     }

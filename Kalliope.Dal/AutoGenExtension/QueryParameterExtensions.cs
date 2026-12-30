@@ -143,52 +143,18 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            if (poco.ParameterType == null && !string.IsNullOrEmpty(dto.ParameterType) && cache.TryGetValue(dto.ParameterType, out var lazyParameterType))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.ParameterType = (ObjectType)lazyParameterType.Value;
             }
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
-
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
-
-            if (poco.ParameterType == null && !string.IsNullOrEmpty(dto.ParameterType) && cache.TryGetValue(dto.ParameterType, out lazyPoco))
-            {
-                poco.ParameterType = (ObjectType)lazyPoco.Value;
-            }
-
-            var pathBindingsToAdd = dto.PathBindings.Except(poco.PathBindings.Select(x => x.Id));
-            foreach (var identifier in pathBindingsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var queryParameterBinding = (QueryParameterBinding)lazyPoco.Value;
-                    poco.PathBindings.Add(queryParameterBinding);
-                }
-            }
+            poco.PathBindings.UpdateReferences(dto.PathBindings, cache);
         }
     }
 }

@@ -134,27 +134,9 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AbsorbedRoles.UpdateReferences(dto.AbsorbedRoles, cache);
 
-            var absorbedRolesToAdd = dto.AbsorbedRoles.Except(poco.AbsorbedRoles.Select(x => x.Id));
-            foreach (var identifier in absorbedRolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var absorbedRole = (AbsorbedRole)lazyPoco.Value;
-                    poco.AbsorbedRoles.Add(absorbedRole);
-                }
-            }
-
-            var possibleChildRolesToAdd = dto.PossibleChildRoles.Except(poco.PossibleChildRoles.Select(x => x.Id));
-            foreach (var identifier in possibleChildRolesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var childRole = (ChildRole)lazyPoco.Value;
-                    poco.PossibleChildRoles.Add(childRole);
-                }
-            }
+            poco.PossibleChildRoles.UpdateReferences(dto.PossibleChildRoles, cache);
         }
     }
 }

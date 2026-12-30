@@ -114,17 +114,7 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
-
-            var generationSettingsToAdd = dto.GenerationSettings.Except(poco.GenerationSettings.Select(x => x.Id));
-            foreach (var identifier in generationSettingsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var generationSetting = (GenerationSetting)lazyPoco.Value;
-                    poco.GenerationSettings.Add(generationSetting);
-                }
-            }
+            poco.GenerationSettings.UpdateReferences(dto.GenerationSettings, cache);
         }
     }
 }

@@ -238,167 +238,45 @@ namespace Kalliope.Dal
                 throw new ArgumentNullException(nameof(cache), $"the {nameof(cache)} may not be null");
             }
 
-            Lazy<Kalliope.Core.ModelThing> lazyPoco;
+            poco.AssociatedModelErrors.UpdateReferences(dto.AssociatedModelErrors, cache);
 
-            var associatedModelErrorsToAdd = dto.AssociatedModelErrors.Except(poco.AssociatedModelErrors.Select(x => x.Id));
-            foreach (var identifier in associatedModelErrorsToAdd)
+            poco.DataTypes.UpdateReferences(dto.DataTypes, cache);
+
+            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out var lazyDefinition))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.AssociatedModelErrors.Add(modelError);
-                }
+                poco.Definition = (Definition)lazyDefinition.Value;
             }
 
-            var dataTypesToAdd = dto.DataTypes.Except(poco.DataTypes.Select(x => x.Id));
-            foreach (var identifier in dataTypesToAdd)
+            poco.Errors.UpdateReferences(dto.Errors, cache);
+
+            poco.ExtensionModelErrors.UpdateReferences(dto.ExtensionModelErrors, cache);
+
+            poco.Extensions.UpdateReferences(dto.Extensions, cache);
+
+            poco.FactTypes.UpdateReferences(dto.FactTypes, cache);
+
+            poco.Functions.UpdateReferences(dto.Functions, cache);
+
+            poco.GeneralRules.UpdateReferences(dto.GeneralRules, cache);
+
+            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out var lazyNote))
             {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var dataType = (DataType)lazyPoco.Value;
-                    poco.DataTypes.Add(dataType);
-                }
+                poco.Note = (Note)lazyNote.Value;
             }
 
-            if (poco.Definition == null && !string.IsNullOrEmpty(dto.Definition) && cache.TryGetValue(dto.Definition, out lazyPoco))
-            {
-                poco.Definition = (Definition)lazyPoco.Value;
-            }
+            poco.Notes.UpdateReferences(dto.Notes, cache);
 
-            var errorsToAdd = dto.Errors.Except(poco.Errors.Select(x => x.Id));
-            foreach (var identifier in errorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.Errors.Add(modelError);
-                }
-            }
+            poco.ObjectTypes.UpdateReferences(dto.ObjectTypes, cache);
 
-            var extensionModelErrorsToAdd = dto.ExtensionModelErrors.Except(poco.ExtensionModelErrors.Select(x => x.Id));
-            foreach (var identifier in extensionModelErrorsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelError = (ModelError)lazyPoco.Value;
-                    poco.ExtensionModelErrors.Add(modelError);
-                }
-            }
+            poco.RecognizedPhrases.UpdateReferences(dto.RecognizedPhrases, cache);
 
-            var extensionsToAdd = dto.Extensions.Except(poco.Extensions.Select(x => x.Id));
-            foreach (var identifier in extensionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var extension = (Extension)lazyPoco.Value;
-                    poco.Extensions.Add(extension);
-                }
-            }
+            poco.ReferenceModeKinds.UpdateReferences(dto.ReferenceModeKinds, cache);
 
-            var factTypesToAdd = dto.FactTypes.Except(poco.FactTypes.Select(x => x.Id));
-            foreach (var identifier in factTypesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var factType = (FactType)lazyPoco.Value;
-                    poco.FactTypes.Add(factType);
-                }
-            }
+            poco.ReferenceModes.UpdateReferences(dto.ReferenceModes, cache);
 
-            var functionsToAdd = dto.Functions.Except(poco.Functions.Select(x => x.Id));
-            foreach (var identifier in functionsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var function = (Function)lazyPoco.Value;
-                    poco.Functions.Add(function);
-                }
-            }
+            poco.SetComparisonConstraints.UpdateReferences(dto.SetComparisonConstraints, cache);
 
-            var generalRulesToAdd = dto.GeneralRules.Except(poco.GeneralRules.Select(x => x.Id));
-            foreach (var identifier in generalRulesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var generalRule = (GeneralRule)lazyPoco.Value;
-                    poco.GeneralRules.Add(generalRule);
-                }
-            }
-
-            if (poco.Note == null && !string.IsNullOrEmpty(dto.Note) && cache.TryGetValue(dto.Note, out lazyPoco))
-            {
-                poco.Note = (Note)lazyPoco.Value;
-            }
-
-            var notesToAdd = dto.Notes.Except(poco.Notes.Select(x => x.Id));
-            foreach (var identifier in notesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var modelNote = (ModelNote)lazyPoco.Value;
-                    poco.Notes.Add(modelNote);
-                }
-            }
-
-            var objectTypesToAdd = dto.ObjectTypes.Except(poco.ObjectTypes.Select(x => x.Id));
-            foreach (var identifier in objectTypesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var objectType = (ObjectType)lazyPoco.Value;
-                    poco.ObjectTypes.Add(objectType);
-                }
-            }
-
-            var recognizedPhrasesToAdd = dto.RecognizedPhrases.Except(poco.RecognizedPhrases.Select(x => x.Id));
-            foreach (var identifier in recognizedPhrasesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var recognizedPhrase = (RecognizedPhrase)lazyPoco.Value;
-                    poco.RecognizedPhrases.Add(recognizedPhrase);
-                }
-            }
-
-            var referenceModeKindsToAdd = dto.ReferenceModeKinds.Except(poco.ReferenceModeKinds.Select(x => x.Id));
-            foreach (var identifier in referenceModeKindsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var referenceModeKind = (ReferenceModeKind)lazyPoco.Value;
-                    poco.ReferenceModeKinds.Add(referenceModeKind);
-                }
-            }
-
-            var referenceModesToAdd = dto.ReferenceModes.Except(poco.ReferenceModes.Select(x => x.Id));
-            foreach (var identifier in referenceModesToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var referenceMode = (ReferenceMode)lazyPoco.Value;
-                    poco.ReferenceModes.Add(referenceMode);
-                }
-            }
-
-            var setComparisonConstraintsToAdd = dto.SetComparisonConstraints.Except(poco.SetComparisonConstraints.Select(x => x.Id));
-            foreach (var identifier in setComparisonConstraintsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setComparisonConstraint = (SetComparisonConstraint)lazyPoco.Value;
-                    poco.SetComparisonConstraints.Add(setComparisonConstraint);
-                }
-            }
-
-            var setConstraintsToAdd = dto.SetConstraints.Except(poco.SetConstraints.Select(x => x.Id));
-            foreach (var identifier in setConstraintsToAdd)
-            {
-                if (cache.TryGetValue(identifier, out lazyPoco))
-                {
-                    var setConstraint = (SetConstraint)lazyPoco.Value;
-                    poco.SetConstraints.Add(setConstraint);
-                }
-            }
+            poco.SetConstraints.UpdateReferences(dto.SetConstraints, cache);
         }
     }
 }
