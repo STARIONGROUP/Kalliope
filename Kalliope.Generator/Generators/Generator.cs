@@ -23,7 +23,6 @@ namespace Kalliope.Generator
     using System;
     using System.Collections.Generic;
     using System.IO;
-    using System.Linq;
     using System.Text;
 
     using HandlebarsDotNet;
@@ -83,7 +82,7 @@ namespace Kalliope.Generator
         /// </param>
         public virtual void Generate(DirectoryInfo outputDirectory)
         {
-            if (!this.templates.Any())
+            if (this.templates.Count == 0)
             {
                 throw new InvalidOperationException("The templates need to be loaded before the Generate method can be invoked");
             }

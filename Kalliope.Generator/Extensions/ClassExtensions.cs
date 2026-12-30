@@ -104,7 +104,7 @@ namespace Kalliope.Generator
         {
             var containers = type.QueryContainers();
 
-            return containers.Any() && !type.GetCustomAttributes<ContainerAttribute>(true).Except(containers).Any();
+            return containers.Count > 0 && !type.GetCustomAttributes<ContainerAttribute>(true).Except(containers).Any();
         }
 
         /// <summary>

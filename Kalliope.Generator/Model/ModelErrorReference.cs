@@ -103,6 +103,6 @@ namespace Kalliope.Generator
         /// <summary>
         /// Gets a value indicating whether the type has a property that refers to the error
         /// </summary>
-        public bool HasProperties => this.SingleProperties.Any() || this.ListProperties.Any();
+        public bool HasProperties => this.SingleProperties.Count > 0 || this.ListProperties.Count > 0;
     }
 }

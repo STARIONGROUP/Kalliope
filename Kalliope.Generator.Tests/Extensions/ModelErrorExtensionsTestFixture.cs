@@ -55,7 +55,7 @@ namespace Kalliope.Generator.Tests
 
                 Assert.That(references, Is.Not.Empty, modelError.Name);
                 Assert.That(references.Select(x => x.ElementName), Is.Unique, modelError.Name);
-                Assert.That(references.Select(x => x.HasProperties), Is.EqualTo(references.Select(x => x.SingleProperties.Any() || x.ListProperties.Any())), modelError.Name);
+                Assert.That(references.Select(x => x.HasProperties), Is.EqualTo(references.Select(x => x.SingleProperties.Count > 0 || x.ListProperties.Count > 0)), modelError.Name);
             }
         }
 
