@@ -67,6 +67,8 @@ namespace Kalliope.Xml.Readers
                 throw new ArgumentNullException(nameof(modelThings), $"The {nameof(modelThings)} may not be null");
             }
 
+            OrmModelXmlReader ormModelXmlReader = null;
+
             while (reader.Read())
             {
                 if (reader.MoveToContent() == XmlNodeType.Element)
@@ -82,8 +84,8 @@ namespace Kalliope.Xml.Readers
                             {
                                 ormModelSubtree.MoveToContent();
                                 var ormModel = new OrmModel();
-                                var ormModelReader = new OrmModelXmlReader(this.unknownContentHandler);
-                                ormModelReader.ReadXml(ormModel, ormModelSubtree, modelThings);
+                                ormModelXmlReader = new OrmModelXmlReader(this.unknownContentHandler);
+                                ormModelXmlReader.ReadXml(ormModel, ormModelSubtree, modelThings);
                                 ormRoot.Model = ormModel.Id;
                             }
                             break;
@@ -153,6 +155,9 @@ namespace Kalliope.Xml.Readers
                     }
                 }
             }
+
+            // an error can refer to an element that is not part of the model, such as a group
+            ormModelXmlReader?.ResolveModelErrors(modelThings);
         }
     }
 }

@@ -45,14 +45,11 @@ namespace Kalliope.Xml.Tests
     public class AssemblerTestFixture
     {
         /// <summary>
-        /// The references that cannot be added, because of the model: a <see cref="Core.Function"/> creates its own error, an
-        /// ElementGroupingDuplicateNameError is generated as an abstract DTO and there is no concrete GenerationSetting. The model
-        /// of an <see cref="DTO.OrmRoot"/> cannot be changed, because the identifier of the root is based on it
+        /// The references that cannot be added, because of the model: there is no concrete GenerationSetting. The model of an
+        /// <see cref="DTO.OrmRoot"/> cannot be changed, because the identifier of the root is based on it
         /// </summary>
         private static readonly HashSet<string> UnsupportedReferences = new HashSet<string>
         {
-            "Function.DuplicateNameError",
-            "ElementGrouping.DuplicateNameError",
             "GenerationState.GenerationSettings",
             "OrmRoot.Model"
         };

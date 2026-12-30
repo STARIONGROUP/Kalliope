@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Incomplete Sample Population to Identify EntityType")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "EntityTypeInstance", propertyName: "TooFewEntityTypeRoleInstancesError")]
+    [ModelErrorReference("EntityTypeInstance", "EntityTypeInstance", "TooFewEntityTypeRoleInstancesError")]
     public class TooFewEntityTypeRoleInstancesError : ModelError
     {
     }

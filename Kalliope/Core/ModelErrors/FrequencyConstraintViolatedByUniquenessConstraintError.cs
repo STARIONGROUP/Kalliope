@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Frequency Constraint Violated By Uniqueness Constraint")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FrequencyConstraint", propertyName: "FrequencyConstraintViolatedByUniquenessConstraintError")]
+    [ModelErrorReference("FrequencyConstraint", "FrequencyConstraint", "FrequencyConstraintViolatedByUniquenessConstraintError")]
     public class FrequencyConstraintViolatedByUniquenessConstraintError : ModelError
     {
     }

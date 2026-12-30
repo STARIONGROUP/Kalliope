@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Action Fact Type Object Undeclared")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "DynamicActionRoleUndeclaredObjectError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "DynamicActionRoleUndeclaredObjectError")]
     public class DynamicActionRoleUndeclaredObjectError : ModelError
     {
     }

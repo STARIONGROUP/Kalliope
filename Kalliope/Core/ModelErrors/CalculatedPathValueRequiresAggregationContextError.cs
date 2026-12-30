@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("A calculation using an aggregate function requires an aggregation context")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "CalculatedPathValue", propertyName: "AggregationContextRequiredError")]
+    [ModelErrorReference("CalculatedValue", "CalculatedPathValue", "AggregationContextRequiredError")]
     public class CalculatedPathValueRequiresAggregationContextError : ModelError
     {
     }

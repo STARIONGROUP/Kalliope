@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Role Player Dynamic State Mismatch")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "MismatchedRolePlayerDynamicStateError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "MismatchedRolePlayerDynamicStateError")]
     public class MismatchedRolePlayerDynamicStateError : ModelError
     {
     }

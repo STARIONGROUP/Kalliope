@@ -30,6 +30,9 @@ namespace Kalliope.Core
     [Container(typeName: "PathObjectUnifier", propertyName: "DynamicObjectAddPartialIdentifierError")]
     [Container(typeName: "PathedRole", propertyName: "DynamicObjectAddPartialIdentifierError")]
     [Container(typeName: "RolePathObjectTypeRoot", propertyName: "DynamicObjectAddPartialIdentifierError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "DynamicObjectAddPartialIdentifierError")]
+    [ModelErrorReference("PathRoot", "RolePathObjectTypeRoot", "DynamicObjectAddPartialIdentifierError")]
+    [ModelErrorReference("ObjectUnifier", "PathObjectUnifier", "DynamicObjectAddPartialIdentifierError")]
     public class DynamicObjectAddPartialIdentifierError : ModelError
     {
     }

@@ -27,6 +27,9 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A constraint role sequence join path projection must project on every role in the sequence")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "ConstraintRoleSequenceJoinPathProjection", propertyName: "PartialProjectionError")]
+    [ModelErrorElement("PartialJoinPathProjectionError")]
+    [ModelErrorReference("JoinPathProjection", "ConstraintRoleSequenceJoinPathProjection", "PartialProjectionError")]
     public class PartialConstraintRoleSequenceJoinPathProjectionError : ModelError
     {
     }

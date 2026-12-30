@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("Missing Objectified FactType Instance")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ObjectTypeInstance", propertyName: "ObjectifiedInstanceRequiredError")]
+    [ModelErrorReference("EntityTypeInstance", "ObjectTypeInstance", "ObjectifiedInstanceRequiredError")]
+    [ModelErrorReference("EntityTypeSubtypeInstance", "ObjectTypeInstance", "ObjectifiedInstanceRequiredError")]
     public class ObjectifiedInstanceRequiredError : ModelError
     {
     }

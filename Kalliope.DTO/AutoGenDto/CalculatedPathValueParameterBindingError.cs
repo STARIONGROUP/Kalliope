@@ -44,7 +44,13 @@ namespace Kalliope.DTO
         public CalculatedPathValueParameterBindingError()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="FunctionParameter"/>
+        /// </summary>
+        [Description("The function parameter for which the calculated value has no input")]
+        [Property(name: "Parameter", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "FunctionParameter", allowOverride: false, isOverride: false, isDerived: false)]
+        public string Parameter { get; set; }
     }
 }
 

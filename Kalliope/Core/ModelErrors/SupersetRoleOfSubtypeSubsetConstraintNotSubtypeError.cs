@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Superset Role on Subtype Subset Constraint Not a Subtype")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [ModelErrorReference("SubsetConstraint", "SubsetConstraint", "SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError")]
     public class SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError : ModelError
     {
     }

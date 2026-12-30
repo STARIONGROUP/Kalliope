@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("Roles in a constraint role sequence join path must be projected from at least one role path")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ConstraintRoleSequenceJoinPath", propertyName: "ProjectionRequiredError")]
+    [ModelErrorElement("JoinPathRequiresProjectionError")]
+    [ModelErrorReference("JoinPath", "ConstraintRoleSequenceJoinPath", "ProjectionRequiredError")]
     public class ConstraintRoleSequenceJoinPathRequiresProjectionError : ModelError
     {
     }

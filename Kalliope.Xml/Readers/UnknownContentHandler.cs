@@ -124,6 +124,34 @@ namespace Kalliope.Xml.Readers
         }
 
         /// <summary>
+        /// Handles a reference to an element that has not been read, or that is not of a type that is supported for the reference
+        /// </summary>
+        /// <param name="elementName">
+        /// The name of the XML element that contains the reference, including its prefix
+        /// </param>
+        /// <param name="reference">
+        /// The unique identifier that is referred to
+        /// </param>
+        /// <param name="lineNumber">
+        /// The line of the XML element
+        /// </param>
+        /// <param name="linePosition">
+        /// The position in the line of the XML element
+        /// </param>
+        /// <exception cref="NotSupportedException">
+        /// thrown when <see cref="Strict"/> is true
+        /// </exception>
+        public void HandleReference(string elementName, string reference, int lineNumber, int linePosition)
+        {
+            if (this.Strict)
+            {
+                throw new NotSupportedException($"The reference '{reference}' of the {elementName} element at line {lineNumber}, position {linePosition} is not supported");
+            }
+
+            this.logger.LogWarning("The reference '{Reference}' of the {ElementName} element at line {LineNumber}, position {LinePosition} is not supported and is ignored", reference, elementName, lineNumber, linePosition);
+        }
+
+        /// <summary>
         /// Handles all the child elements of the element on which the <see cref="XmlReader"/> is positioned. This is
         /// used for elements of which only the attributes are supported
         /// </summary>

@@ -29,6 +29,8 @@ namespace Kalliope.Core
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Role", propertyName: "DefaultValueMismatchError")]
     [Container(typeName: "ValueType", propertyName: "DefaultValueMismatchError")]
+    [ModelErrorReference("Role", "Role", "DefaultValueMismatchError")]
+    [ModelErrorReference("ValueType", "ValueType", "DefaultValueMismatchError")]
     public class DefaultValueMismatchError : ModelError
     {
     }

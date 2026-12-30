@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Default Value Detached from Identifying ValueType")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Role", propertyName: "DefaultValueValueTypeDetachedError")]
+    [ModelErrorReference("Role", "Role", "DefaultValueValueTypeDetachedError")]
     public class DefaultValueValueTypeDetachedError : ModelError
     {
     }

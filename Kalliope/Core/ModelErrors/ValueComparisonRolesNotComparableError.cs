@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Value Comparison Roles Not Comparable")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ValueComparisonConstraint", propertyName: "RolesNotComparableError")]
+    [ModelErrorReference("ValueComparisonConstraint", "ValueComparisonConstraint", "RolesNotComparableError")]
     public class ValueComparisonRolesNotComparableError : ModelError
     {
     }

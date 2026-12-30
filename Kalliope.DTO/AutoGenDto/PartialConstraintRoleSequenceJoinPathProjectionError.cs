@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// A constraint role sequence join path projection must project on every role in the sequence
     /// </remarks>
+    [Container(typeName: "ConstraintRoleSequenceJoinPathProjection", propertyName: "PartialProjectionError")]
     public partial class PartialConstraintRoleSequenceJoinPathProjectionError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public PartialConstraintRoleSequenceJoinPathProjectionError()
         {
         }
- 
     }
 }
 

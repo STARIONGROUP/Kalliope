@@ -90,5 +90,12 @@ namespace Kalliope.Core
         [Description("The informal description of the derivation rule")]
         [Property(name: "InformalRule", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "InformalDerivationRule")]
         public InformalDerivationRule InformalRule { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="RoleProjectedDerivationRequiresProjectionError"/>
+        /// </summary>
+        [Description("The error that the derivation rule has no projection onto the derived roles")]
+        [Property(name: "ProjectionRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleProjectedDerivationRequiresProjectionError")]
+        public RoleProjectedDerivationRequiresProjectionError ProjectionRequiredError { get; set; }
     }
 }

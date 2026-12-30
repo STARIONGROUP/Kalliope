@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("A path calculation must be consumed as a path condition, an input to another calculation, or as a projection from the path")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "CalculatedPathValue", propertyName: "ConsumptionRequiredError")]
+    [ModelErrorReference("CalculatedValue", "CalculatedPathValue", "ConsumptionRequiredError")]
     public class CalculatedPathValueMustBeConsumedError : ModelError
     {
     }

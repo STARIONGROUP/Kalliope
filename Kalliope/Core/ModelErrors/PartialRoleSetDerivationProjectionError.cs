@@ -27,6 +27,10 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A fact type derivation projection must project on every role in the fact type.")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "RoleSetDerivationProjection", propertyName: "PartialProjectionError")]
+    [ModelErrorElement("PartialFactTypeDerivationProjectionError")]
+    [ModelErrorElement("PartialQueryDerivationProjectionError")]
+    [ModelErrorReference("DerivationProjection", "RoleSetDerivationProjection", "PartialProjectionError")]
     public class PartialRoleSetDerivationProjectionError : ModelError
     {
     }

@@ -15,6 +15,10 @@
     <Compile Remove="Expected\AutoGenExtension\EntityTypeExtensions.cs" />
     <Compile Remove="Expected\AutoGenExtension\FactTypeShapeExtensions.cs" />
     <Compile Remove="Expected\AutoGenExtension\ObjectTypeExtensions.cs" />
+    <Compile Remove="Expected\AutoGenModelErrorReaders\CalculatedPathValueParameterBindingErrorXmlReader.cs" />
+    <Compile Remove="Expected\AutoGenModelErrorReaders\CompatibleRolePlayerTypeErrorXmlReader.cs" />
+    <Compile Remove="Expected\AutoGenModelErrorReaders\ExclusionContradictsEqualityErrorXmlReader.cs" />
+    <Compile Remove="Expected\AutoGenModelErrorReaders\FrequencyConstraintContradictsInternalUniquenessConstraintErrorXmlReader.cs" />
     <Compile Remove="Expected\AutoGenModelThingFactories\EntityTypeFactory.cs" />
     <Compile Remove="Expected\AutoGenModelThingFactories\FactTypeShapeFactory.cs" />
   </ItemGroup>
@@ -48,6 +52,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Expected\AutoGenExtension\ObjectTypeExtensions.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelErrorReaders\CalculatedPathValueParameterBindingErrorXmlReader.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelErrorReaders\CompatibleRolePlayerTypeErrorXmlReader.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelErrorReaders\ExclusionContradictsEqualityErrorXmlReader.cs">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="Expected\AutoGenModelErrorReaders\FrequencyConstraintContradictsInternalUniquenessConstraintErrorXmlReader.cs">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Expected\AutoGenModelThingFactories\EntityTypeFactory.cs">

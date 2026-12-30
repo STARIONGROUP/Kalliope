@@ -27,6 +27,9 @@ namespace Kalliope.Core
     /// </summary>
     [Description("A constraint role join path projection must be of a type that is compatible with the constrained role")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "ConstraintRoleProjection", propertyName: "IncompatibleProjectionError")]
+    [ModelErrorElement("JoinedConstraintRoleProjectionCompatibilityError")]
+    [ModelErrorReference("ConstraintRoleProjection", "ConstraintRoleProjection", "IncompatibleProjectionError")]
     public class ConstraintRoleRequiresCompatibleJoinPathProjectionError : ModelError
     {
     }

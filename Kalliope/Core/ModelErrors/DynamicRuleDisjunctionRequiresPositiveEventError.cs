@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Disjunctive Path Missing Event")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "DynamicRule", propertyName: "DisjunctionRequiresPositiveEventError")]
+    [ModelErrorReference("DynamicRule", "DynamicRule", "DisjunctionRequiresPositiveEventError")]
     public class DynamicRuleDisjunctionRequiresPositiveEventError : ModelError
     {
     }

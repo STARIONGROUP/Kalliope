@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate ObjectType Names")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("Object", "ObjectType", "DuplicateNameError", ContainerElementName = "Objects")]
     public class ObjectTypeDuplicateNameError : DuplicateNameError
     {
     }

@@ -44,7 +44,13 @@ namespace Kalliope.DTO
         public ElementGroupingMembershipContradictionError()
         {
         }
- 
+
+        /// <summary>
+        /// Gets or sets the unique identifier of the referenced <see cref="OrmModelElement"/>
+        /// </summary>
+        [Description("The element that is both required and blocked in the group")]
+        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement", allowOverride: false, isOverride: false, isDerived: false)]
+        public string Element { get; set; }
     }
 }
 

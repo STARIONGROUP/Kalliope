@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("DataType not Specified for ValueType")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "DataTypeUse", propertyName: "DataTypeNotSpecifiedError")]
+    [ModelErrorReference("ConceptualDataType", "DataTypeUse", "DataTypeNotSpecifiedError")]
     public class DataTypeNotSpecifiedError : ModelError
     {
     }

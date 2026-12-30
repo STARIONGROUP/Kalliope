@@ -185,9 +185,6 @@ namespace Kalliope.Dal
                 case "DerivationNote":
                     var derivationNote = poco as Kalliope.Core.DerivationNote;
                     return derivationNote.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DerivationNote)dto);
-                case "DerivedFactTypeRoleProjectionCompatibilityError":
-                    var derivedFactTypeRoleProjectionCompatibilityError = poco as Kalliope.Core.DerivedFactTypeRoleProjectionCompatibilityError;
-                    return derivedFactTypeRoleProjectionCompatibilityError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DerivedFactTypeRoleProjectionCompatibilityError)dto);
                 case "DerivedRoleProjection":
                     var derivedRoleProjection = poco as Kalliope.Core.DerivedRoleProjection;
                     return derivedRoleProjection.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.DerivedRoleProjection)dto);
@@ -236,6 +233,9 @@ namespace Kalliope.Dal
                 case "ElementGrouping":
                     var elementGrouping = poco as Kalliope.Core.ElementGrouping;
                     return elementGrouping.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ElementGrouping)dto);
+                case "ElementGroupingDuplicateNameError":
+                    var elementGroupingDuplicateNameError = poco as Kalliope.Core.ElementGroupingDuplicateNameError;
+                    return elementGroupingDuplicateNameError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ElementGroupingDuplicateNameError)dto);
                 case "ElementGroupingMembershipContradictionError":
                     var elementGroupingMembershipContradictionError = poco as Kalliope.Core.ElementGroupingMembershipContradictionError;
                     return elementGroupingMembershipContradictionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ElementGroupingMembershipContradictionError)dto);
@@ -266,12 +266,6 @@ namespace Kalliope.Dal
                 case "EqualityConstraint":
                     var equalityConstraint = poco as Kalliope.Core.EqualityConstraint;
                     return equalityConstraint.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EqualityConstraint)dto);
-                case "EqualityConstraintImpliedByMandatoryConstraintsError":
-                    var equalityConstraintImpliedByMandatoryConstraintsError = poco as Kalliope.Core.EqualityConstraintImpliedByMandatoryConstraintsError;
-                    return equalityConstraintImpliedByMandatoryConstraintsError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EqualityConstraintImpliedByMandatoryConstraintsError)dto);
-                case "EqualityImpliedByMandatoryError":
-                    var equalityImpliedByMandatoryError = poco as Kalliope.Core.EqualityImpliedByMandatoryError;
-                    return equalityImpliedByMandatoryError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EqualityImpliedByMandatoryError)dto);
                 case "EqualityOrSubsetImpliedByMandatoryError":
                     var equalityOrSubsetImpliedByMandatoryError = poco as Kalliope.Core.EqualityOrSubsetImpliedByMandatoryError;
                     return equalityOrSubsetImpliedByMandatoryError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.EqualityOrSubsetImpliedByMandatoryError)dto);
@@ -305,9 +299,6 @@ namespace Kalliope.Dal
                 case "FactTypeDerivationPath":
                     var factTypeDerivationPath = poco as Kalliope.Core.FactTypeDerivationPath;
                     return factTypeDerivationPath.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeDerivationPath)dto);
-                case "FactTypeDerivationRequiresProjectionError":
-                    var factTypeDerivationRequiresProjectionError = poco as Kalliope.Core.FactTypeDerivationRequiresProjectionError;
-                    return factTypeDerivationRequiresProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeDerivationRequiresProjectionError)dto);
                 case "FactTypeDerivationRule":
                     var factTypeDerivationRule = poco as Kalliope.Core.FactTypeDerivationRule;
                     return factTypeDerivationRule.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.FactTypeDerivationRule)dto);
@@ -377,12 +368,6 @@ namespace Kalliope.Dal
                 case "Group":
                     var group = poco as Kalliope.Core.Group;
                     return group.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Group)dto);
-                case "GroupDuplicateNameError":
-                    var groupDuplicateNameError = poco as Kalliope.Core.GroupDuplicateNameError;
-                    return groupDuplicateNameError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GroupDuplicateNameError)dto);
-                case "GroupMembershipContradictionError":
-                    var groupMembershipContradictionError = poco as Kalliope.Core.GroupMembershipContradictionError;
-                    return groupMembershipContradictionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.GroupMembershipContradictionError)dto);
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;
                     return hierarchy.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Hierarchy)dto);
@@ -407,18 +392,12 @@ namespace Kalliope.Dal
                 case "IntrinsicReferenceMode":
                     var intrinsicReferenceMode = poco as Kalliope.Core.IntrinsicReferenceMode;
                     return intrinsicReferenceMode.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.IntrinsicReferenceMode)dto);
-                case "JoinedConstraintRoleProjectionCompatibilityError":
-                    var joinedConstraintRoleProjectionCompatibilityError = poco as Kalliope.Core.JoinedConstraintRoleProjectionCompatibilityError;
-                    return joinedConstraintRoleProjectionCompatibilityError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.JoinedConstraintRoleProjectionCompatibilityError)dto);
                 case "JoinedPathRoleRequiresCompatibleRolePlayerError":
                     var joinedPathRoleRequiresCompatibleRolePlayerError = poco as Kalliope.Core.JoinedPathRoleRequiresCompatibleRolePlayerError;
                     return joinedPathRoleRequiresCompatibleRolePlayerError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.JoinedPathRoleRequiresCompatibleRolePlayerError)dto);
                 case "JoinPathRequiredError":
                     var joinPathRequiredError = poco as Kalliope.Core.JoinPathRequiredError;
                     return joinPathRequiredError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.JoinPathRequiredError)dto);
-                case "JoinPathRequiresProjectionError":
-                    var joinPathRequiresProjectionError = poco as Kalliope.Core.JoinPathRequiresProjectionError;
-                    return joinPathRequiresProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.JoinPathRequiresProjectionError)dto);
                 case "LargeLengthRawDataDataType":
                     var largeLengthRawDataDataType = poco as Kalliope.Core.LargeLengthRawDataDataType;
                     return largeLengthRawDataDataType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.LargeLengthRawDataDataType)dto);
@@ -512,9 +491,6 @@ namespace Kalliope.Dal
                 case "ObjectUnifierMismatchedDynamicStateError":
                     var objectUnifierMismatchedDynamicStateError = poco as Kalliope.Core.ObjectUnifierMismatchedDynamicStateError;
                     return objectUnifierMismatchedDynamicStateError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError)dto);
-                case "ObjectUnifierRequiresCompatibleObjectTypesError":
-                    var objectUnifierRequiresCompatibleObjectTypesError = poco as Kalliope.Core.ObjectUnifierRequiresCompatibleObjectTypesError;
-                    return objectUnifierRequiresCompatibleObjectTypesError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError)dto);
                 case "OleObjectRawDataDataType":
                     var oleObjectRawDataDataType = poco as Kalliope.Core.OleObjectRawDataDataType;
                     return oleObjectRawDataDataType.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.OleObjectRawDataDataType)dto);
@@ -533,15 +509,6 @@ namespace Kalliope.Dal
                 case "PartialConstraintRoleSequenceJoinPathProjectionError":
                     var partialConstraintRoleSequenceJoinPathProjectionError = poco as Kalliope.Core.PartialConstraintRoleSequenceJoinPathProjectionError;
                     return partialConstraintRoleSequenceJoinPathProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialConstraintRoleSequenceJoinPathProjectionError)dto);
-                case "PartialFactTypeDerivationProjectionError":
-                    var partialFactTypeDerivationProjectionError = poco as Kalliope.Core.PartialFactTypeDerivationProjectionError;
-                    return partialFactTypeDerivationProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialFactTypeDerivationProjectionError)dto);
-                case "PartialJoinPathProjectionError":
-                    var partialJoinPathProjectionError = poco as Kalliope.Core.PartialJoinPathProjectionError;
-                    return partialJoinPathProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialJoinPathProjectionError)dto);
-                case "PartialQueryDerivationProjectionError":
-                    var partialQueryDerivationProjectionError = poco as Kalliope.Core.PartialQueryDerivationProjectionError;
-                    return partialQueryDerivationProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialQueryDerivationProjectionError)dto);
                 case "PartialRoleSetDerivationProjectionError":
                     var partialRoleSetDerivationProjectionError = poco as Kalliope.Core.PartialRoleSetDerivationProjectionError;
                     return partialRoleSetDerivationProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.PartialRoleSetDerivationProjectionError)dto);
@@ -593,9 +560,6 @@ namespace Kalliope.Dal
                 case "QueryDerivationPath":
                     var queryDerivationPath = poco as Kalliope.Core.QueryDerivationPath;
                     return queryDerivationPath.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.QueryDerivationPath)dto);
-                case "QueryDerivationRequiresProjectionError":
-                    var queryDerivationRequiresProjectionError = poco as Kalliope.Core.QueryDerivationRequiresProjectionError;
-                    return queryDerivationRequiresProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.QueryDerivationRequiresProjectionError)dto);
                 case "QueryDerivationRule":
                     var queryDerivationRule = poco as Kalliope.Core.QueryDerivationRule;
                     return queryDerivationRule.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.QueryDerivationRule)dto);
@@ -605,9 +569,6 @@ namespace Kalliope.Dal
                 case "QueryParameterBinding":
                     var queryParameterBinding = poco as Kalliope.Core.QueryParameterBinding;
                     return queryParameterBinding.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.QueryParameterBinding)dto);
-                case "QueryRoleProjectionCompatibilityError":
-                    var queryRoleProjectionCompatibilityError = poco as Kalliope.Core.QueryRoleProjectionCompatibilityError;
-                    return queryRoleProjectionCompatibilityError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.QueryRoleProjectionCompatibilityError)dto);
                 case "Reading":
                     var reading = poco as Kalliope.Core.Reading;
                     return reading.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.Reading)dto);
@@ -656,6 +617,9 @@ namespace Kalliope.Dal
                 case "RolePlayerRequiredError":
                     var rolePlayerRequiredError = poco as Kalliope.Core.RolePlayerRequiredError;
                     return rolePlayerRequiredError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.RolePlayerRequiredError)dto);
+                case "RoleProjectedDerivationRequiresProjectionError":
+                    var roleProjectedDerivationRequiresProjectionError = poco as Kalliope.Core.RoleProjectedDerivationRequiresProjectionError;
+                    return roleProjectedDerivationRequiresProjectionError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.RoleProjectedDerivationRequiresProjectionError)dto);
                 case "RoleProxy":
                     var roleProxy = poco as Kalliope.Core.RoleProxy;
                     return roleProxy.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.RoleProxy)dto);
@@ -710,9 +674,6 @@ namespace Kalliope.Dal
                 case "SubsetConstraint":
                     var subsetConstraint = poco as Kalliope.Core.SubsetConstraint;
                     return subsetConstraint.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubsetConstraint)dto);
-                case "SubsetConstraintImpliedByMandatoryConstraintsError":
-                    var subsetConstraintImpliedByMandatoryConstraintsError = poco as Kalliope.Core.SubsetConstraintImpliedByMandatoryConstraintsError;
-                    return subsetConstraintImpliedByMandatoryConstraintsError.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubsetConstraintImpliedByMandatoryConstraintsError)dto);
                 case "SubtypeDerivationExpression":
                     var subtypeDerivationExpression = poco as Kalliope.Core.SubtypeDerivationExpression;
                     return subtypeDerivationExpression.UpdateValueAndRemoveDeletedReferenceProperties((Kalliope.DTO.SubtypeDerivationExpression)dto);
@@ -1030,10 +991,6 @@ namespace Kalliope.Dal
                     var derivationNote = poco as Kalliope.Core.DerivationNote;
                     derivationNote.UpdateReferenceProperties((Kalliope.DTO.DerivationNote)dto, cache);
                     break;
-                case "DerivedFactTypeRoleProjectionCompatibilityError":
-                    var derivedFactTypeRoleProjectionCompatibilityError = poco as Kalliope.Core.DerivedFactTypeRoleProjectionCompatibilityError;
-                    derivedFactTypeRoleProjectionCompatibilityError.UpdateReferenceProperties((Kalliope.DTO.DerivedFactTypeRoleProjectionCompatibilityError)dto, cache);
-                    break;
                 case "DerivedRoleProjection":
                     var derivedRoleProjection = poco as Kalliope.Core.DerivedRoleProjection;
                     derivedRoleProjection.UpdateReferenceProperties((Kalliope.DTO.DerivedRoleProjection)dto, cache);
@@ -1098,6 +1055,10 @@ namespace Kalliope.Dal
                     var elementGrouping = poco as Kalliope.Core.ElementGrouping;
                     elementGrouping.UpdateReferenceProperties((Kalliope.DTO.ElementGrouping)dto, cache);
                     break;
+                case "ElementGroupingDuplicateNameError":
+                    var elementGroupingDuplicateNameError = poco as Kalliope.Core.ElementGroupingDuplicateNameError;
+                    elementGroupingDuplicateNameError.UpdateReferenceProperties((Kalliope.DTO.ElementGroupingDuplicateNameError)dto, cache);
+                    break;
                 case "ElementGroupingMembershipContradictionError":
                     var elementGroupingMembershipContradictionError = poco as Kalliope.Core.ElementGroupingMembershipContradictionError;
                     elementGroupingMembershipContradictionError.UpdateReferenceProperties((Kalliope.DTO.ElementGroupingMembershipContradictionError)dto, cache);
@@ -1137,14 +1098,6 @@ namespace Kalliope.Dal
                 case "EqualityConstraint":
                     var equalityConstraint = poco as Kalliope.Core.EqualityConstraint;
                     equalityConstraint.UpdateReferenceProperties((Kalliope.DTO.EqualityConstraint)dto, cache);
-                    break;
-                case "EqualityConstraintImpliedByMandatoryConstraintsError":
-                    var equalityConstraintImpliedByMandatoryConstraintsError = poco as Kalliope.Core.EqualityConstraintImpliedByMandatoryConstraintsError;
-                    equalityConstraintImpliedByMandatoryConstraintsError.UpdateReferenceProperties((Kalliope.DTO.EqualityConstraintImpliedByMandatoryConstraintsError)dto, cache);
-                    break;
-                case "EqualityImpliedByMandatoryError":
-                    var equalityImpliedByMandatoryError = poco as Kalliope.Core.EqualityImpliedByMandatoryError;
-                    equalityImpliedByMandatoryError.UpdateReferenceProperties((Kalliope.DTO.EqualityImpliedByMandatoryError)dto, cache);
                     break;
                 case "EqualityOrSubsetImpliedByMandatoryError":
                     var equalityOrSubsetImpliedByMandatoryError = poco as Kalliope.Core.EqualityOrSubsetImpliedByMandatoryError;
@@ -1189,10 +1142,6 @@ namespace Kalliope.Dal
                 case "FactTypeDerivationPath":
                     var factTypeDerivationPath = poco as Kalliope.Core.FactTypeDerivationPath;
                     factTypeDerivationPath.UpdateReferenceProperties((Kalliope.DTO.FactTypeDerivationPath)dto, cache);
-                    break;
-                case "FactTypeDerivationRequiresProjectionError":
-                    var factTypeDerivationRequiresProjectionError = poco as Kalliope.Core.FactTypeDerivationRequiresProjectionError;
-                    factTypeDerivationRequiresProjectionError.UpdateReferenceProperties((Kalliope.DTO.FactTypeDerivationRequiresProjectionError)dto, cache);
                     break;
                 case "FactTypeDerivationRule":
                     var factTypeDerivationRule = poco as Kalliope.Core.FactTypeDerivationRule;
@@ -1286,14 +1235,6 @@ namespace Kalliope.Dal
                     var group = poco as Kalliope.Core.Group;
                     group.UpdateReferenceProperties((Kalliope.DTO.Group)dto, cache);
                     break;
-                case "GroupDuplicateNameError":
-                    var groupDuplicateNameError = poco as Kalliope.Core.GroupDuplicateNameError;
-                    groupDuplicateNameError.UpdateReferenceProperties((Kalliope.DTO.GroupDuplicateNameError)dto, cache);
-                    break;
-                case "GroupMembershipContradictionError":
-                    var groupMembershipContradictionError = poco as Kalliope.Core.GroupMembershipContradictionError;
-                    groupMembershipContradictionError.UpdateReferenceProperties((Kalliope.DTO.GroupMembershipContradictionError)dto, cache);
-                    break;
                 case "Hierarchy":
                     var hierarchy = poco as Kalliope.Absorption.Hierarchy;
                     hierarchy.UpdateReferenceProperties((Kalliope.DTO.Hierarchy)dto, cache);
@@ -1326,10 +1267,6 @@ namespace Kalliope.Dal
                     var intrinsicReferenceMode = poco as Kalliope.Core.IntrinsicReferenceMode;
                     intrinsicReferenceMode.UpdateReferenceProperties((Kalliope.DTO.IntrinsicReferenceMode)dto, cache);
                     break;
-                case "JoinedConstraintRoleProjectionCompatibilityError":
-                    var joinedConstraintRoleProjectionCompatibilityError = poco as Kalliope.Core.JoinedConstraintRoleProjectionCompatibilityError;
-                    joinedConstraintRoleProjectionCompatibilityError.UpdateReferenceProperties((Kalliope.DTO.JoinedConstraintRoleProjectionCompatibilityError)dto, cache);
-                    break;
                 case "JoinedPathRoleRequiresCompatibleRolePlayerError":
                     var joinedPathRoleRequiresCompatibleRolePlayerError = poco as Kalliope.Core.JoinedPathRoleRequiresCompatibleRolePlayerError;
                     joinedPathRoleRequiresCompatibleRolePlayerError.UpdateReferenceProperties((Kalliope.DTO.JoinedPathRoleRequiresCompatibleRolePlayerError)dto, cache);
@@ -1337,10 +1274,6 @@ namespace Kalliope.Dal
                 case "JoinPathRequiredError":
                     var joinPathRequiredError = poco as Kalliope.Core.JoinPathRequiredError;
                     joinPathRequiredError.UpdateReferenceProperties((Kalliope.DTO.JoinPathRequiredError)dto, cache);
-                    break;
-                case "JoinPathRequiresProjectionError":
-                    var joinPathRequiresProjectionError = poco as Kalliope.Core.JoinPathRequiresProjectionError;
-                    joinPathRequiresProjectionError.UpdateReferenceProperties((Kalliope.DTO.JoinPathRequiresProjectionError)dto, cache);
                     break;
                 case "LargeLengthRawDataDataType":
                     var largeLengthRawDataDataType = poco as Kalliope.Core.LargeLengthRawDataDataType;
@@ -1466,10 +1399,6 @@ namespace Kalliope.Dal
                     var objectUnifierMismatchedDynamicStateError = poco as Kalliope.Core.ObjectUnifierMismatchedDynamicStateError;
                     objectUnifierMismatchedDynamicStateError.UpdateReferenceProperties((Kalliope.DTO.ObjectUnifierMismatchedDynamicStateError)dto, cache);
                     break;
-                case "ObjectUnifierRequiresCompatibleObjectTypesError":
-                    var objectUnifierRequiresCompatibleObjectTypesError = poco as Kalliope.Core.ObjectUnifierRequiresCompatibleObjectTypesError;
-                    objectUnifierRequiresCompatibleObjectTypesError.UpdateReferenceProperties((Kalliope.DTO.ObjectUnifierRequiresCompatibleObjectTypesError)dto, cache);
-                    break;
                 case "OleObjectRawDataDataType":
                     var oleObjectRawDataDataType = poco as Kalliope.Core.OleObjectRawDataDataType;
                     oleObjectRawDataDataType.UpdateReferenceProperties((Kalliope.DTO.OleObjectRawDataDataType)dto, cache);
@@ -1493,18 +1422,6 @@ namespace Kalliope.Dal
                 case "PartialConstraintRoleSequenceJoinPathProjectionError":
                     var partialConstraintRoleSequenceJoinPathProjectionError = poco as Kalliope.Core.PartialConstraintRoleSequenceJoinPathProjectionError;
                     partialConstraintRoleSequenceJoinPathProjectionError.UpdateReferenceProperties((Kalliope.DTO.PartialConstraintRoleSequenceJoinPathProjectionError)dto, cache);
-                    break;
-                case "PartialFactTypeDerivationProjectionError":
-                    var partialFactTypeDerivationProjectionError = poco as Kalliope.Core.PartialFactTypeDerivationProjectionError;
-                    partialFactTypeDerivationProjectionError.UpdateReferenceProperties((Kalliope.DTO.PartialFactTypeDerivationProjectionError)dto, cache);
-                    break;
-                case "PartialJoinPathProjectionError":
-                    var partialJoinPathProjectionError = poco as Kalliope.Core.PartialJoinPathProjectionError;
-                    partialJoinPathProjectionError.UpdateReferenceProperties((Kalliope.DTO.PartialJoinPathProjectionError)dto, cache);
-                    break;
-                case "PartialQueryDerivationProjectionError":
-                    var partialQueryDerivationProjectionError = poco as Kalliope.Core.PartialQueryDerivationProjectionError;
-                    partialQueryDerivationProjectionError.UpdateReferenceProperties((Kalliope.DTO.PartialQueryDerivationProjectionError)dto, cache);
                     break;
                 case "PartialRoleSetDerivationProjectionError":
                     var partialRoleSetDerivationProjectionError = poco as Kalliope.Core.PartialRoleSetDerivationProjectionError;
@@ -1574,10 +1491,6 @@ namespace Kalliope.Dal
                     var queryDerivationPath = poco as Kalliope.Core.QueryDerivationPath;
                     queryDerivationPath.UpdateReferenceProperties((Kalliope.DTO.QueryDerivationPath)dto, cache);
                     break;
-                case "QueryDerivationRequiresProjectionError":
-                    var queryDerivationRequiresProjectionError = poco as Kalliope.Core.QueryDerivationRequiresProjectionError;
-                    queryDerivationRequiresProjectionError.UpdateReferenceProperties((Kalliope.DTO.QueryDerivationRequiresProjectionError)dto, cache);
-                    break;
                 case "QueryDerivationRule":
                     var queryDerivationRule = poco as Kalliope.Core.QueryDerivationRule;
                     queryDerivationRule.UpdateReferenceProperties((Kalliope.DTO.QueryDerivationRule)dto, cache);
@@ -1589,10 +1502,6 @@ namespace Kalliope.Dal
                 case "QueryParameterBinding":
                     var queryParameterBinding = poco as Kalliope.Core.QueryParameterBinding;
                     queryParameterBinding.UpdateReferenceProperties((Kalliope.DTO.QueryParameterBinding)dto, cache);
-                    break;
-                case "QueryRoleProjectionCompatibilityError":
-                    var queryRoleProjectionCompatibilityError = poco as Kalliope.Core.QueryRoleProjectionCompatibilityError;
-                    queryRoleProjectionCompatibilityError.UpdateReferenceProperties((Kalliope.DTO.QueryRoleProjectionCompatibilityError)dto, cache);
                     break;
                 case "Reading":
                     var reading = poco as Kalliope.Core.Reading;
@@ -1657,6 +1566,10 @@ namespace Kalliope.Dal
                 case "RolePlayerRequiredError":
                     var rolePlayerRequiredError = poco as Kalliope.Core.RolePlayerRequiredError;
                     rolePlayerRequiredError.UpdateReferenceProperties((Kalliope.DTO.RolePlayerRequiredError)dto, cache);
+                    break;
+                case "RoleProjectedDerivationRequiresProjectionError":
+                    var roleProjectedDerivationRequiresProjectionError = poco as Kalliope.Core.RoleProjectedDerivationRequiresProjectionError;
+                    roleProjectedDerivationRequiresProjectionError.UpdateReferenceProperties((Kalliope.DTO.RoleProjectedDerivationRequiresProjectionError)dto, cache);
                     break;
                 case "RoleProxy":
                     var roleProxy = poco as Kalliope.Core.RoleProxy;
@@ -1729,10 +1642,6 @@ namespace Kalliope.Dal
                 case "SubsetConstraint":
                     var subsetConstraint = poco as Kalliope.Core.SubsetConstraint;
                     subsetConstraint.UpdateReferenceProperties((Kalliope.DTO.SubsetConstraint)dto, cache);
-                    break;
-                case "SubsetConstraintImpliedByMandatoryConstraintsError":
-                    var subsetConstraintImpliedByMandatoryConstraintsError = poco as Kalliope.Core.SubsetConstraintImpliedByMandatoryConstraintsError;
-                    subsetConstraintImpliedByMandatoryConstraintsError.UpdateReferenceProperties((Kalliope.DTO.SubsetConstraintImpliedByMandatoryConstraintsError)dto, cache);
                     break;
                 case "SubtypeDerivationExpression":
                     var subtypeDerivationExpression = poco as Kalliope.Core.SubtypeDerivationExpression;

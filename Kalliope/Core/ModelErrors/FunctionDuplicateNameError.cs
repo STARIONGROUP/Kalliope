@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate Function Names")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("Function", "Function", "DuplicateNameError", ContainerElementName = "Functions")]
     public class FunctionDuplicateNameError : DuplicateNameError
     {
     }

@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Minimum Bound of Value Range Invalid for DataType")]
     [Domain(isAbstract: false, general: "ValueConstraintError")]
     [Container(typeName: "ValueRange", propertyName: "MinValueMismatchError")]
+    [ModelErrorReference("ValueRange", "ValueRange", "MinValueMismatchError")]
     public class MinValueMismatchError : ValueConstraintError
     {
     }

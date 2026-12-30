@@ -63,7 +63,7 @@ Dependencies run `Kalliope.OO` → `Kalliope.Xml` → `Kalliope.Dal` → `Kallio
 - **Kalliope.DTO** — `AutoGenDto/` is generated; the partial classes in `Dto/` are hand-coded.
 - **Kalliope.Dal** — `Assembler` is hand-coded; all `AutoGen*` folders are generated.
 - **Kalliope.Generator** — DotLiquid templates plus Roslyn for formatting.
-- **Kalliope.Xml** — Hand-written XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. Not every model class has one (the `ModelErrors` classes do not). The ORM2 `.xsd` files used for optional validation are in `Resources/`.
+- **Kalliope.Xml** — XML readers named `<Class>XmlReader`, mirroring the POCO class hierarchy. They are hand-written, except the readers of the model errors in `AutoGenModelErrorReaders/`. Not every model class has one. The ORM2 `.xsd` files used for optional validation are in `Resources/`.
 - **Kalliope.OO** — Maps ORM models to object-oriented classes (`EntityClass`, `ObjectifiedClass`, `Property`, `ReferenceProperty`). `Documentation/html` is Doxygen output.
 
 ## Code Generation
@@ -79,6 +79,7 @@ Never hand-edit files in an `AutoGen*` folder. Change the POCO attributes or the
 | `PocoFactoryGenerator` | `poco-factory-class-template` | `Kalliope.Dal/AutoGenModelThingFactories` |
 | `ModelThingExtensionsGenerator` | `modelthing-extensions-template` | `Kalliope.Dal/AutoGenModelThing` |
 | `ModelThingFactoryGenerator` | `modelthingfactory-template` | `Kalliope.Dal/AutoGenModelThingFactory` |
+| `ModelErrorXmlReaderGenerator` | `modelerror-xmlreader-template`, `modelerror-xmlreaderfactory-template` | `Kalliope.Xml/AutoGenModelErrorReaders` |
 
 There is no command that regenerates in place. Running the `Kalliope.Generator.Tests` project writes the output to folders with the same names under `Kalliope.Generator.Tests/bin/Debug/net10.0/`; copy the changed files from there to the output folders by hand. When doing so:
 
@@ -89,6 +90,12 @@ There is no command that regenerates in place. Running the `Kalliope.Generator.T
 In the templates, a rendered line that starts with a tab is removed from the output. Indent Liquid control tags with tabs and lines that must be emitted with spaces.
 
 A property with `isDerived: true` is generated in the DTO as `=> this.Compute<Name>()`, so it needs a hand-coded partial class in `Kalliope.DTO/Dto/`. This is how elements that have no id in the XML, such as `RoleText`, get their `Id`.
+
+### Model errors
+
+A model error class has the name of the class in the NORMA `.dsl`. Its reader is generated from two attributes: `[ModelErrorElement]` gives the names of the XML element when they differ from the class name, and `[ModelErrorReference]` gives an XML element that refers to an element that has the error, with the type and the properties of that element. An error class without a `[ModelErrorReference]` has no reader. The names are in `ORMCore.SerializationExtensions.xml` of the NORMA source, and not all in the schema.
+
+An error can refer to an element that is read after it, so `OrmRootXmlReader` resolves the references after the whole file has been read. Every element that has an error also has it in `AssociatedModelErrors`. A reference that cannot be resolved is reported through `UnknownContentHandler`. `ModelErrors.orm` (Kalliope.Xml.Tests) has every error of the schema.
 
 ### Adding a model class or property
 

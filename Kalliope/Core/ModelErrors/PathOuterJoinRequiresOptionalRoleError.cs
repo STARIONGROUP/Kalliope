@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Outer join semantics are not supported for roles with explicit or implied simple mandatory constraints")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [Container(typeName: "PathedRole", propertyName: "MandatoryOuterJoinError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "MandatoryOuterJoinError")]
     public class PathOuterJoinRequiresOptionalRoleError : ModelError
     {
     }

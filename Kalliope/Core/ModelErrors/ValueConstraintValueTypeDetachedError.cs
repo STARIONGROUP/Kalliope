@@ -23,11 +23,13 @@ namespace Kalliope.Core
     using Kalliope.Common;
 
     /// <summary>
-    /// Path to Identifying ValueType Detached
+    /// A value constraint of a role is detached from the identifying value type
     /// </summary>
-    [Description("Path to Identifying ValueType Detached")]
+    [Description("Value Constraint Detached from Identifying ValueType")]
     [Domain(isAbstract: false, general: "ValueConstraintError")]
     [Container(typeName: "ValueConstraint", propertyName: "ValueTypeDetachedError")]
+    [ModelErrorElement("ValueTypeDetachedError")]
+    [ModelErrorReference("ValueConstraint", "ValueConstraint", "ValueTypeDetachedError")]
     public class ValueConstraintValueTypeDetachedError : ValueConstraintError
     {
     }

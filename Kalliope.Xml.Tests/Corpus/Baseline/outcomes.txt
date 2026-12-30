@@ -5,6 +5,7 @@ IT Management data model.orm | Ok
 InvalidAfterExtension.orm | Ok
 InvalidCustomProperty.orm | Ok
 InvalidDiagram.orm | Ok
+ModelErrors.orm | Ok
 NORMA/Documentation/ORMCoreMetaModel.orm | Ok
 NORMA/Documentation/OrmMetaModel.orm | Ok
 NORMA/ORM2CommandLineTest/ORMModel.orm | Ok

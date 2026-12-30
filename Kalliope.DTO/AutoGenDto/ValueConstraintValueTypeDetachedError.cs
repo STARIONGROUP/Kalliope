@@ -33,7 +33,7 @@ namespace Kalliope.DTO
     /// A Data Transfer Object that represents a ValueConstraintValueTypeDetachedError
     /// </summary>
     /// <remarks>
-    /// Path to Identifying ValueType Detached
+    /// Value Constraint Detached from Identifying ValueType
     /// </remarks>
     [Container(typeName: "ValueConstraint", propertyName: "ValueTypeDetachedError")]
     public partial class ValueConstraintValueTypeDetachedError : ValueConstraintError
@@ -44,7 +44,6 @@ namespace Kalliope.DTO
         public ValueConstraintValueTypeDetachedError()
         {
         }
- 
     }
 }
 

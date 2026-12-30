@@ -97,6 +97,11 @@ namespace Kalliope.Dal
                 poco.Extensions.Remove(extension);
             }
 
+            if (poco.Parameter != null && poco.Parameter.Id != dto.Parameter)
+            {
+                poco.Parameter = null;
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -162,6 +167,11 @@ namespace Kalliope.Dal
                     var extension = (Extension)lazyPoco.Value;
                     poco.Extensions.Add(extension);
                 }
+            }
+
+            if (poco.Parameter == null && !string.IsNullOrEmpty(dto.Parameter) && cache.TryGetValue(dto.Parameter, out lazyPoco))
+            {
+                poco.Parameter = (FunctionParameter)lazyPoco.Value;
             }
         }
     }

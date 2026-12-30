@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("FactType has Fewer Roles than Reading Text")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Reading", propertyName: "TooFewRolesError")]
+    [ModelErrorReference("Reading", "Reading", "TooFewRolesError")]
     public class TooFewReadingRolesError : ModelError
     {
     }

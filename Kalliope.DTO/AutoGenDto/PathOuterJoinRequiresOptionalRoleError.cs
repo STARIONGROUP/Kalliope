@@ -35,6 +35,7 @@ namespace Kalliope.DTO
     /// <remarks>
     /// Outer join semantics are not supported for roles with explicit or implied simple mandatory constraints
     /// </remarks>
+    [Container(typeName: "PathedRole", propertyName: "MandatoryOuterJoinError")]
     public partial class PathOuterJoinRequiresOptionalRoleError : ModelError
     {
         /// <summary>
@@ -43,7 +44,6 @@ namespace Kalliope.DTO
         public PathOuterJoinRequiresOptionalRoleError()
         {
         }
- 
     }
 }
 

@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Reading Text Automatically Modified")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "Reading", propertyName: "RequiresUserModificationError")]
+    [ModelErrorReference("Reading", "Reading", "RequiresUserModificationError")]
     public class ReadingRequiresUserModificationError : ModelError
     {
     }

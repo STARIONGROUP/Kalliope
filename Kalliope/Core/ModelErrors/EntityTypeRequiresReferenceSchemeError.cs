@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("EntityType Requires Reference Scheme")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ObjectType", propertyName: "ReferenceSchemeError")]
+    [ModelErrorReference("EntityType", "ObjectType", "ReferenceSchemeError")]
     public class EntityTypeRequiresReferenceSchemeError : ModelError
     {
     }

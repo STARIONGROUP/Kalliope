@@ -53,5 +53,12 @@ namespace Kalliope.Core
         [Description("The projections onto the constrained roles")]
         [Property(name: "ConstraintRoleProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "ConstraintRoleProjection")]
         public List<ConstraintRoleProjection> ConstraintRoleProjections { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="PartialConstraintRoleSequenceJoinPathProjectionError"/>
+        /// </summary>
+        [Description("The error that there is no projection onto some of the constrained roles")]
+        [Property(name: "PartialProjectionError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PartialConstraintRoleSequenceJoinPathProjectionError")]
+        public PartialConstraintRoleSequenceJoinPathProjectionError PartialProjectionError { get; set; }
     }
 }

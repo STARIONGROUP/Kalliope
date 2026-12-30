@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Dynamically Added Objectification Identification")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "PathedRole", propertyName: "DynamicObjectificationAddRequiresLinkFactTypesError")]
+    [ModelErrorReference("PathedRole", "PathedRole", "DynamicObjectificationAddRequiresLinkFactTypesError")]
     public class DynamicObjectificationAddRequiresLinkFactTypesError : ModelError
     {
     }

@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("FactType has Implied Internal Uniqueness Constraint(s)")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FactType", propertyName: "ImpliedInternalUniquenessConstraintError")]
+    [ModelErrorReference("Fact", "FactType", "ImpliedInternalUniquenessConstraintError")]
     public class ImpliedInternalUniquenessConstraintError : ModelError
     {
     }

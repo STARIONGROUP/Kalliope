@@ -27,6 +27,10 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate Constraint Names")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("SetComparisonConstraint", "SetComparisonConstraint", "DuplicateNameError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("SetConstraint", "SetConstraint", "DuplicateNameError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("ValueConstraint", "ValueConstraint", "DuplicateNameError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("CardinalityConstraint", "CardinalityConstraint", "DuplicateNameError", ContainerElementName = "Constraints")]
     public class ConstraintDuplicateNameError : DuplicateNameError
     {
     }

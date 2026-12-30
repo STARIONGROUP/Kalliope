@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Contradicting Exclusion and Subset Constraints")]
     [Domain(isAbstract: false, general: "ContradictionError")]
+    [ModelErrorReference("ExclusionConstraintThatContradictsWithSubset", "SetComparisonConstraint", "ExclusionContradictsSubsetError", "ContradictionError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("SubsetConstraint", "SetComparisonConstraint", "ExclusionContradictsSubsetError", "ContradictionError", ContainerElementName = "Constraints")]
     public class ExclusionContradictsSubsetError : ContradictionError
     {
     }

@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by hand to test the reading of model errors. It contains every model error of the ORM2 schema with every element to which it can refer.
+     The errors do not apply to the model: it only has the elements that are needed to refer to -->
+<ormRoot:ORM2 xmlns:orm="http://schemas.neumont.edu/ORM/2006-04/ORMCore" xmlns:ormRoot="http://schemas.neumont.edu/ORM/2006-04/ORMRoot">
+	<orm:ORMModel id="_Model" Name="ModelErrors">
+		<orm:Objects>
+			<orm:EntityType id="_Country" Name="Country">
+				<orm:CardinalityRestriction>
+					<orm:CardinalityConstraint id="_Cardinality" Name="ObjectTypeCardinalityConstraint1">
+						<orm:Ranges>
+							<orm:CardinalityRange id="_Cardinality.Range" From="0" To="10"/>
+						</orm:Ranges>
+					</orm:CardinalityConstraint>
+				</orm:CardinalityRestriction>
+				<orm:PlayedRoles>
+					<orm:Role ref="_LivesIn.Country"/>
+					<orm:Role ref="_AverageAge.Country"/>
+					<orm:Role ref="_FixedAge.Country"/>
+				</orm:PlayedRoles>
+				<orm:Instances>
+					<orm:EntityTypeInstance id="_Netherlands">
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance ref="_Netherlands.Age"/>
+						</orm:RoleInstances>
+					</orm:EntityTypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:EntityType id="_Person" Name="Person">
+				<orm:PlayedRoles>
+					<orm:Role ref="_LivesIn.Person"/>
+					<orm:Role ref="_HasAge.Person"/>
+				</orm:PlayedRoles>
+			</orm:EntityType>
+			<orm:EntityType id="_Adult" Name="Adult">
+				<orm:SubtypeDerivationRule>
+					<orm:SubtypeDerivationPath id="_AdultPath" DerivationCompleteness="PartiallyDerived" DerivationStorage="Stored">
+						<orm:PathComponents>
+							<orm:RolePath id="_AdultRolePath">
+								<orm:RootObjectType id="_AdultRoot" ref="_Person"/>
+								<orm:PathedRoles>
+									<orm:PathedRole id="_AdultPerson" ref="_HasAge.Person" Purpose="PostInnerJoin"/>
+								</orm:PathedRoles>
+							</orm:RolePath>
+						</orm:PathComponents>
+						<orm:InformalRule>
+							<orm:DerivationNote id="_AdultNote">
+								<orm:Body>Each Adult is a Person who has an Age of at least 18</orm:Body>
+							</orm:DerivationNote>
+						</orm:InformalRule>
+					</orm:SubtypeDerivationPath>
+				</orm:SubtypeDerivationRule>
+				<orm:Instances>
+					<orm:EntityTypeSubtypeInstance id="_AdultInstance">
+						<orm:SupertypeInstance ref="_Netherlands"/>
+					</orm:EntityTypeSubtypeInstance>
+				</orm:Instances>
+			</orm:EntityType>
+			<orm:ValueType id="_Age" Name="Age">
+				<orm:PlayedRoles>
+					<orm:Role ref="_HasAge.Age"/>
+					<orm:Role ref="_AverageAge.Age"/>
+					<orm:Role ref="_FixedAge.Age"/>
+				</orm:PlayedRoles>
+				<orm:ConceptualDataType id="_AgeDataType" ref="_Integer" Scale="0" Length="0"/>
+				<orm:ValueRestriction>
+					<orm:ValueConstraint id="_AgeValues" Name="ValueTypeValueConstraint1">
+						<orm:ValueRanges>
+							<orm:ValueRange id="_AgeRange" MinValue="0" MaxValue="150" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+						</orm:ValueRanges>
+					</orm:ValueConstraint>
+				</orm:ValueRestriction>
+				<orm:Instances>
+					<orm:ValueTypeInstance id="_Eighty">
+						<orm:Value>80</orm:Value>
+					</orm:ValueTypeInstance>
+				</orm:Instances>
+			</orm:ValueType>
+		</orm:Objects>
+		<orm:Facts>
+			<orm:Fact id="_LivesIn" _Name="PersonLivesInCountry">
+				<orm:FactRoles>
+					<orm:Role id="_LivesIn.Person" Name="">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_LivesIn.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+				</orm:FactRoles>
+			</orm:Fact>
+			<orm:Fact id="_HasAge" _Name="PersonHasAge">
+				<orm:FactRoles>
+					<orm:Role id="_HasAge.Person" Name="">
+						<orm:RolePlayer ref="_Person"/>
+					</orm:Role>
+					<orm:Role id="_HasAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+						<orm:RoleInstances>
+							<orm:EntityTypeRoleInstance id="_Netherlands.Age" ref="_Eighty"/>
+							<orm:FactTypeRoleInstance id="_AgeInstance.Age" ref="_Eighty"/>
+						</orm:RoleInstances>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:ReadingOrders>
+					<orm:ReadingOrder id="_HasAge.Order">
+						<orm:Readings>
+							<orm:Reading id="_Reading1">
+								<orm:Data>{0} has {1}</orm:Data>
+							</orm:Reading>
+							<orm:Reading id="_Reading2">
+								<orm:Data>{0} is of {1}</orm:Data>
+							</orm:Reading>
+						</orm:Readings>
+						<orm:RoleSequence>
+							<orm:Role ref="_HasAge.Person"/>
+							<orm:Role ref="_HasAge.Age"/>
+						</orm:RoleSequence>
+					</orm:ReadingOrder>
+				</orm:ReadingOrders>
+				<orm:Instances>
+					<orm:FactTypeInstance id="_AgeInstance">
+						<orm:RoleInstances>
+							<orm:FactTypeRoleInstance ref="_AgeInstance.Age"/>
+						</orm:RoleInstances>
+					</orm:FactTypeInstance>
+				</orm:Instances>
+			</orm:Fact>
+			<orm:Fact id="_AverageAge" _Name="CountryHasAverageAge">
+				<orm:FactRoles>
+					<orm:Role id="_AverageAge.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+					<orm:Role id="_AverageAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:DerivationRule>
+					<orm:FactTypeDerivationPath id="_AveragePath" Name="CountryHasAverageAge" SetProjection="true">
+						<orm:PathComponents>
+							<orm:RolePath id="_RolePath" SplitIsNegated="true" SplitCombinationOperator="Or">
+								<orm:RootObjectType id="_Root" ref="_Country" IsNegated="true">
+									<orm:ValueRestriction>
+										<orm:PathRootConditionValueConstraint id="_RootCondition">
+											<orm:ValueRanges>
+												<orm:ValueRange id="_RootRange" MinValue="NL" MaxValue="NL" MinInclusion="NotSet" MaxInclusion="NotSet"/>
+											</orm:ValueRanges>
+										</orm:PathRootConditionValueConstraint>
+									</orm:ValueRestriction>
+								</orm:RootObjectType>
+								<orm:PathedRoles>
+									<orm:PathedRole id="_Path1" ref="_LivesIn.Country" Purpose="PostInnerJoin"/>
+									<orm:PathedRole id="_Path2" ref="_LivesIn.Person" Purpose="SameFactType"/>
+									<orm:PathedRole id="_Path3" ref="_LivesIn.Person" Purpose="PostInnerJoin"/>
+									<orm:PathedRole id="_Path4" ref="_LivesIn.Country" Purpose="SameFactType"/>
+								</orm:PathedRoles>
+								<orm:SubPaths>
+									<orm:SubPath id="_SubPath1">
+										<orm:PathedRoles>
+											<orm:PathedRole id="_Path5" ref="_HasAge.Person" Purpose="PostOuterJoin" IsNegated="true"/>
+											<orm:PathedRole id="_Path6" ref="_HasAge.Age" Purpose="SameFactType">
+												<orm:ValueRestriction>
+													<orm:PathedRoleConditionValueConstraint id="_RoleCondition">
+														<orm:ValueRanges>
+															<orm:ValueRange id="_RoleRange" MinValue="18" MaxValue="" MinInclusion="Closed" MaxInclusion="NotSet"/>
+														</orm:ValueRanges>
+													</orm:PathedRoleConditionValueConstraint>
+												</orm:ValueRestriction>
+											</orm:PathedRole>
+										</orm:PathedRoles>
+									</orm:SubPath>
+									<orm:SubPath id="_SubPath2">
+										<orm:RootObjectType id="_SubRoot" ref="_Person"/>
+										<orm:PathedRoles>
+											<orm:PathedRole id="_Path7" ref="_Query.Person" Purpose="PostInnerJoin"/>
+										</orm:PathedRoles>
+										<orm:SubPaths>
+											<orm:SubPath id="_SubSubPath"/>
+										</orm:SubPaths>
+									</orm:SubPath>
+								</orm:SubPaths>
+								<orm:ObjectUnifiers>
+									<orm:ObjectUnifier id="_Unifier">
+										<orm:PathRoot ref="_SubRoot"/>
+										<orm:PathedRole ref="_Path2"/>
+										<orm:PathedRole ref="_Path5"/>
+									</orm:ObjectUnifier>
+								</orm:ObjectUnifiers>
+								<orm:SubqueryParameterInputs>
+									<orm:SubqueryParameterInputsFor id="_Inputs" ref="_Path7">
+										<orm:ParameterInput id="_InputFromRoot" ref="_Parameter1">
+											<orm:InputFrom>
+												<orm:PathRoot ref="_Root"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromRole" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:PathedRole ref="_Path6"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromValue" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:CalculatedValue ref="_Average"/>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+										<orm:ParameterInput id="_InputFromConstant" ref="_Parameter2">
+											<orm:InputFrom>
+												<orm:Constant id="_InputConstant">
+													<orm:Value>65</orm:Value>
+												</orm:Constant>
+											</orm:InputFrom>
+										</orm:ParameterInput>
+									</orm:SubqueryParameterInputsFor>
+								</orm:SubqueryParameterInputs>
+								<orm:CalculatedValues>
+									<orm:CalculatedValue id="_Average">
+										<orm:Function ref="_AverageFunction"/>
+										<orm:AggregationContext>
+											<orm:PathRoot ref="_Root"/>
+											<orm:PathedRole ref="_Path1"/>
+										</orm:AggregationContext>
+										<orm:Inputs>
+											<orm:Input id="_AverageInput" DistinctValues="true">
+												<orm:Parameter ref="_AverageParameter"/>
+												<orm:Source>
+													<orm:PathedRole ref="_Path6"/>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+									<orm:CalculatedValue id="_Total" UniversalAggregationContext="true">
+										<orm:Function ref="_AverageFunction"/>
+										<orm:Inputs>
+											<orm:Input id="_TotalInput">
+												<orm:Parameter ref="_AverageParameter"/>
+												<orm:Source>
+													<orm:PathRoot ref="_Root"/>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+									<orm:CalculatedValue id="_IsGreater">
+										<orm:Function ref="_GreaterFunction"/>
+										<orm:Inputs>
+											<orm:Input id="_LeftInput">
+												<orm:Parameter ref="_Left"/>
+												<orm:Source>
+													<orm:CalculatedValue ref="_Average"/>
+												</orm:Source>
+											</orm:Input>
+											<orm:Input id="_RightInput">
+												<orm:Parameter ref="_Right"/>
+												<orm:Source>
+													<orm:Constant id="_RightConstant">
+														<orm:Value>40</orm:Value>
+													</orm:Constant>
+												</orm:Source>
+											</orm:Input>
+										</orm:Inputs>
+									</orm:CalculatedValue>
+								</orm:CalculatedValues>
+								<orm:Conditions>
+									<orm:CalculatedCondition ref="_IsGreater"/>
+								</orm:Conditions>
+								<orm:Notes>
+									<orm:Note id="_PathNote">
+										<orm:Text>A note on a role path</orm:Text>
+									</orm:Note>
+								</orm:Notes>
+							</orm:RolePath>
+						</orm:PathComponents>
+						<orm:Subqueries>
+							<orm:Subquery id="_Query" _Signature="Query(Country, Age):Person">
+								<orm:Definitions>
+									<orm:Definition id="_QueryDefinition">
+										<orm:Text>A definition of a query</orm:Text>
+									</orm:Definition>
+								</orm:Definitions>
+								<orm:QueryRoles>
+									<orm:Role id="_Query.Person" Name="">
+										<orm:RolePlayer ref="_Person"/>
+									</orm:Role>
+								</orm:QueryRoles>
+								<orm:DerivationRule>
+									<orm:QueryDerivationPath id="_QueryPath">
+										<orm:PathComponents>
+											<orm:RolePath id="_QueryRolePath">
+												<orm:RootObjectType id="_QueryRoot" ref="_Country"/>
+												<orm:PathedRoles>
+													<orm:PathedRole id="_QueryPath1" ref="_LivesIn.Country" Purpose="PostInnerJoin"/>
+													<orm:PathedRole id="_QueryPath2" ref="_LivesIn.Person" Purpose="SameFactType"/>
+												</orm:PathedRoles>
+											</orm:RolePath>
+										</orm:PathComponents>
+										<orm:DerivationProjections>
+											<orm:DerivationProjection id="_QueryProjection" ref="_QueryRolePath">
+												<orm:RoleProjection id="_QueryRoleProjection" ref="_Query.Person">
+													<orm:DerivationSource>
+														<orm:PathedRole ref="_QueryPath2"/>
+													</orm:DerivationSource>
+												</orm:RoleProjection>
+											</orm:DerivationProjection>
+										</orm:DerivationProjections>
+									</orm:QueryDerivationPath>
+								</orm:DerivationRule>
+								<orm:QueryParameters>
+									<orm:QueryParameter id="_Parameter1" Name="country">
+										<orm:ParameterType ref="_Country"/>
+										<orm:ParameterBindings>
+											<orm:ParameterBinding id="_Binding1" ref="_QueryRolePath">
+												<orm:BoundTo>
+													<orm:PathRoot ref="_QueryRoot"/>
+												</orm:BoundTo>
+											</orm:ParameterBinding>
+										</orm:ParameterBindings>
+									</orm:QueryParameter>
+									<orm:QueryParameter id="_Parameter2" Name="age">
+										<orm:ParameterType ref="_Age"/>
+										<orm:ParameterBindings>
+											<orm:ParameterBinding id="_Binding2" ref="_QueryRolePath">
+												<orm:BoundTo>
+													<orm:PathedRole ref="_QueryPath1"/>
+												</orm:BoundTo>
+											</orm:ParameterBinding>
+										</orm:ParameterBindings>
+									</orm:QueryParameter>
+								</orm:QueryParameters>
+							</orm:Subquery>
+						</orm:Subqueries>
+						<orm:DerivationProjections>
+							<orm:DerivationProjection id="_Projection" ref="_RolePath">
+								<orm:RoleProjection id="_CountryProjection" ref="_AverageAge.Country" IsAutomatic="true">
+									<orm:DerivationSource>
+										<orm:PathRoot ref="_Root"/>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+								<orm:RoleProjection id="_AgeProjection" ref="_AverageAge.Age">
+									<orm:DerivationSource>
+										<orm:CalculatedValue ref="_Average"/>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+							</orm:DerivationProjection>
+						</orm:DerivationProjections>
+						<orm:InformalRule>
+							<orm:DerivationNote id="_AverageNote">
+								<orm:Body>The average age of the inhabitants</orm:Body>
+							</orm:DerivationNote>
+						</orm:InformalRule>
+					</orm:FactTypeDerivationPath>
+				</orm:DerivationRule>
+			</orm:Fact>
+			<orm:Fact id="_FixedAge" _Name="CountryHasFixedAge">
+				<orm:FactRoles>
+					<orm:Role id="_FixedAge.Country" Name="">
+						<orm:RolePlayer ref="_Country"/>
+					</orm:Role>
+					<orm:Role id="_FixedAge.Age" Name="">
+						<orm:RolePlayer ref="_Age"/>
+					</orm:Role>
+				</orm:FactRoles>
+				<orm:DerivationRule>
+					<orm:FactTypeDerivationPath id="_FixedPath" DerivationCompleteness="PartiallyDerived" DerivationStorage="Stored">
+						<orm:PathComponents>
+							<orm:RolePath id="_FixedRolePath">
+								<orm:RootObjectType id="_FixedRoot" ref="_Country"/>
+							</orm:RolePath>
+							<orm:SharedRolePath ref="_RolePath"/>
+						</orm:PathComponents>
+						<orm:Subqueries>
+							<orm:SharedSubquery ref="_Query"/>
+						</orm:Subqueries>
+						<orm:DerivationProjections>
+							<orm:DerivationProjection id="_FixedProjection" ref="_FixedRolePath">
+								<orm:RoleProjection id="_FixedAgeProjection" ref="_FixedAge.Age">
+									<orm:DerivationSource>
+										<orm:Constant id="_FixedConstant">
+											<orm:Value>21</orm:Value>
+										</orm:Constant>
+									</orm:DerivationSource>
+								</orm:RoleProjection>
+							</orm:DerivationProjection>
+						</orm:DerivationProjections>
+					</orm:FactTypeDerivationPath>
+				</orm:DerivationRule>
+			</orm:Fact>
+		</orm:Facts>
+		<orm:Constraints>
+			<orm:UniquenessConstraint id="_Unique" Name="ExternalUniquenessConstraint1">
+				<orm:RoleSequence>
+					<orm:Role id="_Unique1" ref="_LivesIn.Country"/>
+					<orm:Role id="_Unique2" ref="_HasAge.Age"/>
+					<orm:Role id="_Unique3" ref="_AverageAge.Age"/>
+					<orm:Role id="_Unique4" ref="_FixedAge.Age"/>
+					<orm:JoinRule>
+						<orm:JoinPath id="_JoinPath" IsAutomatic="true">
+							<orm:PathComponents>
+								<orm:RolePath id="_JoinRolePath">
+									<orm:RootObjectType id="_JoinRoot" ref="_Person"/>
+									<orm:PathedRoles>
+										<orm:PathedRole id="_JoinPath1" ref="_LivesIn.Person" Purpose="PostInnerJoin"/>
+										<orm:PathedRole id="_JoinPath2" ref="_LivesIn.Country" Purpose="SameFactType"/>
+									</orm:PathedRoles>
+									<orm:CalculatedValues>
+										<orm:CalculatedValue id="_JoinValue"/>
+									</orm:CalculatedValues>
+								</orm:RolePath>
+							</orm:PathComponents>
+							<orm:JoinPathProjections>
+								<orm:JoinPathProjection id="_JoinProjection" ref="_JoinRolePath">
+									<orm:ConstraintRoleProjection id="_JoinProjection1" ref="_Unique1" IsAutomatic="true">
+										<orm:ProjectedFrom>
+											<orm:PathedRole ref="_JoinPath2"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection2" ref="_Unique2">
+										<orm:ProjectedFrom>
+											<orm:PathRoot ref="_JoinRoot"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection3" ref="_Unique3">
+										<orm:ProjectedFrom>
+											<orm:CalculatedValue ref="_JoinValue"/>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+									<orm:ConstraintRoleProjection id="_JoinProjection4" ref="_Unique4">
+										<orm:ProjectedFrom>
+											<orm:Constant id="_JoinConstant">
+												<orm:Value>1</orm:Value>
+											</orm:Constant>
+										</orm:ProjectedFrom>
+									</orm:ConstraintRoleProjection>
+								</orm:JoinPathProjection>
+							</orm:JoinPathProjections>
+						</orm:JoinPath>
+					</orm:JoinRule>
+				</orm:RoleSequence>
+			</orm:UniquenessConstraint>
+			<orm:EqualityConstraint id="_Equality" Name="EqualityConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_Equality.Sequence1">
+						<orm:Role id="_Equality.Role1" ref="_LivesIn.Person"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_Equality.Sequence2">
+						<orm:Role id="_Equality.Role2" ref="_HasAge.Person"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:EqualityConstraint>
+			<orm:SubsetConstraint id="_Subset" Name="SubsetConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_Subset.Sequence1">
+						<orm:Role id="_Subset.Role1" ref="_LivesIn.Person"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_Subset.Sequence2">
+						<orm:Role id="_Subset.Role2" ref="_HasAge.Person"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:SubsetConstraint>
+			<orm:ExclusionConstraint id="_Exclusion" Name="ExclusionConstraint1">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_Exclusion.Sequence1">
+						<orm:Role id="_Exclusion.Role1" ref="_LivesIn.Person"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_Exclusion.Sequence2">
+						<orm:Role id="_Exclusion.Role2" ref="_HasAge.Person"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:ExclusionConstraint>
+			<orm:EqualityConstraint id="_OtherEquality" Name="EqualityConstraint2">
+				<orm:RoleSequences>
+					<orm:RoleSequence id="_OtherEquality.Sequence1">
+						<orm:Role id="_OtherEquality.Role1" ref="_LivesIn.Person"/>
+					</orm:RoleSequence>
+					<orm:RoleSequence id="_OtherEquality.Sequence2">
+						<orm:Role id="_OtherEquality.Role2" ref="_HasAge.Person"/>
+					</orm:RoleSequence>
+				</orm:RoleSequences>
+			</orm:EqualityConstraint>
+			<orm:MandatoryConstraint id="_Mandatory" Name="MandatoryConstraint1">
+				<orm:RoleSequence>
+					<orm:Role id="_Mandatory.Role1" ref="_HasAge.Person"/>
+					<orm:Role id="_Mandatory.Role2" ref="_LivesIn.Person"/>
+				</orm:RoleSequence>
+			</orm:MandatoryConstraint>
+			<orm:FrequencyConstraint id="_Frequency" Name="FrequencyConstraint1" MinFrequency="2" MaxFrequency="1">
+				<orm:RoleSequence>
+					<orm:Role id="_Frequency.Role1" ref="_HasAge.Person"/>
+					<orm:Role id="_Frequency.Role2" ref="_LivesIn.Person"/>
+				</orm:RoleSequence>
+			</orm:FrequencyConstraint>
+			<orm:RingConstraint id="_Ring" Name="RingConstraint1" Type="Undefined">
+				<orm:RoleSequence>
+					<orm:Role id="_Ring.Role1" ref="_HasAge.Person"/>
+					<orm:Role id="_Ring.Role2" ref="_LivesIn.Person"/>
+				</orm:RoleSequence>
+			</orm:RingConstraint>
+			<orm:ValueComparisonConstraint id="_ValueComparison" Name="ValueComparisonConstraint1" Operator="Undefined">
+				<orm:RoleSequence>
+					<orm:Role id="_ValueComparison.Role1" ref="_HasAge.Person"/>
+					<orm:Role id="_ValueComparison.Role2" ref="_LivesIn.Person"/>
+				</orm:RoleSequence>
+			</orm:ValueComparisonConstraint>
+		</orm:Constraints>
+		<orm:GeneralRules>
+			<orm:DynamicRule id="_Rule1" Name="DynamicRule1"/>
+			<orm:DynamicRule id="_Rule2" Name="DynamicRule1"/>
+		</orm:GeneralRules>
+		<orm:DataTypes>
+			<orm:SignedIntegerNumericDataType id="_Integer"/>
+		</orm:DataTypes>
+		<orm:Functions>
+			<orm:Function id="_AverageFunction" Name="avg">
+				<orm:Parameters>
+					<orm:Parameter id="_AverageParameter" Name="values" BagInput="true"/>
+				</orm:Parameters>
+			</orm:Function>
+			<orm:Function id="_GreaterFunction" Name="greaterThan" IsBoolean="true" OperatorSymbol="&gt;">
+				<orm:Parameters>
+					<orm:Parameter id="_Left" Name="left"/>
+					<orm:Parameter id="_Right" Name="right"/>
+				</orm:Parameters>
+			</orm:Function>
+		</orm:Functions>
+		<orm:ModelErrors>
+			<orm:ConstraintDuplicateNameError id="_ConstraintDuplicateNameError" Name="Constraint Duplicate Name">
+				<orm:Constraints>
+					<orm:SetComparisonConstraint ref="_Exclusion"/>
+					<orm:SetComparisonConstraint ref="_Equality"/>
+					<orm:SetConstraint ref="_Unique"/>
+					<orm:SetConstraint ref="_Mandatory"/>
+					<orm:ValueConstraint ref="_AgeValues"/>
+					<orm:CardinalityConstraint ref="_Cardinality"/>
+				</orm:Constraints>
+			</orm:ConstraintDuplicateNameError>
+			<orm:ObjectTypeDuplicateNameError id="_ObjectTypeDuplicateNameError" Name="Object Type Duplicate Name">
+				<orm:Objects>
+					<orm:Object ref="_Person"/>
+					<orm:Object ref="_Country"/>
+				</orm:Objects>
+			</orm:ObjectTypeDuplicateNameError>
+			<orm:RecognizedPhraseDuplicateNameError id="_RecognizedPhraseDuplicateNameError" Name="Recognized Phrase Duplicate Name">
+				<orm:RecognizedPhrases>
+					<orm:RecognizedPhrase ref="_Phrase1"/>
+					<orm:RecognizedPhrase ref="_Phrase2"/>
+				</orm:RecognizedPhrases>
+			</orm:RecognizedPhraseDuplicateNameError>
+			<orm:GeneralRuleDuplicateNameError id="_GeneralRuleDuplicateNameError" Name="General Rule Duplicate Name">
+				<orm:Rules>
+					<orm:Rule ref="_Rule1"/>
+					<orm:Rule ref="_Rule2"/>
+				</orm:Rules>
+			</orm:GeneralRuleDuplicateNameError>
+			<orm:GroupDuplicateNameError id="_GroupDuplicateNameError" Name="Group Duplicate Name">
+				<orm:Groups>
+					<orm:Group ref="_Group1"/>
+					<orm:Group ref="_Group2"/>
+				</orm:Groups>
+			</orm:GroupDuplicateNameError>
+			<orm:FunctionDuplicateNameError id="_FunctionDuplicateNameError" Name="Function Duplicate Name">
+				<orm:Functions>
+					<orm:Function ref="_AverageFunction"/>
+					<orm:Function ref="_GreaterFunction"/>
+				</orm:Functions>
+			</orm:FunctionDuplicateNameError>
+			<orm:DuplicateReadingSignatureError id="_DuplicateReadingSignatureError" Name="Duplicate Reading Signature">
+				<orm:Readings>
+					<orm:Reading ref="_Reading1"/>
+					<orm:Reading ref="_Reading2"/>
+				</orm:Readings>
+			</orm:DuplicateReadingSignatureError>
+			<orm:GroupMembershipContradictionError id="_GroupMembershipContradictionError" Name="Group Membership Contradiction">
+				<orm:Group id="_GroupMembershipContradictionError.Group" ref="_Group1">
+					<orm:Element ref="_Person"/>
+				</orm:Group>
+			</orm:GroupMembershipContradictionError>
+			<orm:ExternalConstraintRoleSequenceArityMismatchError id="_ExternalConstraintRoleSequenceArityMismatchError" Name="External Constraint Role Sequence Arity Mismatch">
+				<orm:Constraint ref="_Exclusion"/>
+			</orm:ExternalConstraintRoleSequenceArityMismatchError>
+			<orm:FactTypeRequiresInternalUniquenessConstraintError id="_FactTypeRequiresInternalUniquenessConstraintError" Name="Fact Type Requires Internal Uniqueness Constraint">
+				<orm:Fact ref="_HasAge"/>
+			</orm:FactTypeRequiresInternalUniquenessConstraintError>
+			<orm:FactTypeRequiresReadingError id="_FactTypeRequiresReadingError" Name="Fact Type Requires Reading">
+				<orm:Fact ref="_HasAge"/>
+			</orm:FactTypeRequiresReadingError>
+			<orm:TooFewEntityTypeRoleInstancesError id="_TooFewEntityTypeRoleInstancesError" Name="Too Few Entity Type Role Instances">
+				<orm:EntityTypeInstance ref="_Netherlands"/>
+			</orm:TooFewEntityTypeRoleInstancesError>
+			<orm:TooFewFactTypeRoleInstancesError id="_TooFewFactTypeRoleInstancesError" Name="Too Few Fact Type Role Instances">
+				<orm:FactTypeInstance ref="_AgeInstance"/>
+			</orm:TooFewFactTypeRoleInstancesError>
+			<orm:TooFewReadingRolesError id="_TooFewReadingRolesError" Name="Too Few Reading Roles">
+				<orm:Reading ref="_Reading1"/>
+			</orm:TooFewReadingRolesError>
+			<orm:ReadingRequiresUserModificationError id="_ReadingRequiresUserModificationError" Name="Reading Requires User Modification">
+				<orm:Reading ref="_Reading1"/>
+			</orm:ReadingRequiresUserModificationError>
+			<orm:TooFewRoleSequencesError id="_TooFewRoleSequencesError.SetComparisonConstraint" Name="Too Few Role Sequences">
+				<orm:SetComparisonConstraint ref="_Exclusion"/>
+			</orm:TooFewRoleSequencesError>
+			<orm:TooFewRoleSequencesError id="_TooFewRoleSequencesError.SetConstraint" Name="Too Few Role Sequences">
+				<orm:SetConstraint ref="_Unique"/>
+			</orm:TooFewRoleSequencesError>
+			<orm:TooManyReadingRolesError id="_TooManyReadingRolesError" Name="Too Many Reading Roles">
+				<orm:Reading ref="_Reading1"/>
+			</orm:TooManyReadingRolesError>
+			<orm:TooManyRoleSequencesError id="_TooManyRoleSequencesError.SetComparisonConstraint" Name="Too Many Role Sequences">
+				<orm:SetComparisonConstraint ref="_Exclusion"/>
+			</orm:TooManyRoleSequencesError>
+			<orm:TooManyRoleSequencesError id="_TooManyRoleSequencesError.SetConstraint" Name="Too Many Role Sequences">
+				<orm:SetConstraint ref="_Unique"/>
+			</orm:TooManyRoleSequencesError>
+			<orm:DataTypeNotSpecifiedError id="_DataTypeNotSpecifiedError" Name="Data Type Not Specified">
+				<orm:ConceptualDataType ref="_AgeDataType"/>
+			</orm:DataTypeNotSpecifiedError>
+			<orm:NMinusOneError id="_NMinusOneError" Name="NMinus One">
+				<orm:UniquenessConstraint ref="_Unique"/>
+			</orm:NMinusOneError>
+			<orm:CompatibleRolePlayerTypeError id="_CompatibleRolePlayerTypeError.SetComparisonConstraint" Name="Compatible Role Player Type" Column="1">
+				<orm:SetComparisonConstraint ref="_Exclusion"/>
+			</orm:CompatibleRolePlayerTypeError>
+			<orm:CompatibleRolePlayerTypeError id="_CompatibleRolePlayerTypeError.SetConstraint" Name="Compatible Role Player Type">
+				<orm:SetConstraint ref="_Unique"/>
+			</orm:CompatibleRolePlayerTypeError>
+			<orm:SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError id="_SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError" Name="Superset Role Of Subtype Subset Constraint Not Subtype">
+				<orm:SubsetConstraint ref="_Subset"/>
+			</orm:SupersetRoleOfSubtypeSubsetConstraintNotSubtypeError>
+			<orm:JoinPathRequiredError id="_JoinPathRequiredError" Name="Join Path Required">
+				<orm:ConstraintRoleSequence ref="_Exclusion.Sequence1"/>
+			</orm:JoinPathRequiredError>
+			<orm:RolePlayerRequiredError id="_RolePlayerRequiredError" Name="Role Player Required">
+				<orm:Role ref="_HasAge.Age"/>
+			</orm:RolePlayerRequiredError>
+			<orm:EqualityImpliedByMandatoryError id="_EqualityImpliedByMandatoryError" Name="Equality Implied By Mandatory">
+				<orm:EqualityConstraint ref="_OtherEquality"/>
+			</orm:EqualityImpliedByMandatoryError>
+			<orm:EntityTypeRequiresReferenceSchemeError id="_EntityTypeRequiresReferenceSchemeError" Name="Entity Type Requires Reference Scheme">
+				<orm:EntityType ref="_Country"/>
+			</orm:EntityTypeRequiresReferenceSchemeError>
+			<orm:FrequencyConstraintMinMaxError id="_FrequencyConstraintMinMaxError" Name="Frequency Constraint Min Max">
+				<orm:FrequencyConstraint ref="_Frequency"/>
+			</orm:FrequencyConstraintMinMaxError>
+			<orm:FrequencyConstraintExactlyOneError id="_FrequencyConstraintExactlyOneError" Name="Frequency Constraint Exactly One">
+				<orm:FrequencyConstraint ref="_Frequency"/>
+			</orm:FrequencyConstraintExactlyOneError>
+			<orm:FrequencyConstraintNonRestrictiveRangeError id="_FrequencyConstraintNonRestrictiveRangeError" Name="Frequency Constraint Non Restrictive Range">
+				<orm:FrequencyConstraint ref="_Frequency"/>
+			</orm:FrequencyConstraintNonRestrictiveRangeError>
+			<orm:FrequencyConstraintContradictsInternalUniquenessConstraintError id="_FrequencyConstraintContradictsInternalUniquenessConstraintError" Name="Frequency Constraint Contradicts Internal Uniqueness Constraint">
+				<orm:FrequencyConstraint ref="_Frequency"/>
+				<orm:Fact ref="_HasAge"/>
+			</orm:FrequencyConstraintContradictsInternalUniquenessConstraintError>
+			<orm:FrequencyConstraintViolatedByUniquenessConstraintError id="_FrequencyConstraintViolatedByUniquenessConstraintError" Name="Frequency Constraint Violated By Uniqueness Constraint">
+				<orm:FrequencyConstraint ref="_Frequency"/>
+			</orm:FrequencyConstraintViolatedByUniquenessConstraintError>
+			<orm:MinValueMismatchError id="_MinValueMismatchError" Name="Min Value Mismatch">
+				<orm:ValueRange ref="_AgeRange"/>
+			</orm:MinValueMismatchError>
+			<orm:MaxValueMismatchError id="_MaxValueMismatchError" Name="Max Value Mismatch">
+				<orm:ValueRange ref="_AgeRange"/>
+			</orm:MaxValueMismatchError>
+			<orm:ValueRangeOutOfRangeError id="_ValueRangeOutOfRangeError" Name="Value Range Out Of Range">
+				<orm:ValueRange ref="_AgeRange"/>
+			</orm:ValueRangeOutOfRangeError>
+			<orm:CardinalityRangeOverlapError id="_CardinalityRangeOverlapError" Name="Cardinality Range Overlap">
+				<orm:CardinalityConstraint ref="_Cardinality"/>
+			</orm:CardinalityRangeOverlapError>
+			<orm:ValueRangeOverlapError id="_ValueRangeOverlapError" Name="Value Range Overlap">
+				<orm:ValueConstraint ref="_AgeValues"/>
+			</orm:ValueRangeOverlapError>
+			<orm:ValueTypeDetachedError id="_ValueTypeDetachedError" Name="Value Type Detached">
+				<orm:ValueConstraint ref="_AgeValues"/>
+			</orm:ValueTypeDetachedError>
+			<orm:RingConstraintTypeNotSpecifiedError id="_RingConstraintTypeNotSpecifiedError" Name="Ring Constraint Type Not Specified">
+				<orm:RingConstraint ref="_Ring"/>
+			</orm:RingConstraintTypeNotSpecifiedError>
+			<orm:ValueComparisonConstraintOperatorNotSpecifiedError id="_ValueComparisonConstraintOperatorNotSpecifiedError" Name="Value Comparison Constraint Operator Not Specified">
+				<orm:ValueComparisonConstraint ref="_ValueComparison"/>
+			</orm:ValueComparisonConstraintOperatorNotSpecifiedError>
+			<orm:ValueComparisonRolesNotComparableError id="_ValueComparisonRolesNotComparableError" Name="Value Comparison Roles Not Comparable">
+				<orm:ValueComparisonConstraint ref="_ValueComparison"/>
+			</orm:ValueComparisonRolesNotComparableError>
+			<orm:ImplicationError id="_ImplicationError.SetComparisonConstraint" Name="Implication">
+				<orm:SetComparisonConstraint ref="_Exclusion"/>
+			</orm:ImplicationError>
+			<orm:ImplicationError id="_ImplicationError.SetConstraint" Name="Implication">
+				<orm:SetConstraint ref="_Unique"/>
+			</orm:ImplicationError>
+			<orm:SubsetConstraintImpliedByMandatoryConstraintsError id="_SubsetConstraintImpliedByMandatoryConstraintsError" Name="Subset Constraint Implied By Mandatory Constraints">
+				<orm:SubsetConstraint ref="_Subset"/>
+			</orm:SubsetConstraintImpliedByMandatoryConstraintsError>
+			<orm:EqualityConstraintImpliedByMandatoryConstraintsError id="_EqualityConstraintImpliedByMandatoryConstraintsError" Name="Equality Constraint Implied By Mandatory Constraints">
+				<orm:EqualityConstraint ref="_Equality"/>
+			</orm:EqualityConstraintImpliedByMandatoryConstraintsError>
+			<orm:ExclusionContradictsMandatoryError id="_ExclusionContradictsMandatoryError" Name="Exclusion Contradicts Mandatory">
+				<orm:Constraints>
+					<orm:MandatoryConstraint ref="_Mandatory"/>
+					<orm:ExclusionConstraint ref="_Exclusion"/>
+				</orm:Constraints>
+			</orm:ExclusionContradictsMandatoryError>
+			<orm:NotWellModeledSubsetAndMandatoryError id="_NotWellModeledSubsetAndMandatoryError" Name="Not Well Modeled Subset And Mandatory">
+				<orm:Constraints>
+					<orm:MandatoryConstraint ref="_Mandatory"/>
+					<orm:SubsetConstraint ref="_Subset"/>
+				</orm:Constraints>
+			</orm:NotWellModeledSubsetAndMandatoryError>
+			<orm:ImpliedInternalUniquenessConstraintError id="_ImpliedInternalUniquenessConstraintError" Name="Implied Internal Uniqueness Constraint">
+				<orm:Fact ref="_HasAge"/>
+			</orm:ImpliedInternalUniquenessConstraintError>
+			<orm:ObjectTypeRequiresPrimarySupertypeError id="_ObjectTypeRequiresPrimarySupertypeError" Name="Object Type Requires Primary Supertype">
+				<orm:ObjectType ref="_Person"/>
+			</orm:ObjectTypeRequiresPrimarySupertypeError>
+			<orm:PreferredIdentifierRequiresMandatoryError id="_PreferredIdentifierRequiresMandatoryError" Name="Preferred Identifier Requires Mandatory">
+				<orm:ObjectType ref="_Person"/>
+			</orm:PreferredIdentifierRequiresMandatoryError>
+			<orm:CompatibleSupertypesError id="_CompatibleSupertypesError" Name="Compatible Supertypes">
+				<orm:ObjectType ref="_Person"/>
+			</orm:CompatibleSupertypesError>
+			<orm:ObjectifyingInstanceRequiredError id="_ObjectifyingInstanceRequiredError" Name="Objectifying Instance Required">
+				<orm:FactTypeInstance ref="_AgeInstance"/>
+			</orm:ObjectifyingInstanceRequiredError>
+			<orm:ObjectifiedInstanceRequiredError id="_ObjectifiedInstanceRequiredError.EntityTypeInstance" Name="Objectified Instance Required">
+				<orm:EntityTypeInstance ref="_Netherlands"/>
+			</orm:ObjectifiedInstanceRequiredError>
+			<orm:ObjectifiedInstanceRequiredError id="_ObjectifiedInstanceRequiredError.EntityTypeSubtypeInstance" Name="Objectified Instance Required">
+				<orm:EntityTypeSubtypeInstance ref="_AdultInstance"/>
+			</orm:ObjectifiedInstanceRequiredError>
+			<orm:CompatibleValueTypeInstanceValueError id="_CompatibleValueTypeInstanceValueError" Name="Compatible Value Type Instance Value">
+				<orm:ValueTypeInstance ref="_Eighty"/>
+			</orm:CompatibleValueTypeInstanceValueError>
+			<orm:PopulationMandatoryError id="_PopulationMandatoryError" Name="Population Mandatory">
+				<orm:ObjectTypeInstance ref="_Netherlands"/>
+				<orm:MandatoryConstraint ref="_Mandatory"/>
+			</orm:PopulationMandatoryError>
+			<orm:PopulationUniquenessError id="_PopulationUniquenessError" Name="Population Uniqueness">
+				<orm:RoleInstances>
+					<orm:FactTypeRoleInstance ref="_AgeInstance.Age"/>
+					<orm:EntityTypeRoleInstance ref="_Netherlands.Age"/>
+				</orm:RoleInstances>
+			</orm:PopulationUniquenessError>
+			<orm:ExclusionContradictsEqualityError id="_ExclusionContradictsEqualityError" Name="Exclusion Contradicts Equality">
+				<orm:Constraints>
+					<orm:ExclusionConstraintThatContradictsWithEquality ref="_Exclusion"/>
+					<orm:EqualityConstraint ref="_Equality"/>
+				</orm:Constraints>
+			</orm:ExclusionContradictsEqualityError>
+			<orm:ExclusionContradictsSubsetError id="_ExclusionContradictsSubsetError" Name="Exclusion Contradicts Subset">
+				<orm:Constraints>
+					<orm:ExclusionConstraintThatContradictsWithSubset ref="_Exclusion"/>
+					<orm:SubsetConstraint ref="_Subset"/>
+				</orm:Constraints>
+			</orm:ExclusionContradictsSubsetError>
+			<orm:PathRequiresRootObjectTypeError id="_PathRequiresRootObjectTypeError.RolePath" Name="Path Requires Root Object Type">
+				<orm:RolePath ref="_RolePath"/>
+			</orm:PathRequiresRootObjectTypeError>
+			<orm:PathRequiresRootObjectTypeError id="_PathRequiresRootObjectTypeError.SubPath" Name="Path Requires Root Object Type">
+				<orm:SubPath ref="_SubPath1"/>
+			</orm:PathRequiresRootObjectTypeError>
+			<orm:PathStartRoleFollowsRootObjectTypeError id="_PathStartRoleFollowsRootObjectTypeError" Name="Path Start Role Follows Root Object Type">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:PathStartRoleFollowsRootObjectTypeError>
+			<orm:JoinedPathRoleRequiresCompatibleRolePlayerError id="_JoinedPathRoleRequiresCompatibleRolePlayerError" Name="Joined Path Role Requires Compatible Role Player">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:JoinedPathRoleRequiresCompatibleRolePlayerError>
+			<orm:CorrelatedPathRoleRequiresCompatibleRolePlayerError id="_CorrelatedPathRoleRequiresCompatibleRolePlayerError" Name="Correlated Path Role Requires Compatible Role Player">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:CorrelatedPathRoleRequiresCompatibleRolePlayerError>
+			<orm:ObjectUnifierRequiresCompatibleObjectTypesError id="_ObjectUnifierRequiresCompatibleObjectTypesError" Name="Object Unifier Requires Compatible Object Types">
+				<orm:ObjectUnifier ref="_Unifier"/>
+			</orm:ObjectUnifierRequiresCompatibleObjectTypesError>
+			<orm:PathSameFactTypeRoleFollowsJoinError id="_PathSameFactTypeRoleFollowsJoinError" Name="Path Same Fact Type Role Follows Join">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:PathSameFactTypeRoleFollowsJoinError>
+			<orm:PathOuterJoinRequiresOptionalRoleError id="_PathOuterJoinRequiresOptionalRoleError" Name="Path Outer Join Requires Optional Role">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:PathOuterJoinRequiresOptionalRoleError>
+			<orm:PartialSubqueryParameterInputsError id="_PartialSubqueryParameterInputsError" Name="Partial Subquery Parameter Inputs">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:PartialSubqueryParameterInputsError>
+			<orm:SubqueryParameterInputCompatibilityError id="_SubqueryParameterInputCompatibilityError" Name="Subquery Parameter Input Compatibility">
+				<orm:SubqueryParameterInput ref="_InputFromRoot"/>
+			</orm:SubqueryParameterInputCompatibilityError>
+			<orm:CalculatedPathValueRequiresAggregationContextError id="_CalculatedPathValueRequiresAggregationContextError" Name="Calculated Path Value Requires Aggregation Context">
+				<orm:CalculatedValue ref="_Average"/>
+			</orm:CalculatedPathValueRequiresAggregationContextError>
+			<orm:CalculatedPathValueRequiresFunctionError id="_CalculatedPathValueRequiresFunctionError" Name="Calculated Path Value Requires Function">
+				<orm:CalculatedValue ref="_Average"/>
+			</orm:CalculatedPathValueRequiresFunctionError>
+			<orm:CalculatedPathValueMustBeConsumedError id="_CalculatedPathValueMustBeConsumedError" Name="Calculated Path Value Must Be Consumed">
+				<orm:CalculatedValue ref="_Average"/>
+			</orm:CalculatedPathValueMustBeConsumedError>
+			<orm:CalculatedPathValueParameterBindingError id="_CalculatedPathValueParameterBindingError" Name="Calculated Path Value Parameter Binding">
+				<orm:CalculatedValue id="_CalculatedPathValueParameterBindingError.CalculatedValue" ref="_Average">
+					<orm:Parameter ref="_AverageParameter"/>
+				</orm:CalculatedValue>
+			</orm:CalculatedPathValueParameterBindingError>
+			<orm:FactTypeDerivationRequiresProjectionError id="_FactTypeDerivationRequiresProjectionError" Name="Fact Type Derivation Requires Projection">
+				<orm:FactTypeDerivationPath ref="_AveragePath"/>
+			</orm:FactTypeDerivationRequiresProjectionError>
+			<orm:QueryDerivationRequiresProjectionError id="_QueryDerivationRequiresProjectionError" Name="Query Derivation Requires Projection">
+				<orm:QueryDerivationPath ref="_QueryPath"/>
+			</orm:QueryDerivationRequiresProjectionError>
+			<orm:PartialFactTypeDerivationProjectionError id="_PartialFactTypeDerivationProjectionError" Name="Partial Fact Type Derivation Projection">
+				<orm:DerivationProjection ref="_Projection"/>
+			</orm:PartialFactTypeDerivationProjectionError>
+			<orm:PartialQueryDerivationProjectionError id="_PartialQueryDerivationProjectionError" Name="Partial Query Derivation Projection">
+				<orm:DerivationProjection ref="_QueryProjection"/>
+			</orm:PartialQueryDerivationProjectionError>
+			<orm:JoinPathRequiresProjectionError id="_JoinPathRequiresProjectionError" Name="Join Path Requires Projection">
+				<orm:JoinPath ref="_JoinPath"/>
+			</orm:JoinPathRequiresProjectionError>
+			<orm:PartialJoinPathProjectionError id="_PartialJoinPathProjectionError" Name="Partial Join Path Projection">
+				<orm:JoinPathProjection ref="_JoinProjection"/>
+			</orm:PartialJoinPathProjectionError>
+			<orm:DerivedFactTypeRoleProjectionCompatibilityError id="_DerivedFactTypeRoleProjectionCompatibilityError" Name="Derived Fact Type Role Projection Compatibility">
+				<orm:DerivedRoleProjection ref="_AgeProjection"/>
+			</orm:DerivedFactTypeRoleProjectionCompatibilityError>
+			<orm:QueryRoleProjectionCompatibilityError id="_QueryRoleProjectionCompatibilityError" Name="Query Role Projection Compatibility">
+				<orm:DerivedRoleProjection ref="_QueryRoleProjection"/>
+			</orm:QueryRoleProjectionCompatibilityError>
+			<orm:JoinedConstraintRoleProjectionCompatibilityError id="_JoinedConstraintRoleProjectionCompatibilityError" Name="Joined Constraint Role Projection Compatibility">
+				<orm:ConstraintRoleProjection ref="_JoinProjection1"/>
+			</orm:JoinedConstraintRoleProjectionCompatibilityError>
+			<orm:DynamicRuleRequiresEventAndActionError id="_DynamicRuleRequiresEventAndActionError" Name="Dynamic Rule Requires Event And Action">
+				<orm:DynamicRule ref="_Rule1"/>
+			</orm:DynamicRuleRequiresEventAndActionError>
+			<orm:DynamicRuleNoDisjunctiveOrNegatedActionError id="_DynamicRuleNoDisjunctiveOrNegatedActionError" Name="Dynamic Rule No Disjunctive Or Negated Action">
+				<orm:DynamicRule ref="_Rule1"/>
+			</orm:DynamicRuleNoDisjunctiveOrNegatedActionError>
+			<orm:DynamicRuleDisjunctionRequiresPositiveEventError id="_DynamicRuleDisjunctionRequiresPositiveEventError" Name="Dynamic Rule Disjunction Requires Positive Event">
+				<orm:DynamicRule ref="_Rule1"/>
+			</orm:DynamicRuleDisjunctionRequiresPositiveEventError>
+			<orm:MismatchedJoinDynamicStateError id="_MismatchedJoinDynamicStateError" Name="Mismatched Join Dynamic State">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:MismatchedJoinDynamicStateError>
+			<orm:MismatchedRolePlayerDynamicStateError id="_MismatchedRolePlayerDynamicStateError" Name="Mismatched Role Player Dynamic State">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:MismatchedRolePlayerDynamicStateError>
+			<orm:DynamicAddFactTypeUnboundRolesError id="_DynamicAddFactTypeUnboundRolesError" Name="Dynamic Add Fact Type Unbound Roles">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:DynamicAddFactTypeUnboundRolesError>
+			<orm:DynamicActionRoleUndeclaredObjectError id="_DynamicActionRoleUndeclaredObjectError" Name="Dynamic Action Role Undeclared Object">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:DynamicActionRoleUndeclaredObjectError>
+			<orm:ObjectUnifierMismatchedDynamicStateError id="_ObjectUnifierMismatchedDynamicStateError" Name="Object Unifier Mismatched Dynamic State">
+				<orm:ObjectUnifier ref="_Unifier"/>
+			</orm:ObjectUnifierMismatchedDynamicStateError>
+			<orm:DynamicObjectAddPartialIdentifierError id="_DynamicObjectAddPartialIdentifierError.PathedRole" Name="Dynamic Object Add Partial Identifier">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:DynamicObjectAddPartialIdentifierError>
+			<orm:DynamicObjectAddPartialIdentifierError id="_DynamicObjectAddPartialIdentifierError.PathRoot" Name="Dynamic Object Add Partial Identifier">
+				<orm:PathRoot ref="_Root"/>
+			</orm:DynamicObjectAddPartialIdentifierError>
+			<orm:DynamicObjectAddPartialIdentifierError id="_DynamicObjectAddPartialIdentifierError.ObjectUnifier" Name="Dynamic Object Add Partial Identifier">
+				<orm:ObjectUnifier ref="_Unifier"/>
+			</orm:DynamicObjectAddPartialIdentifierError>
+			<orm:DynamicObjectificationAddRequiresLinkFactTypesError id="_DynamicObjectificationAddRequiresLinkFactTypesError" Name="Dynamic Objectification Add Requires Link Fact Types">
+				<orm:PathedRole ref="_Path1"/>
+			</orm:DynamicObjectificationAddRequiresLinkFactTypesError>
+			<orm:DefaultValueMismatchError id="_DefaultValueMismatchError.Role" Name="Default Value Mismatch">
+				<orm:Role ref="_HasAge.Age"/>
+			</orm:DefaultValueMismatchError>
+			<orm:DefaultValueMismatchError id="_DefaultValueMismatchError.ValueType" Name="Default Value Mismatch">
+				<orm:ValueType ref="_Age"/>
+			</orm:DefaultValueMismatchError>
+			<orm:DefaultValueOutOfRangeError id="_DefaultValueOutOfRangeError.Role" Name="Default Value Out Of Range">
+				<orm:Role ref="_HasAge.Age"/>
+			</orm:DefaultValueOutOfRangeError>
+			<orm:DefaultValueOutOfRangeError id="_DefaultValueOutOfRangeError.ValueType" Name="Default Value Out Of Range">
+				<orm:ValueType ref="_Age"/>
+			</orm:DefaultValueOutOfRangeError>
+			<orm:DefaultValueValueTypeDetachedError id="_DefaultValueValueTypeDetachedError" Name="Default Value Value Type Detached">
+				<orm:Role ref="_HasAge.Age"/>
+			</orm:DefaultValueValueTypeDetachedError>
+		</orm:ModelErrors>
+		<orm:RecognizedPhrases>
+			<orm:RecognizedPhrase id="_Phrase1" Name="phrase"/>
+			<orm:RecognizedPhrase id="_Phrase2" Name="phrase"/>
+		</orm:RecognizedPhrases>
+	</orm:ORMModel>
+	<orm:Grouping id="_Grouping">
+		<orm:ORMModel ref="_Model"/>
+		<orm:Groups>
+			<orm:Group id="_Group1" Name="group"/>
+			<orm:Group id="_Group2" Name="group"/>
+		</orm:Groups>
+	</orm:Grouping>
+</ormRoot:ORM2>

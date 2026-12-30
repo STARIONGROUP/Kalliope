@@ -28,6 +28,11 @@ namespace Kalliope.Core
     [Description("Mandatory Constraint Implies Equality or Subset Constraint")]
     [Domain(isAbstract: false, general: "ImplicationError")]
     [Container(typeName: "SetComparisonConstraint", propertyName: "EqualityOrSubsetImpliedByMandatoryError")]
+    [ModelErrorElement("EqualityImpliedByMandatoryError")]
+    [ModelErrorElement("SubsetConstraintImpliedByMandatoryConstraintsError")]
+    [ModelErrorElement("EqualityConstraintImpliedByMandatoryConstraintsError")]
+    [ModelErrorReference("EqualityConstraint", "SetComparisonConstraint", "EqualityOrSubsetImpliedByMandatoryError")]
+    [ModelErrorReference("SubsetConstraint", "SetComparisonConstraint", "EqualityOrSubsetImpliedByMandatoryError")]
     public class EqualityOrSubsetImpliedByMandatoryError : ImplicationError
     {
     }

@@ -98,6 +98,11 @@ namespace Kalliope.Dal
                 poco.ObjectTypeInstance = null;
             }
 
+            if (poco.PopulationUniquenessError != null && poco.PopulationUniquenessError.Id != dto.PopulationUniquenessError)
+            {
+                poco.PopulationUniquenessError = null;
+            }
+
             return identifiersOfObjectsToDelete;
         }
 
@@ -168,6 +173,11 @@ namespace Kalliope.Dal
             if (poco.ObjectTypeInstance == null && !string.IsNullOrEmpty(dto.ObjectTypeInstance) && cache.TryGetValue(dto.ObjectTypeInstance, out lazyPoco))
             {
                 poco.ObjectTypeInstance = (ObjectTypeInstance)lazyPoco.Value;
+            }
+
+            if (poco.PopulationUniquenessError == null && !string.IsNullOrEmpty(dto.PopulationUniquenessError) && cache.TryGetValue(dto.PopulationUniquenessError, out lazyPoco))
+            {
+                poco.PopulationUniquenessError = (PopulationUniquenessError)lazyPoco.Value;
             }
         }
     }

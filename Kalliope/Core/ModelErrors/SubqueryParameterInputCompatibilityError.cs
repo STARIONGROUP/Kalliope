@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Incompatible Subquery Parameter Input")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "SubqueryParameterInput", propertyName: "IncompatibleInputError")]
+    [ModelErrorReference("SubqueryParameterInput", "SubqueryParameterInput", "IncompatibleInputError")]
     public class SubqueryParameterInputCompatibilityError : ModelError
     {
     }

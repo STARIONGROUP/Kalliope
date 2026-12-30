@@ -27,6 +27,8 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Population Violates Uniqueness Constraint")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [ModelErrorReference("FactTypeRoleInstance", "RoleInstance", "PopulationUniquenessError", ContainerElementName = "RoleInstances")]
+    [ModelErrorReference("EntityTypeRoleInstance", "RoleInstance", "PopulationUniquenessError", ContainerElementName = "RoleInstances")]
     public class PopulationUniquenessError : ModelError
     {
     }

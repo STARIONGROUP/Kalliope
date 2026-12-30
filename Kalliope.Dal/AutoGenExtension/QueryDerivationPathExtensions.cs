@@ -124,6 +124,12 @@ namespace Kalliope.Dal
                 poco.OwnedSubqueries.Remove(subquery);
             }
 
+            if (poco.ProjectionRequiredError != null && poco.ProjectionRequiredError.Id != dto.ProjectionRequiredError)
+            {
+                identifiersOfObjectsToDelete.Add(poco.ProjectionRequiredError.Id);
+                poco.ProjectionRequiredError = null;
+            }
+
             var sharedLeadRolePathsToDelete = poco.SharedLeadRolePaths.Select(x => x.Id).Except(dto.SharedLeadRolePaths).ToList();
             foreach (var identifier in sharedLeadRolePathsToDelete)
             {
@@ -260,6 +266,11 @@ namespace Kalliope.Dal
                     var subquery = (Subquery)lazyPoco.Value;
                     poco.OwnedSubqueries.Add(subquery);
                 }
+            }
+
+            if (poco.ProjectionRequiredError == null && !string.IsNullOrEmpty(dto.ProjectionRequiredError) && cache.TryGetValue(dto.ProjectionRequiredError, out lazyPoco))
+            {
+                poco.ProjectionRequiredError = (RoleProjectedDerivationRequiresProjectionError)lazyPoco.Value;
             }
 
             var sharedLeadRolePathsToAdd = dto.SharedLeadRolePaths.Except(poco.SharedLeadRolePaths.Select(x => x.Id));

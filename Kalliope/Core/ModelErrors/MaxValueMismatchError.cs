@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Maximum Bound of Value Range Invalid for DataType")]
     [Domain(isAbstract: false, general: "ValueConstraintError")]
     [Container(typeName: "ValueRange", propertyName: "MaxValueMismatchError")]
+    [ModelErrorReference("ValueRange", "ValueRange", "MaxValueMismatchError")]
     public class MaxValueMismatchError : ValueConstraintError
     {
     }

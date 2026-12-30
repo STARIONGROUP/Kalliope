@@ -96,6 +96,13 @@ namespace Kalliope.DTO
         public string Name { get; set; }
 
         /// <summary>
+        /// Gets or sets the unique identifier of the contained <see cref="RoleProjectedDerivationRequiresProjectionError"/>
+        /// </summary>
+        [Description("The error that the derivation rule has no projection onto the derived roles")]
+        [Property(name: "ProjectionRequiredError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "RoleProjectedDerivationRequiresProjectionError", allowOverride: false, isOverride: false, isDerived: false)]
+        public string ProjectionRequiredError { get; set; }
+
+        /// <summary>
         /// Gets or sets a SetProjection
         /// </summary>
         [Description("The derivation rule results in a set of distinct facts instead of a bag that might contain duplicates.")]

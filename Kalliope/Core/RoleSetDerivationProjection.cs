@@ -54,5 +54,12 @@ namespace Kalliope.Core
         [Description("The projections onto the roles of the derived fact type or query")]
         [Property(name: "RoleProjections", aggregation: AggregationKind.Composite, multiplicity: "0..*", typeKind: TypeKind.Object, defaultValue: "", typeName: "DerivedRoleProjection")]
         public List<DerivedRoleProjection> RoleProjections { get; set; }
+
+        /// <summary>
+        /// Gets or sets the owned <see cref="PartialRoleSetDerivationProjectionError"/>
+        /// </summary>
+        [Description("The error that there is no projection onto some of the derived roles")]
+        [Property(name: "PartialProjectionError", aggregation: AggregationKind.Composite, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "PartialRoleSetDerivationProjectionError")]
+        public PartialRoleSetDerivationProjectionError PartialProjectionError { get; set; }
     }
 }

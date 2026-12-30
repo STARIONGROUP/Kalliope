@@ -28,7 +28,15 @@ namespace Kalliope.Core
     [Description("Element Required and Blocked in one Group")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ElementGrouping", propertyName: "MembershipContradictionErrors")]
+    [ModelErrorElement("GroupMembershipContradictionError")]
+    [ModelErrorReference("Group", "ElementGrouping", "MembershipContradictionErrors")]
     public class ElementGroupingMembershipContradictionError : ModelError
     {
+        /// <summary>
+        /// Gets or sets the referenced <see cref="OrmModelElement"/>
+        /// </summary>
+        [Description("The element that is both required and blocked in the group")]
+        [Property(name: "Element", aggregation: AggregationKind.None, multiplicity: "0..1", typeKind: TypeKind.Object, defaultValue: "", typeName: "OrmModelElement")]
+        public OrmModelElement Element { get; set; }
     }
 }

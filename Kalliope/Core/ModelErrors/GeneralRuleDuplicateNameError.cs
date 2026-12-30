@@ -27,6 +27,7 @@ namespace Kalliope.Core
     /// </summary>
     [Description("Duplicate Rule Names")]
     [Domain(isAbstract: false, general: "DuplicateNameError")]
+    [ModelErrorReference("Rule", "GeneralRule", "DuplicateNameError", ContainerElementName = "Rules")]
     public class GeneralRuleDuplicateNameError : DuplicateNameError
     {
     }

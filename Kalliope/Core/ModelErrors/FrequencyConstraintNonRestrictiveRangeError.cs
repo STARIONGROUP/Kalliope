@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("One to Unbounded Frequency Range Always Satisfied")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "FrequencyConstraint", propertyName: "FrequencyConstraintNonRestrictiveRangeError")]
+    [ModelErrorReference("FrequencyConstraint", "FrequencyConstraint", "FrequencyConstraintNonRestrictiveRangeError")]
     public class FrequencyConstraintNonRestrictiveRangeError : ModelError
     {
     }

@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("A LeadRolePath must specify a root object type")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "RolePath", propertyName: "RootObjectTypeRequiredError")]
+    [ModelErrorReference("RolePath", "RolePath", "RootObjectTypeRequiredError")]
+    [ModelErrorReference("SubPath", "RolePath", "RootObjectTypeRequiredError")]
     public class PathRequiresRootObjectTypeError : ModelError
     {
     }

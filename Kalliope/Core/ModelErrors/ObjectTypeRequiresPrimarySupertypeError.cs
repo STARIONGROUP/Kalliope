@@ -30,6 +30,7 @@ namespace Kalliope.Core
     [Obsolete("Deprecated along with SubtypeFact.IsPrimary property")]
     [Description("Deprecated along with SubtypeFact.IsPrimary property")]
     [Domain(isAbstract: false, general: "ModelError")]
+    [ModelErrorReference("ObjectType", "ObjectType")]
     public class ObjectTypeRequiresPrimarySupertypeError : ModelError
     {
     }

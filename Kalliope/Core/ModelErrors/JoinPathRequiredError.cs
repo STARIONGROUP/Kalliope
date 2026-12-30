@@ -28,6 +28,7 @@ namespace Kalliope.Core
     [Description("Join Required for Multiple Fact Types")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "ConstraintRoleSequence", propertyName: "JoinPathRequiredError")]
+    [ModelErrorReference("ConstraintRoleSequence", "ConstraintRoleSequence", "JoinPathRequiredError")]
     public class JoinPathRequiredError : ModelError
     {
     }

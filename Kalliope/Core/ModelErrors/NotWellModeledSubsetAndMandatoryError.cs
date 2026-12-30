@@ -28,6 +28,8 @@ namespace Kalliope.Core
     [Description("Contradicting Subset and Mandatory Constraints")]
     [Domain(isAbstract: false, general: "ModelError")]
     [Container(typeName: "MandatoryConstraint", propertyName: "NotWellModeledSubsetAndMandatoryError")]
+    [ModelErrorReference("MandatoryConstraint", "MandatoryConstraint", "NotWellModeledSubsetAndMandatoryError", ContainerElementName = "Constraints")]
+    [ModelErrorReference("SubsetConstraint", "SubsetConstraint", "NotWellModeledSubsetAndMandatoryError", ContainerElementName = "Constraints")]
     public class NotWellModeledSubsetAndMandatoryError : ModelError
     {
     }
