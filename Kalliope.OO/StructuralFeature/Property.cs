@@ -62,7 +62,7 @@ namespace Kalliope.OO.StructuralFeature
             {
                 foreach (var subTypeMetaRole in this.ObjectType.PlayedRoles.OfType<SubtypeMetaRole>())
                 {
-                    var inheritanceFactType = this.OrmModel.FactTypes.OfType<SubtypeFact>().SingleOrDefault(x => x.Roles.Contains(subTypeMetaRole) && (x.PreferredIdentificationPath || x.ProvidesPreferredIdentifier));
+                    var inheritanceFactType = this.OrmModel.FactTypes.OfType<SubtypeFact>().SingleOrDefault(x => x.Roles.Contains(subTypeMetaRole) && this.IsIdentifiedBySuperType(x));
 
                     var superTypeMetaRole = inheritanceFactType?.Roles.OfType<SupertypeMetaRole>().FirstOrDefault();
 
@@ -74,6 +74,47 @@ namespace Kalliope.OO.StructuralFeature
             }
 
             return this.ObjectType.ReferenceMode;
+        }
+
+        /// <summary>
+        /// Queries whether the <see cref="ObjectType"/> is identified by the supertype of a <see cref="SubtypeFact"/>
+        /// </summary>
+        /// <param name="subtypeFact">
+        /// The <see cref="SubtypeFact"/> of which the <see cref="ObjectType"/> is the subtype
+        /// </param>
+        /// <returns>
+        /// true when the supertype provides the preferred identifier
+        /// </returns>
+        private bool IsIdentifiedBySuperType(SubtypeFact subtypeFact)
+        {
+#pragma warning disable CS0618 // files of older versions of NORMA only have a deprecated property
+            if (subtypeFact.ProvidesPreferredIdentifier || subtypeFact.PreferredIdentificationPath)
+            {
+                return true;
+            }
+
+            // in older files, the primary supertype does not provide the identifier of a subtype that has its own
+            return subtypeFact.IsPrimary && !this.HasPreferredIdentifier();
+#pragma warning restore CS0618
+        }
+
+        /// <summary>
+        /// Queries whether the <see cref="ObjectType"/> has a preferred identifier of its own
+        /// </summary>
+        /// <returns>
+        /// true when the <see cref="ObjectType"/> has a preferred identifier
+        /// </returns>
+        private bool HasPreferredIdentifier()
+        {
+            switch ((ObjectType)this.ObjectType)
+            {
+                case EntityType entityType:
+                    return entityType.PreferredIdentifier != null;
+                case ObjectifiedType objectifiedType:
+                    return objectifiedType.PreferredIdentifier != null;
+                default:
+                    return false;
+            }
         }
 
         /// <summary>
